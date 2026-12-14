@@ -10,6 +10,7 @@ project:
 website:
   title: "Annals of Economics and Finance 精读站"
   description: "《经济学与金融学年刊》2000–2026 年论文的中文精读笔记"
+  site-url: https://sunfang3.github.io/aef-reading-station
   search:
     location: navbar
     type: overlay
