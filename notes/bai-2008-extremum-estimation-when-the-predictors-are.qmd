@@ -1,0 +1,520 @@
+---
+title: "预测元由大面板估计时的极值估计"
+subtitle: "Bai, Ng, Annals of Economics and Finance (2008)"
+description: "大面板主成分因子进入非线性极值目标时，在 \\(T^{5/8}/N\\to 0\\) 下，第二步 M 估计与广义矩估计的极限分布与因子已知时相同。线性因子增广回归只需要更弱的 \\(\\sqrt{T}/N\\to 0\\)。"
+date: 2008-11-01
+categories: [AEF2008, 因子模型, 极值估计]
+paper-id: bai-2008-extremum-estimation-when-the-predictors-are
+lang: zh-CN
+---
+
+## 导览
+
+| 项目 | 内容 |
+|---|---|
+| 作者 | Jushan Bai（Department of Economics, NYU, 269 Mercer St, New York, NY 10003；E-mail: Jushan.Bai@nyu.edu）；Serena Ng（Department of Economics, Columbia University, 420 W. 118 St., New York, NY 10027；E-mail: Serena.Ng@columbia.edu） |
+| 出处 | *Annals of Economics and Finance*，第 9 卷第 2 期，期刊页码 201–222（2008）。首页刊头印 “9-2, 201–222 (2008)”；其后奇数页栏题为 EXTREMUM ESTIMATION，偶数页为作者姓名。卷期按第 9 卷第 2 期记录 |
+| DOI | 官方记录未见 DOI。正文链接 <http://aeconf.com/Articles/Nov2008/aef090201.pdf>。首页下方 1529-7373/2008 是刊号，不是 DOI |
+| 日期 | 2008-11-01（发行月为 2008 年 11 月，日未知，取该月 1 日） |
+| 页数 | 22（`pdfinfo`；与期刊页 201–222 一致） |
+
+本文讨论极值估计（extremum estimation）：第二步里的一部分预测元（predictor）是从大面板用主成分（principal components）估出来的潜在因子，而不是观测到的回归元。教科书里的生成回归元（generated regressor）通常要修正标准误；Bai and Ng（2006a）已经说明，线性因子增广回归在 \(\sqrt{T}/N\to 0\) 下可以把估计因子当成已知。本文把同一想法推到非线性的 M 估计和广义矩估计。一致性和「极限分布与因子已知时相同」用的不是同一个速率：后者要求 \(T^{5/8}/N\to 0\)。概率单位模型（probit）是 M 估计的例子，Hansen and Singleton（1982）的消费资产定价矩是广义矩的例子。全文无数据、无模拟表。关键词为 Non-Linear estimation、Large panels、Extremum estimators、Probit Analysis。JEL 为 C13、C23、C53。脚注致谢 NSF 资助 SES-0137084、SES-0136923、SES-0549978。
+
+PDF 标题为 *Extremum Estimation when the Predictors are Estimated from Large Panels*，与指定论文是同一篇。这位 Serena Ng 任职哥伦比亚大学，不是本站 Yew-Kwang Ng；也不是 Bai（2000）关于资本结构或带结构变化的向量自回归的文章。
+
+## 问题与模型
+
+### 为什么线性因子增广不够
+
+第 1 节从生成回归元的教科书结论写起：系数可以一致，标准误却要计入第一步的抽样误差。这个修正是否必要，取决于第一步怎么做。若因子来自横截面个数 \(N\) 与时间长度 \(T\) 都大的面板，Bai and Ng（2006a）证明线性回归里可以把估计因子当作真因子。那篇结果支撑的是线性因子增广回归的推断。
+
+线性模型的用途被点到两处，本文都不做估计。一是扩散指数预测，单方程 \(y_{t+1}=\tilde W_t'\delta+\varepsilon_t\)。二是 \((y_t,\tilde W_t')\) 上的向量自回归，即 Bernanke and Boivin（2003）的因子增广向量自回归（factor-augmented VAR, FAVAR）。\(\tilde W_t\) 里既有可观测变量，也有估计出来的潜在变量。
+
+非线性问题才是本文的对象。判断经济是否处于衰退、给违约风险一个概率，都是在协变量条件下把观测分成类型。协变量很少时可以用动态概率单位模型；协变量很多、而且信息分散在大面板里时，作者认为还没有现成框架。Hamilton（1989）一类马尔可夫转换回归常把转移概率写成状态依赖，并用少数可观测变量代理潜在状态。限制在少数变量上，被说成是因为缺少带潜在变量的非线性统计框架，而不是因为经济上只该用少数变量。
+
+另一条动机是参数非线性的条件矩。用有限个观测变量去「构造」潜在变量，得到的是带不消失误差的代理。线性回归还可以用工具变量维持一致；第一步是非线性时，测量误差会把第二步做成不一致。非线性测量误差即使在独立同分布下也不好处理。本文不走代理或工具变量，而假定存在一块大面板，潜在变量所张成的空间可以被一致估计。
+
+对象因此是：一个或多个回归元是大面板主成分因子时的极值估计。序贯估计在 \(N,T\to\infty\) 且 \(T^{5/8}/N\to 0\) 时不构成问题。结论覆盖 M 估计，包括极大似然、非线性最小二乘，以及作者列入的最小绝对偏差和分位数回归；概率单位是特例。也覆盖基于正交条件的广义矩，以及由无约束估计形成约束估计的最小距离估计（minimum distance estimator；引言缩写印成 MDS，第 2 节印成 MDE）。
+
+驱动力是第一步误差消失得比传统生成回归元快。第二步参数不但一致，而且在本文假设下不必为标准误做生成回归元修正。潜在因子在 \(N\) 和 \(T\) 都大时可以当作已观测。线性情形的门槛是 \(\sqrt{T}/N\to 0\)。这里的 M 估计要求 \(T^{5/8}/N\to 0\)，因而需要更大的 \(N\)，第一步的因子误差才不进入第二步。作者把这一点比作工具变量：线性模型能一致估计潜在变量，并不自动保证参数非线性的模型也能。若数据有足够高阶矩，\(T^{5/8}\) 可以换成 \(T^{1/2+\delta}\)，\(\delta>0\) 可以任意小。这个替换的来源留到引理 2 和定理 1：八阶矩把一致界里的 \(T\) 幂做成 \(1/8\)，矩越高，这个幂越小。
+
+勘注：扩散预测方程里扰动写成 \(t\) 而不是 \(\varepsilon_{t+1}\)，且 “single equation” 印了两遍。引言把分位数回归算进适用的 M 估计，但第 4 节的假设 M1 要求目标函数在 \(\theta_0\) 附近二阶连续可微，附录对定理 1 的证明是泰勒展开。标准的最小绝对偏差和分位数目标并不满足这条光滑性。下文的定理 1 只在 M1–M3 下理解。
+
+### 极值目标
+
+第 2 节设观测为 \(z_t=(y_t,x_t,F_t)\)，\(t=1,\ldots,T\)。有限维参数 \(\theta\) 的总体目标 \(Q_0(\theta)\) 在紧参数空间 \(\Theta\) 上于某 \(\theta_0\in\Theta\) 处唯一最大。样本估计是
+
+\[
+\hat\theta=\operatorname{argmax}_{\theta} Q_T(\theta).
+\]
+
+这就是极值估计量。两类目标分开写。
+
+若
+
+\[
+Q_T(\theta)=\frac1T\sum_{t=1}^T m_t(z_t,\theta),
+\]
+
+则 \(\hat\theta\) 是 M 估计量。\(z_t\) 独立同分布、密度为 \(f(z_t\mid\theta)\)、\(m_t=\log f\) 时，这就是极大似然。回归 \(y_t=h(x_t,F_t,\theta)+\varepsilon_t=h(W_t,\theta)+\varepsilon_t\)，\(W_t=(x_t',F_t')'\)，取
+
+\[
+m_t(z_t,\theta)=-\bigl(y_t-h(x_t,F_t,\theta)\bigr)^2
+\]
+
+就是非线性最小二乘。\(h(W_t,\theta)=W_t'\theta\) 退回线性回归。最小绝对偏差和分位数回归在形式上也能写成 M 估计，但见上一节的光滑性勘注。
+
+若 \(Eg(z_i,\theta)=0\) 当且仅当 \(\theta=\theta_0\)，且
+
+\[
+Q_T(\theta)=-\Bigl(\frac1T\sum_{t=1}^T g(z_t,\theta)\Bigr)' W_T\Bigl(\frac1T\sum_{t=1}^T g(z_t,\theta)\Bigr),
+\]
+
+则 \(\hat\theta\) 是广义矩估计量，\(W_T\) 为权矩阵。Hansen and Singleton（1982）的例子里，\(x_t\) 是资产收益，\(y_t=c_t/c_{t-1}\) 是消费比，\(F_t\) 是工具向量，\(\beta\) 是时间偏好，\(\gamma\) 是风险厌恶参数（正文印成 “risk version”），\(\theta=(\beta,\gamma)\)，\(z_t=(y_t,x_t,F_t)\)，矩为
+
+\[
+g(z_t)=F_t(\beta x_t y_t^\gamma-1).
+\]
+
+后文把 \(F_t\) 同时用作潜在因子。读广义矩一节时，这个 \(F_t\) 是被面板替换的那一块；它在例子里线性进入矩，所以二阶导数 \(\partial^2 g/\partial F\partial F'\) 为零，验证假设会特别省事。
+
+最小距离被放进广义矩类。给定 \(\pi=\rho(\theta_0)\) 的初估 \(\hat\pi\)，
+
+\[
+Q_T(\theta)=-[\hat\pi-\rho(\theta)]'W_T[\hat\pi-\rho(\theta)].
+\]
+
+勘注：印出的公式右端括号不配对，写成 \(W_T(\hat\pi-\rho(\theta)]\)。按前后文，这是标准的二次型。
+
+正则条件直接引用 Newey and McFadden（1994），使 \(Q_T\) 在 \(\Theta\) 上一致收敛到 \(Q_0\)，从而 \(\hat\theta\) 对 \(\theta_0\) 一致。目标对 \(\theta\) 光滑，最大值点满足一阶条件 \(\nabla_\theta Q_T(\hat\theta)=0\)。后文把这条一阶条件写成
+
+\[
+\frac1T\sum_{t=1}^T h(z_t,\hat\theta)=0.
+\]
+
+M 估计里 \(h=\partial m/\partial\theta\)；广义矩里 \(h\) 是加权矩的导数。符号 \(h\) 因此是一阶条件的被加项，不是回归函数 \(h(W_t,\theta)\)。两处同名，下文按节区分。
+
+### 传统序贯估计与本文的第一步
+
+第 2.1 节把 \(z_t\) 里不可观测的分量记为 \(F_t\)，维数为 \(r\)。传统做法设 \(F_t=\ell(U_t,\gamma)\)，\(\ell\) 已知，\(U_t\) 可观测，\(\gamma\) 是有限维未知参数。把 \(z_t\) 改成 \((y_t,x_t,U_t)\) 就能把「\(F_t\) 不可观测」写进同一个目标。令 \(\hat F_t=\ell(U_t,\hat\gamma)\)，一阶条件变成 \(T^{-1}\sum_t h(\hat z_t,\theta)=0\)。例子是核心通胀：用一小撮决定因素 \(U_t\) 做 \(\hat F_t=U_t'\hat\gamma\)，再放进非线性回归。序贯方程是
+
+\[
+\frac1T\sum_{t=1}^T h(z_t,\theta,\hat\gamma)=0, \tag{1}
+\]
+
+\(\hat\gamma\) 来自第一步 \(T^{-1}\sum_t g(z_t,\gamma)=0\)。\((\hat\theta,\hat\gamma)\) 可以看成矩堆叠后的联合广义矩（Newey and McFadden，1994），也可以看成先估 \(\gamma\) 再代入。Newey（1983）在广义矩框架里给出第二步的渐近方差，并假定第一步对 \(\gamma\) 有 \(\sqrt{T}\) 一致估计。一般说来，\(\gamma\) 的估计误差会进入 \(\hat\theta\) 的极限分布。
+
+本文的分岔是：\(F_t\) 完全未知，不是只差有限个参数。假定另有一块面板，\(N\) 个变量、各 \(T\) 期，与 \(F_t\) 相联系。第一步用这块面板的主成分替换 \(F_t\)。后果有两条。第一，\(\tilde F\) 是 \(T\times r\)，待估量的个数随 \(T\) 增加。第二，尽管个数在增加，只要 \(N,T\to\infty\)，\(\tilde F_t\) 仍是 \(\sqrt{N}\) 一致的。要证明的是：这足以在第二步把 \(\tilde F_t\) 当作已观测。后面引理 2 会说明，逐点或平均意义下的 \(\sqrt{N}\) 速率，和一致范数下的速率不是一回事；定理的 \(T^{5/8}\) 来自后者。
+
+## 识别或主要命题
+
+### 近似因子模型与两条因子速率
+
+第 3 节设第一步的面板服从近似因子结构（approximate factor structure）。对 \(i=1,\ldots,N\)，\(t=1,\ldots,T\)，
+
+\[
+x_{it}=\lambda_i'F_t+e_{it}.
+\]
+
+\(F_t\) 为 \(r\times 1\) 因子，\(\lambda_i\) 为因子载荷（factor loading），两者都不可观测。\(\lambda_i'F_t\) 是共同成分（common component），\(e_{it}\) 是特异误差（idiosyncratic error）。矩阵形式 \(X=F\Lambda'+e\)：\(X\) 为 \(T\times N\) 平稳数据，\(F=(F_1,\ldots,F_T)'\) 为 \(T\times r\)，\(\Lambda=(\lambda_1,\ldots,\lambda_N)'\) 为 \(N\times r\)，\(e\) 为 \(T\times N\)。这里的 \(x_{it}\) 是用来抽因子的面板，与第二步里可观测的回归元 \(x_t\) 不是同一个对象。
+
+估计问题写成两步。第一步
+
+\[
+(\tilde F,\tilde\Lambda)=\min_{F,\Lambda}\sum_{t=1}^T\sum_{i=1}^N (x_{it}-\lambda_i'F_t)'(x_{it}-\lambda_i'F_t),
+\]
+
+第二步 \(T^{-1}\sum_{t=1}^T h(\tilde z_t,\tilde\theta)=0\)，\(\tilde z_t=(y_t,x_t',\tilde F_t')'\)。第一步的解是主成分估计量。\(\tilde F=(\tilde F_1,\ldots,\tilde F_T)'\) 由 \(XX'/(TN)\) 的前 \(r\) 个特征值对应的特征向量组成，并乘以 \(\sqrt{T}\)。\(\tilde\Lambda=X'\tilde F/T\)，残差 \(\tilde e=X-\tilde F\tilde\Lambda'\)。\(\tilde V\) 是这 \(r\) 个特征值排成的对角阵。旋转矩阵
+
+\[
+H=\tilde V^{-1}(\tilde F'F/T)(\Lambda'\Lambda/N).
+\]
+
+\(r\) 在这一构造里当作已知；个数的选择指向 Bai and Ng（2002），本文的引理不估计 \(r\)。
+
+勘注：\(x_{it}\) 是标量，目标函数里的转置是向量写法套到标量残差上，含义就是残差平方和。
+
+假设 A 只约束因子模型。
+
+- A1：\(E\|F_t\|^8\le M\)，且 \(T^{-1}\sum_{t=1}^T F_t F_t'\to_p\Sigma_F>0\)，\(\Sigma_F\) 为非随机的 \(r\times r\) 阵。
+- A2：载荷或者非随机且 \(\|\lambda_i\|\le M\)，或者随机且 \(E\|\lambda_i\|^8\le M\)。两种情形都有 \(N^{-1}\Lambda'\Lambda\to_p\Sigma_\Lambda>0\)。
+- A3：\(e_{it}\) 在时间上和横截面上都只是弱相关。正式陈述放在 Bai and Ng（2006a），允许特异成分有异方差以及弱的序列相关和横截面相关，从而得到 Chamberlain and Rothschild（1983）的近似因子结构，比严格因子模型宽。
+- A4：\(\{\lambda_i\}\)、\(\{F_t\}\)、\(\{e_{it}\}\) 三组相互独立；组内可以相关。这是因子分析里的标准假定。
+- A5：对每个 \(t\)，\(E\bigl\|N^{-1/2}\sum_{i=1}^N\lambda_i e_{it}\bigr\|^8\le M\)。
+
+A1 与 A2 合在一起意味着有 \(r\) 个共同因子。
+
+引理 1 汇总 Bai and Ng（2002）与 Bai（2003）已有的平均速率。记 \(C_{NT}^2=\min[N,T]\)。在假设 A 下，
+
+(i) \(T^{-1}\sum_{t=1}^T\|\tilde F_t-HF_t\|^2=O_p(C_{NT}^{-2})\)；
+
+(ii) 若 \(\xi_t\) 对所有 \(i,t\) 都与 \(e_{it}\) 不相关，且 \(E|\xi_t|^2\le M\)，则
+
+\[
+\frac1T\sum_{t=1}^T(\tilde F_t-HF_t)\xi_t=O_p(C_{NT}^{-2}).
+\]
+
+\(O_p(C_{NT}^{-2})=O_p\bigl(1/\min(N,T)\bigr)\)。线性回归用的就是这条：因子误差与一个不相关、二阶矩有界的序列做样本内积，比 \(T^{-1/2}\) 更小，只要 \(\sqrt{T}/N\to 0\)（当 \(\min(N,T)=N\) 时这是紧的；若 \(N\) 比 \(T\) 还大，平均速率已经是 \(O_p(T^{-1})\)，乘 \(\sqrt{T}\) 自动消失）。引理 1 因此支撑 Bai and Ng（2006a）以及同作者另外两篇线性问题里「把 \(\tilde F_t\) 当已知」的推断。非线性极值目标还需要一致速率，这是引理 2。
+
+引理 2。若 \(\max_{1\le t\le T}\|F_t\|=O_p(\alpha_T)\)，且 \(T/N^2\to 0\)，则
+
+\[
+\max_{1\le t\le T}\|\tilde F_t-HF_t\|
+=O_p(\alpha_T T^{-1})+O_p(N^{-1/2})+O_p(1)\max_{1\le t\le T}\Bigl\|\frac1N\sum_{i=1}^N\lambda_i e_{it}\Bigr\|.
+\]
+
+对象是因子估计误差的一致范数，不是平均平方误差。附录把 Bai and Ng（2002）的分解写成四项 \(I+II+III+IV\)：
+
+\[
+\tilde F_t-HF_t
+=\frac1T\sum_{s=1}^T\tilde F_s\gamma_N(s,t)
++\frac1T\sum_{s=1}^T\tilde F_s\zeta_{st}
++\frac1T\sum_{s=1}^T\tilde F_s\eta_{st}
++\frac1T\sum_{s=1}^T\tilde F_s\xi_{st},
+\]
+
+其中
+
+\[
+\zeta_{st}=\frac1N\sum_{i=1}^N\bigl[e_{is}e_{it}-E(e_{is}e_{it})\bigr],\quad
+\eta_{st}=F_s'\Lambda'e_t/N,\quad
+\xi_{st}=F_t'\Lambda'e_s/N.
+\]
+
+\(\gamma_N(s,t)\) 沿用 Bai and Ng（2002），本文不重列；证明里用到 \(\sum_s|\gamma_N(s,t)|\) 对 \(t\) 一致有界，这是 A3 弱相关在附录里的具体用法，不是一条新的编号假设。每一项再拆成「\(\tilde F_s-F_s\)」和「\(F_s\)」两截。在 \(T/N^2\to 0\)、\(\alpha_T\le T^{1/2}\) 下，除了第 III 项里的 \(N^{-1}\sum_i\lambda_i e_{it}\) 以外，其余都被 \(O_p(\alpha_T/T)+O_p(N^{-1/2})\) 盖住。第 III 项的第二截是 \(O_p(1)\cdot N^{-1}\sum_i\lambda_i e_{it}\)。A5 的八阶矩使 \(\max_t\|N^{-1/2}\sum_i\lambda_i e_{it}\|=O_p(T^{1/8})\)，于是这一截的最大值是 \(O_p(T^{1/8}N^{-1/2})\)。
+
+把矩条件代回去，正文把引理 2 收成式 (2)。A1 的八阶矩给出 \(\alpha_T=T^{1/8}\)（若 \(F_t\) 独立正态，一致界可以是 \(\log T\)；一般地 \(E\|F_t\|^k\le M\) 允许 \(\alpha_T=T^{1/k}\)）。于是
+
+\[
+\max_{1\le t\le T}\|\tilde F_t-HF_t\|
+=O_p(\alpha_T T^{-1})+O_p(T^{1/8}N^{-1/2})=o_p(1), \tag{2}
+\]
+
+其中 \(o_p(1)\) 要求 \(T^{1/4}/N\to 0\)。极值估计的一致性需要样本目标一致收敛到以 \(\theta_0\) 为最大值点的 \(Q_0\)，在这里就是 \(\tilde F_t\) 一致地靠近 \(F_t\) 所张成的空间。式 (2) 就是这条一致收敛。\(T^{1/4}/N\to 0\) 比定理 1 的 \(T^{5/8}/N\to 0\) 弱，但比「只让 \(N,T\to\infty\)」强。引言里说的 \(\sqrt{N}\) 一致，对应的是平均速率或典型的逐点速率；一致范数多付一个 \(T^{1/8}\)。
+
+若数据满足 \(F'F/T=I_r\)（或 \(E[F_t F_t']=I_r\)），且 \(N^{-1}\Lambda'\Lambda\) 是对角元互异、按降序排列的对角阵，则 \(H=I_r+O_p(C_{NT}^{-2})\)。此后各引理在 \(H\) 换成单位阵时仍然成立。下文一律设 \(H=I_r\)。作者说明，许多场合旋转本身不重要：预测问题里 \(F_t\) 与 \(HF_t\) 给出同样的预测；作工具时两者信息相同。概率单位里 \(\Phi(W_t'\theta)\) 把 \(\theta\) 系在 \(F\) 的特定尺度上，旋转会被 \(\theta\) 吸收。定理把 \(\tilde\theta\) 的极限写成与「\(F_t\) 已观测」相同，用的就是 \(H=I_r\) 这套归一化，不是任意旋转下的同一个 \(\theta_0\)。
+
+勘注：附录证明引理 2 时，八阶矩条件的量词印成 “for all \(M\)”；假设 A5 的量词是对所有 \(t\)。同一段把 \(N^{-1}\sum_i\lambda_i e_{it}\) 的最大值写成 \(O_p(T^{1/8})/N^{1/2}\)，与式 (2) 一致。
+
+### M 估计：可观测因子时的基准
+
+第 4 节把 M 估计的目标写成 \(Q_T(\theta)=T^{-1}\sum_{t=1}^T m(z_t,\theta)\)。概率单位是主要例子：\(y_t\in\{0,1\}\)，\(P(y_t=1\mid W_t)=\Phi(W_t'\theta)\)，\(W_t=(x_t,F_t)\)，\(\Phi\) 是标准正态的分布函数。密度
+
+\[
+f(z_t\mid\theta)=\Phi(W_t'\theta)^{y_t}\bigl[1-\Phi(W_t'\theta)\bigr]^{1-y_t}.
+\]
+
+记得分与海赛
+
+\[
+h(z_t,\theta)=\frac{\partial m(z_t,\theta)}{\partial\theta},\qquad
+K(z_t,\theta)=\frac{\partial^2 m(z_t,\theta)}{\partial\theta\partial\theta'}.
+\]
+
+若 \(\hat\theta\) 最大化 \(Q_T\)，则 \(\bar h(\hat\theta)=T^{-1}\sum_t h(z_t,\hat\theta)=0\)。在 Amemiya（1985）一类正则条件下估计量一致。若
+
+\[
+\frac1{\sqrt T}\sum_{t=1}^T h(z_t,\theta_0)\to_d N(0,\Sigma),
+\]
+
+\(\Sigma\) 正定，且 \(K_0=E[K(z_t,\theta_0)]\) 非奇异，则
+
+\[
+\sqrt{T}(\hat\theta-\theta_0)\to_d N\bigl(0,\,K_0^{-1}\Sigma K_0^{-1}\bigr). \tag{3}
+\]
+
+这是因子已知时的极限，下文用来对照。
+
+可行目标把 \(z_t\) 换成 \(\tilde z_t=(y_t,x_t,\tilde F_t)\)，\(Q̃_T(\theta)=T^{-1}\sum_t m(\tilde z_t,\theta)\)，\(\tilde\theta=\operatorname{argmax} Q̃_T(\theta)\)。Bai and Ng（2006a）的线性因子增广回归是 \(h(\tilde z_t;\theta)\) 对 \(\theta\) 为线性的特例。本文要的是 \(h\) 对 \(\theta\) 非线性。
+
+假设 M1 全部是在真因子 \(F_t\) 上写的。
+
+(i) \(\theta_0\) 是紧集 \(\Theta\) 的内点。\(Q_T(\theta)\) 依概率一致收敛到 \(Q(\theta)\)，\(Q\) 在 \(\theta_0\) 达到最大。与第 2 节合读，这个最大值是唯一的。
+
+(ii) \(Q_T\) 在 \(\theta_0\) 的邻域 \(\mathcal N\) 上二阶连续可微，且
+
+\[
+\sup_{\theta\in\mathcal N}\Bigl\|\frac1T\sum_{t=1}^T K(z_t,\theta)-K(\theta)\Bigr\|=o_p(1),
+\]
+
+\(K_0=K(\theta_0)\) 非奇异。
+
+(iii) \(T^{-1/2}\sum_t h(z_t,\theta_0)\to_d N(0,\Sigma)\)，\(\Sigma>0\)。
+
+(i) 给一致性，其余给渐近正态。估计因子下的一致性还要假设 M2：对一切落在 \(F_t\) 的邻域里、且 \(\max_t\|F_t^\ast-F_t\|\le b_{NT}\)、\(b_{NT}\to 0\) 的 \(F_t^\ast\)，
+
+\[
+\sup_{\theta\in\Theta}\frac1T\sum_{t=1}^T\bigl\|h(y_t,x_t,F_t^\ast,\theta)\bigr\|^2=O_p(1) \tag{4}
+\]
+
+对 \(\theta\) 一致成立。\(b_{NT}\) 可以取式 (2) 的右端。这样，一旦因子估计在一致范数下进了这个邻域，得分在邻域里的样本二阶矩仍然随机有界，中值展开才不会被因子误差放大成不消失的项。
+
+概率单位下 M2 可以直接验。为简化，正文暂时去掉 \(x_t\)，只留 \(F_t\)。得分是式 (5)：
+
+\[
+h(y_t,F_t^\ast,\theta)
+=y_t\frac{\phi(\theta'F_t^\ast)}{\Phi(\theta'F_t^\ast)}F_t^\ast
+-(1-y_t)\frac{\phi(\theta'F_t^\ast)}{1-\Phi(\theta'F_t^\ast)}F_t^\ast.
+\]
+
+用 \(\phi(v)/\Phi(v)\le C(1+|v|)\)、\(|y_t|\le 1\)、以及 \(\Theta\) 紧所以 \(\|\theta\|\le M\)，第一项被
+
+\[
+C\|F_t^\ast\|+M\|F_t^\ast\|^2
+\le Cb_{NT}+C\|F_t\|+2Mb_{NT}^2+2M\|F_t\|^2
+\]
+
+控制。第二项用 \(1-\Phi(v)=\Phi(-v)\) 和 \(\phi(v)=\phi(-v)\) 得到同一个上界。因此 \(E\|F_t\|^2<\infty\) 时 M2 成立。注意验 M2 只要二阶矩；八阶矩是为了一致速率和下面的 M3。
+
+引理 3。在假设 A、M1、M2 下，\(\tilde\theta\to_p\theta_0\)。
+
+证明只说明可行目标与不可行目标一致地接近。中值展开
+
+\[
+Q̃_T(\theta)=Q_T(\theta)+\frac1T\sum_{t=1}^T h(y_t,x_t,F_t^\dagger,\theta)'(\tilde F_t-F_t),
+\]
+
+\(F_t^\dagger\) 在 \(F_t\) 与 \(\tilde F_t\) 之间。柯西–施瓦茨加上 M2 和引理 1(i)，差项的范数是 \(O_p(C_{NT}^{-1})\)，对 \(\theta\) 一致。\(\min(N,T)\to\infty\) 时这一项是 \(o_p(1)\)。一致性然后沿用 Amemiya（1985）。一阶条件是 \(T^{-1}\sum_t h(\tilde z_t,\tilde\theta)=0\)。
+
+这里要分开两个速率。展开本身用的是平均平方误差 \(O_p(C_{NT}^{-2})\)，所以差项是 \(O_p(C_{NT}^{-1})\)。但是 \(F_t^\dagger\) 必须落在 M2 的邻域里，而邻域要求 \(\max_t\|\tilde F_t-F_t\|\to_p 0\)，在八阶矩下这是式 (2) 的 \(T^{1/4}/N\to 0\)，不是引理 1 单独能给的。引理 3 的条文没有把 \(T^{1/4}/N\to 0\) 再写一遍，它通过「\(b_{NT}\) 取式 (2) 的右端」进到 M2。极限分布相同则需要更强的 \(T^{5/8}/N\to 0\)，见定理 1。
+
+### 定理 1：因子误差不进入 M 估计的极限分布
+
+渐近分布还要假设 M3。
+
+(i) \(\xi_t=(\partial/\partial F_t)h(z_t,\theta_0)\) 与 \(e_{it}\) 不相关，且 \(E\|\xi_t\|^2\le M\) 对所有 \(t\) 成立。\(z_t\) 与 \(e_{it}\) 独立是充分条件，因为 \(z_t\) 的函数仍与 \(e_{it}\) 独立。
+
+(ii) 对得分的每个分量 \(h_j\)，\(j=1,\ldots,p=\dim(\theta)\)，下面三个平均在缩邻域上对 \(F_t^\ast,\theta^\ast\) 一致地为 \(O_p(1)\)：\(\partial^2 h_j/\partial F_t\partial F_t'\)、\(\partial^2 h_j/\partial F_t\partial\theta'\)、\(\partial^2 h_j/\partial\theta\partial\theta'\) 的样本二阶矩。邻域是 \(\max_t\|F_t^\ast-F_t\|\le b_{NT}\) 且 \(\|\theta^\ast-\theta\|\le b_{NT}\)，\(b_{NT}\to 0\)。
+
+概率单位下 (ii) 也可以验。只看式 (5) 右边第一项在 \(y_t=1\) 时的贡献 \(h_{j1}\)。在 \((F_t^\ast,\theta^\ast)\) 处对 \(F\) 求导后，再用 \(\phi/\Phi\le C(1+\|\theta^\ast\|\|F_t^\ast\|)\)，得到
+
+\[
+\Bigl\|\frac{\partial^2 h_{j1}}{\partial F_t\partial F_t'}\Bigr\|
+\le\sum_{j=0}^4 C_j\|F_t^\ast\|^j.
+\]
+
+\(\|F_t^\ast\|^4\le 4b_{NT}^4+4\|F_t\|^4\)。二阶导数含 \(\|F_t\|\) 的四次幂，这些导数再平方就含八次幂。因此 \(E\|F_t\|^8\le M\) 时 M3 成立。这条计算解释了为什么本文把矩的阶数固定在 8，而不是停在线性理论常用的四阶。
+
+定理 1。在假设 A 与 M1–M3 下，若 \(T^{5/8}/N\to 0\)，则
+
+\[
+\sqrt{T}(\tilde\theta-\theta_0)\to_d N\bigl(0,\,K_0^{-1}\Sigma K_0^{-1}\bigr).
+\]
+
+极限分布与 \(F_t\) 已观测时的式 (3) 相同。证明的主步骤是
+
+\[
+\frac1{\sqrt T}\sum_{t=1}^T h(\tilde z_t,\theta_0)
+=\frac1{\sqrt T}\sum_{t=1}^T h(z_t,\theta_0)+o_p(1).
+\]
+
+附录对一阶条件在 \((F_t,\theta_0)\) 处展开，式 (A.1)。不妨把 \(h\) 看成标量，向量情形逐分量做。中间项 \(T^{-1}\sum_t\xi_t'(\tilde F_t-F_t)\) 由引理 1(ii) 和 M3(i) 是 \(O_p(C_{NT}^{-2})\)。含 \((\tilde F_t-F_t)\) 的二次块被
+
+\[
+\max_t\|\tilde F_t-F_t\|\cdot\Bigl(\frac1T\sum_t\|\tilde F_t-F_t\|^2\Bigr)^{1/2}
+\]
+
+控制，等于 \(O_p(T^{1/8}N^{-1/2})\,O_p(C_{NT}^{-1})\)。当最小的那个维数是 \(N\) 时，\(C_{NT}^{-1}=N^{-1/2}\)，乘积是 \(O_p(T^{1/8}/N)\)。它要成为 \(o_p(T^{-1/2})\)，正好是 \(T^{5/8}/N\to 0\)。对 \(\theta\) 的海赛块收敛到 \(K_0\)，交叉项是 \(o_p(1)(\tilde\theta-\theta_0)\)。乘上 \(\sqrt{T}\) 之后，\(\sqrt{T}\,O_p(C_{NT}^{-2})=o_p(1)\) 也由同一速率保证，于是 \(\sqrt{T}(\tilde\theta-\theta_0)\) 与不可行得分的线性变换同极限。
+
+\(T^{5/8}\) 比线性理论多出来的 \(T^{1/8}\)，就是一致范数 \(\max_t\|\tilde F_t-F_t\|=O_p(T^{1/8}N^{-1/2})\) 相对平均速率多付的那一截。非线性海赛随 \(t\) 变化，证明用最大值把它提出来；线性海赛若是常数，这一步可以不做。附录的附注把这件事写明：取 \(m(z_t,\theta)=-(y_t-F_t'\theta)^2\)，则 \(h(z_t,\theta)=2(y_t-F_t'\theta)F_t\)，对 \(F_t\) 的二阶导数是 \(-2\theta\iota_j'-2\iota_j\theta'\)，与 \(t\) 无关。二次型于是被 \(M\cdot T^{-1}\sum_t\|\tilde F_t-F_t\|^2=O_p(C_{NT}^{-2})\) 控制，\(\sqrt{T}\) 倍在 \(\sqrt{T}/N\to 0\) 下就是 \(o_p(1)\)。这就是引言里「线性要 \(\sqrt{T}/N\to 0\)、M 估计要 \(T^{5/8}/N\to 0\)」的证明位置。若矩的阶数从 8 提高到 \(k\)，一致界里的 \(T^{1/8}\) 换成 \(T^{1/k}\)，门槛变成 \(T^{1/2+1/k}/N\to 0\)，也就是引言说的 \(T^{1/2+\delta}\)。
+
+### 广义矩：引理 4 与定理 2
+
+第 5 节设 \(W_T\) 正定，且对某个可逆的 \(W\) 一致，\(W_T\to_p W\)。记
+
+\[
+g_T(\theta)=\frac1T\sum_{t=1}^T g(z_t,\theta),
+\]
+
+不可行估计量为 \(\hat\theta=\operatorname{argmax}_\theta\bigl(-g_T(\theta)'W_T g_T(\theta)\bigr)\)。渐近正态的条件指向 Hansen（1982）和 Newey and McFadden（1994）。
+
+勘注：第 5 节开头在定义可行估计量之前就写了 \(\tilde\theta\to_p\theta_0\)。一致性是后面引理 4 的结论，不是 GMM1 的一条。参考文献有 Hansen and Singleton（1982），没有单独的 Hansen（1982）；Amemiya 关于非线性变量误差的工具变量估计只出现在参考文献末，正文没有引用。
+
+假设 GMM1。(i) \(\theta_0\) 是紧集 \(\Theta\) 的内点。(ii) \(g_T(\theta)\) 在 \(\Theta\) 上有界，且在 \(\theta_0\) 的邻域内连续可微。正文印成 “continuously differential”，并有一处 “\(g_T d(\theta)\)”。(iii) \(\sqrt{T}\,g_T(\theta_0)\to_d N(0,\Omega)\)。(iv) 存在在 \(\theta_0\) 连续可微的 \(G(\theta)\)，使 \(\sup_{\theta\in\mathcal N}\|\nabla_\theta g_T(\theta)-G(\theta)\|\to_p 0\)。(v) \(G_0=G(\theta_0)\) 满足 \(G_0'WG_0\) 非奇异。(vi) \(W_T\to_p W>0\)。
+
+在 GMM1 下，
+
+\[
+\sqrt{T}(\hat\theta-\theta_0)
+\to_d N\Bigl(0,\,(G_0'WG_0)^{-1}G_0'W\Omega W G_0(G_0'WG_0)^{-1}\Bigr).
+\]
+
+若 \(W_T\to_p\Omega^{-1}\)，协方差收成 \((G_0'\Omega^{-1}G_0)^{-1}\)，即有效广义矩。
+
+因子不可观测时用 \(\tilde z_t\)，\(g̃_T(\theta)=T^{-1}\sum_t g(\tilde z_t,\theta)\)，可行估计量最大化 \(-g̃_T(\theta)'W_T g̃_T(\theta)\)。
+
+假设 GMM2 与 M2 平行：在 \(\max_t\|F_t^\ast-F_t\|\le b_{NT}\to 0\) 的邻域上，
+
+\[
+\sup_{\theta\in\Theta}\frac1T\sum_{t=1}^T\Bigl\|\frac{\partial}{\partial F_t}g(y_t,x_t,F_t^\ast,\theta)\Bigr\|^2=O_p(1) \tag{6}
+\]
+
+对 \(\theta\) 一致。它保证用 \(\tilde z_t\) 定义的样本目标 \(Q̃_T\) 一致接近于 \(F_t\) 可观测时的 \(Q_T\)。Hansen–Singleton 例子里 \(\partial g/\partial F_t=\beta x_t y_t^\gamma-1\)，其范数不超过 \(|\beta|\,|x_t|\,|y_t|^\gamma+1\)。\(\gamma>0\) 且 \(\Theta\) 紧，故 \(\gamma\in[\gamma_1,\gamma_2]\)。于是
+
+\[
+\|\partial g/\partial F_t\|\le C|x_t|\bigl(|y_t|^{\gamma_1}+|y_t|^{\gamma_2}\bigr)+1.
+\]
+
+\(E|x_t|^2\) 与 \(E|y_t|^{2\gamma_2}\) 有界时 GMM2 成立。可观测 \(F_t\) 下这个例子的一致性与渐近正态，正文指向 Newey and McFadden（1994），不重证。
+
+引理 4。在假设 A、GMM1、GMM2 下，\(\tilde\theta\to_p\theta_0\)。
+
+中值展开把 \(g̃_T(\theta)-g_T(\theta)\) 写成 \(\partial g/\partial F\) 与 \((\tilde F_t-F_t)\) 的样本内积。柯西–施瓦茨、GMM2 和引理 1(i) 使该项对 \(\theta\) 一致地是 \(o_p(1)\)。因而 \(g̃_T=g_T+o_p(1)\)，
+
+\[
+Q̃_T(\theta)=Q_T(\theta)+[g_T(\theta)+o_p(1)]'W_T\,o_p(1)+o_p(1).
+\]
+
+\(g_T\) 在 \(\Theta\) 上有界，交叉项仍是 \(o_p(1)\)。一致性是通常的极值论证。与引理 3 一样，中值展开要求 \(F_t^\dagger\) 待在 GMM2 的邻域里，所以一致收敛式 (2) 是隐含条件；条文本身只列 A、GMM1、GMM2。
+
+假设 GMM3 用于极限分布。
+
+(i) \(\eta_t=(\partial/\partial F_t)g(z_t,\theta_0)\) 与 \(e_{it}\) 不相关，\(E\|\eta_t\|^2\le M\)。\(z_t\) 与 \(e_{it}\) 独立仍是充分条件。
+
+(ii) 对 \(g_T\) 的每个分量 \(g_j\)，\(j=1,\ldots,p\)，这里 \(p=\dim(g_T)\)，不是 \(\dim(\theta)\)：\(\partial^2 g_j/\partial F\partial F'\) 与 \(\partial^2 g_j/\partial F\partial\theta'\) 的样本二阶矩在与 M3 相同的缩邻域上为 \(O_p(1)\)。
+
+Hansen–Singleton 下 \(g(z_t,\theta)=F_t(\beta x_t y_t^\gamma-1)\) 对 \(F_t\) 线性，所以对 \(F\) 的二阶导数为零，(ii) 的第一块自动成立。混合导数
+
+\[
+\frac{\partial^2 g_j}{\partial F_t\partial\beta}=x_t y_t^{\gamma^\ast},\qquad
+\frac{\partial^2 g_j}{\partial F_t\partial\gamma}=\beta^\ast x_t\log(y_t)\,y_t^{\gamma^\ast},
+\]
+
+在 \(\gamma_0/2\le\gamma^\ast\le 2\gamma_0\) 的邻域里，分别由 \(|x_t|(|y_t|^{\gamma_0/2}+|y_t|^{2\gamma_0})\) 和 \(2|\beta_0|\,|x_t|\,|\log y_t|\,(|y_t|^{\gamma_0/2}+|y_t|^{2\gamma_0})\) 控制。对 \(\kappa>0\)，存在小的 \(\delta>0\) 和大的 \(M\) 使 \(|\log(y_t)\,y_t^\kappa|\le M(|y_t|^{\kappa-\delta}+|y_t|^{\kappa+\delta})\)。因此 \(|y_t|\) 和 \(|x_t|\) 的矩足够高时，第二块也成立。
+
+勘注：这段验证两次写成 “GMM2(ii)”。按条文，二阶导数的有界性在 GMM3(ii)，GMM2 只有式 (6) 那一条。
+
+定理 2。在假设 A 与 GMM1–GMM3 下，若 \(T^{5/8}/N\to 0\)，则
+
+\[
+\sqrt{T}(\tilde\theta-\theta_0)
+\to_d N\Bigl(0,\,(G_0'WG_0)^{-1}G_0'W\Omega W G_0(G_0'WG_0)^{-1}\Bigr).
+\]
+
+\(\tilde\theta\) 与 \(F_t\) 已观测时有同一极限，通常的广义矩结论可以照用。若 \(z_t\) 独立同分布，则 \(\Omega=E[g(z_t,\theta_0)g(z_t,\theta_0)']\)。取初值 \(\breve\theta\)（例如单位权下的一致估计），令
+
+\[
+W_T=\Biggl(\frac1T\sum_{t=1}^T g(\tilde z_t,\breve\theta)g(\tilde z_t,\breve\theta)'\Biggr)^{-1}.
+\]
+
+正文说容易证明 \(W_T\to_p\Omega^{-1}\)，于是有效估计满足
+
+\[
+\sqrt{T}(\tilde\theta-\theta_0)\to_d N\bigl(0,\,(G_0'\Omega^{-1}G_0)^{-1}\bigr).
+\]
+
+矩可以用估计因子来构造最优权，不必再为「权是生成的」单做一项修正。若 \(g(z_t,\theta_0)\) 序列相关，则 \(\Omega=\lim\mathrm{var}(\sqrt{T}\,g_T(\theta_0))\)，需要异方差与自相关稳健（heteroskedasticity and autocorrelation consistent, HAC）型估计量。正文没有指定核或滞后。
+
+附录对定理 2 的证明与定理 1 同型。可行估计量的一阶条件是 \(G̃_T(\tilde\theta)'W_T g̃_T(\tilde\theta)=0\)，\(G̃_T=\nabla_\theta g̃_T\)。展开 \(g̃_T(\tilde\theta)=g̃_T(\theta_0)+G̃_T(\bar\theta)(\tilde\theta-\theta_0)\)。只要
+
+\[
+G̃_T(\tilde\theta)=G_T(\tilde\theta)+o_p(1),\qquad
+G̃_T(\bar\theta)=G_T(\bar\theta)+o_p(1),
+\]
+
+以及 \(\sqrt{T}\,g̃_T(\theta_0)=\sqrt{T}\,g_T(\theta_0)+o_p(1)\)，极限就与不可行估计量相同。雅可比的差是二阶导数与 \((\tilde F_t-F_t)\) 的内积，由 GMM3、柯西–施瓦茨和 \(T^{-1}\sum_t\|\tilde F_t-F_t\|^2=O_p(C_{NT}^{-2})\) 得到 \(O_p(C_{NT}^{-1})=o_p(1)\)。矩本身的差再展开出线性项 \(\eta_{jt}'(\tilde F_t-F_t)\) 和二次项；其余论证与定理 1 相同，因此在 \(T^{5/8}/N\to 0\) 下 \(g̃_{jT}(\theta_0)=g_{jT}(\theta_0)+o_p(T^{-1/2})\)。
+
+### 与传统生成回归元的对比
+
+第 6 节把定理 1 和定理 2 收成一句：从大面板生成的回归元，推断不同于传统的生成回归元。若不用 \(\tilde F_t\)，而用少数协变量生成的 \(\hat F_t\)，则
+
+\[
+\frac1{\sqrt T}\sum_t h(\hat z_t,\theta_0)
+=\frac1{\sqrt T}\sum_t h(z_t,\theta_0)
++\frac1{\sqrt T}\sum_t\nabla_{F_t}h(z_t,\theta_0)(\hat F_t-F_t)+o_p(1).
+\]
+
+设 \(\hat F_t=U_t'\hat\gamma\)，则 \(\hat F_t-F_t=U_t(\hat\gamma-\gamma)\)。除非 \(U_t\) 均值为零且与 \(\nabla_{F_t}h(z_t,\theta_0)\) 不相关，第二项等于
+
+\[
+\Biggl(\frac1T\sum_{t=1}^T\nabla_{F_t}h(z_t,\theta_0)U_t\Biggr)\sqrt{T}(\hat\gamma-\gamma)=O_p(1),
+\]
+
+不能忽略。于是 \(T^{-1/2}\sum_t h(z_t,\theta_0)\) 与 \(T^{-1/2}\sum_t h(\hat z_t,\theta_0)\) 的渐近方差不同。这和线性模型以及 Pagan（1984）一样：第一步若只是 \(\sqrt{T}\) 一致，其抽样变异进入 \(\hat\theta\) 的总方差，必须计入。相反，\(\tilde z_t=(y_t,x_t,\tilde F_t)\) 时，两条定理给出
+
+\[
+\frac1{\sqrt T}\sum_t h(\tilde z_t,\theta_0)
+=\frac1{\sqrt T}\sum_t h(z_t,\theta_0)+o_p(1),
+\]
+
+\(F_t\) 可以当作已知。
+
+传统做法还有一个隐含前提：虽然看不到 \(F_t\)，但看得到有限个把它完全决定的变量。第一步漏掉其中一个，\(\hat F_t\) 就不是 \(F_t\) 的一致估计，\(\hat F_t-F_t=O_p(1)\)，第二步的 \(\theta\) 也不一致。用少数变量代理潜在状态也一样：选中的预测元若只是潜在变量的不完美指标，即便被丢掉的预测元与被保留的正交，第二步仍然不一致。非线性不享受「正交遗漏变量只影响效率」这句线性回归里的话。
+
+回归里手头的预测元往往比真正放进方程的多，很少能确定被丢掉的变量完全没有信息。\(\tilde F_t\) 在线性与非线性回归里都渐近地相当于 \(F_t\)，使 \(x_{it}\) 里的信息可以省参数地用进去。这是第 6 节的收束，不是一条新的定理。
+
+## 估计与经验
+
+本文没有估计表，没有模拟设计，也没有数值例子。概率单位只用来验证 M2、M3：式 (5) 的得分，以及 \(\phi/\Phi\le C(1+|v|)\) 如何把八阶矩送到二阶导数上。Hansen–Singleton 矩只用来验证 GMM2、GMM3：\(\partial g/\partial F=\beta x y^\gamma-1\)，以及 \(\gamma\) 落在紧区间时需要 \(E|x_t|^2\) 和 \(E|y_t|^{2\gamma_2}\) 有界。两处都没有给出 \(\beta\)、\(\gamma\)、样本或拟合值。
+
+扩散指数预测、FAVAR、衰退分类和违约概率都停在第 1 节的动机里。最优权 \(W_T\) 的公式是总体陈述，没有算过一个 HAC 估计。因此没有可以核对的样本数量。
+
+能直接照做的只有程序顺序，不是一组已经估出来的系数。用 \(XX'/(TN)\) 的前 \(r\) 个特征向量乘 \(\sqrt{T}\) 得到 \(\tilde F\)，\(\tilde\Lambda=X'\tilde F/T\)；再把 \(\tilde F_t\) 放进 M 估计或广义矩的一阶条件，标准误按因子已知时的 \(K_0^{-1}\Sigma K_0^{-1}\) 或 \((G_0'\Omega^{-1}G_0)^{-1}\) 计算。这样做的渐近依据是定理 1 和定理 2，前提是 \(T^{5/8}/N\to 0\)、\(H=I_r\) 的归一化，以及相应的矩和光滑性。这些前提本文没有用模拟检查。
+
+## 文献谱系
+
+线性因子增广是本文要放宽的那一层，不是被重新证明的对象。Bai and Ng（2006a）证明扩散指数预测与因子增广回归的置信区间：线性模型里 \(\sqrt{T}/N\to 0\) 时估计因子可当已知。本文引言、引理 1 之后的说明，以及附录里线性海赛为常数的附注，都把这篇文章当成速率对照。A3 的正式弱相关条件也放在那篇里，本文不重写。
+
+大因子模型的估计理论提供引理，不提供非线性极值目标。Bai and Ng（2002）给出近似因子模型里因子个数的信息准则，并给出附录分解 \(\tilde F_t-HF_t=I+II+III+IV\) 所依据的表达式。Bai（2003）是大维因子模型的推断理论；引理 1 的平均速率从它和 Bai and Ng（2002）来，附录第 III 项还用到该文引理 B2，即 \(T^{-1}\sum_s(\tilde F_s-F_s)F_s'=O_p(C_{NT}^{-2})\)。Stock and Watson（2002）用大量预测元的主成分做预测，本文把它列为因子估计性质的既有文献，不用它的预测实验。Chamberlain and Rothschild（1983）提供近似因子结构这个名词：特异成分允许弱相关，从而 A3 比严格因子模型宽。
+
+同作者的另外两篇线性应用只说明引理 1 已经被用过。正文说引理 1 曾用于 Bai and Ng（2006c）、Bai and Ng（2006b）、Bai and Ng（2006a），「动机不同的线性回归」。参考文献里对应的另外两篇是：*Journal of Econometrics* 上评估宏观与金融里的潜在因子和可观测因子，以及密歇根大学的手稿 *Instrumental variables in a data rich environment*。本文没有重做这两篇的回归，也没有把 2006b、2006c 的哪一条定理嵌进证明。
+
+生成回归元与序贯估计是对照物。Pagan（1984）说明，回归元是第一步生成的时候，标准误一般要改；第 6 节把 \(\sqrt{T}\) 一致的 \(\hat\gamma\) 重新放进这条结论。Newey（1983）把序贯估计写成广义矩，并给出第二步渐近方差；本文用它标记「有限维第一步会影响 \(\theta\)」的传统结果，再说明因子个数随 \(T\) 增加但 \(\tilde F_t\) 仍快于 \(T^{-1/2}\) 时这条影响消失。Newey and McFadden（1994）提供极值估计和广义矩的一致收敛、渐近正态模板；M1、GMM1 以及 Hansen–Singleton 在因子可观测时的条件都直接引用它，本文的新内容是把 \(\tilde F_t-F_t\) 放进同一套展开。Amemiya（1985）是 M 估计正则条件和引理 3 一致性论证的出处。Hansen（1982）在第 5 节与 Newey and McFadden 并列，作为广义矩渐近正态的出处；书目里实际列出的是 Hansen and Singleton（1982）。
+
+非线性例子和经验动机不进入证明。Hansen and Singleton（1982）提供矩 \(g(z_t)=F_t(\beta x_t y_t^\gamma-1)\)，用来检查 GMM2 和 GMM3 在「矩对 \(F_t\) 线性」时是否好验。Bernanke and Boivin（2003）代表数据丰富环境下的货币政策与 FAVAR，Hamilton（1989）代表用少数可观测变量代理潜在状态的马尔可夫转换。两篇都只说明为什么线性因子增广不够，本文没有估计转移概率，也没有估计政策反应。
+
+## 明确不覆盖
+
+不覆盖因子个数的估计。\(\tilde F\) 取的是前 \(r\) 个特征向量，\(r\) 已知。Bai and Ng（2002）的信息准则没有被放进 \(\tilde\theta\) 的展开。弱因子、\(r\) 随 \(N\) 或 \(T\) 增加、以及因子或特异成分的单位根，都不在假设 A 里。A1 要求 \(T^{-1}\sum_t F_t F_t'\) 收敛到正定阵，面板被写成平稳的 \(X\)。
+
+不覆盖旋转本身的推断。定理在 \(H=I_r\) 下把 \(\tilde\theta-\theta_0\) 的极限写成与因子已知时相同。预测值和作为工具的信息对 \(H\) 不变，这是第 3 节的评论，不是一条关于 \(\theta\) 的不变性定理。若参数系在因子的某一特定基上，而归一化不成立，本文没有给出 \(H\) 的估计误差还要不要进入方差。
+
+不覆盖非光滑目标的正式证明。最小绝对偏差和分位数回归在引言里被列入 M 估计，但 M1(ii) 和式 (A.1) 使用二阶连续导数。概率单位、极大似然和非线性最小二乘在光滑性满足时才落到定理 1。没有给出非光滑目标下的随机等度连续或次梯度论证。
+
+不覆盖最小距离的单独展开。引言把它算进广义矩。第 2 节的目标里 \(\hat\pi\) 是已经得到的无约束估计，定理 2 展开的是含 \(F_t\) 的矩 \(g(\tilde z_t,\theta)\)。若无约束步骤本身也把 \(\tilde F_t\) 估进 \(\hat\pi\)，本文没有再加一项。
+
+不覆盖传统测量误差的修正公式。第 6 节只说明：第一步 \(\sqrt{T}\) 一致且 \(U_t\) 与 \(\nabla_F h\) 相关时，第二项是 \(O_p(1)\)，方差与因子已知时不同；第一步漏掉决定因素时第二步不一致，即便遗漏与纳入部分正交。没有把 Pagan 或 Newey 的方差修正项写成可以计算的矩阵，也没有讨论非线性变量误差的工具变量估计，尽管参考文献列了 Amemiya 的那篇。
+
+不覆盖动态概率单位、马尔可夫转换或 FAVAR 的估计理论。转移概率、衰退分类和违约概率是动机。定理的时间指标是 \(t=1,\ldots,T\) 的极值目标，没有滞后潜在状态的滤波，也没有多方程系统。
+
+速率达不到时会发生什么，本文没有写。\(T^{5/8}/N\not\to 0\) 时，二次余项可能和 \(T^{-1/2}\) 同阶，极限方差会含有因子误差；正文没有给出这个非退化的极限。也没有自助法。HAC 只说「需要」，没有核、带宽或滞后阶。\(N\) 与 \(T\) 的有限样本界限没有模拟。
+
+矩条件是充分条件，不是必要条件的刻画。概率单位用到 \(E\|F_t\|^8\)，Hansen–Singleton 用到 \(|y_t|\) 略高于 \(2\gamma_0\) 的矩以及 \(\log y_t\) 的控制。矩不够时定理不成立，本文没有给出矩失效的反例。
+
+## 阅读路径
+
+先读第 1 节最后两段，把三件事分开：线性理论的门槛是 \(\sqrt{T}/N\to 0\)；本文 M 估计与广义矩的门槛是 \(T^{5/8}/N\to 0\)；矩更高时幂可以靠近 \(1/2\)。再读第 2.1 节，确认对照物是 Newey（1983）那种有限维 \(\sqrt{T}\) 第一步，而不是另一套因子估计。
+
+第 3 节只需要假设 A、引理 1 和式 (2)。引理 1 是平均速率，服务线性内积；式 (2) 是一致速率，服务非线性展开里的最大值。\(H=I_r\) 的归一化在式 (2) 之后，读定理之前先看这一段，否则 \(\theta_0\) 的含义会和旋转混在一起。
+
+M 估计的主线是 M1–M3、引理 3、定理 1。概率单位可以只读式 (5) 和紧接着的矩数计算，用来理解为什么是八阶矩。广义矩的主线是 GMM1–GMM3、引理 4、定理 2；Hansen–Singleton 只负责验证，不负责资产定价。第 6 节两页，把「\(O_p(1)\) 的传统余项」和「\(o_p(T^{-1/2})\) 的因子余项」并列，是全文的使用说明。
+
+附录不必逐项读完。引理 2 的证明看第 III 项为什么留下 \(N^{-1}\sum_i\lambda_i e_{it}\)，以及八阶矩怎样把它变成 \(T^{1/8}N^{-1/2}\)。定理 1 的证明看式 (A.1) 里二次块如何乘出 \(T^{5/8}/N\)，以及附注如何在线性海赛为常数时退回 \(\sqrt{T}/N\)。定理 2 的证明写明与定理 1 相同，读到 \(\sqrt{T}\,g̃_T(\theta_0)=\sqrt{T}\,g_T(\theta_0)+o_p(1)\) 即可。
+
+只想知道标准误要不要改的读者，可以在定理 1 的陈述处停下：极限方差就是式 (3)，条件是 A 与 M1–M3，以及 \(T^{5/8}/N\to 0\)。广义矩则把式 (3) 换成定理 2 的三明治，有效权仍可用 \(\tilde z_t\) 估计。
+
+## 术语对照
+
+| 中文 | English |
+|---|---|
+| 极值估计 | extremum estimation |
+| 预测元 | predictor |
+| 生成回归元 | generated regressor |
+| 近似因子结构 | approximate factor structure |
+| 主成分估计量 | principal component estimator |
+| 共同成分 | common component |
+| 特异误差 | idiosyncratic error |
+| 因子载荷 | factor loading |
+| M 估计量 | M estimator |
+| 广义矩估计 | generalized method of moments (GMM) |
+| 最小距离估计 | minimum distance estimator（引言印 MDS，第 2 节印 MDE） |
+| 概率单位模型 | probit |
+| 因子增广回归 | factor-augmented regression |
+| 因子增广向量自回归 | factor-augmented VAR (FAVAR) |
+| 非线性最小二乘 | non-linear least squares (NLS) |
+| 扩散指数 | diffusion index |
+| 异方差与自相关稳健估计 | HAC estimator |
+
+## 来源定位
+
+本地 PDF 为 `papers/bai-2008-extremum-estimation-when-the-predictors-are.pdf`，共 22 页，期刊页 201–222。摘要、关键词与 JEL 在期刊页 201。第 1 节在期刊页 201–203，其中 \(\sqrt{T}/N\to 0\) 与 \(T^{5/8}/N\to 0\) 的对照在期刊页 203。第 2 节的两类目标在期刊页 203–204；式 (1) 与序贯广义矩在期刊页 205。第 3 节因子模型、假设 A、引理 1 在期刊页 206–207；引理 2 与式 (2) 在期刊页 207–208。第 4 节式 (3)、假设 M1 在期刊页 208–209；式 (4)、式 (5)、引理 3 在期刊页 210–211；假设 M3 与定理 1 在期刊页 211–213。第 5 节假设 GMM1、式 (6)、引理 4 在期刊页 213–214；假设 GMM3 与定理 2 在期刊页 215–216。第 6 节在期刊页 216–217。附录引理 2 的证明在期刊页 217–219；定理 1 的证明与线性附注、式 (A.1) 在期刊页 219–221；定理 2 的证明在期刊页 221–222。参考文献在期刊页 222。

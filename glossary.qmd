@@ -1,0 +1,36 @@
+---
+title: "术语表"
+lang: zh-CN
+---
+
+全站一个概念只用一个中文名。新笔记先查这里，再写正文。论文专有、尚未跨篇复现的词留在该篇「术语对照」，不要先写进本表。
+
+| 中文 | English | 备注 |
+|---|---|---|
+| 聚集 | bunching | 不作「堆叠」 |
+| 受污染数据 | contaminated data | |
+| 录取线表征 | cutoff characterization | 不作「截止表征」 |
+| 防策略操纵 | strategy-proof | 不作「策略证明」 |
+| 诚实申报 | truth-telling | 不作「说实话」 |
+| 部分识别 | partial identification | |
+| 基于模型的 | model-based | |
+| 基于设计的 | design-based | |
+| 基于抽样的 | sampling-based | |
+| 资本主义精神 | spirit of capitalism | |
+| 条件收敛 | conditional convergence | |
+| 信贷配给 | credit rationing | |
+| 通胀厌恶 | inflation aversion | |
+| 带宽 | bandwidth | 不作「窗宽」 |
+| 集聚 | agglomeration | 不是聚集（bunching） |
+| 铸币税 | seigniorage | |
+| 财政分权 | fiscal decentralization | |
+| 人力资本 | human capital | |
+| 道德风险 | moral hazard | |
+| 固定效应 | fixed effects | |
+| 全要素生产率 | total factor productivity | 不作「总要素生产率」 |
+| 横截条件 | transversality condition | 不作「横截性条件」 |
+| 随机折现因子 | stochastic discount factor | 不作「随机贴现因子」 |
+| 常相对风险厌恶 | constant relative risk aversion | 不作「常数相对风险厌恶」或「相对风险厌恶不变」 |
+| 世代交叠 | overlapping generations | 不作「重叠世代」 |
+| κ-无知 | κ-ignorance | 希腊字母 κ。不是拉丁字母 k-无知 |
+| k-无知 | k-ignorance | 拉丁字母 k。不是 κ-无知 |

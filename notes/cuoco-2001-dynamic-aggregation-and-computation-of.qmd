@@ -1,0 +1,607 @@
+---
+title: "不完全市场的动态加总与均衡计算"
+subtitle: "Cuoco、He, Annals of Economics and Finance (2001)"
+description: "在有限事件树与时间可加偏好下，用跨结点的随机福利权重构造代表性行为人，把不完全市场的动态均衡收成一组关于权重的非线性代数方程。市场完备时权重退回常数；文中数值只是两期与三期的对数和负倒数效用算例。"
+date: 2001-11-01
+categories: [AEF2001, 不完全市场, 均衡计算]
+paper-id: cuoco-2001-dynamic-aggregation-and-computation-of
+lang: zh-CN
+---
+
+## 导览
+
+| 项目 | 内容 |
+|---|---|
+| 作者 | Domenico Cuoco，The Wharton School, University of Pennsylvania, Philadelphia, PA 19104；Hua He，Yale School of Management, Yale University, New Haven, CT 06520。首页脚注的通信地址为前者，电子邮箱 cuoco@wharton.upenn.edu |
+| 出处 | *Annals of Economics and Finance*，第 2 卷，期刊页 265–296。首页印 “2, 265–296 (2001)”，未印期号；URL 路径 `Nov2001/aef020201` 对应 2001 年 11 月号 |
+| DOI | 官方记录未见 DOI。原文 URL：<http://aeconf.com/Articles/Nov2001/aef020201.pdf>。首页版权行印 1529-7373/2001，这是期刊编号，不是 DOI |
+| 日期 | 2001 年 11 月（YAML 记该月 1 日；日未知） |
+| 页数 | 32（`pdfinfo`） |
+| 分类号 | JEL C620，D500，G100（按首页印法；通常对应 C62、D50、G10） |
+
+本文在有限日期、有限状态的事件树（event tree）纯交换经济里，为时间可加偏好和可能不完全的证券市场构造支撑均衡配置的代表性行为人（representative agent）。配置帕累托最优时，该效用是常权重的线性福利函数；否则权重是跨人、跨结点的随机过程，即使个人效用不依赖状态、信念也已经齐一。均衡价格和消费配置都由这组权重写出，求均衡变成在价格的仿射包里取一组伪状态价格，再解非线性代数方程，不必先算出跨期消费与投资需求。数值部分只有第 2 节的完备市场算例和第 6 节的两个不完全市场算例，没有估计表。致谢对象为 Christina Shannon、Simon Gervais、Hayne Leland 与 Mark Rubinstein。
+
+## 问题与模型
+
+### 完备市场上的计算原型
+
+第 2 节用一个完全可以手算的完备市场说明后文要推广的步骤。单一计价物（numeraire），两个日期 \(t=0,1\)，日期 1 有两个等概率状态。把日期 0 也算进「状态」，结点集 \(\Xi=(\xi_0,\xi_1,\xi_2)\)，\(\pi(\xi_0)=1\)，\(\pi(\xi_1)=\pi(\xi_2)=\tfrac12\)。两只阿罗–德布鲁证券（Arrow–Debreu securities）净供给为零，红利过程 \(d_1=(0,1,0)\)、\(d_2=(0,0,1)\)。两人的效用是
+
+\[
+U_1(c)=\sum_{\xi\in\Xi}\pi(\xi)\log c(\xi),\qquad
+U_2(c)=-\sum_{\xi\in\Xi}\pi(\xi)\,c(\xi)^{-1}.
+\]
+
+禀赋 \(e_1=(1,1,1)\)，\(e_2=(1,1,2)\)，总禀赋 \(\bar e=(2,2,3)\)。若 \((S,c_1^*,c_2^*)\) 是均衡，则存在常数 \(\lambda^*>0\)，使 \((S,\bar e)\) 成为代表性行为人的无交易均衡（no-trade equilibrium）。其效用仍按结点可加，\(U(c)=\sum\pi(\xi)u(c(\xi))\)，结点效用是加权和的逐点最大化
+
+\[
+u(c)=\max_{z_1+z_2=c}\log z_1-\lambda^* z_2^{-1}.
+\tag{2}
+\]
+
+均衡配置正好解这个分享问题，因而有帕累托最优分享规则（Pareto-optimal sharing rules）。边际效用之逆把分享规则写成
+
+\[
+c_1^*(\xi)=\frac{2\bar e(\xi)^2}{\lambda^*+2\bar e(\xi)+\sqrt{\lambda^*(\lambda^*+4\bar e(\xi))}},
+\tag{4}
+\]
+
+\[
+c_2^*(\xi)=\left(\frac{2\lambda^*\bar e(\xi)^2}{\lambda^*+2\bar e(\xi)+\sqrt{\lambda^*(\lambda^*+4\bar e(\xi))}}\right)^{1/2}.
+\tag{5}
+\]
+
+（4）（5）分母里的根号在 PDF 字模中是根式，文本抽取时常只剩一个字母；上面的写法与后文例 6.1 在折扣因子为 1 时的闭式一致，也与（6）（7）的随机欧拉方程一致。因为 \(\bar e\) 是代表性行为人在价格 \(S\) 下的最优消费，随机欧拉方程（stochastic Euler equations）给出
+
+\[
+S_1=\pi(\xi_1)\frac{u'(\bar e(\xi_1))}{u'(\bar e(\xi_0))}=\frac12,
+\tag{6}
+\]
+
+\[
+S_2=\pi(\xi_2)\frac{u'(\bar e(\xi_2))}{u'(\bar e(\xi_0))}
+=\frac{2\bigl(6+\lambda^*+\sqrt{\lambda^*(\lambda^*+12)}\bigr)}{9\bigl(4+\lambda^*+\sqrt{\lambda^*(\lambda^*+8)}\bigr)}.
+\tag{7}
+\]
+
+\(S_1\) 恰好是 \(\tfrac12\)，不依赖 \(\lambda^*\)：\(\xi_0\) 与 \(\xi_1\) 的总禀赋都是 2，代表性行为人的边际效用之比是 1，再乘上 \(\pi(\xi_1)\)。行为人 1 的预算
+
+\[
+\bigl(c_1^*(\xi_0)-1\bigr)+\bigl(c_1^*(\xi_1)-1\bigr)S_1+\bigl(c_1^*(\xi_2)-1\bigr)S_2=0
+\tag{8}
+\]
+
+被作者预先声明为 \(\lambda^*\) 支撑均衡的充分必要条件；后文定理 2 在完备市场上就收成这一条。把（4）（6）（7）代入（8），得到唯一实根 \(\lambda^*=1.366\)，从而 \(S=(0.500,0.289)\)，\(c_1^*=(0.895,0.895,1.547)\)，\(c_2^*=(1.105,1.105,1.453)\)。两组消费相加回到 \((2,2,3)\)。这一节的全部信息都装在一个常数权重里。后文要说明：市场不完全时，同一条路线仍然可用，只是 \(\lambda^*\) 必须允许随结点和行为人改变。
+
+### 事件树、证券与偏好
+
+第 3 节把经济写成有限期限的纯交换（pure-exchange）经济，离散交易。日期 \(t=0,1,\ldots,T\)，\(T\ge 1\)；世界状态 \(\omega\in\Omega\) 有限。信息是 \(\Omega\) 的一列加细分割 \(\mathcal F=\{\mathcal F_t\}\)，\(\mathcal F_0=\Omega\)，\(\mathcal F_T\) 是单点分割。\(F_t=\sigma(\mathcal F_t)\)，\(F=\{F_t\}\) 是相应的滤过（filtration）。
+
+结点（node）是 \(\xi=(t,a_t)\)，\(a_t\in\mathcal F_t\)。结点集记为 \(\Xi\)，\(N=\#\Xi\)。初始结点 \(\xi_0=(0,\Omega)\)，\(\Xi^+=\Xi\setminus\{\xi_0\}\)。非初始结点有唯一前趋 \(\xi^-\)。终端结点集 \(\Xi_T\)，非终端结点集 \(\Xi^-=\Xi\setminus\Xi_T\)。\(\xi\) 的直接后继集为 \(\xi^+\)，其元素个数是分叉数（branching number）\(b(\xi)\)。\(\hat\xi\succ\xi\) 表示 \(\hat\xi\) 在 \(\xi\) 之后、不必相邻。适应于 \(F\) 的 \(\mathbb R^m\) 值过程等同于 \(\Xi\to\mathbb R^m\) 的函数，也等同于 \(\mathbb R^{mN}\) 中的向量：前 \(m\) 个坐标是日期 0，接着 \(mb(\xi_0)\) 个坐标是日期 1，依此类推。
+
+只有一种易腐消费品，用作计价物。消费集是严格正的适应过程，即 \(\mathbb R_{++}^N\)。脚注 4 规定：\(x\ge 0\) 为非负，\(x>0\) 为非负且非零，\(x\gg 0\) 为严格正。
+
+证券市场有 \(K\) 只长期证券（long-lived securities），每只由适应红利过程 \(d_k\in D=\{0\}\times\mathbb R^{N-1}\) 标识，红利以消费品为单位，不排除负红利。除息价格（ex-dividend price）\(S=(S_1,\ldots,S_K)\) 内生、适应，且在一切终端结点上 \(S(\xi)=0\)。脚注 5 说，若证券在后续结点才发行，记号稍复杂即可纳入；第 7 节专门处理一列单期证券。
+
+交易策略（trading strategy）\(\theta=(\theta_1,\ldots,\theta_K)\) 适应，而且是可料的：\(\theta_k(\xi)\) 是在结点 \(\xi\) 建立、带进 \(\xi^+\) 的股数。终端结点不再交易，策略空间是 \(\Theta=\mathbb R^{K(\#\Xi^-)}\)。
+
+行为人 \(i=1,\ldots,I\)，\(I\ge 2\)。收入过程 \(e_i\) 适应，证券没有初始禀赋。总禀赋 \(\bar e=\sum_{i=1}^I e_i\)。脚注 6 说明初始持股可以并进红利：若行为人 \(i\) 起初持有 \(\bar\theta_i\)，令新的收入等于 \(\bar\theta_i\cdot d\)，新的策略等于原策略减去 \(\bar\theta_i\)，就回到零初始持股。
+
+**假设 1。** \(e_i\gg 0\)，\(i=1,\ldots,I\)。
+
+信念是 \((\Omega,F_T)\) 上严格正的概率 \(\pi_i\)，并按结点把 \(\pi_i(\xi)\) 理解成该结点事件的概率。
+
+**假设 2。** 偏好是时间可加且状态可加的效用 \(U_i:\mathbb R_{++}^N\to\mathbb R\)，
+
+\[
+U_i(c)=\sum_{\xi\in\Xi}\pi_i(\xi)\,u_i\bigl(c(\xi),\xi\bigr).
+\tag{9}
+\]
+
+因为（9）已经允许状态依赖，可以把 \(\pi=\pi_1\)，再把 \(u_i(\cdot,\xi)\) 改写成 \(\pi_i(\xi)/\pi(\xi)\) 倍，从而不失一般性地令所有 \(\pi_i=\pi\)。后文都这么做。
+
+**假设 3。** 每个 \(u_i(\cdot,\xi)\) 在 \(\mathbb R_{++}\) 上递增、严格凹、二阶连续可微，并满足稻田条件（Inada conditions）：消费趋于 0 时边际效用趋于 \(\infty\)，趋于 \(\infty\) 时边际效用趋于 0。
+
+假设 3 使 \(\partial u_i/\partial c\) 有严格递减的逆 \(f_i(\cdot,\xi):(0,\infty)\to(0,\infty)\)，个人问题的解在内部。经济的本原写成
+
+\[
+\mathcal E=\bigl((\Xi,\pi),\{U_i,e_i\}_{i=1}^I,d\bigr).
+\tag{10}
+\]
+
+### 动态预算与均衡定义
+
+第 4 节先写动态问题。行为人选择适应的消费 \(c_i\) 和策略 \(\theta_i\)，\(c_i\ge 0\)，并且在非终端结点
+
+\[
+c_i(\xi)-e_i(\xi)+\theta_i(\xi)\cdot S(\xi)\le \theta_i(\xi^-)\cdot\bigl(S(\xi)+d(\xi)\bigr),
+\tag{11}
+\]
+
+在终端结点
+
+\[
+c_i(\xi)-e_i(\xi)\le \theta_i(\xi^-)\cdot d(\xi),
+\tag{12}
+\]
+
+其中 \(\theta_i(\xi_0^-)=0\)，交易按除息价格进行。满足（11）（12）的 \(\theta_i\) 称为为净交易 \(c_i-e_i\) 融资。
+
+**定义 4.1。** 给定价格 \(S\) 和禀赋 \(e\)，消费过程 \(c\) 可行，是指它适应、严格正，且存在 \(\theta\in\Theta\) 为 \(c-e\) 融资。可行集记为 \(B(e,S)\)。
+
+**定义 4.2。** 经济 \(\mathcal E\) 的理性预期均衡（rational expectations equilibrium）是证券价格 \(S\) 与一组 \((c^*,\theta^*)=\{(c_i^*,\theta_i^*)\}\) ，满足：（i）\(c_i^*\) 在 \(B(e_i,S)\) 上最大化 \(U_i\)；（ii）\(\theta_i^*\) 为 \(c_i^*\) 融资；（iii）消费品与证券市场出清，\(\sum_i c_i^*=\bar e\)，\(\sum_i\theta_i^*=0\)。
+
+作者紧接着说明，本文不证明长期实物证券均衡的存在，只汇总已有结果。完备化所需的张成条件是：各证券累计红利的条件期望过程在某个等价概率下构成鞅生成元；在事件树上，这特别要求证券只数不少于最大分叉数（Duffie and Huang，1985；Duffie，1986；Duffie and Zame，1989）。不完全市场加上以消费品为单位的红利时，需求会在可售消费空间的维数随价格跳动的地方不连续。Hart（1975）给出两日期、两种消费品的不存在例子；Magill and Quinzii（1996，命题 24.1）给出三日期、只有一种消费品的不存在例子。Duffie and Shafer（1985，1986）则证明有限维不完全市场均衡一般地存在。名义证券（红利以记账单位计）的情形不同：Duffie（1987）在 Cass（1984）和 Werner（1985）之后证明，事件树经济里均衡总是存在。这些区分是命题 1 的背景，不是新的存在性定理。
+
+## 识别或主要命题
+
+### 命题 1：均衡何时存在
+
+**命题 1（均衡的存在）。** 在已述假设下：
+
+（a）若 \(T=1\)，经济 \(\mathcal E\) 总有均衡。
+
+（b）若 \(T\ge 2\)，存在开集 \(A\subset\mathbb R_{++}^{IN}\times D^K\)，其余集为零测集，使得每个 \(((e_1,\ldots,e_I),d)\in A\) 都有均衡。
+
+（a）引用 Geanakoplos and Polemarchakis（1986）。（b）的论证是把 Duffie and Shafer（1986）定理 1 的证券–现货市场均衡（security-spot market equilibrium）换成计价物价格。该定理给出证券价格 \(S^*\)、消费品价格 \(p\in\mathbb R_{++}^N\) 以及 \((c_i^*,\theta_i^*)\)，使每人在以 \(p(\xi)\) 乘消费、以 \(p(\xi)d(\xi)\) 计红利的预算下最优，并且市场出清。定义 \(S(\xi)=S^*(\xi)/p(\xi)\)（按分量），则 \((S,c^*,\theta^*)\) 就是本文定义 4.2 的均衡。脚注 17 后文才出现：作者猜想命题 1 也许能用代表性行为人重证，但本文没有做；附录只对单期证券的方程组给出直接的存在性证明，当作示例。
+
+### 命题 2：用伪状态价格刻画可行消费
+
+偏好单调，所以（11）（12）在最优处取等号。对非终端结点 \(\xi\) 和证券 \(k\)，定义在该结点买入一股、持有一期的现金流过程 \(X_S^{\xi,k}\)：在 \(\xi\) 为 \(-S_k(\xi)\)，在直接后继 \(\hat\xi\) 为 \(S_k(\hat\xi)+d_k(\hat\xi)\)，其余结点为 0。把这些向量并成 \(N\times K(\#\Xi^-)\) 矩阵 \(X_S\)。于是 \(c_i-e_i=X_S\theta_i\)，即 \(c_i\in\mathbb R_{++}^N\) 对 \(e_i\) 与 \(S\) 可行，当且仅当 \(c_i-e_i\) 落在 \(X_S\) 的列空间里。
+
+与给定价格相容的状态价格（state price）集是
+
+\[
+\Phi(S)=\{\phi\in\mathbb R_{++}^N:\phi^\top X_S=0,\ \phi(\xi_0)=1\}.
+\]
+
+无套利意味着不存在自由午餐（free lunch）\(\theta\) 使 \(X_S\theta>0\)。在此条件下，\(\operatorname{span}\Phi(S)=X_S^\perp\)。脚注 10 的理由是：正交补里取一组极大线性无关向量，无套利保证正交补与正卦限相交，因而至少有一个向量的日期 0 分量非零；把其余向量平移到这个方向上并归一，就得到 \(\Phi(S)\) 里同样多个线性无关元，所以 \(\operatorname{span}\Phi(S)\) 的维数不低于 \(X_S^\perp\)。因此净交易可行当且仅当它对一切 \(\phi\in\Phi(S)\) 都满足阿罗–德布鲁预算 \(\phi\cdot(c-e)=0\)。正交补有有限生成集，这些预算只需对一组生成元检验；生成元还可以选在 \(\Phi(S)\) 内。作者故意不把生成元限制成严格正向量，而使用仿射包（affine hull）
+
+\[
+\operatorname{aff}\Phi(S)=\{\phi\in\mathbb R^N:\phi^\top X_S=0,\ \phi(\xi_0)=1\}.
+\]
+
+**命题 2（可行消费过程）。** 设 \(S\) 无套利，\(\hat\Phi(S)\subset\operatorname{aff}\Phi(S)\) 且 \(\operatorname{span}\hat\Phi(S)=X_S^\perp\)。则 \(c\in\mathbb R_{++}^N\) 对禀赋 \(e\) 与价格 \(S\) 可行，当且仅当
+
+\[
+\phi\cdot(c-e)=0\qquad\forall\phi\in\hat\Phi(S).
+\tag{14}
+\]
+
+\(\operatorname{aff}\Phi(S)\) 的元素此后称为伪状态价格（pseudo state price），不必严格正。动态完备是指 \(\dim(\operatorname{span} X_S)=N-1\)，此时仿射包只有一个元素，（14）只剩一条预算。不完全时，He and Pearson（1991）用 \(\Phi(S)\) 闭包的极点集 \(\Phi_e(S)\) 做同样的刻画。极点更直观，但要带非负约束；仿射包更好算，而且 Girotto and Ortu（1994）说明这种生成元刻画更一般。Pagès（1987）与 Jacka（1992）在无穷维里把可行消费写成：对给定价格的一切等价鞅测度（状态价格密度）都有同一价格。本文用的是有限维、有限条预算的版本。
+
+**例 4.1。** 两日期、三状态、两只证券。债券 \(d_1=(0,1,1,1)\)，股票 \(d_2=(0,1,2,3)\)，价格只在 \(\xi_0\) 非零。若 \(S_1(\xi_0)\le\tfrac13 S_2(\xi_0)\) 或 \(S_1(\xi_0)\ge S_2(\xi_0)\)，则有套利，\(\Phi_e(S)\) 为空。在无套利的两段 \(\tfrac13 S_2<S_1\le\tfrac12 S_2\) 与 \(\tfrac12 S_2<S_1<S_2\) 上，极点集不同，但每一段的两个极点都落在仿射包里并张成 \(X_S^\perp\)，彼此只相差线性变换。因此求均衡时不必分情形。取第二段极点作为命题 2 的 \(\hat\Phi(S)\)，可行消费等价于两条线性约束（结点按 \((\xi_0,\xi_1,\xi_2,\xi_3)\) 编号）：
+
+\[
+\begin{aligned}
+&(c(\xi_0)-e(\xi_0))+\frac{3S_1(\xi_0)-S_2(\xi_0)}{2}(c(\xi_1)-e(\xi_1))\\
+&\qquad+\frac{S_2(\xi_0)-S_1(\xi_0)}{2}(c(\xi_3)-e(\xi_3))=0,\\
+&(c(\xi_0)-e(\xi_0))+(2S_1(\xi_0)-S_2(\xi_0))(c(\xi_1)-e(\xi_1))\\
+&\qquad+(S_2(\xi_0)-S_1(\xi_0))(c(\xi_2)-e(\xi_2))=0.
+\end{aligned}
+\]
+
+第一条不出现 \(\xi_2\)，第二条不出现 \(\xi_3\)。极点向量本身在 PDF 里排成多层分块，各分量的分子分母与这两条约束一致，笔记不逐个重抄。期刊页 277 有一处把「可行消费过程的刻画」写成 “feasible price processes”，按上下文应是消费而不是价格。
+
+### 命题 3 与命题 4：有效均衡及其一阶条件
+
+命题 2 的可行集不再出现策略，均衡可以只谈价格和消费。
+
+**定义 4.3。** 有效均衡（effective equilibrium）是价格 \(S\) 与消费计划 \(c^*=\{c_i^*\}\)，使得每人在 \(B(e_i,S)\) 上最大化自己的效用，并且 \(\sum_i c_i^*=\bar e\)。
+
+**命题 3。** 若 \((S,c^*)\) 是有效均衡，则存在 \(\theta^*\in\Theta^I\) 使 \((S,c^*,\theta^*)\) 是定义 4.2 的均衡。
+
+证明只补最后一个人的策略：前 \(I-1\) 人因可行而各有一个融资策略，令 \(\theta_I^*=-\sum_{i=1}^{I-1}\theta_i^*\)。证券市场出清。再用消费品出清核对，\(\theta_I^*\) 恰好为 \(c_I^*-e_I\) 融资。此后「均衡」都指 \((S,c^*)\)，策略需要时再解线性方程找回。
+
+规范化梯度（normalized gradient）把日期 0 的边际效用除掉：
+
+\[
+\nabla^*U_i(c)(\xi)=\pi(\xi)\frac{\partial u_i(c(\xi),\xi)/\partial c}{\partial u_i(c(\xi_0),\xi_0)/\partial c}.
+\]
+
+于是 \(\nabla^*U_i(c)(\xi_0)=1\)。
+
+**命题 4。** \((S,c^*)\) 是均衡，当且仅当存在 \(\hat\Phi(S)\subset\operatorname{aff}\Phi(S)\)、\(\operatorname{span}\hat\Phi(S)=X_S^\perp\)，使得
+
+\[
+\begin{aligned}
+\phi\cdot(c_i^*-e_i)&=0&&\forall i,\ \forall\phi\in\hat\Phi(S),\\
+\nabla^*U_i(c_i^*)&\in\operatorname{span}\hat\Phi(S)&&\forall i,\\
+\sum_{i=1}^I c_i^*&=\bar e.
+\end{aligned}
+\tag{15--17}
+\]
+
+充分性：命题 2 把个人问题写成在 \(\mathbb R_+^N\) 上最大化 \(U_i\)，约束是 \(\hat\Phi(S)\) 上的那些预算。假设 1–3 下非负约束不紧，斯莱特条件成立，充要一阶条件是规范化梯度等于诸 \(\phi^r\) 的某个线性组合，再加上预算本身。（15）（16）正是这组条件，（17）是出清。必要性：任取仿射包里 \(\dim X_S^\perp\) 个线性无关向量作为 \(\hat\Phi(S)\)，均衡消费解该静态规划，一阶条件给出（15）（16）。
+
+（16）的读法更窄一点：\(\nabla^*U_i(c_i^*)\gg 0\) 且日期 0 分量为 1，所以它落在 \(\operatorname{span}\hat\Phi(S)\) 里当且仅当它自己就在 \(\Phi(S)\) 里。也就是说，每个行为人的边际替代率都必须是 \(S\) 的一套合法状态价格。这是在 \(B(e_i,S)\) 上最大化 \(U_i\) 的一阶条件，不是额外的均衡概念。
+
+### 引理 1 与定理 1：随机权重的代表性行为人
+
+命题 4 已经用任意一个行为人的最优消费写出状态价格。要改用总消费，需要一个代表性行为人。
+
+**定义 5.1。** 支撑均衡 \((S,c^*)\) 的代表性行为人，是一个效用 \(U\)，使得 \((S,\bar e)\) 是单人经济 \(((\Xi,\pi),U,\bar e,d)\) 的无交易均衡。
+
+脚注 12 强调：这里的代表性行为人只是给均衡价格编码的装置。其效用一般依赖个人偏好、信念、禀赋分配，以及当均衡不止一个时所选定的那一个均衡。不要把它和 Gorman（1953）、Rubinstein（1974）那种与分配无关的加总混为一谈。脚注 13 把「本质完备」（essentially complete）定义为任何可想象的新证券都不改变福利。金融里常见的一种情形是：信念相同，效用时间可加、状态独立，并且同属双曲绝对风险厌恶（hyperbolic absolute risk aversion, HARA）、谨慎系数相同；此时只要有无风险资产和市场组合，市场就是本质完备的。原文把谨慎系数印成 “cautioness”。本质完备足以使均衡配置帕累托有效，从而下面的权重在结点之间是常数。
+
+**引理 1。** 设 \(\lambda=(\lambda_1,\ldots,\lambda_I)\in\mathbb R_{++}^{NI}\)，定义
+
+\[
+U(c;\lambda)=\sum_{\xi\in\Xi}\pi(\xi)\,u\bigl(c(\xi),\xi;\lambda\bigr),
+\tag{22}
+\]
+
+\[
+u(c,\xi;\lambda)=\max_{z_1+\cdots+z_I=c}\sum_{i=1}^I\lambda_i(\xi)\,u_i(z_i,\xi).
+\tag{23}
+\]
+
+则 \(U(\cdot;\lambda)\) 递增、严格凹、可加。每个 \(u(\cdot,\xi;\lambda)\) 连续可微，并且满足稻田条件。
+
+证明用的是（23）的一阶条件，在假设 3 下既必要又充分：存在乘子 \(\psi\)，使 \(\lambda_i(\xi)\,\partial u_i(z_i^*,\xi)/\partial c=\psi\)，并且 \(\sum z_i^*=c\)。边际效用的逆 \(f_i\) 严格递减且连续可微，于是
+
+\[
+K(\psi,\xi)=\sum_{i=1}^I f_i\bigl(\psi/\lambda_i(\xi),\xi\bigr)
+\]
+
+也是从 \(\mathbb R_{++}\) 到自身的严格递减 \(C^1\) 映射，有严格递减的 \(C^1\) 逆 \(\Psi(\cdot,\xi)\)。最优分享是 \(z_i^*(c,\xi;\lambda)=f_i(\Psi(c,\xi)/\lambda_i(\xi),\xi)\)。对 \(c\) 求导并代回一阶条件，得到
+
+\[
+\frac{\partial}{\partial c}u(c,\xi;\lambda)=\Psi(c,\xi).
+\tag{27 的结论}
+\]
+
+严格凹和稻田条件由此跟着 \(\Psi\) 走。这一步的用处是：代表性行为人的边际效用不必再对权重做包络，它就是分享问题的乘子。
+
+**定理 1（代表性行为人的存在）。** 效用 \(U(c;\lambda)\) 如（22）（23）。若 \((S,c^*)\) 是 \(\mathcal E\) 的均衡，则 \((S,\bar e)\) 是效用为 \(U(\cdot;\lambda^*)\) 的代表性行为人的无交易均衡，其中
+
+\[
+\lambda_i^*(\xi)=\frac{\partial u_1(c_1^*(\xi),\xi)/\partial c}{\partial u_i(c_i^*(\xi),\xi)/\partial c}.
+\tag{28}
+\]
+
+该效用递增、严格凹、连续可微。并且对每个结点，\(c^*=(c_1^*,\ldots,c_I^*)\) 正好是 \(c=\bar e(\xi)\) 时（23）的解。
+
+证明先验证分享：把（28）代进（24）（25），均衡配置与总禀赋同时满足一阶条件和资源约束；（23）的解唯一，所以 \(z_i^*(\bar e(\xi),\xi;\lambda^*)=c_i^*(\xi)\)。再对代表性效用在 \(\bar e\) 处求导。包络加上 \(\sum_i\partial z_i^*/\partial c=1\)，得到 \(\partial u(\bar e(\xi),\xi;\lambda^*)/\partial c=\partial u_1(c_1^*(\xi),\xi)/\partial c\)，因而 \(\nabla^*U(\bar e;\lambda^*)=\nabla^*U_1(c_1^*)\)。命题 4 已保证后者落在某个张成 \(X_S^\perp\) 的 \(\hat\Phi(S)\) 里。把命题 4 用到单人经济上，\((S,\bar e)\) 就是该单人的均衡。
+
+这个代表性行为人在（22）（23）这一类里并不唯一：把（28）里的行为人 1 换成另一个 \(j\)，权重会变，但新的 \(U(c;\lambda^*)\) 仍然支撑同一均衡。只有配置帕累托有效时，跨人的边际替代率在每个结点对齐，于是
+
+\[
+\lambda_i^*(\xi)=\lambda_i^*(\xi_0)\qquad\forall\xi,
+\]
+
+换基准行为人只是把整个效用乘一个常数。因此帕累托有效足以得到状态独立的代表性效用，也就是常权重。不完全市场上均衡配置通常不是帕累托最优，常权重一般不存在；定理 1 说的是随机权重仍然够用。Constantinides（1982，第 255 页）曾指出不完全市场下应能构造状态依赖的代表性效用，但没有做下去。本文把这件事做成了，而且权重就是均衡时行为人 1 与行为人 \(i\) 的边际替代率。
+
+### 定理 2：均衡等价于对权重的两组限制
+
+有了定理 1，价格和配置都可以写成权重的函数。令 \(\Lambda=\{\iota\}\times\mathbb R_{++}^{N(I-1)}\)，\(\iota=(1,\ldots,1)\in\mathbb R^N\)，也就是把行为人 1 的权重在每个结点归一为 1，未知的是其余 \(I-1\) 个人的 \(N\) 维权重。若 \((S,c^*)\) 是均衡，则存在 \(\lambda^*=(\iota,\lambda_{-1}^*)\in\Lambda\)，使
+
+\[
+S(\xi)=S(\xi;\lambda^*)=\sum_{\hat\xi\succ\xi}\frac{\nabla^*U(\bar e;\lambda^*)(\hat\xi)}{\nabla^*U(\bar e;\lambda^*)(\xi)}\,d(\hat\xi),
+\tag{29}
+\]
+
+等价地，把规范化梯度写成概率乘边际效用之比，
+
+\[
+S(\xi;\lambda^*)=\sum_{\hat\xi\succ\xi}\frac{\pi(\hat\xi)\,u_c(\bar e(\hat\xi),\hat\xi;\lambda^*)}{\pi(\xi)\,u_c(\bar e(\xi),\xi;\lambda^*)}\,d(\hat\xi).
+\]
+
+求和只对严格后继进行，因为价格是除息价格，当期红利不进 \(S(\xi)\)，终端价格为零，沿树展开后中间的资本利得相消，只剩下未来红利。消费配置是
+
+\[
+c_i^*(\xi)=C_i(\xi;\lambda^*)=f_i\left(\frac{u_c(\bar e(\xi),\xi;\lambda^*)}{\lambda_i^*(\xi)},\xi\right).
+\tag{30}
+\]
+
+这是引理 1 里 \(z_i^*=f_i(\Psi/\lambda_i)\) 与 \(\Psi=u_c\) 的合写。Negishi（1960）对阿罗–德布鲁经济、Karatzas、Lehoczky and Shreve（1990）以及 Karatzas、Lakner、Lehoczky and Shreve（1991）对连续交易的完备证券市场，都把求均衡收成求权重。下面是不完全、离散交易的对应陈述。
+
+**定理 2。** 价格 \(S\) 与配置 \(c^*=(c_1^*,\ldots,c_I^*)\) 构成 \(\mathcal E\) 的均衡，当且仅当它们由某个 \(\lambda^*\in\Lambda\) 按（29）（30）给出，并且存在 \(\hat\Phi(S)\subset\operatorname{aff}\Phi(S)\)、\(\operatorname{span}\hat\Phi(S)=X_S^\perp\)，使对 \(i=2,\ldots,I\) 有
+
+\[
+\nabla^*U_i(c_i^*)\in\operatorname{span}\hat\Phi(S),
+\tag{31}
+\]
+
+\[
+\phi\cdot(c_i^*-e_i)=0\qquad\forall\phi\in\hat\Phi(S).
+\tag{32}
+\]
+
+充分性要补行为人 1。（31）对 \(i\ge 2\) 是命题 4 的梯度条件；对 \(i=1\)，由（29）和 \(\nabla^*U_1(C_1(\lambda^*))=\nabla^*U(\bar e;\lambda^*)\) 自动成立。（32）保证 \(i\ge 2\) 的消费落在各自的可行集里；\(\sum_i C_i(\lambda^*)=\bar e\) 再把行为人 1 的预算挤出来。必要性由定理 1 的证明和命题 4 直接得到：均衡权重取（28），并已归一到 \(\Lambda\)。
+
+因此（31）（32）是对 \(\lambda^*\) 的限制，不是再去解动态规划。（31）限制每个 \(\lambda_i^*\) 在时间与状态上能有多乱。市场完备时 \(\Phi(S(\lambda^*))\) 只有一个元素，就是 \(\nabla^*U(\bar e;\lambda^*)\)，而
+
+\[
+\nabla^*U_i(C_i(\lambda^*))(\xi)=\frac{\lambda_i^*(\xi_0)}{\lambda_i^*(\xi)}\,\nabla^*U(\bar e;\lambda^*)(\xi).
+\]
+
+它落在这一维空间里，当且仅当 \(\lambda_i^*(\xi)=\lambda_i^*(\xi_0)\) 对一切结点成立。这就是第 2 节把 \(\lambda^*\) 收成常数的原因。（32）在完备时只剩相对唯一阿罗–德布鲁价格 \(\nabla^*U(\bar e;\lambda^*)\) 的一条预算，回到 Negishi（1960）和 Karatzas 等人（1990，1991）的条件；不完全时每个生成元各有一条预算。
+
+### 第 6 节：非线性方程组与伪状态价格的维数
+
+数值上，取 \(R\) 个线性无关的解 \(\phi\)，满足 \(\phi^\top X_S=0\)，再把它们在 \(S=S(\lambda)\) 处赋值，得到 \(\hat\Phi(S(\lambda))=\{\phi^1(\lambda),\ldots,\phi^R(\lambda)\}\)。引进辅助变量 \(\alpha\in\mathbb R^{R(I-1)}\)，并利用
+
+\[
+\nabla^*U_i(C_i(\lambda))(\xi)=\pi(\xi)\frac{u_c(\bar e(\xi),\xi;\lambda)/\lambda_i(\xi)}{u_c(\bar e(\xi_0),\xi_0;\lambda)/\lambda_i(\xi_0)},
+\]
+
+把（31）（32）写成 \((N+R)(I-1)\) 个方程、\((N+R)(I-1)\) 个未知数 \((\lambda_{-1},\alpha)\)：
+
+\[
+\begin{aligned}
+0&=\sum_{r=1}^R\alpha_{ir}\phi^r(\xi;\lambda)
+-\pi(\xi)\frac{u_c(\bar e(\xi),\xi;\lambda)/\lambda_i(\xi)}{u_c(\bar e(\xi_0),\xi_0;\lambda)/\lambda_i(\xi_0)},\\
+0&=\sum_{\xi\in\Xi}\phi^r(\xi;\lambda)\left(f_i\left(\frac{u_c(\bar e(\xi),\xi;\lambda)}{\lambda_i(\xi)},\xi\right)-e_i(\xi)\right),
+\end{aligned}
+\tag{33}
+\]
+
+其中第一行对 \(i=2,\ldots,I\) 和一切 \(\xi\in\Xi\)，第二行对 \(i=2,\ldots,I\) 和 \(r=1,\ldots,R\)。定理 2 的推论是：若 \((\lambda_{-1}^*,\alpha^*)\) 解（33），并且 \(\operatorname{span}\hat\Phi(S(\lambda^*))=X_{S(\lambda^*)}^\perp\)，则 \(\bigl(S(\lambda^*),\{C_1(\lambda^*),\ldots,C_I(\lambda^*)\}\bigr)\) 是均衡。最优策略再解线性方程组 \(X_{S(\lambda^*)}\theta_i^*=C_i(\lambda^*)-e_i\)。
+
+和按随机动态规划做的数值法相比，这里不用先求需求，也就不用解 \(KI\) 个贝尔曼方程（Bellman equations）：不需要在每个结点、对一切财富水平和一切无套利价格计算最优政策。未知数的主体是权重 \(\lambda\)，其维数依赖人数和不确定结构，不随证券只数上升；辅助乘子的个数还随 \(R\) 变化，而 \(R\) 在证券变多、分叉被更充分张成时下降。传统的随机欧拉方程直接对组合 \(\theta_i\) 搜索，未知数随 \(K\) 增加。证券很多时，（33）因此更紧。代表效用若有闭式，方程是显式的；没有闭式，就在总禀赋上对每个试探的 \(\lambda\) 数值求解（23），方程组仍然良定。作者建议用牛顿–拉夫森法（Newton–Raphson）和逐次超松弛（successive over-relaxation），并指向 Ortega and Rheinboldt 与 Press 等（1992）。正文把前者的年份印成 1070，参考文献是 1970。
+
+\(T\ge 2\) 时 \(\dim X_S^\perp\) 事先未知，因为它依赖均衡价格 \(S(\lambda^*)\)。一般维数仍可以事先算。对每个非终端结点，令 \(S(\xi^+)\) 与 \(d(\xi^+)\) 为 \(K\times b(\xi)\) 矩阵，列是后继结点上的价格与红利。无套利时（Magill and Quinzii，1996）
+
+\[
+\operatorname{rank} X_S=\sum_{\xi\in\Xi^-}\operatorname{rank}\bigl(S(\xi^+)+d(\xi^+)\bigr)\le\sum_{\xi\in\Xi^-}\min\bigl(b(\xi),K\bigr).
+\]
+
+Duffie and Shafer（1985，1986）在证明存在性的中途已经说明：命题 1 的一般集 \(A\) 上，这个不等式取等号。因此在该集上
+
+\[
+\dim X_S^\perp=N-\operatorname{rank} X_S=1+\sum_{\xi\in\Xi^-}\max\bigl[0,b(\xi)-K\bigr].
+\tag{34}
+\]
+
+取 \(R=1+\sum_{\xi\in\Xi^-}\max[0,b(\xi)-K]\) 个线性无关的伪状态价格，对一般经济就够张成正交补。完全被每个结点的分叉张成时，和式为零，\(R=1\)，回到单一状态价格。
+
+伪状态价格可以按结点递归生成，而不必一次解整个 \(\phi^\top X_S=0\)。\(\phi^\top X_S=0\) 等价于对每个非终端结点
+
+\[
+S(\xi)=\bigl[S(\xi^+)+d(\xi^+)\bigr]\phi_\xi,
+\tag{35}
+\]
+
+\(\phi_\xi\in\mathbb R^{b(\xi)}\) 称为直接后继上的条件伪状态价格。无条件的 \(\phi\) 这样拼：\(\phi(\xi_0)=1\)，其他结点等于从 \(\xi_0\) 走到该结点的条件伪状态价格之积。偏好和禀赋换规格而树与证券结构不变时，这组 \(\hat\Phi(S)\) 只构造一次。
+
+### 命题 5：单期证券把方程组写成矩阵形式
+
+第 7 节处理市场由一列单期证券（one-period securities）组成的情形。单期证券在生成后的下一期支付清偿红利，因此每个结点都要发行新的单期证券。此时 \(X_S\) 是 \(N\times K\) 矩阵，\(K\) 改指经济里单期证券的总数。\(D=X_0\) 是 \(N\times K\) 的红利矩阵。\(A\) 是 \(N\times N\) 矩阵：\(A_{ij}=1\) 若 \(i=j\) 或 \(\xi_j\succ\xi_i\)，否则为 0。\(A\) 满秩。对任意状态价格 \(\phi\in\Phi(S)\)，
+
+\[
+A\,\operatorname{diag}(\phi)\,X_S=\operatorname{diag}(\phi)\,D,
+\]
+
+因而 \(X_S=\operatorname{diag}(\phi)^{-1}A^{-1}\operatorname{diag}(\phi)\,D\)。若矩阵 \(K\) 张成 \(D^\perp\)，则 \(\operatorname{diag}(\phi)A^\top\operatorname{diag}(\phi)^{-1}K\) 张成 \(X_S^\perp\)。记
+
+\[
+\operatorname{vec}\bigl(g(\bar e,\lambda)\bigr)=\bigl(g(\bar e(\xi_1),\lambda(\xi_1)),\ldots,g(\bar e(\xi_N),\lambda(\xi_N))\bigr)^\top.
+\]
+
+**命题 5。** 设证券是短期的（short-lived）。价格 \(S\) 与配置 \(c^*\) 是均衡，当且仅当它们由某个 \(\lambda^*\in\Lambda\) 按（29）（30）给出，并且 \(\lambda^*\) 解
+
+\[
+\begin{aligned}
+0&=D^\top\operatorname{diag}\bigl(\nabla^*U(\bar e;\lambda)\bigr)(A^\top)^{-1}\operatorname{vec}(\lambda_i^{-1}),\\
+0&=K^\top\operatorname{diag}\bigl(\nabla^*U(\bar e;\lambda)\bigr)^{-1}A\,\operatorname{diag}\bigl(\nabla^*U(\bar e;\lambda)\bigr)\\
+&\qquad\times\operatorname{vec}\left(f_i\left(\frac{u_c(\bar e;\lambda)}{\lambda_i}\right)-e_i\right),
+\end{aligned}
+\tag{37}
+\]
+
+\(i=2,\ldots,I\)。其中 \(D\) 是红利矩阵，\(K\) 是张成 \(D^\perp\) 的任一矩阵。该系统有解。
+
+证明把定理 2 的两个成员条件翻译过来。因为
+
+\[
+X_{S(\lambda^*)}=\operatorname{diag}\bigl(\nabla^*U(\bar e;\lambda^*)\bigr)^{-1}A^{-1}\operatorname{diag}\bigl(\nabla^*U(\bar e;\lambda^*)\bigr)\,D,
+\]
+
+而 \(\nabla^*U_i(C_i(\lambda^*))\) 与 \(\operatorname{diag}(\nabla^*U(\bar e;\lambda^*))\operatorname{vec}(\lambda_i^{-1})\) 成比例，梯度落在正交补里、消费净交易落在列空间里，正好是（37）的两行。短期资产均衡的存在是已知结果，所以（37）有解。证明里把 \(S(\lambda^*)\) 印成 \(\S(\lambda^*)\)，是字模把函数记号 \(S\) 排成了节符号。
+
+\(\operatorname{vec}\) 的下标从 \(\xi_1\) 写到 \(\xi_N\)，而全文结点含 \(\xi_0\) 且 \(N=\#\Xi\)。按字面会少掉初始结点或越出结点集。附录把同一对象当作 \(N\) 维向量去乘 \(N\times N\) 矩阵，意图应是按全部 \(N\) 个结点堆叠。笔记下面的复述按这个维数理解。
+
+附录只写 \(I=2\)，并说一般人数类似。定义 \(F,G:\Lambda\to\mathbb R^N\) 与同伦（homotopy）\(H(\lambda,t)=(1-t)G(\lambda)+tF(\lambda)\)。\(F(\lambda)=0\) 就是（37）。\(G\) 用同一个满秩的 \(N\times N\) 系数矩阵去乘 \(\operatorname{vec}(\lambda_2^{-1})\) 和 \(\operatorname{vec}(\lambda_2^{-1}-1)\) 的相应块；满秩使 \(G(\lambda)=0\) 只有解 \(\lambda=\iota\)。Geanakoplos and Shafer（1990）附录的度理论（degree theory）把存在性收成：\(H^{-1}(0)\) 紧，从而 \(F^{-1}(0)\) 非空。作者不计算度的具体数值，只证这个原像紧。
+
+\((\lambda,t)\in H^{-1}(0)\) 意味着两行被 \(t\) 混合的方程同时为零。因为 \(K\) 张成 \(D^\perp\)，混合后的净交易方向落在 \(A^{-1}\operatorname{diag}(\nabla^*U)D\) 的列空间里，于是与 \(\operatorname{vec}(\lambda_2^{-1}-(1-t))\) 在 \(\operatorname{diag}(\nabla^*U)\) 内积意义下正交。另一方面，\(\iota^\top\operatorname{diag}(\nabla^*U)X_{S(\lambda)}=0\)，把它写成 \(\iota^\top A^{-1}\operatorname{diag}(\nabla^*U)D=0\)，说明常向量 \(\iota\) 也和同一列空间正交。两式相减得到附录的恒等式（A.1）：对一切 \((\lambda,t)\in H^{-1}(0)\)，
+
+\[
+\begin{aligned}
+0&=\operatorname{vec}(\lambda_2^{-1}-1)^\top\operatorname{diag}\bigl(\nabla^*U(\bar e;\lambda)\bigr)\\
+&\quad\times\operatorname{vec}\left((1-t)(\lambda_2^{-1}-1)+t\left(f_2\left(\frac{u_c(\bar e;\lambda)}{\lambda_2}\right)-e_2\right)\right).
+\end{aligned}
+\tag{A.1}
+\]
+
+有界性用反证：若有 \(|\lambda_n|\to\infty\) 的零点序列，作者说（A.1）的右端随之发散，与等式矛盾。闭性：\(H\) 连续，所以 \(H^{-1}(0)\) 在 \(\Lambda\times[0,1]\) 的相对拓扑里闭；还须它的闭包不碰到 \(\partial\Lambda\times[0,1]\)。若 \(\lambda_n\to\lambda\in\partial\Lambda\)，右端再次发散，矛盾。闭且有界，故紧，（37）有解。发散本身没有写出显式的下界，只说 “easily verified” 或 “easy to see”。这是存在性论证，不是算法的收敛证明。
+
+第 8 节把全文收成两句话。离散交易、有限状态、偏好可加分离，再加上文中的技术条件，理性预期均衡可以由代表性行为人支撑；帕累托有效（本质完备即可）对应状态独立的偏好。定理 2 把求均衡变成解 \(\lambda\) 的非线性方程，这个表示用于数值计算。
+
+## 估计与经验
+
+本文没有数据、没有估计量、没有模拟表。下面三组数都是正文给出的代数方程的数值解，小数位按原文，不另做独立求根。消费相加与印刷禀赋一致，是对印刷数字的核对，不是新的计算结果。
+
+**第 2 节，完备，两日期、两状态。** 效用为对数与负倒数，无额外折扣；\(e_1=(1,1,1)\)，\(e_2=(1,1,2)\)，\(\bar e=(2,2,3)\)，\(\pi(\xi_1)=\pi(\xi_2)=\tfrac12\)。预算（8）的唯一实根 \(\lambda^*=1.366\)。价格 \(S=(0.500,0.289)\)，其中第一分量就是（6）的 \(\tfrac12\)。消费 \(c_1^*=(0.895,0.895,1.547)\)，\(c_2^*=(1.105,1.105,1.453)\)。逐分量相加为 \((2,2,3)\)。
+
+**例 6.1，不完全，两日期、三状态、两只长期证券。** 红利同例 4.1：\(d_1=(0,1,1,1)\)，\(d_2=(0,1,2,3)\)。共同结点概率 \(\pi=(1,\tfrac12,\tfrac13,\tfrac16)\)。效用是带结点权重的对数与负倒数，\(\rho_1=\rho_2=(1,0.9,0.9,0.9)\)。禀赋 \(e_1=(1,1,1,1)\)，\(e_2=(1,1,2,3)\)，\(\bar e=(2,2,3,4)\)。分享问题有闭式
+
+\[
+u_c(\bar e(\xi),\xi;\lambda)=\frac{2\rho_1(\xi)\bar e(\xi)+\rho_2(\xi)\lambda_2(\xi)+\sqrt{\rho_2(\xi)\lambda_2(\xi)\bigl(4\rho_1(\xi)\bar e(\xi)+\rho_2(\xi)\lambda_2(\xi)\bigr)}}{2\bar e(\xi)^2},
+\]
+
+\(C_1(\xi;\lambda)=\rho_1(\xi)/u_c\)，\(C_2(\xi;\lambda)=\sqrt{\rho_2(\xi)\lambda_2(\xi)/u_c}\)。原文在 \(C_2\) 的根号里印的是 \(\lambda(\xi)\) 而不是 \(\lambda_2(\xi)\)；同一页的 \(u_c\) 用的是 \(\lambda_2\)，一阶条件 \(\lambda_2\rho_2/z_2^2=u_c\) 也要求 \(\lambda_2\)。日期 0 的价格是三条后继上 \(u_c\) 之比乘 \(\pi\)、再乘红利 1 或 \((1,2,3)\)。\(\hat\Phi(S)\) 取例 4.1 的第二组极点，\(R=2\)。\(N=4\)、\(I=2\)，方程组（33）有 \((4+2)\times 1=6\) 条：前四条使两人赋予交易证券的影子价格一致，后两条是行为人 2 的可行约束。解为
+
+\[
+(\lambda_2^*,\alpha^*)=(1.402,\ 1.409,\ 1.367,\ 1.454,\ 0.397,\ 0.603).
+\]
+
+前四个数是四个结点上的 \(\lambda_2\)，不是常数，与 \(b(\xi_0)=3>K=2\) 的不完全一致；后两个乘子相加为 1，对应（33）在 \(\xi_0\) 的归一。均衡价格 \(S_1(\xi_0)=0.683\)，\(S_2(\xi_0)=0.975\)。消费 \(c_1^*=(0.886,0.884,1.546,2.208)\)，\(c_2^*=(1.114,1.116,1.454,1.792)\)，相加回到 \((2,2,3,4)\)。融资策略 \(\theta_1^*=(-0.778,0.662)\)，\(\theta_2^*=(0.778,-0.662)\)。两日期经济的非终端结点只有 \(\xi_0\)，策略维数 \(K\times\#\Xi^-=2\)，与印刷的二维持有量一致。
+
+**例 6.2，三日期、八个终端状态、债券加股票。** \(\mathcal F_0=\Omega\)，
+
+\[
+\mathcal F_1=\bigl\{\{\omega_1,\omega_2,\omega_3\},\{\omega_4,\omega_5,\omega_6\},\{\omega_7,\omega_8\}\bigr\},
+\]
+
+\(\mathcal F_2\) 为单点分割。结点 \(\Xi=\{\xi_0,\ldots,\xi_{11}\}\)，非终端结点 \(\Xi^-=\{\xi_0,\xi_1,\xi_2,\xi_3\}\)，共 12 个结点：日期 0 一个，日期 1 三个（分叉 3、3、2），日期 2 八个。债券红利在日期 0 之后恒为 1；股票 \(d_2=(0,1,2,3,1,2,3,4,5,6,7,8)\)。按第 3 节的铺排，日期 1 三个结点的股票红利是 1、2、3，其后再接三个三分叉和最后一个两分叉的终端红利。条件伪状态价格解（36），也就是（35）。正文假定 \(S_2(\xi_0)/S_1(\xi_0)\) 不等于 \((S_2(\xi_1)+1)/(S_1(\xi_1)+1)\)，使 \(\xi\in\Xi^-\setminus\{\xi_3\}\) 的解可写成两个显式基解的线性组合；基解按后继两两配对、用累积红利的 \(2\times 2\) 行列式作分母，PDF 排印挤在一行里。结点 \(\xi_3\) 只有两个后继，终端价格为零，债券红利为 1、股票红利为 7 与 8，唯一解是
+
+\[
+\hat\phi_{\xi_3}=\bigl(8S_1(\xi_3)-S_2(\xi_3),\ S_2(\xi_3)-7S_1(\xi_3)\bigr).
+\]
+
+它满足 \(\hat\phi\) 的两个分量之和等于债券价格、以 7 和 8 加权等于股票价格。条件解的组合数是 \(2\times 2\times 2\times 1=8\)；丢掉线性相关向量后剩下 4 个无条件伪状态价格。这与（34）一致：
+
+\[
+1+\sum_{\xi\in\Xi^-}\max[0,b(\xi)-K]=1+(3-2)+(3-2)+(3-2)+(2-2)=4.
+\]
+
+偏好与例 6.1 同类，\(\rho_1=\rho_2\) 在日期 0 为 1、日期 1 为 0.9、日期 2 为 0.81。概率
+
+\[
+\pi=\Bigl(1,\tfrac38,\tfrac38,\tfrac28,\tfrac18,\tfrac18,\tfrac18,\tfrac18,\tfrac18,\tfrac18,\tfrac18,\tfrac18\Bigr).
+\]
+
+日期 1 的三个概率之和为 1；概率 \(\tfrac38\) 的结点均分成三个 \(\tfrac18\)，概率 \(\tfrac28\) 的结点均分成两个 \(\tfrac18\)。禀赋
+
+\[
+\begin{aligned}
+e_1&=(1,1,1,1,1,2,3,4,1,2,3,4),\\
+e_2&=(1,1,2,3,1,1,2,2,3,3,4,4).
+\end{aligned}
+\]
+
+相加得 \((2,2,3,4,2,3,5,6,4,5,7,8)\)。解出十二个权重与四个乘子
+
+\[
+\begin{aligned}
+\lambda_{-1}^*&=(1.660,1.686,1.549,1.835,1.894,1.157,\\
+&\qquad 2.583,0.921,3.426,1.008,1.835,1.835),\\
+\alpha^*&=(-0.122,0.509,0.476,0.137).
+\end{aligned}
+\]
+
+未知数共 16，等于 \((N+R)(I-1)=(12+4)\times 1\)。作者核对了 \(\operatorname{span}\hat\Phi(S(\lambda^*))=X_{S(\lambda^*)}^\perp\)，因此这组权重定义一个均衡。价格
+
+\[
+\begin{aligned}
+S_1&=(0.946,0.567,0.521,0.405,0,0,0,0,0,0,0,0),\\
+S_2&=(2.070,0.918,2.634,3.024,0,0,0,0,0,0,0,0),
+\end{aligned}
+\]
+
+终端八个价格为零，符合除息价格的约定。消费
+
+\[
+\begin{aligned}
+c_1^*&=(0.828,0.822,1.484,2.057,0.783,1.628,\\
+&\qquad 2.473,4.065,1.634,3.203,4.218,4.978),\\
+c_2^*&=(1.172,1.178,1.516,1.943,1.217,1.372,\\
+&\qquad 2.527,1.935,2.366,1.797,2.782,3.022).
+\end{aligned}
+\]
+
+逐分量相加等于上面的总禀赋，误差在所印三位小数之内。策略
+
+\[
+\theta_1^*=(-0.746,0.424,-0.063,-0.155,-2.212,0.569,2.899,-0.240),\qquad\theta_2^*=-\theta_1^*.
+\]
+
+八维等于 \(K\times\#\Xi^-=8\)。第 3 节把适应过程按日期铺开，但正文没有再标明这八个数里哪一个是哪一只证券、哪一个非终端结点。
+
+三组算例都是对数对负倒数、两人、共同信念。权重在完备例里是常数 1.366，在两个不完全例里随结点变化，例 6.2 的分量从 0.921 到 3.426。作者没有报告迭代次数、初值、是否还有别的实根，也没有把这些价格换成收益率或风险溢价。
+
+## 文献谱系
+
+文献按它在论证里的位置分，不按年份罗列。
+
+**常权重的代表性行为人，是第 2 节和定理 2 的完备特例。** Negishi（1960）用福利权重的搜索代替直接找均衡价格，并以此重证阿罗–德布鲁均衡的存在。Constantinides（1982）说明，信念相同且效用时间可加、状态独立时，完备市场的代表性行为人也有状态独立效用，权重是常数。Huang（1987）与 Dumas（1989）用这个装置讨论连续交易、完备市场里的均衡价格；Dumas 的两人模型是第 2 节明确点名的连续时间原型。Karatzas、Lehoczky and Shreve（1990）与 Karatzas、Lakner、Lehoczky and Shreve（1991）把同一技术用于连续交易完备市场的存在与唯一。本文保留「先定权重、再回推价格和配置」的顺序，但证明不完全时权重必须是过程，（31）在完备时才把过程压成常数。
+
+**状态依赖权重的先例，本文把它做成一般事件树的计算格式。** Constantinides（1982，第 255 页）只备注不完全市场下应能允许状态依赖的代表性效用。Conze、Lasry and Scheinkman（1993）在带借贷约束的国际贸易模型里用了同类随机权重。角色是最近点名的平行工作；本文的对象是事件树上的证券均衡，约束来自可售子空间，而不是他们的借贷约束，方程组是（33）和（37）。
+
+**鞅表示给出个人问题静态化的三步，本文把第三步尽量推迟。** Pliska（1986），Cox and Huang（1989，1991），Karatzas、Lehoczky and Shreve（1987）在完备市场上的顺序是：先刻画可行消费，再用拉格朗日求最优消费，最后找回实现该消费的策略。完备时可行集就是相对唯一状态价格的一条预算。本文的第 4 节到命题 4 是同一步骤在不完全、离散树上的版本；命题 3 说明策略可以在消费均衡之后再补，第 6 节才解 \(X_S\theta_i=C_i-e_i\)。
+
+**可行消费的有限条预算，决定命题 2 用仿射包而不是极点。** He and Pearson（1991）证明离散交易、有限维、可含卖空约束时，动态预算能生成的消费等于对一切无套利状态价格都预算可行的消费，并且只需检验闭包极点上的有限条约束。本文删掉非负约束，改用张成 \(X_S^\perp\) 的仿射包元素，计算上不必分例 4.1 那种极点区域。Girotto and Ortu（1994）被引来说明这种生成元刻画更一般。Pagès（1987）与 Jacka（1992）是无穷维上「对一切等价鞅测度价格相同」的对应陈述，本文不在无穷维里工作。
+
+**存在性是引用，不是本文的主定理；附录只补单期证券这一支。** 综述是 Geanakoplos（1990）与 Magill and Shafer（1991）。不存在的机制来自 Hart（1975）和 Magill and Quinzii（1996，命题 24.1）：价格改变可售空间维数时需求不连续。一般存在来自 Duffie and Shafer（1985，1986），命题 1（b）与维数公式（34）都直接用他们的满秩结果。\(T=1\) 总存在来自 Geanakoplos and Polemarchakis（1986）。名义资产总存在来自 Cass（1984）、Werner（1985）和 Duffie（1987），只作为实物红利并不总有均衡的对照。动态完备的证券只数下界来自 Duffie and Huang（1985）、Duffie（1986）和 Duffie and Zame（1989）。附录的度理论工具是 Geanakoplos and Shafer（1990）：同伦一端有唯一零点、原像紧，则另一端有零点。作者明确没有用这套权重去重证命题 1 的长期证券部分。
+
+**算法文献说明本文停在方程组，不造新的路径追踪。** Brown、DeMarzo and Eaves（1996）用同伦计算不完全市场均衡，但经济直接由超额需求（excess demand）给出。本文的重点正是避开需求函数，所以不沿用他们的同伦。Kehoe（1991）与 Judd（1998）是理性预期均衡数值方法的综述，用来对照「先解贝尔曼方程」的传统路线。Ortega and Rheinboldt（1970）与 Press、Teukolsky、Vetterling and Flannery（1992）只提供解（33）的现成非线性算法。参考文献里的 Radner（1972）没有在正文被引用；序列市场上计划、价格与价格预期的均衡是定义 4.2 的背景概念，不是本文推导所用的引理。
+
+**更强的加总被脚注排除。** Gorman（1953）的社区偏好场与 Rubinstein（1974）的证券市场加总定理要求代表性偏好不依赖财富分配。脚注 12 写明本文的 \(U(\cdot;\lambda^*)\) 依赖禀赋和所选定的均衡。HARA 与相同谨慎系数只在脚注 13 出现，用来界定本质完备、从而权重退回常数的一类偏好，正文没有在这种偏好上展开计算。
+
+## 明确不覆盖
+
+本文不处理多种消费品。时间可加和单一计价物被作者称为金融文献的标准假设，也是静态化与逐点分享（23）能成立的关键；非可分偏好、习惯、递归效用都不在模型里。
+
+没有生产，没有无穷期，没有连续时间，没有无限状态。连续交易的完备市场只作为 Negishi 路线的先例出现在第 1、2 节，本文的定理从离散有限树出发。
+
+卖空约束不进方程组。He and Pearson（1991）的极点刻画可以带卖空约束，本文的伪状态价格不要求非负，例 4.1 特意利用这一点避免分区域。个人消费的非负由稻田条件逼成内点，不是约束。
+
+长期实物证券的一般存在性没有重证。命题 1（b）是 Duffie and Shafer（1986）定理 1 换成计价物价格；脚注 17 把「用代表性行为人证明命题 1」留作猜想。附录的紧性只覆盖单期证券的（37），而且右端发散没有定量估计。均衡的唯一性、重根的个数、均衡选择都没有结果。第 2 节的完备例声称预算方程有唯一实根，两个不完全例各报告一组解，没有第二根的搜索。
+
+计算停止在「方程组可以交给牛顿法或超松弛」。没有迭代次数、收敛半径、离散化误差，也没有从超额需求出发的同伦实现。证券在中间结点才发行只在脚注 5 说记号上可以做，除第 7 节的单期证券外没有写进（33）。
+
+加总不是分配无关的。权重依赖禀赋和选定的均衡；改变 \(e_i\) 而保持 \(\bar e\) 一般会改变 \(\lambda^*\) 和价格。名义资产那一支「均衡总存在」只作对照，不进入算法。
+
+## 阅读路径
+
+先读第 2 节到（8）和 \(\lambda^*=1.366\) 那一行，确认常权重、分享规则和一条预算就够完备市场。再读第 3 节的结点、\(X\) 的向量铺排、假设 1–3，以及定义 4.1–4.3。命题 2 和例 4.1 说明为什么用仿射包；命题 4 是后面所有一阶条件的静态形式。
+
+主结果按引理 1、定理 1、定理 2 的顺序读。（28）是权重的定义，（29）（30）是由权重回推价格和消费，（31）（32）是还须施加的梯度与预算。第 6 节的（33）只是把这两条写成未知数个数闭合的方程组；（34）和（35）说明 \(R\) 怎么取、\(\phi\) 怎么按结点生成。数值上先对例 6.1 的六条方程，再看例 6.2 为何 \(R=4\)、未知数为何是 16。
+
+若只关心单期证券，第 7 节的命题 5 把同一对条件写成（37），附录用同伦和（A.1）证明有解；这一部分不提供新的价格公式。第 1 节的文献综述和第 8 节的两段结论可以最后读，它们不包含额外的命题。
+
+## 术语对照
+
+| 中文 | English | 备注 |
+|---|---|---|
+| 动态加总 | dynamic aggregation | 标题用语；不是 Gorman–Rubinstein 加总 |
+| 事件树 | event tree | 结点集 \(\Xi\) |
+| 代表性行为人 | representative agent | 定义 5.1；同站他篇已用此译名 |
+| 无交易均衡 | no-trade equilibrium | 单人经济里禀赋即最优消费 |
+| 随机权重 | stochastic weights | \(\lambda(\xi)\)；完备时退回常数 |
+| 帕累托最优分享规则 | Pareto-optimal sharing rules | 第 2 节（4）（5） |
+| 滤过 | filtration | \(F=\{F_t\}\) |
+| 结点 / 分叉数 | node / branching number | \(\xi\)，\(b(\xi)=\#\xi^+\) |
+| 长期证券 | long-lived securities | 第 3–6 节 |
+| 单期证券 / 短期证券 | one-period securities / short-lived securities | 第 7 节与命题 5 混用这两个英文 |
+| 除息价格 | ex-dividend price | 终端结点上 \(S=0\) |
+| 计价物 | numeraire | 唯一消费品 |
+| 纯交换 | pure exchange | |
+| 理性预期均衡 | rational expectations equilibrium | 定义 4.2 |
+| 有效均衡 | effective equilibrium | 定义 4.3；只含价格与消费 |
+| 状态价格 | state price | \(\Phi(S)\) 的元素，日期 0 分量为 1 |
+| 伪状态价格 | pseudo state price | \(\operatorname{aff}\Phi(S)\) 的元素，不必严格正 |
+| 仿射包 | affine hull | \(\operatorname{aff}\Phi(S)\) |
+| 自由午餐 | free lunch | \(X_S\theta>0\)；与无套利对照 |
+| 规范化梯度 | normalized gradient | \(\nabla^*U_i\)，日期 0 边际除掉 |
+| 稻田条件 | Inada conditions | 假设 3 |
+| 证券–现货市场均衡 | security-spot market equilibrium | 命题 1 证明中的 \(S^*\) 与 \(p\) |
+| 本质完备 | essentially complete | 脚注 13；新证券不改变福利 |
+| 双曲绝对风险厌恶 | hyperbolic absolute risk aversion (HARA) | 仅脚注 13 |
+| 谨慎系数 | cautiousness parameter | 原文印 cautioness |
+| 随机欧拉方程 | stochastic Euler equations | 第 2 节（6）（7） |
+| 贝尔曼方程 | Bellman equation | 第 6 节所避开的 \(KI\) 个方程 |
+| 条件伪状态价格 | conditional pseudo state price | （35）（36）的 \(\phi_\xi\) |
+| 超额需求 | excess demand | Brown、DeMarzo and Eaves 的出发点，本文不用 |
+| 同伦 | homotopy | 附录的 \(H(\lambda,t)\) |
+| 度理论 | degree theory | Geanakoplos and Shafer（1990） |
+| 牛顿–拉夫森法 | Newton–Raphson method | 解（33）的现成算法 |
+| 逐次超松弛 | successive over-relaxation | 同上 |
+| 无套利 | no-arbitrage | \(\Phi(S)\) 非空的价格 |
+
+术语表里已有的译名本篇未用到。上表留在本篇，不改术语表。
+
+## 来源定位
+
+笔记依据 `papers/cuoco-2001-dynamic-aggregation-and-computation-of.pdf`，共 32 页。首页即期刊页 265，末页 296，与 `pdfinfo` 的 32 页一致。
+
+第 2 节的效用、分享与价格为（1）–（8），期刊页 269–270；（4）（5）（7）的根式以页 269–270 的排版和例 6.1 的闭式为准。经济本原、假设 1–3 与（9）（10）在第 3 节，页 270–273。动态预算（11）（12）、定义 4.1 与定义 4.2 在第 4 节开头，页 273–274。命题 1 在页 274–275。现金流矩阵、\(\Phi(S)\)、（13）、命题 2 与（14）在页 275–277；例 4.1 的套利界和两条预算在页 277–278。定义 4.3、命题 3、命题 4 与（15）–（17）在页 278–280。定义 5.1、引理 1、（22）–（27）与定理 1 的（28）在页 280–283。价格与消费的权重表示（29）（30）以及定理 2 的（31）（32）在页 283–284。方程组（33）、秩与（34）、条件价格（35）在页 284–286。例 6.1 的闭式、六条方程和数值在页 286–288。例 6.2 的信息结构、（36）、四维 \(\hat\Phi\) 和数值在页 289–291。命题 5 与（37）在页 291–292。第 8 节在页 293。附录的 \(F,G,H\) 与（A.1）在页 293–294。
+
+勘注：
+
+1. 期刊页 276 有 “it is always be possible”；页 277 把可行消费的刻画写成 “feasible price processes”；页 288 有 “by using constructing”。都不影响命题陈述。
+2. 页 289 把 Ortega and Rheinboldt 印成 1070，参考文献页 295 为 1970。
+3. 参考文献里 Gorman（1953）的题名印成 “Community rreference field”。脚注 13 把 cautiousness 印成 “cautioness”。
+4. 命题 5 的证明把 \(S(\lambda^*)\) 印成 \(\S(\lambda^*)\)。\(\operatorname{vec}\) 的分量下标从 \(\xi_1\) 写到 \(\xi_N\)，与含 \(\xi_0\) 的结点编号不一致；维数仍应按 \(N=\#\Xi\) 理解。
+5. 例 6.1 的 \(C_2\) 在根号内印 \(\lambda(\xi)\)，同页 \(u_c\) 与一阶条件用的是 \(\lambda_2(\xi)\)。

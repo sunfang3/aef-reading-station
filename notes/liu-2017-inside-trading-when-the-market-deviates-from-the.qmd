@@ -1,0 +1,454 @@
+---
+title: "偏离半强式有效时的内幕交易"
+subtitle: "Liu, Wu, Yang, Annals of Economics and Finance (2017)"
+description: "在 Kyle（1985）的一期投机市场里加入共享信息与外生价格偏误。价格低于条件期望时，内幕交易者与外部人交易更猛，价格纳入更多信息；在先验均值为零时，二者的事前利润随偏误上升而下降，做市商利润则上升。"
+date: 2017-05-01
+categories: [AEF2017, 内幕交易, 市场微观结构]
+paper-id: liu-2017-inside-trading-when-the-market-deviates-from-the
+lang: zh-CN
+---
+
+## 导览
+
+| 项目 | 内容 |
+|---|---|
+| 作者 | 刘宏（Hong Liu），东北师范大学数学与统计学院、教育部应用统计重点实验室（Key Laboratory of Applied Statistics of MOE, School of Mathematics and Statistics, Northeast Normal University, Changchun 130024, China），电邮 liuh653@nenu.edu.cn；吴竞元（Jingyuan Wu），同一单位，电邮 530791798@qq.com；杨青山（Qingshan Yang），同一单位，通讯作者，电邮 yangqs431@nenu.edu.cn。三位姓名与单位均以 PDF 首页所印为准。本文的 Hong Liu 不是其他同名作者 |
+| 出处 | *Annals of Economics and Finance*，第 18 卷第 1 期，期刊页 111–128。运行刊头印 `18-1, 111–128 (2017)`，是该刊惯用的卷—期写法，与官方第 18 卷第 1 期一致，不是把期号当成另一卷号 |
+| DOI | 官方记录未见 DOI。首页下方的 `1529-7373/2017` 是刊号片段，不是 DOI。原文 URL：<http://aeconf.com/Articles/May2017/aef180106.pdf> |
+| 日期 | 2017 年 5 月（YAML 记该月 1 日；日未知。URL 路径为 `May2017`） |
+| 页数 | 18（`pdfinfo`） |
+| 分类号 | JEL G14、C72、D82、D43。关键词：Market makers; Outsiders; Inside trading; Price deviation from semi-strong efficient condition; Nash equilibrium |
+| 标题 | PDF 印出的英文标题是 *Inside Trading when the Market Deviates from the Semi-strong Efficient Condition*。书目字符串为 *Inside Trading when the Market Deviates from the Semi-Strong Efficient Condition*。两边字母相同，都是 Inside 而不是 Insider，书目没有少印字母；差别只是书目把 Strong 大写，PDF 印成 Semi-strong。运行刊头同样作 INSIDE TRADING |
+
+全文是一期 Kyle 市场的线性纳什均衡。第 2 节设一名内幕交易者、\(M\ge 2\) 名只看到共享信息的外部人、噪声交易者，以及按 \((1+k)\) 倍条件期望定价的做市商。第 3 节给出唯一线性纳什均衡（定理 1）。第 4 节做交易强度与市场深度的比较静态（命题 1）、价格纳入多少方差（命题 2）、以及各方事前利润（命题 3、推论 1）。第 5 节只重述。无估计表、无数值算例。首页脚注写明：本文是吴竞元 2016 年硕士学位论文的一部分；刘宏得到国家自然科学基金 11201060、11471069、11126107 与中国国家留学基金委 201406625063 的资助，杨青山得到国家自然科学基金 11401090 的资助。
+
+勘注先集中说，后文引用公式时只在用到的地方再提。
+
+1. 定价引入段仍写定价规则「使做市商期望利润为零」。定义 3.1 与脚注 2 则规定 \(\tilde p=(1+k)E(\tilde v\mid\tilde y)\)，\(k\neq 0\) 时期望利润不为零，并放到第 4.3 节计算。下文以定义为准。
+2. 定义 3.1 之前的策略组合写成 \((P,X,Y_1,\ldots,Y_n)\)，模型里外部人人数是 \(M\)，不是 \(n\)。
+3. 命题 1 开头写「由定理 1 中 \(\alpha\)、\(\lambda\) 与 \(\eta\) 的表达式」。定理 1 没有参数 \(\eta\)，参数是 \(a,b_i,c,\alpha,\beta,\gamma_i,\lambda\)。
+4. 第 118 页对命题 1 的文字有两处与该命题的导数相反。式 (13)、(20) 是 \(\partial\alpha/\partial\sigma_u>0\)、\(\partial\gamma_i/\partial\sigma_u>0\)，文字却说交易强度随噪声指令方差下降。正文把 \(1/\lambda\) 定义为市场深度，又把 \(\lambda\) 称为逆向选择；后半段却说深度随资产价值方差上升、随噪声方差下降，并在偏误够大时随外部人人数和共享信息方差上升、随价格偏误下降。这些方向与 \(\partial\lambda/\partial\sigma_v>0\)、\(\partial\lambda/\partial\sigma_u<0\) 以及式 (14)–(16) 在「\(k\) 够大」分支上的符号一致的是 \(\lambda\)，不是 \(1/\lambda\)。下文比较静态以命题 1 的分式为准，不沿用这段文字。同页还有 derivation、privat 等拼写。
+5. 信息含量写成 \(I(t_s,t)\)，第二元应是偏误 \(k\)。摘要把半强式写成 semi-efficient 一次。
+6. 利润与 \(\lambda\) 的根号在排印上挤成难以辨认的记号，文本提取像字母 p。附录 (A.21) 在二阶条件 \(\lambda(1+k)>0\) 下取正根；命题 3 的分母与 \(1/(4\lambda(1+k))\) 代入该正根之后的形式一致。下文一律写成正平方根。
+7. 附录在 \(\partial\alpha/\partial t_s\) 的条件处写 “i.e., \(k>2(M/(M+2))\)”。由该页自己的不等式 \(2M^2 k+4Mk-M^2>0\) 得到的是 \(k>M/(2(M+2))\)，与命题 1 式 (12) 的阈值一致。下文用后者。
+
+## 问题与模型
+
+### 为什么要放开半强式定价
+
+第 1 节。Kyle（1985）问的是：在半强式有效的投机市场里，私人信息怎样进入公开价格。离散时间里，垄断的内幕交易者为了条件利润会递推地交易；连续时间里，时间间隔趋于零时，私人信息以不变速度进入价格，市场深度也不随时间变。多名内幕交易者持有同一私人信息时，Holden 与 Subrahmanyam（1992）、Gong 与 Liu（2012）的结论是彼此抢跑，信息几乎立刻暴露。本文不走多期内幕交易者竞争，也不走连续时间。它保留 Kyle 的一期指令流结构，改两处：外部人与内幕交易者共享一部分信息；做市商把价格定在条件期望的 \((1+k)\) 倍，从而可以偏离半强式有效条件（semi-strong efficient condition）。
+
+作者把「既有 Kyle 扩展仍假设半强式有效」当作共同前提，再引 Longworth（1981）、Rozeff 与 Zaman（1988）、Givoly 与 Lakonishok（1979）：经验结论并不一致，但都承认有的市场达不到半强式有效。这些文献只提供动机，不进入后文的均衡计算。本文要回答的是：共享信息与外生偏误 \(k\) 怎样改变内幕交易者、知情外部人的交易强度、价格的信息含量，以及四方的事前利润。
+
+### 四个交易者、两期、一个风险资产
+
+第 2 节。经济有两期。第 0 期释放信息并交易，第 1 期实现风险资产的事后清算价值（liquidation value）
+
+\[
+\tilde v=\tilde\zeta+\tilde s\sim N(p_0,\sigma_v^2).
+\]
+
+\(\tilde\zeta\) 只被内幕交易者（insider）观测。共享信息（shared information）\(\tilde s\) 在第 0 期被每一名外部人（outsider）观测，做市商和噪声交易者看不到。\(\tilde s\) 独立，均值为 0，方差为 \(t_s\sigma_v^2\)，脚注 1 假设 \(0<t_s<1\)；把共享信息的方差写成总方差的一个分数，是为了后面的代数。于是内幕交易者的信息是 \((\tilde v,\tilde s)\)，也就是 \((\tilde\zeta,\tilde s)\)；每名外部人的信息只是 \(\tilde s\)。\(\tilde\zeta\) 的均值是 \(p_0\)，方差是 \((1-t_s)\sigma_v^2\)。
+
+交易者四类，除噪声外都风险中性。内幕交易者一名。知情外部人（informed outsider）\(M\) 名，\(M\ge 2\)。噪声交易者（noise trader）的需求 \(\tilde u\sim N(0,\sigma_u^2)\) 无弹性且外生。竞争性、风险中性的做市商（market maker）只看见总指令
+
+\[
+\tilde y=\tilde x+\tilde y_1+\cdots+\tilde y_M+\tilde u,
+\]
+
+看不见拆开的各笔指令，并站在指令的对面。\(\tilde\zeta\)、\(\tilde u\)、\(\tilde s\) 相互独立。市场结构是共同知识。
+
+交易时序与 Kyle（1985）相同。内幕交易者提交 \(\tilde x=X(\tilde v,\tilde s)\)，外部人 \(i\) 提交 \(\tilde y_i=Y_i(\tilde s)\)。谁下单时都看不到 \(\tilde u\)，也看不到别人的数量。做市商收到 \(\tilde y\) 之后，按有偏的半强式规则定价。这个规则要到定义 3.1 才写完：\(\tilde p=(1+k)E(\tilde v\mid\tilde y)\)，\(k\) 外生。\(k=0\) 回到半强式有效价格；\(k>0\) 把价格定得高于条件期望，\(k<0\) 定得更低。脚注 2 预先说明：做市商的期望利润不再是零。
+
+### 均衡定义只要求利润最大和有偏定价
+
+第 3 节。内幕交易者的策略是可测函数 \(X:\mathbb R^2\to\mathbb R\)。外部人 \(i\) 的策略是可测函数 \(Y_i:\mathbb R\to\mathbb R\)。给定定价规则 \(P\)，利润是 \(\tilde\pi=( \tilde v-\tilde p)\tilde x\) 与 \(\tilde\pi_i=(\tilde v-\tilde p)\tilde y_i\)。
+
+定义 3.1。\((P,X,Y_1,\ldots,Y_M)\) 是这个一期模型的均衡，当且仅当两条同时成立。
+
+（1）利润最大化。对内幕交易者的任何替代策略 \(X'\)，
+
+\[
+E[\tilde\pi(X,P)\mid\tilde v,\tilde s]\ge E[\tilde\pi(X',P)\mid\tilde v,\tilde s].
+\]
+
+对外部人 \(i\) 的任何替代策略 \(Y_i'\)，
+
+\[
+E[\tilde\pi_i(Y_i,P)\mid\tilde s]\ge E[\tilde\pi_i(Y_i',P)\mid\tilde s].
+\]
+
+（2）有偏半强式定价：\(P(\tilde y)=(1+k)E(\tilde v\mid\tilde y)\)，\(k\) 外生。定义把这一条称为 bias semi-efficient market efficiency。它不是零利润条件。竞争被写成「定价锚在条件期望上」，锚之外的比例 \(k\) 不再由竞争决定。
+
+定义 3.2。若 \(X\)、每个 \(Y_i\) 和 \(P\) 都是仿射函数，则称为线性均衡（linear equilibrium）：存在常数 \(a,b_i,c,\alpha,\beta,\gamma_i,\lambda\)，使
+
+\begin{align}
+\tilde x&=a+\alpha\tilde v+\beta\tilde s, \tag{1}\\
+\tilde y_i&=b_i+\gamma_i\tilde s, \tag{2}\\
+\tilde p&=(1+k)(c+\lambda\tilde y). \tag{3}
+\end{align}
+
+只做线性纳什均衡（linear Nash equilibrium），是为了避开高阶预期：每个人要预测别人的预测。非线性均衡是否存在，本文不讨论。
+
+## 识别或主要命题
+
+### 定理 1：存在区域内的唯一线性纳什均衡
+
+定理 1（第 3 节，证明在附录）。假设是第 2 节的正态结构、相互独立、风险中性、\(M\ge 2\)、\(0<t_s<1\)，以及定义 3.1 和定义 3.2。对象是策略 (1)–(3) 的系数。结论：当
+
+\[
+k>k_{\min}
+:=\frac{-(M+2)^2+M^2 t_s}{2(M+2)^2+2M(M+2)t_s}
+\tag{A.20}
+\]
+
+时，存在唯一线性纳什均衡，系数是
+
+\begin{align}
+a&=-\frac{1+2k}{2\lambda(1+k)}p_0, \tag{4}\\
+b_i&=-\frac{k}{\lambda(1+k)}p_0, \tag{5}\\
+c&=\frac{1+(M+2)k}{1+k}p_0, \tag{6}\\
+\alpha&=\frac{1}{2\lambda(1+k)}, \tag{7}\\
+\beta&=-\frac{M}{2\lambda(1+k)(M+2)}, \tag{8}\\
+\gamma_i&=\frac{1}{\lambda(M+2)(1+k)}, \tag{9}
+\end{align}
+
+\[
+\lambda
+=
+\frac{\sigma_v}{2\sigma_u(1+k)(M+2)}
+\sqrt{
+(M+2)^2(1+2k)+(2kM^2+4Mk-M^2)t_s
+}.
+\tag{10}
+\]
+
+脚注 3：这个下界是为了让偏误不至于大到线性均衡不存在。记根号内的式子为 \(D\)。因为 \(0<t_s<1\)，\((M+2)^2-M^2 t_s>0\)，所以 \(k_{\min}<0\)，而且 \(|k_{\min}|<1/2\)。存在区域自动满足 \(k>-1\)，从而 \(1+k>0\)。二阶条件要求的正是 \(\lambda(1+k)>0\)；取 (10) 的正根之后，它在存在区域内成立。
+
+附录的识别步骤不是把一阶条件逐项抄下来就能完。要点如下。
+
+内幕交易者看见 \((\tilde v,\tilde s)\)，因而看见每个外部人的指令 \(b_i+\gamma_i\tilde s\)，看不见的只有噪声。条件期望利润 (A.4) 对他自己的数量 \(x\) 是开口向下的二次函数，斜率里的价格冲击是 \(\lambda(1+k)\) 而不是 \(\lambda\)，因为价格先被 \((1+k)\) 放大。一阶条件给出 (A.5)。与 (1) 比较，得到 \(\alpha=1/(2\lambda(1+k))\)，以及 \(\beta\) 等于全体外部人在 \(\tilde s\) 上的强度之和再取负的一半。负号来自：内幕交易者在 \((\tilde v,\tilde s)\) 坐标里下单，\(\tilde v\) 已经含有 \(\tilde s\)，必须把多出来的共享部分减回去。
+
+外部人只看见 \(\tilde s\)。他要对 \(\tilde v\) 和内幕交易者的指令取条件期望。由于 \(E(\tilde v\mid\tilde s)=p_0+\tilde s\)，内幕交易者指令中 \(\alpha\tilde v\) 的条件期望把系数 \(\lambda(1+k)\alpha\) 同时打在 \(p_0\) 和 \(\tilde s\) 上。\(M\) 个外部人的一阶条件是线性方程组，对称解唯一，写成 (A.9)。二阶条件仍是 \(\lambda(1+k)>0\)。比较系数得到 (A.10)。再与内幕交易者的系数联立，强度先被解成 (A.15)，截距被解成 (A.16)–(A.18)。这一步里用到 \(\alpha+\beta=\gamma_i\)：在 \((\tilde\zeta,\tilde s)\) 坐标下，内幕交易者对共享信息的权重与每一名外部人相同，对独有信息 \(\tilde\zeta\) 的权重才是 \(\alpha\)。第 4.1 节把这叫做伪装对私人信息的交易。
+
+定价用附录的引理 1。引理 1 是正态条件期望的标准投影，不是本文的经济结论：\(E(X_1\mid X_2)=\mu_1+\Sigma_{12}\Sigma_{22}^{-1}(X_2-\mu_2)\)，条件方差是 \(\Sigma_{11}-\Sigma_{12}\Sigma_{22}^{-1}\Sigma_{21}\)。总指令
+
+\[
+\tilde y=a+Mb_i+\alpha\tilde\zeta+(\alpha+\beta+M\gamma_i)\tilde s+\tilde u
+\]
+
+与 \(\tilde v\) 联合正态，所以 \(E(\tilde v\mid\tilde y)\) 对 \(\tilde y\) 是仿射的。(A.14) 把截距定为 \(c\)，把斜率定为
+
+\[
+\lambda=\frac{\mathrm{Cov}(\tilde v,\tilde y)}{\mathrm{Var}(\tilde y)}.
+\]
+
+把 (A.15) 代回这个回归斜率，得到 \(\lambda^2(1+k)^2\) 的线性方程 (A.19)。根号内为正，当且仅当 \(k>k_{\min}\)。二阶条件丢掉负根，留下 (10)。系数一旦写成 \(\lambda\) 的函数，\(\lambda\) 由 (10) 唯一确定，所以线性纳什均衡在这个区域内唯一。
+
+两个立刻能读出的结构。第一，\(\alpha>0\)，\(\beta<0\)，\(\gamma_i>0\)，且
+
+\[
+\alpha+\beta=\gamma_i,\qquad
+\tilde x=a+\alpha\tilde\zeta+\gamma_i\tilde s.
+\]
+
+内幕交易者对共享信息和每名外部人下同样的注，以免总指令里共享信息的系数把他的独有信息 \(\tilde\zeta\) 分离出来。第二，\(k=0\) 时 \(b_i=0\)，外部人不再下一笔与信息无关的常数单；\(k\neq 0\) 时 \(b_i\) 与 \(k\) 反号。\(a\) 在 \(k=0\) 时回到 \(-p_0/(2\lambda)\)，即对着先验均值做空或多头，与一期 Kyle 相同。
+
+\(t_s\to 0\) 且 \(k\to 0\) 时，共享信息和外部人指令一起消失，\(\lambda=\sigma_v/(2\sigma_u)\)，\(\tilde x=(\tilde v-p_0)/(2\lambda)\)，\(\tilde p=p_0+\lambda\tilde y\)。第 4.1 节说，这就是没有外部人的 Kyle（1985）定理 1。\(t_s=0\) 但 \(k=0\)、\(M\) 仍大于零时，(10) 里的 \(M\) 已经约掉，外部人强度乘上的是 \(\tilde s=0\)，所以「没有外部人」这句话在 \(t_s=0\) 时成立，不必再令 \(M=0\)。\(M\ge 2\) 是模型假设；定理 1 的代数本身没有再使用「至少两名」之外的限制。
+
+价格对总指令的边际反应是 \((1+k)\lambda\)，不是 \(\lambda\)。第 4.1 节仍把 \(1/\lambda\) 叫做市场深度（market depth），即令「价格」升降一个单位所需的指令流。后文凡说深度，都指这个 \(1/\lambda\)；\(\lambda\) 只按该节前半的用语称为逆向选择的度量。
+
+### 命题 1：强度、深度和偏误的分区域导数
+
+命题 1（第 4.1 节，式 (11)–(20)；附录只写出 \(\alpha,\lambda,\gamma_i\) 再声明其余求导直接）。假设是定理 1 的均衡，因而 \(k>k_{\min}\)、\(D>0\)、\(0<t_s<1\)、\(M\ge 2\)。对象是内幕交易者对 \(\tilde v\) 的交易强度（trading intensity）\(\alpha\)、外部人对共享信息的强度 \(\gamma_i\)，以及 \(\lambda\)。结论是下面这些符号。把存在下界记为 \(k_{\min}\)。
+
+（1）对 \(\alpha\)。无条件地，
+
+\[
+\frac{\partial\alpha}{\partial k}<0,\qquad
+\frac{\partial\alpha}{\partial\sigma_u}>0,\qquad
+\frac{\partial\alpha}{\partial\sigma_v}<0.
+\tag{13}
+\]
+
+对人数和共享信息方差要分段：
+
+\[
+\frac{\partial\alpha}{\partial M}
+\begin{cases}
+<0, & k>\dfrac{M}{M+2},\\[4pt]
+\ge 0, & k_{\min}<k\le\dfrac{M}{M+2},
+\end{cases}
+\tag{11}
+\]
+
+\[
+\frac{\partial\alpha}{\partial t_s}
+\begin{cases}
+<0, & k>\dfrac{M}{2(M+2)},\\[4pt]
+\ge 0, & k_{\min}<k\le\dfrac{M}{2(M+2)}.
+\end{cases}
+\tag{12}
+\]
+
+（2）对 \(\lambda\)。无条件地 \(\partial\lambda/\partial\sigma_u<0\)、\(\partial\lambda/\partial\sigma_v>0\)，即 (17)。分段部分是
+
+\[
+\frac{\partial\lambda}{\partial M}
+\begin{cases}
+>0, & k>\dfrac{M}{M+2},\\[4pt]
+\le 0, & k_{\min}<k\le\dfrac{M}{M+2},
+\end{cases}
+\tag{14}
+\]
+
+\[
+\frac{\partial\lambda}{\partial t_s}
+\begin{cases}
+>0, & k>\dfrac{M}{2(M+2)},\\[4pt]
+\le 0, & k_{\min}<k\le\dfrac{M}{2(M+2)},
+\end{cases}
+\tag{15}
+\]
+
+\[
+\frac{\partial\lambda}{\partial k}
+\begin{cases}
+>0, &
+k_{\min}<k<
+\dfrac{2Mt_s+2M^2 t_s}{(M+2)^2+M(M+2)t_s},\\[8pt]
+\le 0, &
+k\ge
+\dfrac{2M(1+M)t_s}{(M+2)^2+M(M+2)t_s}.
+\end{cases}
+\tag{16}
+\]
+
+(16) 的上阈值等于 \(2M(1+M)t_s/[(M+2)(M+2+Mt_s)]\)。附录 (A.22) 给出 \(\partial\lambda/\partial k\) 的分子，符号由 \(-k(M+2)^2+(2M^2+2M-kM^2-2Mk)t_s\) 决定，化简后就是这条分界。
+
+（3）对 \(\gamma_i\)。无条件地
+
+\[
+\frac{\partial\gamma_i}{\partial k}<0,\qquad
+\frac{\partial\gamma_i}{\partial\sigma_u}>0,\qquad
+\frac{\partial\gamma_i}{\partial\sigma_v}<0.
+\tag{20}
+\]
+
+\[
+\frac{\partial\gamma_i}{\partial M}
+\begin{cases}
+<0, &
+k>\dfrac{Mt_s-(M+2)}{2(M+2)+2(M+1)t_s},\\[8pt]
+\ge 0, &
+k_{\min}<k\le\dfrac{Mt_s-(M+2)}{2(M+2)+2(M+1)t_s},
+\end{cases}
+\tag{18}
+\]
+
+\[
+\frac{\partial\gamma_i}{\partial t_s}
+\begin{cases}
+<0, & k>\dfrac{M}{2(M+2)},\\[4pt]
+\ge 0, & k_{\min}<k\le\dfrac{M}{2(M+2)}.
+\end{cases}
+\tag{19}
+\]
+
+(18) 的阈值是负的，因为分子 \(Mt_s-(M+2)<0\)、分母为正。所以在全部 \(k\ge 0\) 上，外部人人数增加会降低每个人在共享信息上的强度；只有偏误足够负、仍高于 \(k_{\min}\) 时，这个导数才非负。
+
+这些符号可以从消掉 \(\lambda\) 之后的闭式读出来，不必再对 (7)–(9) 用隐函数。附录写成
+
+\[
+\alpha=\frac{\sigma_u(M+2)}{\sigma_v\sqrt{D}},\qquad
+\gamma_i=\frac{2\sigma_u}{\sigma_v\sqrt{D}},
+\]
+
+其中 \(D\) 就是 (10) 根号内的式子，且 \(\partial D/\partial k=2(M+2)^2+t_s(2M^2+4M)>0\)。因此 \(\alpha\) 和 \(\gamma_i\) 都随 \(k\) 严格下降：价格相对条件期望越低，两边越猛地使用自己的信息。噪声越大，同样的信息越不容易从指令流里被认出来，强度上升、\(\lambda\) 下降，深度 \(1/\lambda\) 变厚。资产价值的先验方差越大，信息优势越强，做市商把 \(\lambda\) 调高，知情者把强度调低。这三行无条件导数与一期 Kyle 的方向相同，也与第 118 页「强度随噪声方差下降」那一句相反。
+
+分段导数的含义是：向上的偏误一旦超过 \(M/(M+2)\)，再增加外部人会压低 \(\alpha\)、抬高 \(\lambda\)；一旦超过 \(M/(2(M+2))\)，共享信息方差 \(t_s\) 更大也会压低 \(\alpha\) 和 \(\gamma_i\)、抬高 \(\lambda\)。偏误没有那么大时，方向反过来或持平。\(\lambda\) 对 \(k\) 不是全局单调。\(k\) 刚离开 \(k_{\min}\) 时 \(\lambda\) 还在上升；\(k\) 超过 (16) 的上阈值之后 \(\lambda\) 才随 \(k\) 下降。正文说「\(k\) 足够大时，用 \(\lambda\) 度量的逆向选择随 \(k\) 下降」，指的是后一支，不是整个存在区域。
+
+### 命题 2：价格纳入的方差随 \(k\) 下降、随共享信息上升
+
+第 4.2 节把定价之后还剩多少信息定义为残差方差 \(\Sigma_1=\mathrm{var}(\tilde v\mid\tilde p)\)。因为 \(\tilde p\) 是 \(\tilde y\) 的严格仿射函数（\(1+k\neq 0\)），对 \(\tilde p\) 条件化就是对 \(\tilde y\) 条件化。纳入价格的信息量定义为
+
+\[
+I(t_s,k)=\mathrm{var}(\tilde v)-\Sigma_1.
+\]
+
+命题 2（第 4.2 节，证明在附录）。假设仍是定理 1 的均衡。对象是 \(I(t_s,k)\)。结论是闭式
+
+\[
+I(t_s,k)=\frac{M+2+Mt_s}{2(M+2)(1+k)}\,\sigma_v^2.
+\]
+
+三个特例写在命题里。没有偏误时，
+
+\[
+I(t_s,0)=\frac{M+2+Mt_s}{2(M+2)}\,\sigma_v^2.
+\]
+
+没有共享信息时，
+
+\[
+I(0,k)=\frac{\sigma_v^2}{2(1+k)}.
+\]
+
+比较是
+
+\[
+I(t_s,k)\le I(t_s,0)\quad\text{当 }k\ge 0,
+\]
+
+\[
+I(t_s,k)>I(t_s,0)\quad\text{当 }k_{\min}<k<0,
+\]
+
+并且在整个存在区域上 \(I(t_s,k)>I(0,k)\)。差额
+
+\[
+I(t_s,k)-I(0,k)=\frac{Mt_s}{2(1+k)(M+2)}\,\sigma_v^2
+\]
+
+在 \(t_s>0\) 时严格为正。
+
+证明先用引理 1 写出 \(\mathrm{var}(\tilde v\mid\tilde p)\)，再把定理 1 的 \(\beta,\gamma_i,\lambda\) 代进去。根号和 \((1+k)\) 消掉之后，噪声方差 \(\sigma_u\) 不再出现。这和一期 Kyle 里「恰好一半先验方差进入价格、与 \(\sigma_u\) 无关」是同一类结果：噪声改变强度和深度，但不改变这个线性正态模型里被解释的方差份额。\(t_s=k=0\) 时 \(I=\sigma_v^2/2\)，正是该基准。
+
+\(I\) 在 \(t_s\) 固定时是 \(k\) 的严格减函数。价格低于半强式条件期望（\(k<0\)，但仍大于 \(k_{\min}\)）时，进入价格的方差多于 \(k=0\)；价格被定高时，进入的方差更少。渠道是命题 1 的 \(\partial\alpha/\partial k<0\)、\(\partial\gamma_i/\partial k<0\)：更低的 \(k\) 使双方更猛地交易，指令流带进更多信息。\(\lambda\) 本身还随 \(k\) 非单调，所以「更猛」并不自动等于「揭示更多」；命题 2 的闭式把强度和定价斜率合在一起之后，净效果仍是 \(I\) 随 \(k\) 下降。
+
+共享信息的作用分开写。\(I(t_s,k)>I(0,k)\) 是因为外部人交易 \(\tilde s\)，而且内幕交易者也以相同强度交易 \(\tilde s\)。\(M\) 只在 \(t_s>0\) 时提高 \(I\)：把闭式写成
+
+\[
+I(t_s,k)=\frac{\sigma_v^2}{2(1+k)}
+\left(1+\frac{Mt_s}{M+2}\right),
+\]
+
+对 \(M\) 的导数与 \(t_s\) 同号。第 4.2 节因此说：共享信息存在、外部人人数更多、\(t_s\) 更大，均衡价格都更有信息含量。这里的「更有效」指 \(I\) 更大，不是配置效率，也不是做市商利润为零。
+
+### 命题 3 与推论 1：四方利润，单调性只在先验均值为零时写出
+
+命题 3（第 4.3 节，证明在附录）。假设是定理 1。对象是内幕交易者的条件利润与事前利润、外部人 \(i\) 的条件利润与事前利润、噪声交易者的事前损失，以及做市商的事前利润。记 \(D\) 为 (10) 的根号内表达式。条件利润是
+
+\begin{align*}
+E[\tilde\pi\mid\tilde v=v,\tilde s=s]
+&=
+\frac{
+\sigma_u\bigl[(-1-2k)(M+2)p_0+(M+2)v-Ms\bigr]^2
+}{
+2\sigma_v(M+2)\sqrt{D}
+},
+\\[6pt]
+E[\tilde\pi_i\mid\tilde s=s]
+&=
+\frac{
+2\sigma_u\bigl[-(M+2)kp_0+s\bigr]^2
+}{
+\sigma_v(M+2)\sqrt{D}
+}.
+\end{align*}
+
+事前利润与损失是
+
+\begin{align*}
+E[\tilde\pi]
+&=
+\frac{
+\sigma_u\bigl[4k^2(M+2)^2 p_0^2+(M+2)^2(1-t_s)\sigma_v^2+4t_s\sigma_v^2\bigr]
+}{
+2\sigma_v(M+2)\sqrt{D}
+},
+\\[6pt]
+E[\tilde\pi_i]
+&=
+\frac{
+2\sigma_u\bigl[(M+2)^2 k^2 p_0^2+t_s\sigma_v^2\bigr]
+}{
+\sigma_v(M+2)\sqrt{D}
+},
+\\[6pt]
+E[\tilde L]
+&=
+\lambda(1+k)\sigma_u^2
+=
+\frac{\sigma_v\sigma_u}{2(M+2)}\sqrt{D},
+\\[6pt]
+E[\pi_M]
+&=
+\frac{
+k\sigma_u\bigl[-2k(M+1)(M+2)p_0^2+(M+2)\sigma_v^2+Mt_s\sigma_v^2\bigr]
+}{
+\sigma_v\sqrt{D}
+}.
+\end{align*}
+
+附录的算法是：把定理 1 代回 (A.4) 和 (A.7)，条件利润先写成信号偏离的平方除以 \(4\lambda(1+k)\) 或 \(\lambda(1+k)\)，再代入 (10)。平方之后取无条件期望时，用 \(E(\tilde v)=p_0\)、\(E(\tilde s)=0\)、\(E(\tilde v\tilde s)=t_s\sigma_v^2\)。噪声交易者的损失是 \((\tilde p-\tilde v)\tilde u\)，交叉项期望为零，剩下 \(\lambda(1+k)\sigma_u^2\)。做市商接到的是 \(-\tilde y\)，成交价是 \((1+k)E(\tilde v\mid\tilde y)\)，所以期望利润化成 \(k\,E(\tilde y\tilde v)\)，而不是零。\(k=0\) 时这一项消失，与半强式定价下的竞争做市商一致。
+
+\(k=0\) 时，\(E[\pi_M]=0\)，且 \(E[\tilde L]=E[\tilde\pi]+M E[\tilde\pi_i]\)。后一式把命题 3 在 \(k=0\) 处相加即可核对，与 \(p_0\) 无关：知情方的利润全部来自噪声交易者。再令 \(t_s=0\)，则 \(E[\tilde\pi]=\sigma_u\sigma_v/2\)，外部人利润为零，噪声损失等于这一数额，回到一期 Kyle。\(k\neq 0\) 时正文没有把四项加总；做市商利润的符号也不再自动是零。
+
+推论 1（第 4.3 节，紧接命题 3；附录没有再求导）。脚注 4 写明，为计算方便只分析 \(p_0=0\)。在 \(p_0=0\) 且 \(k>k_{\min}\) 时，对象是四个事前表达式对 \(k\) 的导数。结论：\(E[\tilde\pi]\) 与每个 \(E[\tilde\pi_i]\) 都是 \(k\) 的减函数；噪声交易者的事前损失 \(E[\tilde L]\) 和做市商的事前利润 \(E[\pi_M]\) 都是 \(k\) 的增函数。
+
+\(p_0=0\) 时 \(D=(M+2)^2-M^2 t_s+k\bigl[2(M+2)^2+(2M^2+4M)t_s\bigr]\) 对 \(k\) 严格递增，内幕交易者与外部人的分子不再含 \(k\)，分母里的 \(\sqrt{D}\) 上升，所以二者利润下降。噪声损失与 \(\sqrt{D}\) 成正比，因而上升。做市商利润在 \(p_0=0\) 时正比于 \(k(M+2+Mt_s)/\sqrt{D}\)，在存在区域内这个函数的导数为正，且利润与 \(k\) 同号：价格被定在条件期望之下时，做市商的事前利润为负。
+
+第 120 页据此说：内幕交易者和外部人偏好价格低于半强式有效条件，噪声交易者在价格更低时少亏，做市商偏好更高的价格。推论的单调性声明限于 \(p_0=0\)。\(E[\tilde L]\) 的表达式本身不含 \(p_0\)，「噪声损失随 \(k\) 上升」可以不靠脚注 4。内幕交易者、外部人和做市商的分子在 \(p_0\neq 0\) 时含有 \(k^2 p_0^2\) 或 \(k\cdot p_0^2\)，正文没有给出导数符号。摘要和结论把「谁偏好更低的价格」写成一般陈述，没有重复 \(p_0=0\)。
+
+### 结论没有新的命题
+
+第 5 节把模型再概括成两句。知情外部人更多，以及价格低于半强式有效价格，都使均衡价格更有信息含量；这对应命题 2 对 \(M\) 和 \(k\) 的比较，没有把 \(t_s\) 再写一次。内幕交易者和外部人偏好偏低的价格，做市商偏好偏高的价格；这对应推论 1，同样没有重述 \(p_0=0\) 和 \(k>k_{\min}\)。第 5 节没有新的定理。
+
+## 估计与经验
+
+本文无估计表，无样本，无市场、样本期或频率，也无校准或数值模拟。定理 1、命题 1–3 和推论 1 都是闭式或导数符号。\(D\) 的正负、\(k_{\min}\) 的位置、以及 \(p_0=0\) 时利润对 \(k\) 的单调性，都可以从这些闭式直接读出，作者没有另给一组 \((M,t_s,k,\sigma_v,\sigma_u)\) 的数值。引用的半强式无效证据（Givoly 与 Lakonishok，1979，等）不在本文重新估计。
+
+## 文献谱系
+
+半强式基准与它的直接延伸。Kyle（1985）提供一期指令、正态清算价值、噪声指令、竞争性做市商把价格定在条件期望，以及连续时间里信息匀速进入价格、深度不变。本文的定理 1 在 \(t_s\to 0\)、\(k\to 0\) 时收回其没有外部人的一期定理，正文点名的就是这一定理，而不是连续时间极限。Holden 与 Subrahmanyam（1992）和 Gong 与 Liu（2012）处理的是多名交易者持有同一私人信息、彼此抢跑、信息几乎立即公开。本文引用它们，是为了说明自己不走这条路：外部人只看见 \(\tilde s\)，看不见 \(\tilde\zeta\)，均衡里信息只按命题 2 的比例进入价格，不是立刻揭完。
+
+定价规则和公开信息上的变体。Caldentey 与 Stacchetti（2010）让内幕交易者跟踪基本面，并面对随机时点的公开宣布。本文不引入宣布日，也不让信号随时间演化。Luo（2001）在没有外部人、但有公开信息时，证明垄断内幕交易者对公开信息赋予负权重，把价格往资产价值的方向推。本文的 \(\beta<0\) 是同一类对冲，对冲的对象换成外部人也看得见的 \(\tilde s\)，不是做市商已经知道的公开信息。Gong 与 Zhou（2010）丢掉常系数定价规则。本文仍保持线性定价，只把整条定价规则乘上 \((1+k)\)。
+
+共享信息与外部人。Zhang（2008）、Liu 与 Zhang（2011）、Grégoire 与 Huang（2012）是「外部人与内幕交易者共享一部分信息」这一支。本文的 \(\tilde s\)、外部人策略 \(Y_i(\tilde s)\)，以及 \(\alpha+\beta=\gamma_i\) 的伪装，接的是这一支；增量是半强式条件不再成立，\(k\) 进入强度、信息含量和利润。Liu 与 Zhang（2011）的作者之一与本文第一作者同名，本文把该文列为共享信息文献，不在正文里比较两套系数。
+
+真实部门与用来解释现象的其他 Kyle 变体。Jain 与 Mirman（2000）、Daher 与 Mirman（2007）、Wang、Wang 与 Ren（2009）把金融部门与真实部门放在一起，讨论内幕交易对产量、股价和公开信息的影响。本文只有一个风险资产和四类交易者，没有产量。Rochet 与 Vila（1994）去掉正态；Huddart、Hughes 与 Levine（2001）做公开披露与伪装；Décamps 与 Lovo（2006）做内生价格的信息级联和风险厌恶。这三篇被归入「用 Kyle 变体解释实际现象」，模型都不被沿用：本文保持正态、风险中性和一次交易，也没有披露阶段。Jiang 与 Shi（2006，本刊）同样被放在这一组。本文不使用其指令驱动出清，也不比较允许与禁止内幕交易的福利。
+
+半强式无效的经验动机。Longworth（1981）检验加元对美元市场在无风险溢价假设下的有效性。Rozeff 与 Zaman（1988）讨论市场有效与内幕交易的证据。Givoly 与 Lakonishok（1979）用分析师盈利预测讨论半强式无效。第 1 节用它们支持「有的市场达不到半强式有效」，从而把 \(k\) 设成外生参数。它们不提供 \(k\) 的估计，也不限制 \(k_{\min}\)。
+
+## 明确不覆盖
+
+不解释偏误从哪来。\(k\) 外生，不是做市商、监管者或交易者的选择。定义 3.1 把竞争写成「锚在条件期望」，但 \(k\neq 0\) 时做市商事前利润不为零，模型不给出谁愿意在亏损锚上继续做市。\(k\le k_{\min}\) 时线性均衡的存在证明停住，本文没有另一类均衡补上。
+
+不做多期、连续时间，也不做多名持有同一 \(\tilde v\) 的内幕交易者。信息速度和深度是否随时间不变，不在本文。Holden 与 Subrahmanyam、Gong 与 Liu 的抢跑结果不能从命题 2 读出来。
+
+不做风险厌恶、信息获取或真实产量。除噪声需求外，各方风险中性。\(t_s\) 外生，没有人选择观察 \(\tilde s\) 或 \(\tilde\zeta\)。Jain 与 Mirman 一系的真实部门不在模型里。
+
+不刻画非线性均衡。定义 3.2 之后说明，线性是为了避开高阶预期。Rochet 与 Vila 那种去掉正态的结果也不在本文。
+
+不做福利准则。命题 3 只给四方的期望利润和噪声损失。没有把价格信息含量 \(I\) 放进一个计划者目标，也没有比较禁止内幕交易。推论 1 的偏好陈述在书面上限于 \(p_0=0\)；\(p_0\neq 0\) 时内幕交易者、外部人和做市商对 \(k\) 的导数没有符号。
+
+不做经验检验。没有数据、没有对 \(k\) 或 \(t_s\) 的估计，也不能从本文判断哪个市场的价格低于半强式条件期望。
+
+## 阅读路径
+
+先读第 2 节的信息划分和定义 3.1 的 \((1+k)\)，确认本文改的是定价锚而不是效用。定理 1 的系数 (4)–(10) 配合 \(\alpha+\beta=\gamma_i\) 读：截距吸收 \(p_0\) 和 \(k\)，强度负责伪装。命题 1 以式 (13)、(17)、(20) 的无条件符号为主，分段条件只在讨论「外部人变多或 \(t_s\) 变大」时再看；第 118 页的文字总结与这些符号冲突，以公式为准。命题 2 的闭式是信息含量的全部结论，\(k=t_s=0\) 时应看到 \(\sigma_v^2/2\)。命题 3 在 \(k=0\) 时应对上「做市商利润为零、噪声损失等于知情利润之和」；推论 1 必须连着脚注 4 的 \(p_0=0\) 读。附录需要看的是引理 1 怎样把 \(\lambda\) 写成回归斜率、\(k_{\min}\) 怎样从 \(D>0\) 出现，以及利润怎样从 \(1/(4\lambda(1+k))\) 变成命题 3。第 5 节可以跳过。
+
+## 术语对照
+
+| 中文 | English | 备注 |
+|---|---|---|
+| 内幕交易 | inside trading | PDF 标题与关键词的拼写。标准文献作 insider trading；本文中文仍用站内已有的「内幕交易」 |
+| 内幕交易者 | insider | 文中亦称 informed trader；观测 \((\tilde v,\tilde s)\) |
+| 外部人 | outsider | 只观测共享信息 \(\tilde s\) |
+| 知情外部人 | informed outsider | 第 1 节对上述外部人的称呼 |
+| 噪声交易者 | noise trader | 需求外生、无弹性 |
+| 做市商 | market maker | 只观测总指令 |
+| 共享信息 | shared information | \(\tilde s\)，方差 \(t_s\sigma_v^2\) |
+| 半强式有效条件 | semi-strong efficient condition | \(k=0\) 时 \(\tilde p=E(\tilde v\mid\tilde y)\) |
+| 有偏半强式定价 | bias semi-strong efficient pricing | 定义 3.1：\(\tilde p=(1+k)E(\tilde v\mid\tilde y)\)。原文作 bias semi-efficient market efficiency |
+| 线性纳什均衡 | linear Nash equilibrium | 定义 3.2 加定义 3.1 |
+| 交易强度 | trading intensity | \(\alpha\) 对 \(\tilde v\)，\(\gamma_i\) 对 \(\tilde s\) |
+| 市场深度 | market depth | 正文定义为 \(1/\lambda\)，不是 \((1+k)\lambda\) 的倒数 |
+| 指令流 | order flow | 总指令 \(\tilde y\) |
+| 价格的信息含量 | informativeness of price | \(I(t_s,k)=\mathrm{var}(\tilde v)-\mathrm{var}(\tilde v\mid\tilde p)\) |
+| 清算价值 | liquidation value | 第 1 期实现的 \(\tilde v\) |
+
+## 来源定位
+
+笔记依据 `papers/liu-2017-inside-trading-when-the-market-deviates-from-the.pdf`。模型在第 2 节，期刊页 113–114。定义 3.1、定义 3.2 与式 (1)–(3) 在第 3 节，期刊页 114–115。定理 1 的系数是式 (4)–(10)，存在条件在脚注 3 与附录 (A.20)。命题 1 是式 (11)–(20)，期刊页 117–118。信息含量 \(I(t_s,k)\) 是命题 2，第 4.2 节。命题 3 的利润与损失、推论 1 及脚注 4 在第 4.3 节，期刊页 119–120。引理 1 与 (A.1)–(A.22) 在附录，期刊页 121–126。参考文献在期刊页 127–128。

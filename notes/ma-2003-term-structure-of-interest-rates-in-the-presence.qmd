@@ -1,0 +1,536 @@
+---
+title: "带 Lévy 跳跃的 HJM 期限结构"
+subtitle: "Ma, Annals of Economics and Finance (2003)"
+description: "把 Heath–Jarrow–Morton 远期利率模型推广到一般跳跃幅度的 Lévy 跳跃–扩散。无套利把远期利率漂移和债券超额收益限制为布朗风险价格与跳跃强度扭曲的函数；有限跳跃在满秩条件下鞅测度唯一，连续跳跃幅度则要求跳跃核所定义的积分算子满射。"
+date: 2003-11-01
+categories: [AEF2003, 利率期限结构, 跳跃扩散]
+paper-id: ma-2003-term-structure-of-interest-rates-in-the-presence
+lang: zh-CN
+---
+
+## 导览
+
+| 项目 | 内容 |
+|---|---|
+| 作者 | Chenghu Ma（Department of Accounting, Finance and Management, University of Essex, Colchester, UK CO4 3SQ；cma@essex.ac.uk） |
+| 出处 | *Annals of Economics and Finance*，第 4 卷，2003 年 11 月（书目为第 2 期）。PDF 刊头印期刊页码 401–426；CSL 元数据无期刊页码。关键词为 Term structure of interest rates、Martingale measure、Jump-diffusion；JEL 为 G10、G12、G13 |
+| DOI | 官方记录未见 DOI。首页版权行印有 ISSN 1529-7373/2003，不是 DOI。全文链接：<http://aeconf.com/Articles/Nov2003/aef040207.pdf> |
+| 日期 | 2003-11-01（书目只给发行年月，日取该月 1 日） |
+| 页数 | 26（`pdfinfo`） |
+
+本文沿 Heath、Jarrow 与 Morton（1992，下称 HJM）的路线，把整条初始远期曲线当作给定，再让远期利率带上一般跳跃幅度的 Lévy 跳跃。无套利不自动选出唯一的风险中性测度，因为跳跃使市场一般不完全；本文先刻画与某一鞅测度相容的远期利率漂移和债券价格系数（定理 1 的式 (9)、(10)），再给出有限跳跃与连续跳跃幅度下该测度唯一的充分条件（定理 2、定理 3）。全文无估计表、无数值算例。
+
+## 问题与模型
+
+### 第 1 节：要限制的对象
+
+第 1 节把无套利（no-arbitrage）当作利率期限结构（term structure of interest rates）运动系数上的约束，并问它对风险中性概率测度（risk-neutral probability measure）和短期利率（short rate）意味着什么，以便给固定收益证券上的或有要求权（contingent claim）定价。状态变量取远期利率过程，或等价地取全部初始期限结构，这是 HJM（1992）与 Ho 和 Lee（1986）的做法，而不是先从偏好推出短期利率。
+
+作者列出三件事。第一，写出与无套利相容的期限结构运动系数。第二，把与无套利相容的鞅测度（martingale measure）集合刻画出来。第三，给出由债券价格反推唯一鞅测度的条件。有了这个测度，固定收益衍生证券可以按风险中性期望定价，从而得到一类由 Lévy 跳跃驱动的期限结构模型。
+
+资产定价基本定理在这里的用法是：若无套利，则存在与客观测度 \(P\) 绝对连续的风险中性测度 \(Q\)，使到期支付 \(X_T\) 在 \(t\) 的价格为
+
+\[
+C_t = E_Q\Bigl[e^{-\int_t^T r_s\,ds} X_T \Bigm| \mathcal F_t\Bigr], \tag{1}
+\]
+
+其中 \(r_t\) 是短期无风险债券的瞬时收益率，\(\mathcal F_t\) 是 \(t\) 时信息。贴现债券（discount bond）价格 \(B(t,T)\) 是 \(X_T=1\) 的特例。因此定价需要 \(Q\) 下 \(\{r_t\}\) 与 \(X_T\) 的分布。勘注：正文把 Harrison 与 Kreps 写成 1989，参考文献是 1979 年 *Journal of Economic Theory* 一文；下面按参考文献的年份称呼该结果，公式仍按正文的 (1)。
+
+文献被分成两条相关路线。一般均衡（general equilibrium）路线以 Cox、Ingersoll 与 Ross（1985a, b，下称 CIR）为起点，Ahn 与 Thompson（1988）、Duffie 与 Epstein（1992）加以推广：\(\{r_t\}\) 和 \(Q\) 同时由商品市场与金融市场出清决定，信息里还有总消费及其增长率，偏好参数和宏观状态的运动参数都要估计。脚注 1 说明 CIR 用对数效用，实施较容易；一般效用见 Turnbull 与 Milne（1991）、Ma（1998）的离散时间处理，以及上述两篇连续时间论文。均衡定价规则必然排除套利，所以无套利是均衡表述的一部分，但不是全部。
+
+无套利路线只把信息限制在可交易证券的现价与历史价格上，只用无套利去“揭示”\(Q\) 和 \(\{r_t\}\)。Ho 与 Lee、Vasicek（1977）和 HJM 是文中点名的例子：前两者与 HJM 观测整条期限结构或远期曲线，Vasicek 在两因子经济里观测长债与短债。勘注：第 1 节后文把 Ho 与 Lee 印成 1988，参考文献与同节开头都是 1986 年 *Journal of Finance*。这些模型能在很强的信息与运动假设下部分恢复唯一的 \(Q\)，但不能原样搬到跳跃情形。
+
+原因是市场不完全（incomplete market）。与 HJM（1992）以及 Duffie 与 Kan（1994, 1996）的纯布朗情形不同，Lévy 跳跃下无套利不必给出唯一风险中性测度；Ahn 与 Thompson（1988）、Naik 与 Lee（1990）、Ma（1992, 2000）已指出可以有一整族与无套利相容的测度。本文并不把这看成该方法失效，而是去建立这族测度、远期利率（因而短期利率）和期限结构之间由无套利迫使的联系：先保证至少存在一个风险中性测度，即使不唯一；再给唯一性的充分条件。脚注 3 把引入跳跃的动机放在已有文献对价格动态的理论与经验讨论上，并特别提到信用风险（credit risk）：债券价格向上跳可解释为信用评级上调，向下跳则相反。本文并不建立违约结构模型，该解释只是动机。
+
+后文安排：第 2 节是信息与市场结构，并建立期限结构与远期利率的关系；第 3 节定义无套利并刻画相容的期限结构与远期利率；第 4 节写 \(Q\) 下债券、远期利率和短期利率的动态；第 5 节讨论由全部期限的债券价格反推的 \(Q\) 是否唯一；第 6 节是结论。
+
+### 第 2 节：信息结构、Lévy 跳跃与远期利率
+
+概率空间是带滤子的 \(\{\Omega,\mathcal F,P\}\)，滤子 \(\mathbb F=\{\mathcal F_t\}_{t\ge 0}\) 递增且右连续。过程 \(\{x_t\}\) 为 \(\mathcal F_t\)-适应（adapted），若每个 \(t\) 上 \(x(t,\cdot)\) 为 \(\mathcal F_t\)-可测；为循序可测（progressively measurable），若对每个 \(t\)，映射 \((s,\omega)\mapsto x(s,\omega)\) 在 \([0,t]\times\Omega\) 上关于 \(\mathcal B([0,t])\times\mathcal F_t\) 可测。Lévy 过程（Lévy process）是循序可测过程，样本路径右连左极（right continuous with finite left limit, RCLL），且增量平稳、独立。
+
+给定适应的 Lévy 过程 \(\{N_t\}\)，记 \(\Delta N_t=N_t-N_{t-}\)。对 Borel 集 \(\Gamma\)，
+
+\[
+\upsilon(t,\Gamma)\equiv\sum_{0<s\le t} 1_\Gamma(\Delta N_s)
+\]
+
+是时段长度 \(t\) 内跳跃幅度落在 \(\Gamma\) 中的次数，它是参数为 \(\mu(\Gamma)\equiv E[\upsilon(1,\Gamma)]\ge 0\) 的泊松过程。\(\upsilon\) 称为随机泊松测度（random Poisson measure），\(\mu\) 称为该 Lévy 过程的 Lévy 测度（Lévy measure）。\(\upsilon\) 完全刻画跳跃的概率性质。本文只考虑非爆炸的 Lévy 过程：对每个 \(t\)，以概率 1 有 \(\sup_{\Gamma}\upsilon(t,\Gamma)<\infty\)。\(\mu\) 定义在 \(\mathcal B(\mathbb R)\setminus\{0\}\) 上，比较不同幅度集合上的跳跃频率：若 \(\Gamma_1\cap\Gamma_2=\emptyset\) 且 \(\mu(\Gamma_1)<\mu(\Gamma_2)\)，则同样长的时间里，幅度落在 \(\Gamma_2\) 的跳跃期望多于 \(\Gamma_1\)。
+
+经济有两个独立的不确定性来源。其一是 \(n\) 维标准布朗运动（Brownian motion）\(\{W_t\}\)，路径连续。其二是与布朗运动独立的 Lévy 跳跃 \(\{N_t\}\)，由参数为 \(\mu\) 的随机泊松测度 \(\{\upsilon(t,\cdot)\}\) 完全描述。
+
+状态由远期利率族 \(\{f(t,T)\}_{T\ge t\ge 0}\) 概括，这是 HJM 的信息假设。\(\mathcal F_t\) 是包含 \(t\) 时及此前全部远期曲线的最小 \(\sigma\)-代数：对所有 \(T\ge s\)、\(s\le t\)，\(f(s,T)\) 为 \(\mathcal F_t\)-可测。对固定到期日 \(T\)，远期利率满足随机微分–差分方程（stochastic differential-difference equation, SDDE）
+
+\begin{align}
+df(t,T)
+&= \alpha\bigl(t,T,f(t,T)\bigr)\,dt
++ \sigma\bigl(t,T,f(t,T)\bigr)\cdot dW_t \nonumber\\
+&\quad + \int_{\mathbb R}\gamma\bigl(t,T,f(t,T),u\bigr)\,\upsilon(dt,du), \tag{2}
+\end{align}
+
+初值是 \(t=0\) 观察到的远期曲线 \(\{f(0,T)\}_{T\ge 0}\)。系数 \(\alpha\)、\(\sigma\)、\(\gamma\) 对前三个自变量非随机且连续可微，并满足下面的增长条件（growth condition）。连续可微足以推出局部 Lipschitz，从而 SDDE 存在唯一解；作者援引 Gihman 与 Skorohod（1972，第二部分 §3 定理 2 与 §7 定理 1）。脚注 4 说明 Protter（1990）对一般半鞅的 SDDE 包含这里的 Lévy 情形：由 Lévy 分解定理（Protter 1990，第 1 章定理 42）和该书第 50–51 页的随机积分定义，Lévy 驱动的方程仍可写成 (2) 的形式。
+
+增长条件：存在常数 \(L\)，使对所有 \(T\ge t\ge 0\)、\(x\in\mathbb R\)，
+
+\begin{align*}
+&\alpha(t,T,x)^2 + \lVert\sigma(t,T,x)\rVert^2
++ \int_{\mathbb R}\gamma(t,T,x,u)^2\,\mu(du)
+\le L\bigl(1+x^2\bigr),\\
+&\Bigl(\frac{\partial\alpha}{\partial t}\Bigr)^2
++ \Bigl\lVert\frac{\partial\sigma}{\partial t}\Bigr\rVert^2
++ \int_{\mathbb R}\Bigl(\frac{\partial\gamma}{\partial t}\Bigr)^2\mu(du)
+\le L\bigl(1+x^2\bigr).
+\end{align*}
+
+范数是 \(\mathbb R^n\) 上的欧氏范数。第二行对时间求导，是因为后文要对到期日求导并交换微分与积分。
+
+注 2.1：若 \(t\) 时跳幅为 \(u\)，即 \(\Delta N_t=u\)，状态从 \(f_{t-}\) 跳到 \(f_{t-}+\gamma_{t-}(\cdot,u)\)。下标 \(\pm\) 标记跳跃时刻；后文有时省略 \(+\)。注 2.2：对 \(u\) 的积分是随机 Stieltjes 积分，把 \((t,t+dt]\) 内各种幅度的跳跃对 \(f\) 的影响加总。
+
+后文把系数简写成 \(\alpha(t,T)\)、\(\sigma(t,T)\)、\(\gamma(t,T,u)\)，即已经代入当前远期利率。并记到期方向上的积分
+
+\begin{align}
+\alpha^*(t,T) &\equiv \int_t^T \alpha\bigl(t,s,f(t,s)\bigr)\,ds, \nonumber\\
+\sigma^*(t,T) &\equiv \int_t^T \sigma\bigl(t,s,f(t,s)\bigr)\,ds, \tag{3}\\
+\gamma^*(t,T,u) &\equiv \int_t^T \gamma\bigl(t,s,f(t,s),u\bigr)\,ds. \nonumber
+\end{align}
+
+### 债券价格与远期曲线
+
+观察到 \(\{f(t,T)\}_{T\ge t}\) 后，任意到期日的贴现债券价格、因而整条期限结构，由
+
+\[
+B(t,T)=\exp\Bigl(-\int_t^T f(t,s)\,ds\Bigr), \qquad r_t=f(t,t) \tag{4}
+\]
+
+唯一决定。脚注 5 承认：远期利率与债券价格的这一关系本身已经用了教科书中的无套利，所以定价上的无套利有一部分被 (4) 提前用掉；更完整的含义留到第 3、4 节。
+
+命题 1 给出债券价格必须满足的 SDDE。对象是由 (2) 驱动的远期利率所隐含的 \(B(\cdot,T)\)。结论是
+
+\begin{align}
+\frac{dB(t,T)}{B(t,T)}
+&= b(t,T)\,dt + a(t,T)\cdot dW_t
++ \int_{\mathbb R} l(t,T,u)\,\upsilon(dt,du), \tag{5}\\
+B(T,T)&=1, \nonumber
+\end{align}
+
+系数
+
+\begin{align}
+b(t,T) &= r_t - \alpha^*(t,T) + \tfrac12 \lVert\sigma^*(t,T)\rVert^2, \nonumber\\
+a(t,T) &= -\sigma^*(t,T), \tag{6}\\
+l(t,T,u) &= \exp\bigl(-\gamma^*(t,T,u)\bigr)-1. \nonumber
+\end{align}
+
+证明并不把 (4) 直接做伊藤展开，而是先假定债券是跳跃–扩散（jump-diffusion），系数 \(b,a,l\) 待定，再对 \(\ln B\) 用伊藤引理（Itô's lemma）：
+
+\[
+d\ln B
+= \Bigl(b-\tfrac12 a\cdot a\Bigr)dt + a\cdot dW
++ \int_{\mathbb R}\ln(1+l)\,\upsilon(dt,du).
+\]
+
+对到期日 \(T\) 求偏导。由 (4)，\(f(t,T)=-\partial_T\ln B(t,T)\)。与 (2) 对照，得到关于到期日的常微分方程
+
+\begin{align}
+\frac{\partial b}{\partial T}
+&= -\alpha(t,T) + a(t,T)\cdot\frac{\partial a}{\partial T}, \nonumber\\
+\frac{\partial a}{\partial T}
+&= -\sigma(t,T), \tag{7}\\
+\frac{1}{1+l}\frac{\partial l}{\partial T}
+&= \gamma(t,T,u), \nonumber
+\end{align}
+
+终端（实为 \(T=t\) 的初始）条件是 \(b(t,t)=r_t\)、\(a(t,t)=0\)、\(l(t,t,u)=0\)。沿到期日积分即得 (6)。跳跃项是指数而不是线性：远期利率对跳幅 \(u\) 的反应沿到期日累加为 \(\gamma^*\)，债券价格是远期曲线的指数泛函，所以相对跳跃幅度是 \(e^{-\gamma^*}-1\)，而不是 \(-\gamma^*\)。布朗波动则因 (4) 的积分保持线性，故 \(a=-\sigma^*\)；漂移里的 \(\tfrac12\lVert\sigma^*\rVert^2\) 是连续部分伊藤修正。这一步还没有用第 3 节的鞅测度，只是 (2) 与 (4) 的换算。
+
+## 识别或主要命题
+
+本文没有统计识别。主要命题是无套利对系数的限制，以及这种限制何时把鞅测度钉死。定义 3.1 把“无套利”直接定义成存在与 \(P\) 等价的测度 \(Q\)：对任意 \(\mathcal F_T\)-可测的到期支付 \(X_T\)，价格由
+
+\[
+C_t = E_Q\Bigl[e^{-\int_t^T r_s\,ds} X_T \Bigm| \mathcal F_t\Bigr], \qquad t\le T<\infty \tag{8}
+\]
+
+给出。\(Q\) 称为风险中性测度或鞅测度。脚注 7：等价指 \(Q(E)>0\) 当且仅当 \(P(E)>0\)；与 \(P\) 等价的测度若使任一可交易证券的现值在其下为鞅，即称为鞅测度。这个 \(Q\) 对所有证券相同，也不随到期日改变。市场里有全部期限的贴现债券及其衍生证券，但任一组合在每一时点只持有有限种到期日（脚注 6 说理论上也可考虑任意多个）。全体市场无套利蕴含任一有限子市场无套利，所以作者采用上述定义；它在有限证券上就是 Harrison 与 Kreps 意义下的无套利定价。注意定义要求所有或有要求权都按同一个 \(Q\) 定价，而定理 1 的证明只用贴现债券。在不完全市场里，这是把某个债券鞅测度延拓成全体要求权的定价规则，不是从债券价格逻辑地推出衍生证券的唯一价格。
+
+### 定理 1：Lévy 跳跃下的 HJM 漂移限制
+
+定理 1 是第 3 节的主要结果，也是本文的 HJM 漂移限制（HJM drift restriction）。若市场无套利，则存在对 \(t\) 连续可微、\(\mathcal F_t\)-循序可测的过程
+
+\[
+\psi:\mathbb R_+\times\Omega\to\mathbb R^n,
+\qquad
+\phi:\mathbb R_+\times\mathbb R\times\Omega\to\mathbb R_{++},
+\]
+
+满足可积条件
+
+\begin{align*}
+\int_{\mathbb R}\phi(t,u)\,\mu(du)&<\infty,\\
+\int_{\mathbb R} e^{-\gamma^*(t,T,u)}\phi(t,u)\,\mu(du)&<\infty,\\
+\int_{\mathbb R} \gamma(t,T,u)\,e^{-\gamma^*(t,T,u)}\phi(t,u)\,\mu(du)&<\infty,
+\end{align*}
+
+几乎必然成立，并且远期利率漂移与债券漂移分别为
+
+\begin{align}
+\alpha(t,T)
+&= \sigma(t,T)\cdot\bigl[\sigma^*(t,T)-\psi(t)\bigr]
+- \int_{\mathbb R}\gamma(t,T,u)\,e^{-\gamma^*(t,T,u)}\phi(t,u)\,\mu(du), \tag{9}\\[4pt]
+b(t,T)
+&= r_t + \sigma^*(t,T)\cdot\psi(t)
++ \int_{\mathbb R}\Bigl(1-e^{-\gamma^*(t,T,u)}\Bigr)\phi(t,u)\,\mu(du). \tag{10}
+\end{align}
+
+反过来，若存在这样的 \(\psi\) 与 \(\phi\)，则包含全部期限贴现债券的债券市场无套利。脚注 8：可微性可以放松；\(\omega\) 在记号中省略。
+
+\(\psi\) 是布朗运动在测度变换里的漂移核，\(\phi\) 是跳跃强度的扭曲：后文在 \(Q\) 下，幅度 \(u\) 附近的瞬时强度变为 \(\phi(t,u)\mu(du)\,dt\)。纯布朗的 HJM 限制是 \(\phi\) 项消失、\(\gamma\equiv 0\) 的特例，此时 \(\alpha(t,T)=\sigma(t,T)\cdot[\sigma^*(t,T)-\psi(t)]\)，债券超额漂移 \(b-r=\sigma^*\cdot\psi\) 只补偿布朗风险。跳跃项使漂移还依赖于强度扭曲后的、按 \(e^{-\gamma^*}\) 加权的跳幅。
+
+证明用三个引理构造等价鞅测度，而不是直接解偏微分方程。
+
+引理 1 给出正指数鞅。设 \(g(t)\) 为 \(\mathcal F_t\)-循序可测，\(h(t,u)>-1\) 为 \(\mathcal F_t\times\mathcal B(\mathbb R)\)-循序可测，且
+
+\begin{align}
+E\Bigl[\int_0^t \lVert g(s)\rVert^2\,ds\Bigr]&<\infty, \tag{11}\\
+E\Bigl[\int_0^t\int_{\mathbb R} h(s,u)\,\mu(du)\,ds\Bigr]&<\infty, \tag{12}\\
+E\Bigl[\int_0^t\int_{\mathbb R} \ln\bigl(1+h(s,u)\bigr)\,\mu(du)\,ds\Bigr]&<\infty. \tag{13}
+\end{align}
+
+定义
+
+\begin{align}
+\zeta_t
+&= \exp\Biggl\{
+\int_0^t g\cdot dW
+- \tfrac12\int_0^t \lVert g\rVert^2\,ds
++ \int_0^t\int_{\mathbb R}\ln(1+h)\,\upsilon(ds,du) \nonumber\\
+&\qquad
+- \int_0^t\int_{\mathbb R} h\,\mu(du)\,ds
+\Biggr\}. \tag{14}
+\end{align}
+
+则 \(\zeta_0=1\)，且
+
+\[
+\frac{d\zeta_t}{\zeta_t}
+= -\Bigl(\int_{\mathbb R} h(t,u)\,\mu(du)\Bigr)dt
++ g(t)\cdot dW_t
++ \int_{\mathbb R} h(t,u)\,\upsilon(dt,du). \tag{15}
+\]
+
+等价地，用补偿泊松测度 \(\tilde\upsilon(dt,du)\equiv\upsilon(dt,du)-\mu(du)\,dt\) 写成随机积分后，取期望得 \(E[\zeta_s]=1\)，再对 \(\mathcal F_t\) 取条件期望得 \(E[\zeta_s\mid\mathcal F_t]=\zeta_t\)。故 \(\{\zeta_t\}\) 是正的 \(P\)-鞅（Karatzas 与 Shreve 1988，定义 3.1）。这里的补偿只用于证明鞅性质；\(h>-1\) 保证 \(\zeta\) 为正，从而后文的 \(Q\) 与 \(P\) 等价而不是仅仅绝对连续。
+
+引理 2：若 \(Q\sim P\)，则 Radon–Nikodým 导数（Radon–Nikodým derivative）\(dQ/dP|_{\mathcal F_t}=\zeta_t\) 几乎必然，其中 \(\zeta\) 必是引理 1 对某组 \((g,h)\) 的形状，且 \(E[\zeta_t]=1\)。证明引用 Jacod 与 Shiryaev（1987，第 III 章定理 3.24 与 5.19）以及 Chan（1999，定理 3.2）。本文不重新证明 Lévy 情形下等价测度的表示，只使用这一表示：任何候选风险中性测度都由一个布朗核 \(g\) 和一个跳跃核 \(h>-1\) 描述。
+
+引理 3：\(\mathcal F_t\)-适应过程 \(\{X_t\}\) 是 \(Q\)-鞅，当且仅当 \(\{\zeta_t X_t\}\) 是 \(P\)-鞅。理由是
+
+\[
+E_Q[X_T\mid\mathcal F_t]=\frac{1}{\zeta_t}E[\zeta_T X_T\mid\mathcal F_t]. \tag{17}
+\]
+
+定理 1 的必要性。设存在等价测度 \(Q\)，使贴现债券价格
+
+\[
+X(t,T)\equiv \exp\Bigl(-\int_0^t r_s\,ds\Bigr) B(t,T) \tag{18}
+\]
+
+对每个 \(T\) 都是 \(Q\)-鞅。由命题 1 和伊藤公式，
+
+\[
+\frac{dX}{X}
+= \bigl(b(t,T)-r_t\bigr)dt
++ a(t,T)\cdot dW
++ \int_{\mathbb R} l(t,T,u)\,\upsilon(dt,du). \tag{19}
+\]
+
+显式解是 (20)：连续部分带漂移 \(b-r-\tfrac12\lVert a\rVert^2\) 和扩散 \(a\)，跳跃部分带 \(\ln(1+l)\)。引理 3 要求 \(\zeta X\) 为 \(P\)-鞅。作者把乘积写成指数 (21)，再令其漂移与一个已知鞅的漂移相等，得到 (22)，并称其等价于
+
+\[
+b(t,T)
+= r_t - a(t,T)\cdot g(t)
+- \int_{\mathbb R} l(t,T,u)\bigl(1+h(t,u)\bigr)\,\mu(du). \tag{23}
+\]
+
+令 \(\psi=g\)、\(\phi=1+h\)，再用命题 1 的 \(a=-\sigma^*\) 与 \(l=e^{-\gamma^*}-1\)，(23) 就是 (10)。对 (10) 按到期日求导，并用 (7) 中 \(\partial b/\partial T=-\alpha+a\cdot\partial a/\partial T\)，得到 (9)。充分性则把 \(g=\psi\)、\(h=\phi-1\) 代回引理 1，由 (24) 定义 \(Q\)，并把上述计算倒过来：\(\zeta_t X(t,T)\) 为 \(P\)-鞅，因而贴现债券价格为 \(Q\)-鞅。
+
+勘注：(21) 与 (22) 里 \(\lVert g\rVert^2\) 的系数印成 \(+1\)，而不是指数鞅相乘时应有的 \(-\tfrac12\)。若按印出的 (22) 展开 \(\lVert a+g\rVert^2\)，左端会多出 \(\tfrac32\lVert g\rVert^2\)，并不能推出 (23)。把该系数改成 \(-\tfrac12\) 后，(22) 与 (23) 一致；(23) 本身也与 \(\zeta\) 和 \(X\) 的乘积法则一致：连续交叉变差贡献 \(a\cdot g\,dt\)，共同跳跃的相对幅度是 \((1+h)(1+l)-1\)，补偿后漂移为零正好写成 (23)。(25) 的时间积分里有一处把 \(\phi(s,u)\) 印成 \(\phi(t,u)\)。下文以 (9)、(10)、(23) 为准。(23) 的经济内容是：债券在 \(P\) 下的超额漂移必须等于布朗核与“强度已被 \(\phi=1+h\) 扭曲之后的跳跃补偿”之和。只补偿客观强度 \(\mu\) 下的期望跳跃，一般不够，除非 \(\phi\equiv 1\)。
+
+注 3.1：同一组 \((\alpha,b)\) 可能被许多 \((\psi',\phi')\) 同时表示。此时上面构造的鞅测度不唯一。唯一的 \((\psi,\phi)\) 留到第 5 节。因此定理 1 是存在性与漂移限制，不是唯一性。
+
+### 第 4 节：\(Q\) 下的债券、远期利率与短期利率
+
+第 4 节在定理 1 的假设之外，把 \(\phi\) 限制为确定性函数，然后只研究与 \((g,h)=(\psi,\phi-1)\) 对应的那一个 \(Q\)。(26) 是把这对核代入 (14) 后的 \(\zeta\)。\(\phi\) 若随机，补偿强度是随机的，\(\upsilon\) 在 \(Q\) 下一般只是 Cox 过程而不是非时齐泊松过程；确定性假设是为了让引理 5 的强度测度非随机。\(\psi\) 仍可以随机，只要 (11) 一类的可积条件成立。
+
+引理 4 断言
+
+\[
+W_t^*\equiv W_t-\int_0^t \psi(s)\,ds
+\]
+
+是 \(Q\) 下的标准布朗运动。证明计算 \(E_Q[\exp(\lambda\cdot W_t^*)]\)，把它写成某个引理 1 型指数鞅在 \(P\) 下的期望，从而得到高斯矩母函数，再对增量作同样计算以证明独立增量，并与跳跃部分独立。勘注：引理把维数印成 \(m\)，第 2 节布朗运动是 \(n\) 维；第 5 节的 \(m\) 是跳跃幅度的个数，不应混用。演算把矩母函数称作特征函数，并把因子 \(\tfrac12\lVert\lambda\rVert^2 t\) 印成 \(\lVert\lambda\rVert^2 t\)，与同页“标准差为 \(\sqrt t\)”的结论不一致。结论本身是标准的布朗测度变换，下文按 \(n\) 维标准 \(Q\)-布朗运动使用 \(W^*\)，不沿用印出的二次系数。
+
+引理 5：在 \(Q\) 下，计数过程 \(\{\upsilon((0,t],A)\}_{t\ge 0}\) 不再以 \(\mu\) 为强度。它是非时齐泊松过程，均值测度为
+
+\[
+\mu\bigl((0,t],A\bigr)
+\equiv \int_0^t\int_A \phi(s,u)\,\mu(du)\,ds. \tag{27}
+\]
+
+脚注 9：瞬时强度是 \(\phi(t,u)\mu(du)\,dt\)。证明同样用矩母函数：把 \(\lambda\upsilon((0,t],A)\) 放进 \(\zeta\) 的跳跃对数里，配成另一个指数鞅，剩下的因子是 \(\exp\bigl((e^\lambda-1)\mu((0,t],A)\bigr)\)，即参数为 (27) 的泊松分布。不相交幅度集、不相交时段上的增量彼此独立，也与 \(W^*\) 独立。测度变换因此同时改布朗漂移和跳跃强度；跳的幅度分布通过 \(\phi(t,u)\) 对 \(u\) 的依赖被重新加权，不是只乘一个常数。
+
+命题 2 把命题 1 与定理 1 换到 \(Q\) 下。债券价格满足
+
+\begin{align}
+\frac{dB(t,T)}{B(t,T)}
+&= \Biggl(r_t+\int_{\mathbb R}\bigl(1-e^{-\gamma^*}\bigr)\phi\,\mu(du)\Biggr)dt
+- \sigma^*(t,T)\cdot dW_t^* \nonumber\\
+&\quad - \int_{\mathbb R}\bigl(1-e^{-\gamma^*}\bigr)\,\upsilon(dt,du) \nonumber\\
+&= r_t\,dt - \sigma^*(t,T)\cdot dW_t^*
++ \int_{\mathbb R}\bigl(e^{-\gamma^*}-1\bigr)\,\tilde\upsilon^*(dt,du). \tag{28}
+\end{align}
+
+其中 \(\tilde\upsilon^*(dt,du)\equiv\upsilon(dt,du)-\phi(t,u)\mu(du)\,dt\) 是 \(Q\) 下的补偿泊松测度。两行等价：把 \(\upsilon\) 拆成补偿测度加 \(\phi\mu\,dt\) 后，(10) 里多出来的积分漂移正好被补偿项抵消，所有期限的债券在 \(Q\) 下共享漂移 \(r_t\)。扩散系数仍是 \(-\sigma^*\)，相对跳幅仍是 \(e^{-\gamma^*}-1\)，与 \(P\) 下相同。
+
+远期利率在 \(Q\) 下为
+
+\begin{align}
+df(t,T)
+&= \alpha_0(t,T)\,dt
++ \sigma(t,T)\cdot dW_t^*
++ \int_{\mathbb R}\gamma(t,T,u)\,\upsilon(dt,du), \tag{29}\\[4pt]
+\alpha_0(t,T)
+&\equiv \sigma(t,T)\cdot\sigma^*(t,T)
+- \int_{\mathbb R}\gamma(t,T,u)\,e^{-\gamma^*(t,T,u)}\phi(t,u)\,\mu(du). \tag{30}
+\end{align}
+
+与 (9) 相比，\(\sigma\cdot\psi\) 被测度变换吸收进 \(W^*\)，所以 \(Q\)-漂移 \(\alpha_0\) 不再含 \(\psi\)。跳跃仍对未补偿的 \(\upsilon\) 积分，强度扭曲留在 \(\alpha_0\) 的积分里。若 \(\phi\equiv 1\) 且 \(\gamma\equiv 0\)，\(\alpha_0=\sigma\cdot\sigma^*\)，回到 HJM 在风险中性测度下的远期利率漂移。
+
+注 4.1 强调与纯布朗情形的差别。\(Q\) 下各期限贴现债券的漂移都是 \(r_t\)，布朗波动和跳幅与 \(P\) 下相同，但跳跃强度一般不同，除非 \(\phi\equiv 1\)。因此不能再把“\(P\) 下债券漂移与 \(r_t\) 之差”整段解释成风险的成本：这个差额里有一部分只是强度从 \(\mu\) 改成 \(\phi\mu\) 时的补偿调整，不是可单独拿来当作风险价格的超额收益。只有 \(\phi\equiv 1\) 时，旧的解释才恢复。
+
+命题 3 给出 \(Q\) 下的短期利率。由 \(r_t=f(t,t)\) 沿对角线取值，
+
+\begin{align}
+dr_t
+&= \eta_t\,dt
++ \sigma\bigl(t,t,r(t)\bigr)\cdot dW_t^*
++ \int_{\mathbb R}\gamma\bigl(t,t,r(t),u\bigr)\,\tilde\upsilon^*(dt,du), \tag{31}
+\end{align}
+
+其中
+
+\begin{align}
+\eta_t
+&\equiv \frac{\partial f}{\partial T}(0,t)
++ \int_0^t \frac{\partial\alpha_0}{\partial T}(s,t)\,ds
++ \int_0^t \frac{\partial\sigma}{\partial T}(s,t)\cdot dW_s^* \nonumber\\
+&\quad + \int_0^t\int_{\mathbb R}\frac{\partial\gamma}{\partial T}(s,t,u)\,\upsilon(ds,du). \tag{32}
+\end{align}
+
+证明从 (33) 出发，把 \(r_t=f(0,t)+\int_0^t\alpha_0(s,t)\,ds+\int_0^t\sigma(s,t)\cdot dW_s^*+\int_0^t\int\gamma\,\upsilon\) 的每一项用分部积分和随机 Fubini 定理写成“对角项加对到期日导数的积分”。对角上 \(\sigma^*(s,s)=0\)、\(\gamma^*(s,s,u)=0\)，故 \(\alpha_0(s,s)=-\int\gamma(s,s,u)\phi(s,u)\,\mu(du)\)。这一项把 \(\upsilon\) 的补偿换成 \(\tilde\upsilon^*\)，剩下的到期日导数集中到 \(\eta\)。因为 \(\sigma(s,s)=\sigma(s,s,r(s))\)、\(\gamma(s,s,u)=\gamma(s,s,r(s),u)\)，扩散和跳幅在对角线上只通过当时的短期利率进入。
+
+注 4.2：这是 Musiela 与 Rutkowski（1997，命题 13.1.1）在 Lévy 跳跃下的推广。若 (32) 的 \(\eta_t\) 可以写成 \((t,r_t)\) 的函数，则短期利率在 \(Q\) 下是马尔可夫的。本文没有给出使 \(\eta_t\) 封闭的系数例子，所以马尔可夫性是一个待检验的结构条件，不是定理。
+
+### 第 5 节：鞅测度何时唯一
+
+第 5 节的问题是：若远期利率和债券价格的全部系数已知，且已满足无套利，能否定出唯一的鞅测度，从而给所有利率敏感的或有要求权定价。由注 3.1，这等价于 (9)、(10) 中的 \((\psi,\phi)\) 是否唯一。
+
+命题 4 把唯一性改写成线性方程。给定由某一对 \((\psi,\phi)\) 写成的 \(\alpha\) 与 \(b\)，债券市场的无套利蕴含唯一鞅测度，当且仅当 \((g,h)=(\psi,\phi-1)\) 是下面方程的唯一解：对所有 \(T\ge t\ge 0\)，
+
+\begin{align}
+&\sigma^*(t,T)\cdot\bigl(g(t)-\psi(t)\bigr) \nonumber\\
+&\quad + \int_{\mathbb R}\Bigl(1-e^{-\gamma^*(t,T,u)}\Bigr)\Delta h(t,u)\,\mu(du)
+= 0 \quad P\text{-a.s.}, \tag{35}
+\end{align}
+
+其中 \(\Delta h\equiv h-\phi+1\)。任一解都可以用来定义 \(\zeta\) 和相应的鞅测度。方程 (35) 是 (23) 对两套核之差：两套核给出同一个 \(b\)，当且仅当布朗负荷之差被跳跃核之差抵消。\(\alpha\) 的表示不独立，因为它由 \(b\) 对 \(T\) 求导得到。
+
+#### 有限种跳跃幅度
+
+假设 A1：跳跃幅度只取有限个值，
+
+\[
+\mu(du)=\sum_{k=1}^m \pi_k\,\delta[u-u_k], \qquad \pi_k>0. \tag{36}
+\]
+
+假设 A2（满秩条件，full-rank condition）：对每个 \(t\ge 0\)，存在到期日 \(T_1,\ldots,T_{n+m}\ge t\)，使矩阵 \([\Sigma(t),\, L(t)]\) 非奇异，其中
+
+\begin{align}
+\Sigma_{ij}(t)&=\sigma_j^*(t,T_i), \nonumber\\
+L_{ik}(t)&=\pi_k\Bigl(1-e^{-\gamma^*(t,T_i,u_k)}\Bigr), \tag{37}
+\end{align}
+
+行指标 \(i=1,\ldots,n+m\)，布朗列 \(j=1,\ldots,n\)，跳跃列 \(k=1,\ldots,m\)。未知数是 \(n\) 维的 \(g-\psi\) 与 \(m\) 个 \(\Delta h(t,u_k)\)，共 \(n+m\) 个；A2 是说存在 \(n+m\) 个到期日，使这些负荷线性无关。
+
+定理 2：在 A1、A2 以及 (9)、(10) 下，债券市场无套利蕴含唯一鞅测度，其 Radon–Nikodým 导数由 \((g,h)=(\psi,\phi-1)\) 给出。
+
+证明：任一满足所有到期日上 (35) 的解，特别满足这 \(n+m\) 个到期日，即
+
+\[
+\Sigma(t)\bigl(g(t)-\psi(t)\bigr)
++ L(t)\Bigl(\overrightarrow{h}(t)-\overrightarrow{\phi}(t)+\overrightarrow{\imath}\Bigr)
+= 0, \tag{38}
+\]
+
+其中 \(\overrightarrow{h}\)、\(\overrightarrow{\phi}\) 是在 \(\{u_k\}\) 上的 \(1\times m\) 向量，\(\overrightarrow{\imath}\) 是全 1 向量。满秩的方阵只有零解，故 \(g=\psi\)、\(h=\phi-1\)。这对每个 \(t\) 成立，因此也是无穷维系统 (35) 的唯一解。
+
+注 5.1：若 \(\gamma\equiv 0\)，没有跳跃列，A2 退回 HJM（1992）在纯布朗不确定性下保证唯一鞅测度的满秩条件，即存在 \(n\) 个到期日使 \(\sigma^*\) 的 \(n\times n\) 矩阵可逆。此时 \(\psi\) 由债券的布朗负荷唯一解出，经典 HJM 市场可以是完全的。有限但非零的跳跃把所需的债券期限个数从 \(n\) 增加到 \(n+m\)：每一种跳幅占用一个额外的、不能被布朗负荷复制的方向。
+
+#### 可数或连续的跳跃幅度
+
+跳跃支撑可以是可数无穷或连续统。假设 A2\(^\prime\)：对每个 \(t\ge 0\)，存在 \(T_1,\ldots,T_n\ge t\)，使 \(n\times n\) 矩阵 \(\Sigma(t)\equiv\bigl(\sigma_j^*(t,T_i)\bigr)\) 非奇异。这只钉住布朗部分，不管跳跃。
+
+引理 6：在 A2\(^\prime\) 下，(35) 有唯一解 \((g,h)=(\psi,\phi-1)\)，当且仅当
+
+\[
+\int_{\mathbb R} k(t,T,u)\,\Delta h(t,u)\,\mu(du)=0,
+\qquad \forall T\ge t, \tag{39}
+\]
+
+只有解 \(\Delta h=0\)（\(\mu\times P\)-几乎必然）。核为
+
+\begin{align}
+k(t,T,u)
+&\equiv 1-e^{-\gamma^*(t,T,u)}
+- \sigma^*(t,T)\,\Sigma(t)^{-1} L(t,u), \tag{40}\\
+L(t,u)
+&\equiv \Bigl(1-e^{-\gamma^*(t,T_1,u)},\ldots,1-e^{-\gamma^*(t,T_n,u)}\Bigr)^{\!\top}. \nonumber
+\end{align}
+
+证明先用 A2\(^\prime\) 从 (35) 解出
+
+\[
+g(t)=\psi(t)-\Sigma(t)^{-1}\int_{\mathbb R} L(t,u)\,\Delta h(t,u)\,\mu(du), \tag{41}
+\]
+
+代回 (35)，布朗部分被消掉，剩下 (39)。因此 \(\Delta h=0\) 推出 \(g=\psi\)。直观上，\(k\) 是跳跃负荷 \(1-e^{-\gamma^*}\) 减去它在 \(n\) 个基准期限的布朗可复制部分；唯一性要求这段不可复制的跳跃负荷在 \(\mu\) 下不能被任何非零 \(\Delta h\) 积分成零。
+
+对固定 \(t\) 和 Borel 集 \(\mathcal T\subset[t,\infty)\)，定义积分算子 \(A\)，把平方可积函数映到期限方向：
+
+\[
+(Af)(T)=\int_{\mathbb R} k(t,T,u)\,f(u)\,\mu(du), \tag{42}
+\]
+
+定义域
+
+\[
+D(A)\equiv\bigl\{f\in L^2(\mathbb R;\mu): Af<\infty\ \text{对所有}\ T\in\mathcal T,\ P\text{-a.s.}\bigr\}. \tag{43}
+\]
+
+值域放在 \(L^2(\mathcal T;\lambda)\)，\(\lambda\) 是 Lebesgue 测度。勘注：正文把 Lebesgue 印成 Lebesque。
+
+引理 7：若在某个 Borel 集 \(\mathcal T\) 上 \(Af=0\) 只有零解，则 (39) 只有零解。理由是 (39) 的解限制到 \(\mathcal T\) 上仍是 \(Af=0\) 的解。这只把“全体期限上的唯一性”还原成“某一组期限上算子核平凡”，并不自动给出使核平凡的分析条件。
+
+假设 A3 对 \(k(t,\cdot,\cdot)\) 加三条：
+
+- (a) 对每个 \(t\)，存在 Borel 集 \(\mathcal T\subset[t,\infty)\)，使 \(k(t,\cdot,\cdot)\in L^2(\mathcal T\times\mathbb R;\lambda\times\mu)\)，\(P\)-几乎必然。
+- (b) 对每个 \(x\in L^2(\mathcal T;\lambda)\)，
+
+\[
+(A^*x)(\cdot)
+\equiv \int_{\mathcal T} k(t,s,\cdot)\,x(s)\,ds
+\in L^2(\mathbb R;\mu). \tag{44}
+\]
+
+脚注 10 按 \(\langle A^*y,x\rangle_E=\langle y,Ax\rangle_F\) 回忆对偶。在 (a) 下 \(A\) 是 Hilbert–Schmidt 型积分算子，(44) 就是它的 Hilbert 伴随。
+
+- (c) 对上述固定的 \(t\) 与 \(\mathcal T\)，\(A^*:L^2(\mathcal T;\lambda)\to L^2(\mathbb R;\mu)\) 是满射（surjective）。
+
+注 5.2：(a)、(b) 是正则条件，(c) 才用于唯一性。有限跳跃时，A2\(^\prime\) 与 A3-(c) 合在一起可以推出 A2：伴随满射意味着，在扣掉 \(n\) 个布朗方向之后，跳跃核仍能张成全部 \(m\) 个跳幅方向。
+
+命题 5：在 A2\(^\prime\) 与 A3 下，无穷维系统 (35) 有唯一解 \((g,h)=(\psi,\phi-1)\)，\(\mu\times P\)-几乎必然。
+
+证明用伴随的定义，而不是逐点消元。设 \(\Delta h\in D(A)\) 满足 \(A\Delta h=0\)。对任意 \(f\in L^2(\mathbb R;\mu)\)，由满射存在 \(x\in L^2(\mathcal T;\lambda)\) 使 \(f=A^*x\)，于是
+
+\[
+\langle f,\Delta h\rangle_{L^2(\mu)}
+= \langle A^*x,\Delta h\rangle
+= \langle x, A\Delta h\rangle_{L^2(\lambda)}
+= 0. \tag{45}
+\]
+
+取 \(f=\Delta h\) 得 \(\lVert\Delta h\rVert_{L^2(\mu)}=0\)。再由引理 6 的推理，\(g=\psi\)。勘注：正文把这两步分别写成“由引理 5”和“由引理 4”。第 4 节的引理 4、引理 5 是 \(W^*\) 与 \(Q\)-强度，与这里的线性系统无关；应按引理 6 以及上面的伴随论证阅读。
+
+定理 3 是该节的总结：在 A2\(^\prime\)、A3 以及 (9)、(10) 下，债券市场无套利蕴含唯一鞅测度 \(Q\)，其 Radon–Nikodým 导数仍由 \((g,h)=(\psi,\phi-1)\) 实现。有限情形的定理 2 不把 \(h\) 放进 \(L^2\)，因为有限原子上的 \(L^2(\mu)\) 就是 \(\mathbb R^m\)，满秩已经足够。连续幅度时，唯一性是算子满射，不是某一个有限矩阵非奇异。
+
+命题 6 给出 A3-(c) 的充要条件。把 \(A^*\) 看成映到其值域 \(R(A^*)\subseteq L^2(\mathbb R;\mu)\) 的算子，则 \(R(A^*)=L^2(\mathbb R;\mu)\) 当且仅当：(i) 值域按正文所印“在 \(L^2(\mathcal T;\lambda)\) 中闭”；(ii) 正文在 (ii) 处印出 \(R(A^*)=\{0\}\)，紧接着的条件却是
+
+\[
+\langle A^*x, f\rangle_{L^2(\mu)}=0
+\quad\forall x\in L^2(\mathcal T;\lambda)
+\implies f=0.
+\]
+
+后一条件是值域的正交补为零，\(R(A^*)^\perp=\{0\}\)，不是值域本身为零。证明引用 Zeidler 卷 II/A 定理 19.K。勘注：正交补记号在排版上落在 (i)、(ii) 之间，(i) 还把值域说成在定义域一侧的 \(L^2(\mathcal T;\lambda)\) 里闭；伴随的值域在 \(L^2(\mathbb R;\mu)\) 中。正文年份写 1985，参考文献是 Zeidler（1990）。按 Hilbert 伴随的闭值域定理，应读成：值域在 \(L^2(\mu)\) 中闭，且正交补为 \(\{0\}\)。注 5.3 说 (i) 是纯数学条件，例如若存在 \(c>0\)（可依赖 \((t,\mathcal T;\omega)\)）使 \(\lVert A^*x\rVert_{L^2(\mu)}\ge c\lVert x\rVert_{L^2(\lambda)}\)，则值域闭（Zeidler，推论 19.59）。这个下界比闭值域强，它还给出 \(A^*\) 单射。
+
+注 5.4 说明 (ii) 的积分形式对 \(Af=0\) 只有零解是必要的：若存在 \(f\ne 0\) 与整个值域正交，则 \(\langle x, Af\rangle=\langle A^*x,f\rangle=0\) 对所有 \(x\) 成立，从而 \(Af=0\)，(39) 有非零解。只要求核平凡时，值域稠密就够了；命题 5 使用的满射更强，多出来的正是闭值域。因此 A3-(c) 是唯一性的充分条件，不是削弱后的必要且充分条件。估计系数时，即使 (39) 的核看起来只有零，若值域不闭，仍不能把任意平方可积的跳跃扭曲都写成某个期限组合的伴随，第 6 节的数值逼近也会失去依据。
+
+## 估计与经验
+
+本文无估计表，也无数值算例、校准或模拟路径。系数 \(\alpha,\sigma,\gamma\)、强度 \(\mu\) 和风险价格 \((\psi,\phi)\) 都停留在一般函数上。
+
+第 6 节对经验实施只给出一个否定性判断，没有样本。若要估计风险中性测度，只估计期限结构与远期利率的系数可能不够：把估计出的系数代入 (39)，该线性系统未必只有零解，于是 \(Q\) 不定。这与 HJM（1992）的纯布朗经济不同；那里在波动矩阵满秩时，漂移限制把 \(\psi\) 唯一定出。本文没有说明用哪些债券、何种频率或何种跳跃幅度离散化去检验满秩或算子满射。
+
+## 文献谱系
+
+无套利期限结构，本文要推广的那一支。HJM（1992）把远期曲线当作状态变量，在纯布朗驱动下用无套利限制漂移，并在波动率满秩时得到唯一鞅测度。定理 1 的 (9)、(10) 是把该漂移限制写到 Lévy 跳跃上；注 5.1 说明 A2 在 \(\gamma\equiv 0\) 时退回他们的满秩条件；第 4 节的 \(\alpha_0\) 在无跳跃且 \(\phi=1\) 时退回他们在风险中性测度下的远期漂移。Ho 与 Lee（1986）同样把初始期限结构当作给定并用无套利给利率或有要求权定价，但是离散二项框架；本文只在引言里用它标出这条路线，证明不依赖他们的树。Vasicek（1977）代表另一类无套利模型：信息只有长债和短债，而不是整条远期曲线，本文没有嵌套他的仿射短率。Duffie 与 Kan（1994, 1996）是多因子收益率模型，仍由布朗运动驱动；引言用它们对照“纯布朗时市场可以完全、无套利可以选出唯一 \(Q\)”。Musiela 与 Rutkowski（1997，命题 13.1.1）给出布朗 HJM 下短期利率沿对角线的动态；命题 3 与注 4.2 把 Lévy 跳跃和 \(Q\)-补偿强度加进同一条对角公式。
+
+一般均衡，以及跳跃下为何测不唯一。CIR（1985a）给出跨期一般均衡资产价格，CIR（1985b）给出利率期限结构；引言用它们代表“\(r\) 与 \(Q\) 由市场出清和偏好一起决定”，第 6 节又把它们当作债券市场不能钉死 \(Q\) 时的退路。Ahn 与 Thompson（1988）把跳跃–扩散放进期限结构的均衡定价，本文既用它说明跳跃下风险中性测度一般不唯一，也在脚注 3 用它支持跳跃对债券价格的经验相关性。Duffie 与 Epstein（1992）用随机微分效用推广均衡资产定价；Naik 与 Lee（1990）在有间断的市场组合上做期权的一般均衡定价。二者在引言中的角色是：一旦效用不是对数，实施均衡路线必须估计偏好，而且跳跃仍使 \(Q\) 不由无套利单独决定。Turnbull 与 Milne（1991）与 Ma（1998）被脚注 1 用来指向离散时间的一般效用，不进入后文推导。Ma（1992）是作者博士论文中混合泊松–布朗信息与递归效用下的衍生证券定价，Ma（2000）是 Lévy 跳跃下递归效用的均衡资产定价工作论文；引言用这两篇说明作者自己此前已经得到“跳跃下无套利不蕴含唯一 \(Q\)”。Harrison 与 Kreps（1979）提供多期证券市场上鞅与套利的基本定理；定义 3.1 和 (1)、(8) 是该定理的定价形式，本文不证明它。
+
+与本文平行的债券市场点过程文献。Björk、Kabanov 与 Runggaldier（1997，*Mathematical Finance*）研究带标记点过程的债券市场结构；Björk、Di Masi、Kabanov 与 Runggaldier（1997，*Finance and Stochastics*）给出更一般的债券市场理论。第 6 节写明，第 2–4 节的结果与这两篇一致，差别在技术处理和证明。PDF 把 Björk 印成 Bjork。第 5 节的唯一性与他们不同：本文把跳跃核 \(h\) 限制在 \(L^2\)（假设 A3），从而可以用 Hilbert 空间的基把 \((g,h)\) 的数值逼近写成有限维线性方程组。这个逼近只是可能性，正文没有给出基的选择或收敛速度。
+
+测度变换与方程的存在性，工具而非期限结构模型。Jacod 与 Shiryaev（1987）和 Chan（1999，定理 3.2）为引理 2 提供等价测度的 Lévy 型 Radon–Nikodým 导数。Chan 的论文本身是给 Lévy 驱动股票上的或有要求权定价，这里只用其测度表示。Karatzas 与 Shreve（1988）只为引理 1 的鞅定义背书。Gihman 与 Skorohod（1972）保证 (2) 在增长条件与局部 Lipschitz 下存在唯一强解。Protter（1990）说明半鞅 SDDE 与 Lévy 分解之后，(2) 的写法仍然合法。Zeidler（1990，卷 II/A 定理 19.K 与推论 19.59）是命题 6 和注 5.3 的闭值域依据；它不包含经济假设。
+
+只出现在动机脚注、不进入命题的经验与期权文献。Brown 与 Dybvig（1986）讨论 CIR 期限结构的经验含义，Cox 与 Ross（1976）讨论备选过程下的期权定价；脚注 3 用它们支持“跳跃比纯布朗更能描述价格运动”，本文没有使用他们的估计或公式。参考文献中的 Merton（1973, 1976）、Dybvig（1988）和 Marsh（1995）在正文论证里没有被调用。
+
+## 明确不覆盖
+
+本文不从效用或市场出清推导 \(\psi\) 和 \(\phi\)。二者是使 (9)、(10) 成立的自由过程；唯一性定理只说明债券价格何时把它们钉死，不说明均衡里它们等于什么。第 6 节明确：若债券市场给不出唯一 \(Q\)，即使系数已经满足无套利，利率衍生证券仍然不能由本文定价，需要回到 CIR 一类的均衡模型。正文没有做这一步。
+
+没有具体参数族。Vasicek、CIR、Ho–Lee 或常系数跳跃都没有被代进 (2) 求解，命题 3 的马尔可夫条件也没有例子。没有期权、期货或互换的闭型价格，尽管引言说有了 \(Q\) 就可以给固定收益衍生证券定价。脚注 3 的信用评级解释没有写成违约强度或回收率。
+
+第 4 节为了得到非时齐泊松强度，把 \(\phi\) 限制成确定性函数；定理 1 允许 \(\phi\) 循序可测。随机 \(\phi\) 下的期限结构动态没有写出来。布朗运动与 Lévy 跳跃被假定独立，跳跃非爆炸，滤子由远期曲线生成。不处理独立于远期曲线的随机波动，也不处理正式的信用利差。
+
+组合限于有限种到期日。定义 3.1 要求一个 \(Q\) 给所有 \(\mathcal F_T\)-可测要求权定价；定理 1 的充分性只验证了贴现债券是 \(Q\)-鞅。在测度不唯一时，不同的 \(Q\) 给不可复制要求权的价格可以不同，本文没有给出无套利价格区间。也没有讨论无限维交易策略的可容许性和双重机会。
+
+唯一性是在已知全部系数、并对某一组期限假设满秩或算子满射时的理论命题。它不是从有限面板债券价格里估计 \(Q\) 的识别结果。A3 把候选跳跃核限制在 \(L^2(\mu)\) 内；这个空间之外的等价测度不在定理 3 的范围内。命题 6 的闭值域条件被作者自己称为纯数学条件，正文没有经济原语来保证它。
+
+## 阅读路径
+
+先读第 1 节最后四段，确认对象是“跳跃下与无套利相容的测度集合”，而不是一个已经唯一的定价公式。技术主线按原文顺序：第 2.1 节的 (2)、(3) 和第 2.2 节命题 1 的 (6)，然后第 3 节定理 1 的 (9)、(10)。读证明时以 (23) 连接命题 1，不要按印出的 (21)、(22) 里 \(\lVert g\rVert^2\) 的系数演算。注 4.1 是经济结论：测度变换改强度，超额漂移不再自动等于风险成本。
+
+若只关心风险中性动态，读第 4 节命题 2 的 (28)–(30) 和命题 3 的 (31)、(32)，引理 4、引理 5 只取结论。若关心唯一性，先读有限跳跃的 A1、A2 和定理 2，它最接近 HJM 的满秩论证；再读引理 6 的核 \(k\) 如何把布朗方向投影掉。A3、命题 5、定理 3 和命题 6 是连续幅度的泛函形式，可在接受“满射则 \(\Delta h=0\)”之后再看闭值域。第 6 节的三页结论把与 Björk 等人的分工、\(L^2\) 逼近的用意，以及经验上不能只估系数，压缩在一起。
+
+## 术语对照
+
+| 中文 | English |
+|---|---|
+| 利率期限结构 | term structure of interest rates |
+| 远期利率 | forward rate |
+| 短期利率 | short rate |
+| 贴现债券 | discount bond |
+| 或有要求权 | contingent claim |
+| 无套利 | no-arbitrage |
+| 风险中性概率测度 | risk-neutral probability measure |
+| 鞅测度 | martingale measure |
+| 跳跃–扩散 | jump-diffusion |
+| Lévy 过程 | Lévy process |
+| Lévy 测度 | Lévy measure |
+| 随机泊松测度 | random Poisson measure |
+| 右连左极 | RCLL (right continuous with finite left limit) |
+| 适应 | adapted |
+| 循序可测 | progressively measurable |
+| 随机微分–差分方程 | stochastic differential-difference equation (SDDE) |
+| 增长条件 | growth condition |
+| 伊藤引理 | Itô's lemma |
+| Radon–Nikodým 导数 | Radon–Nikodým derivative |
+| 市场不完全 | incomplete market |
+| HJM 漂移限制 | HJM drift restriction |
+| 满秩条件 | full-rank condition |
+| 满射 | surjective |
+| 补偿泊松测度 | normalized / compensated random Poisson measure |
+| 一般均衡 | general equilibrium |
+| 信用风险 | credit risk |
+
+正文把风险中性测度与鞅测度当作同义词，后文两词都保留，因为定义 3.1 同时使用它们。\(\psi\) 与 \(\phi\) 不另造“风险价格”的中文名：\(\psi\) 是布朗核，\(\phi\) 是跳跃强度扭曲。
+
+## 来源定位
+
+笔记依据 `papers/ma-2003-term-structure-of-interest-rates-in-the-presence.pdf`（26 页，刊头页码 401–426）。定价式为 (1)、(8)，远期利率方程为 (2)，累积系数为 (3)，债券与远期曲线的关系为 (4)。命题 1 是债券系数 (5)–(7)。无套利的定义在第 3 节定义 3.1。HJM 漂移限制是定理 1 的 (9)、(10)；连接式是 (23)，指数鞅是引理 1 的 (14)–(15)，测度表示是引理 2–3。\(Q\) 下的动态是命题 2 的 (28)–(30) 与命题 3 的 (31)–(32)，强度是引理 5 的 (27)。唯一性的线性系统是命题 4 的 (35)；有限跳跃是 A1、A2 与定理 2 的 (36)–(38)；连续幅度是 A2\(^\prime\)、引理 6–7、A3、命题 5、定理 3 与命题 6，核在 (39)–(44)。第 6 节没有公式编号。文中无表、无图。

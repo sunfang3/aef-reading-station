@@ -1,0 +1,445 @@
+---
+title: "思想交流与工资不平等"
+subtitle: "Pi、Xu, Annals of Economics and Finance (2023)"
+description: "把部门内思想交流写成生产率乘数，放进两部门充分就业的一般均衡，用琼斯帽子运算比较思想交流强度对技术工资与非技术工资之比的符号。基本模型里技术部门交流扩大差距、非技术部门交流缩小差距；技术品作非技术部门中间投入时，符号改由替代弹性决定，非技术部门交流则不改变工资比。"
+date: 2023-05-01
+categories: [AEF2023, 工资不平等, 思想交流]
+paper-id: pi-2023-idea-exchange-and-wage-inequality
+lang: zh-CN
+---
+
+## 导览
+
+| 项目 | 内容 |
+|---|---|
+| 作者 | Jiancai Pi（通讯作者，南京大学经济系，Department of Economics, Nanjing University；pi2008@nju.edu.cn）；Ping Xu（南京大学经济系；171098158@smail.nju.edu.cn）。单位与邮箱以 PDF 首页脚注为准。脚注感谢合作主编 Yulei Luo 与一位匿名审稿人；文责自负。PDF 未印中文姓名 |
+| 出处 | *Annals of Economics and Finance*，第 24 卷第 1 期，期刊页 69–89。刊头印 “24-1, 69–89 (2023)”，与官方卷 24、期 1 一致，不是把期号印成卷号 |
+| DOI | 官方记录未见 DOI。首页印 1529-7373/2023，这是刊号而不是 DOI。原文：<http://aeconf.com/Articles/May2023/aef240104.pdf> |
+| 日期 | 2023-05-01（书目为 2023 年 5 月，日未知，取该月 1 日；PDF 生成日期为 2023-04-26，笔记日期不用生成日） |
+| 页数 | 21（`pdfinfo`；与期刊页 69–89 一致） |
+| 分类 | 首页印 JEL J31、O12、O31。关键词：Idea exchange; Skilled-unskilled wage inequality; General equilibrium approach |
+| 篇名核对 | PDF 标题为 *Idea Exchange and Wage Inequality*，作者为 Jiancai Pi 与 Ping Xu，与指定篇一致。不是 Saiah Lee 2023 年关于宏观经济条件与工资不平等的文章 |
+
+本文把部门内部的思想交流（idea exchange）写成外生强度，经非竞争性思想的外部性变成部门生产率，再放进 Jones（1965）式的两部门小国一般均衡，问技术部门与非技术部门的交流强度如何改变技术工资与非技术工资之比。基本模型是充分就业、资本只在国内两部门间流动、劳动部门专用、产品价格外生。比较静态共十条命题：命题 1–2 是基准；命题 3–4 把生产率改成劳动增进；命题 5–6 把利率改成国际利率；命题 7–8 让技术品成为非技术部门的中间投入，这是全文唯一把基准符号改掉的情形；命题 9–10 把技术部门改成同时雇用两类劳动的混合部门。没有估计表，也没有数值算例。工资不平等的对象自始至终是相对变化 \(\hat w_S-\hat w_U\)，即 \(\log(w_S/w_U)\) 的微分，不是基尼系数或收入份额。
+
+## 问题与模型
+
+### 导言：增长文献里的思想，工资文献里的三股解释
+
+第 1 节的问题不是思想如何被生产出来，而是已经发生的交流如何拉开或收拢技术—非技术工资不平等（skilled-unskilled wage inequality）。作者把思想的非竞争性接到 Romer（1990）：思想不因使用而耗尽，一旦出现就可以同时被任意多人使用。交流本身被看成外部性，而不是企业内部的研发决策。强度由政策与氛围决定，例如会议次数、交流深度，以及 Pentland（2020）所强调的、限制人们实际相遇的城市基础设施。如何提高交流便利不是本文的对象；本文只给强度一个外生移位，再看工资。
+
+工资不平等的经验事实只被用来动机化，不进入后文的方程。点名的是 Wood（1997）、Khan（1998）、Feenstra and Hanson（2003）、Horgos（2009）。理论解释被收成三股，本文声称三股都没有把思想交流放进技术—非技术工资框架：国际要素流动（Marjit and Kar, 2005；Anwar, 2006, 2008；Beladi, Kar and Marjit, 2013；Pi and Zhou, 2014）、技术变动（Ethier, 2005；Moore and Ranjan, 2005；Fang, Huang and Wang, 2008；Pi and Zhang, 2018b）、政府行为（Chaudhuri and Yabuuchi, 2007；Anwar and Sun, 2015；Pi and Zhou, 2012, 2014）。正文的方法靠近第一股的琼斯帽子运算，冲击却是部门生产率而不是移民或外资。
+
+经济直觉在导言里先说一遍，后文每条命题再重复：某一部门交流加强，该部门生产率上升，劳动与资本的供求失衡，绝对工资和相对工资一起变。硅谷企业以及海尔、华为只是“企业强调思想交流”的例子，没有数据。
+
+### 第 2 节：两部门、充分就业、希克斯中性的交流
+
+小国有两个部门。技术部门用技术劳动 \(L_S\) 与资本 \(K_X\) 生产可出口制成品 \(X\)；非技术部门用非技术劳动 \(L_U\) 与资本 \(K_Y\) 生产进口竞争品 \(Y\)。产品价格 \(p_X\)、\(p_Y\) 外生。资本在两部门之间自由流动，但基本模型不对国外开放，所以利率 \(r\) 内生、资本总量 \(K\) 给定。技术劳动专用在 \(X\)，非技术劳动专用在 \(Y\)，禀赋 \(L_S\)、\(L_U\) 固定。没有失业，也没有农村部门。
+
+两部门都定期开会，工人交换工作经验。思想是非竞争品：不随使用消失，可被任意多人同时使用。本文不写思想的产生，只写交流的机会与深度。强度（intensity of idea exchange）在技术部门为 \(\alpha\)，在非技术部门为 \(\beta\)。交流的成果被看成技术变动，产出上的效应是 \(g^i(\cdot)\)（\(i=X,Y\)）：
+
+\[
+X=g^X(\alpha)\,F^1(L_S,K_X),\qquad
+Y=g^Y(\beta)\,F^2(L_U,K_Y),
+\]
+
+\(g^X(\alpha)>1\)，\(g^Y(\beta)>1\)，\(g^X_\alpha=\mathrm{d}g^X/\mathrm{d}\alpha>0\)，\(g^Y_\beta=\mathrm{d}g^Y/\mathrm{d}\beta>0\)。\(F^1\)、\(F^2\) 拟凹且一次齐次。叙事上还加了两条水平限制：非技术工作简单，所以 \(\alpha\) 远大于 \(\beta\)；技术工作的技能改进空间更大，所以 \(g^X>g^Y\)。后文命题的符号并不用这两条，只要求导数为正、份额与替代弹性为正。
+
+两部门都是私人部门，利润为 \(\pi_X=p_X X-w_S L_S-r K_X\)，\(\pi_Y=p_Y Y-w_U L_U-r K_Y\)。\(w_S\)、\(w_U\) 是两类工资。竞争与规模报酬不变给出零利润条件：
+
+\[
+p_X=a_{SX}w_S+a_{KX}r, \tag{1}
+\]
+\[
+p_Y=a_{UY}w_U+a_{KY}r. \tag{2}
+\]
+
+沿 Jones（1965），\(a_{ij}\) 是部门 \(j\) 生产一单位产品所用的要素 \(i\)，即 \(a_{SX}=L_S/X\)，\(a_{KX}=K_X/X\)，\(a_{UY}=L_U/Y\)，\(a_{KY}=K_Y/Y\)，并且是给定产量下成本最小化的包络解，所以
+
+\[
+a_{SX}=a_{SX}(w_S,r,\alpha),\;
+a_{KX}=a_{KX}(w_S,r,\alpha),\;
+a_{UY}=a_{UY}(w_U,r,\beta),\;
+a_{KY}=a_{KY}(w_U,r,\beta).
+\]
+
+希克斯中性的 \(g\) 提高会降低单位投入。要素市场出清是
+
+\[
+a_{SX}X=L_S,\qquad a_{UY}Y=L_U,\qquad a_{KX}X+a_{KY}Y=K. \tag{3--5}
+\]
+
+(1)–(5) 决定五个内生变量 \(w_S,w_U,r,X,Y\)。比较静态的外生变量是 \(\alpha\) 与 \(\beta\)，其余视为参数。
+
+全微分并把 (3)(4) 代入 (5) 之后，价格方程与资本市场写成
+
+\[
+\begin{pmatrix}
+\theta_{SX}&0&\theta_{KX}\\
+0&\theta_{UY}&\theta_{KY}\\
+\lambda_{KX}\sigma_X&\lambda_{KY}\sigma_Y&-(\lambda_{KX}\sigma_X+\lambda_{KY}\sigma_Y)
+\end{pmatrix}
+\begin{pmatrix}\hat w_S\\ \hat w_U\\ \hat r\end{pmatrix}
+=
+\frac{g^X_\alpha}{g^X}
+\begin{pmatrix}\alpha\\0\\0\end{pmatrix}\hat\alpha
++
+\frac{g^Y_\beta}{g^Y}
+\begin{pmatrix}0\\\beta\\0\end{pmatrix}\hat\beta. \tag{6}
+\]
+
+\(\theta_{ij}\) 是分配份额（distributive share），例如 \(\theta_{SX}=a_{SX}w_S/p_X\)，且 \(\theta_{SX}+\theta_{KX}=1\)、\(\theta_{UY}+\theta_{KY}=1\)。\(\lambda_{Kj}\) 是资本的配置份额（allocative share），\(\lambda_{KX}=a_{KX}X/K\)。\(\sigma_j\) 是部门 \(j\) 两种要素的替代弹性（elasticity of substitution）。帽子是相对变化率，\(\hat w_S=\mathrm{d}w_S/w_S\)。右端只有本部门的交流项：\(\alpha\) 进 \(X\) 的零利润方程，\(\beta\) 进 \(Y\) 的零利润方程，资本市场的直接技术项为 0。系数行列式为
+
+\[
+\Delta_1=-\theta_{UY}\lambda_{KX}\sigma_X-\theta_{SX}\lambda_{KY}\sigma_Y<0.
+\]
+
+这个符号可以用份额加总核对：把第三行按余子式展开，并用 \(\theta_{SX}+\theta_{KX}=1\)、\(\theta_{UY}+\theta_{KY}=1\)，就得到上式。工资差距的对象是 \(\hat w_S-\hat w_U\)。
+
+## 识别或主要命题
+
+全文没有计量识别。十条命题都是在上述均衡里对 \(\hat\alpha>0\) 或 \(\hat\beta>0\) 做比较静态。除特别声明外，份额、配置份额、替代弹性和 \(g\) 的导数都取正。
+
+### 命题 1 与命题 2：基准经济
+
+**命题 1**（第 2 节，对 (6) 用克莱姆法则）。对象是两部门、充分就业、资本只在国内流动的经济。假设 \(\hat\beta=0\)、\(\hat\alpha>0\)，且 \(\Delta_1<0\)。结论：(i) 技术工资上升；(ii) 非技术工资下降；(iii) 工资不平等扩大。显式结果是
+
+\[
+\frac{\hat w_S}{\hat\alpha}
+=-\frac{g^X_\alpha}{g^X}\cdot
+\frac{\alpha(\theta_{UY}\lambda_{KX}\sigma_X+\lambda_{KY}\sigma_Y)}{\Delta_1}>0,
+\]
+\[
+\frac{\hat w_U}{\hat\alpha}
+=\frac{g^X_\alpha}{g^X}\cdot
+\frac{\alpha\,\theta_{KY}\lambda_{KX}\sigma_X}{\Delta_1}<0,
+\]
+\[
+\frac{\hat w_S-\hat w_U}{\hat\alpha}
+=-\frac{g^X_\alpha}{g^X}\cdot
+\frac{\alpha(\lambda_{KX}\sigma_X+\lambda_{KY}\sigma_Y)}{\Delta_1}>0.
+\]
+
+第三条与前两条一致，因为 \(\theta_{UY}+\theta_{KY}=1\)，把 \(\hat w_S\) 与 \(\hat w_U\) 相减时 \(\lambda_{KX}\sigma_X\) 的份额权重合为 1。
+
+机制不是“技术工人开完会就直接加薪”这一句所能穷尽的。\(\alpha\) 提高使 \(X\) 的生产率上升，技术劳动边际产品上升，\(w_S\) 上升；该部门为扩大生产还要更多资本，\(K\) 固定，所以 \(r\) 上升。\(Y\) 部门技术不变，只面对更高的资本成本，于是减产、少雇非技术劳动，\(w_U\) 下降。两向变动叠加，\(w_S/w_U\) 上升。
+
+**命题 2**（第 2 节，仍对 (6)）。假设 \(\hat\alpha=0\)、\(\hat\beta>0\)。结论：(i) 技术工资下降；(ii) 非技术工资上升；(iii) 工资不平等收窄。
+
+\[
+\frac{\hat w_S}{\hat\beta}
+=\frac{g^Y_\beta}{g^Y}\cdot
+\frac{\beta\,\theta_{KX}\lambda_{KY}\sigma_Y}{\Delta_1}<0,
+\]
+\[
+\frac{\hat w_U}{\hat\beta}
+=-\frac{g^Y_\beta}{g^Y}\cdot
+\frac{\beta(\lambda_{KX}\sigma_X+\theta_{SX}\lambda_{KY}\sigma_Y)}{\Delta_1}>0,
+\]
+\[
+\frac{\hat w_S-\hat w_U}{\hat\beta}
+=\frac{g^Y_\beta}{g^Y}\cdot
+\frac{\beta(\lambda_{KY}\sigma_Y+\lambda_{KX}\sigma_X)}{\Delta_1}<0.
+\]
+
+这是命题 1 的对偶：\(\beta\) 提高抬高 \(Y\) 的生产率与非技术劳动的边际产品，\(Y\) 增雇劳动和资本，\(r\) 上升，\(X\) 在零利润下被更高的资本成本挤压缩产，\(w_S\) 下降。正文把后半句写成“非技术部门的交流会降低技术部门的生产率”。按模型，\(g^X\) 并未下降，技术部门被压低的是均衡产量和工资，渠道是共同的利率。命题 2 之后用 Luo 等（2017）与 Jahani 等的社会网络多样性作定性旁证，见下一节；那些结果不是 (6) 的估计。
+
+### 命题 3 与命题 4：交流效应落到每个工人
+
+第 3.1 节把整体希克斯中性改成个体化效应（individual effect）：交流提高的是每个在职工人的生产率，生产函数改为
+
+\[
+X=F^1\bigl(g^X(\alpha)L_S,\,K_X\bigr),\qquad
+Y=F^2\bigl(g^Y(\beta)L_U,\,K_Y\bigr),
+\]
+
+此处只要求 \(g^X(\alpha)>0\)、\(g^Y(\beta)>0\) 且导数为正，不再要求大于 1。零利润与出清仍是 (1)–(5)。全微分后的系数矩阵，作者说与 (6) 唯一的差别在 \(\hat\alpha\)、\(\hat\beta\) 的系数：右端变成 \(\theta_{SX}(g^X_\alpha/g^X)(\alpha,0,0)^\top\hat\alpha\) 与 \(\theta_{UY}(g^Y_\beta/g^Y)(0,\beta,0)^\top\hat\beta\)，即劳动增进只按劳动的成本份额进入零利润方程。印面矩阵 (7) 的第一行第三列是 \(\theta_{KY}\) 而不是 (6) 的 \(\theta_{KX}\)，与“只有右端不同”这句话冲突，见文末勘注。符号论证若沿用 (6) 的左端，则不被这一处排印改变。
+
+**命题 3**。假设与命题 1 相同（\(\hat\beta=0\)、\(\hat\alpha>0\)，两部门充分就业），技术形式改为劳动增进。结论：对 \(w_S\)、\(w_U\) 和工资差距的影响与命题 1 几乎相同，即技术工资升、非技术工资降、差距扩大。证明写明“与命题 1 几乎相同”，没有重列克莱姆展开。直觉改为：每个技术工人的生产率上升，其边际产品上升，\(w_S\) 升；\(r\) 仍升，非技术部门为控成本减产并压低 \(w_U\)。
+
+**命题 4**。比较的是 \(\hat\alpha=0\)、\(\hat\beta>0\)。结论应对称于命题 2：技术工资降、非技术工资升、差距收窄。证明同样只说与命题 2 几乎相同。勘注：命题 4 的陈述句把这次冲击印成“技术部门的思想交流”，并把两类工资印成 “unskilled and unskilled”。按该段开头的设定，冲击是 \(\beta\)，不是 \(\alpha\)。
+
+### 命题 5 与命题 6：资本账户完全开放
+
+第 3.2 节把基本模型里“产品市场开放、资本市场关闭”改成资本可以进出国外，利率固定在国际水平，仍记为 \(r\)。零利润形式上仍是
+
+\[
+p_X=a_{SX}w_S+a_{KX}r, \tag{8}
+\]
+\[
+p_Y=a_{UY}w_U+a_{KY}r, \tag{9}
+\]
+
+但 \(r\) 不再是未知数。两部门在工资上彼此独立：技术部门的生产率不再通过 \(r\) 传给非技术部门。全微分给出
+
+\[
+\theta_{SX}\hat w_S=\frac{g^X_\alpha}{g^X}\,\alpha\,\hat\alpha,\qquad
+\theta_{UY}\hat w_U=\frac{g^Y_\alpha}{g^Y}\,\beta\,\hat\beta.
+\]
+
+勘注：\(g^Y\) 的自变量是 \(\beta\)，基本模型里的导数记号是 \(g^Y_\beta\)；此处印成 \(g^Y_\alpha\)。下面的符号按印面的正导数来读。
+
+**命题 5**。对象是两部门、充分就业、资本市场开放。假设 \(\hat\beta=0\)、\(\hat\alpha>0\)。结论：(i) \(w_S\) 上升；(ii) \(w_U\) 不变；(iii) 工资不平等扩大。由上式，
+
+\[
+\frac{\hat w_S}{\hat\alpha}=\frac{g^X_\alpha}{g^X}\cdot\frac{\alpha}{\theta_{SX}}>0,\qquad
+\frac{\hat w_U}{\hat\alpha}=0,\qquad
+\frac{\hat w_S-\hat w_U}{\hat\alpha}=\frac{g^X_\alpha}{g^X}\cdot\frac{\alpha}{\theta_{SX}}>0.
+\]
+
+\(r\) 被世界市场钉住之后，\(X\) 部门的扩张不再抬高 \(Y\) 的资本成本，所以命题 1 里 \(w_U\) 下降的那一条消失，差距仍扩大，但只来自 \(w_S\)。命题仍写“充分就业”，可工资解只用来自零利润与固定的 \(r\)，并不用到劳动禀赋约束；就业通过产量调整去满足专用劳动的出清。
+
+**命题 6**。假设 \(\hat\alpha=0\)、\(\hat\beta>0\)。结论：(i) \(w_S\) 不变；(ii) \(w_U\) 上升；(iii) 工资不平等下降。
+
+\[
+\frac{\hat w_S}{\hat\beta}=0,\qquad
+\frac{\hat w_U}{\hat\beta}=\frac{g^Y_\alpha}{g^Y}\cdot\frac{\beta}{\theta_{UY}}>0,\qquad
+\frac{\hat w_S-\hat w_U}{\hat\beta}<0.
+\]
+
+证明写“Using the proof of Proposition 3”，用到的却是 (8)(9) 的全微分，也就是命题 5 那一对式子。直觉是命题 5 的反向：非技术部门生产率上升只提高 \(w_U\)，技术部门参数不动。
+
+### 命题 7 与命题 8：技术品进入非技术部门
+
+第 3.3 节是唯一偏离基准符号的扩展。\(X\) 成为 \(Y\) 的上游中间品。生产函数为 \(X=g^X(\alpha)F^1(L_S,K_X)\)，\(Y=g^Y(\beta)F^2(L_U,K_Y,X)\)。资本仍在两部门间流动，劳动仍部门专用。沿 Pi and Zhang（2018a），非技术部门用的全部 \(X\) 由国内技术部门供给，不能进口，\(X\) 也不能出口，因此 \(p_X\) 内生。\(X\) 的零利润仍是 (1)。\(Y\) 的零利润改为
+
+\[
+p_Y=a_{UY}w_U+a_{KY}r+a_{XY}p_X, \tag{10}
+\]
+
+\(a_{XY}\) 是一单位 \(Y\) 所用的中间品。出清在 (3)–(5) 之外增加
+
+\[
+a_{XY}Y=X. \tag{11}
+\]
+
+(1)、(3)–(5)、(10)、(11) 决定六个内生变量 \(w_S,w_U,r,p_X,X,Y\)。全微分并代入 (3)(4) 之后，系统是四元的 (12)：未知数 \((\hat w_S,\hat w_U,\hat r,\hat p_X)\)，系数矩阵为
+
+\[
+\begin{pmatrix}
+\theta_{SX}&0&\theta_{KX}&-1\\
+0&\theta_{UY}&\theta_{KY}&\theta_{XY}\\
+-\sigma_X\theta_{KX}&\sigma^Y_{UX}&\sigma_X\theta_{KX}&-\sigma^Y_{UX}\\
+\lambda_{KX}\sigma_X&\lambda_{KY}\sigma^Y_{UK}&-(\lambda_{KX}\sigma_X+\lambda_{KY}\sigma^Y_{UK})&0
+\end{pmatrix},
+\]
+
+右端为 \((g^X_\alpha/g^X)(\alpha,0,\alpha,0)^\top\hat\alpha+(g^Y_\beta/g^Y)(0,\beta,0,0)^\top\hat\beta\)。\(\theta_{XY}=a_{XY}p_X/p_Y\) 是中间品在 \(Y\) 中的分配份额。\(\sigma^Y_{ij}\)（\(i,j=U,K,X\)）是非技术部门相应两种投入的替代弹性。行列式
+
+\[
+\Delta_2=-\theta_{KX}\lambda_{KY}\sigma_X\sigma^Y_{UK}
+-(\lambda_{KX}\sigma_X+\theta_{SX}\lambda_{KY}\sigma^Y_{UK})\sigma^Y_{UX}<0.
+\]
+
+**命题 7**。对象是两部门、充分就业、技术品用作非技术部门投入。假设 \(\hat\alpha>0\)、\(\hat\beta=0\)。命题陈述：若非技术部门里非技术劳动与技术品的替代弹性 \(\sigma^Y_{UX}\) 足够大（足够小），则 (i) 技术工资上升；(ii) 非技术工资下降（上升）；(iii) 工资不平等扩大（收窄）。证明比这句陈述更细，阈值并不只有一个。
+
+克莱姆法则给出 \(\hat w_S/\hat\alpha=-( \alpha g^X_\alpha/g^X)\, B_1/\Delta_2\)，\(\hat w_U/\hat\alpha=-( \alpha g^X_\alpha/g^X)\, B_2/\Delta_2\)。因为 \(\Delta_2<0\)，\(\hat w_S\) 与 \(B_1\) 同号，\(\hat w_U\) 与 \(B_2\) 同号。印面
+
+\begin{align*}
+B_1&=
+\bigl[\theta_{KY}\lambda_{KY}\sigma^Y_{UK}
++\theta_{UY}(\lambda_{KX}\sigma_X+\lambda_{KY}\sigma^Y_{UK})\bigr](\sigma^Y_{UX}-1)\\
+&\quad+\theta_{XY}(\lambda_{KX}\sigma_X+\lambda_{KY}\sigma^Y_{UK})\sigma^Y_{UX}
++\theta_{KX}\theta_{XY}\lambda_{KY}\sigma^Y_{UK}(\sigma_X-1),\\
+B_2&=
+\theta_{XY}\lambda_{KX}\sigma_X
++\theta_{XY}\lambda_{KY}(\theta_{SX}+\theta_{KX}\sigma_X)\sigma^Y_{UK}
++\theta_{KY}\lambda_{KX}\sigma_X(1-\sigma^Y_{UX}).
+\end{align*}
+
+\(B_2\) 括号里 \(\theta_{SX}\) 与 \(\theta_{KX}\sigma_X\) 并排，量纲并不整齐；符号讨论按印面使用，不把这一项改写。\(B_1\) 对 \(\sigma^Y_{UX}\) 递增。设 \(\sigma_1^\ast<1\) 使 \(B_1=0\)。则 \(\sigma^Y_{UX}>\sigma_1^\ast\) 时 \(B_1>0\)、\(\hat w_S/\hat\alpha>0\)；\(\sigma^Y_{UX}<\sigma_1^\ast\) 时 \(B_1<0\)、技术工资下降。但 \(\sigma^Y_{UX}>0\) 是硬约束，\(\sigma_1^\ast\) 不必为正，所以“技术工资下降”是否会出现并不确定。\(B_2\) 对 \(\sigma^Y_{UX}\) 递减。设 \(\sigma_2^\ast>1\) 使 \(B_2=0\)。则 \(\sigma^Y_{UX}>\sigma_2^\ast\) 时非技术工资下降；\(0<\sigma^Y_{UX}<\sigma_2^\ast\) 时非技术工资上升。工资差距本身只看是否越过 1：
+
+\[
+\frac{\hat w_S-\hat w_U}{\hat\alpha}
+=\frac{\alpha g^X_\alpha}{g^X}\cdot
+\frac{(\lambda_{KX}\sigma_X+\lambda_{KY}\sigma^Y_{UK})(1-\sigma^Y_{UX})}{\Delta_2}.
+\]
+
+\(\Delta_2<0\) 且圆括号中的配置份额与弹性为正，所以 \(\sigma^Y_{UX}>1\) 时差距扩大，\(\sigma^Y_{UX}<1\) 时差距缩小。
+
+勘注：命题陈述把 (i) 写成两种弹性情形下技术工资都上升，证明和随后的直觉则说弹性足够小时技术工资的符号不确定。应以证明里的 \(\sigma_1^\ast\) 为准来读 (i)，以 \(\sigma^Y_{UX}\gtrless 1\) 为准来读 (iii)，以 \(\sigma_2^\ast>1\) 为准来读 (ii)。“足够大”若只指大于 1，还不能保证非技术工资下降，因为下降要求大于更大的 \(\sigma_2^\ast\)。
+
+直觉：\(\alpha\) 上升先扩大 \(X\) 的供给，内生的 \(p_X\) 下降，\(Y\) 愿意多用 \(X\)。若 \(\sigma^Y_{UX}\) 很大，\(Y\) 用更便宜的 \(X\) 替代非技术劳动，\(w_U\) 不升反降；对 \(X\) 的额外需求又部分抵消价格跌幅，零利润下 \(w_S\) 上升。两者合在一起，弹性大于 1 时差距扩大。若弹性很小，非技术劳动不能被 \(X\) 大规模替代，\(Y\) 增产时多雇非技术劳动，\(w_U\) 上升；\(p_X\) 下跌与技术劳动边际产品上升方向相反，\(w_S\) 可正可负，但 \(w_U\) 的上升足够使差距收窄。
+
+**命题 8**。同一经济，假设 \(\hat\beta>0\)、\(\hat\alpha=0\)。结论：(i) 技术工资上升；(ii) 非技术工资上升；(iii) 工资不平等不变。证明给出两者的相对变化相等且为正：
+
+\[
+\frac{\hat w_S}{\hat\beta}
+=\frac{\hat w_U}{\hat\beta}
+=-\frac{\beta g^Y_\beta}{g^Y}\cdot
+\frac{\lambda_{KY}\sigma^Y_{UK}(\theta_{KX}\sigma_X+\theta_{SX}\sigma^Y_{UX})+\lambda_{KX}\sigma_X\sigma^Y_{UX}}{\Delta_2}>0,
+\]
+
+因而 \((\hat w_S-\hat w_U)/\hat\beta=0\)。分子括号为正、\(\Delta_2<0\)，前面的负号使整个比值为正。
+
+直觉与命题 2 相反，原因是 \(X\) 现在只卖给 \(Y\)。\(\beta\) 提高后 \(Y\) 的生产率上升，为扩大生产同时多雇 \(L_U\)、\(K_Y\) 和中间品 \(X\)。非技术劳动边际产品上升，\(w_U\) 上升。对 \(X\) 的需求诱使技术部门同比例扩大，\(w_S\) 的上升幅度与 \(w_U\) 相同，比值不动。结论第 4 节把这件事概括成“非技术部门的思想交流程度不能影响工资差距”：水平工资都升，差距的相对变化是零。
+
+### 命题 9 与命题 10：混合部门
+
+第 3.4 节放松劳动专用。原来的技术部门改成混合部门（mixed sector）：技术工人做高技能设计或生产，非技术工人做低技能装配，且员工以技术劳动为主。混合部门使用 \(L_S\)、\(L_{UX}\) 与 \(K_X\) 生产 \(X\)；非技术部门仍只用 \(L_{UY}\) 与 \(K_Y\) 生产 \(Y\)。生产函数为 \(X=g^X(\alpha)F^1(L_S,L_{UX},K_X)\)，\(Y=g^Y(\beta)F^2(L_{UY},K_Y)\)，\(g>1\) 且导数为正。\(\alpha\)、\(\beta\) 现在分别是混合部门与非技术部门的交流强度。
+
+非技术部门的零利润仍是 (2)。混合部门为
+
+\[
+p_X=a_{SX}w_S+a_{UX}w_U+a_{KX}r, \tag{13}
+\]
+
+\(a_{UX}\) 是一单位 \(X\) 所用的非技术劳动。技术劳动与资本的出清仍是 (3)(5)，非技术劳动改为
+
+\[
+a_{UX}X+a_{UY}Y=L_U. \tag{14}
+\]
+
+(2)、(3)、(5)、(13)、(14) 决定 \(w_S,w_U,r,X,Y\)。全微分得到五元系统 (15)，未知数 \((\hat w_S,\hat w_U,\hat r,\hat X,\hat Y)\)。第三行是混合部门要素之间的替代：\(-\sigma^X_{SU}\theta_{UX}-\sigma^X_{SK}\theta_{KX}\)、\(\sigma^X_{SU}\theta_{UX}\)、\(\sigma^X_{SK}\theta_{KX}\)、\(1\)、\(0\)。后两行把劳动与资本的出清按替代弹性展开，其中
+
+\begin{align*}
+A&=-\lambda_{UX}(\sigma^X_{SU}\theta_{SX}+\sigma^X_{UK}\theta_{KX})-\lambda_{UY}\sigma_Y\theta_{KY}<0,\\
+B&=\lambda_{UX}\sigma^X_{UK}\theta_{KX}+\lambda_{UY}\sigma_Y\theta_{KY}>0,\\
+C&=\lambda_{KX}\sigma^X_{UK}\theta_{UX}+\lambda_{KY}\sigma_Y\theta_{UY}>0,\\
+D&=-\lambda_{KX}(\sigma^X_{SK}\theta_{SX}+\sigma^X_{UK}\theta_{UX})-\lambda_{KY}\sigma_Y\theta_{UY}<0.
+\end{align*}
+
+\(\theta_{UX}\) 是 \(L_{UX}\) 在混合部门的分配份额。印面写 \(\sigma^X_{ij}\) “是非技术部门的替代弹性”；上标 \(X\) 与后文用法都指混合部门，见勘注。右端：\(\hat\alpha\) 的系数是 \((g^X_\alpha/g^X)(1,0,1,\lambda_{UX},\lambda_{KX})^\top\)，\(\hat\beta\) 的系数是 \((g^Y_\beta/g^Y)(0,1,0,\lambda_{UY},\lambda_{KY})^\top\)。
+
+系数行列式记为 \(\Delta_3\)。附录 A 用超额需求的动态调整要求局部稳定，从而要求 \(\Delta_3<0\)（见下）。此外，混合部门大规模使用资本、只雇用一小部分非技术工人，故假定它比 \(Y\) 更资本密集：
+
+\[
+\lambda_{KX}\lambda_{UY}-\lambda_{KY}\lambda_{UX}>0, \tag{16}
+\]
+\[
+\theta_{KX}\theta_{UY}-\theta_{KY}\theta_{UX}>0. \tag{17}
+\]
+
+(16) 是配置份额形式，(17) 是成本份额形式。命题 9、10 的印面证明直接调用的是 (16)，以及“\(L_S\) 与 \(L_{UX}\) 几乎不能互相替代，故 \(\sigma^X_{SU}\) 接近 0”。(17) 被宣布为应满足的条件，但没有写进 \(\Omega\) 的符号步骤。
+
+**命题 9**。对象是混合部门、非技术部门与充分就业，并维持 \(\Delta_3<0\)、(16) 与 \(\sigma^X_{SU}\approx 0\)。假设 \(\hat\alpha>0\)、\(\hat\beta=0\)。结论与命题 1 几乎相同：技术工资上升，非技术工资下降，工资不平等扩大。
+
+\[
+\frac{\hat w_S}{\hat\alpha}
+=-\frac{\alpha g^X_\alpha}{g^X}\cdot\frac{\Omega_1}{\Delta_3},\qquad
+\frac{\hat w_U}{\hat\alpha}
+=\frac{\alpha g^X_\alpha}{g^X}\cdot\frac{\Omega_2}{\Delta_3},\qquad
+\frac{\hat w_S-\hat w_U}{\hat\alpha}
+=-\frac{\alpha g^X_\alpha}{g^X}\cdot\frac{\Omega_3}{\Delta_3}.
+\]
+
+\(\Omega_1\) 含四组替代项：\(\sigma^X_{SK}\) 的系数是 \(\theta_{UY}[(\theta_{KX}+\theta_{SX})\lambda_{KX}\lambda_{UY}-\theta_{KX}\lambda_{KY}\lambda_{UX}]\)，\(\sigma^X_{UK}\) 的系数是 \(\theta_{KX}\lambda_{KY}\lambda_{UX}+\theta_{UX}\lambda_{KX}\lambda_{UY}\)，\(\sigma_Y\) 的系数是 \(\lambda_{KY}\lambda_{UY}\)，\(\sigma^X_{SU}\) 的系数是 \(-\theta_{KY}[\theta_{UX}\lambda_{KX}\lambda_{UY}-(\theta_{UX}+\theta_{SX})\lambda_{KY}\lambda_{UX}]\)。\(\Omega_2\) 只留 \(\sigma^X_{SK}\) 与 \(\sigma^X_{SU}\) 两项，且都乘 \(\theta_{KY}\)。差距的分子是
+
+\begin{align*}
+\Omega_3&=
+\theta_{KX}\sigma^X_{SK}(\lambda_{KX}\lambda_{UY}-\lambda_{KY}\lambda_{UX})
++\theta_{KX}\lambda_{KY}\lambda_{UX}\sigma^X_{UK}\\
+&\quad+\lambda_{UY}\bigl[\theta_{SX}\lambda_{KX}\sigma^X_{SK}
++\theta_{UX}\lambda_{KX}\sigma^X_{UK}+\lambda_{KY}\sigma_Y\bigr].
+\end{align*}
+
+由 (16) 与份额为正，\((\theta_{KX}+\theta_{SX})\lambda_{KX}\lambda_{UY}-\theta_{KX}\lambda_{KY}\lambda_{UX}=(\theta_{KX}+\theta_{SX})(\lambda_{KX}\lambda_{UY}-\lambda_{KY}\lambda_{UX})+\theta_{SX}\lambda_{KY}\lambda_{UX}>0\)。再令 \(\sigma^X_{SU}\approx 0\)，含这项的不确定号被拿掉，得到 \(\Omega_1>0\)、\(\Omega_2>0\)。\(\Delta_3<0\) 因而 \(\hat w_S/\hat\alpha>0\)、\(\hat w_U/\hat\alpha<0\)。\(\Omega_3\) 的每一项在 (16) 下都非负，且不依赖 \(\sigma^X_{SU}\)，所以 \(\Omega_3>0\)，差距扩大。
+
+直觉与命题 1 的差别只在非技术劳动有两个雇主。混合部门生产率上升后，同时多要技术劳动、非技术劳动和资本，\(w_S\) 与 \(r\) 上升。\(r\) 上升使纯非技术部门少雇非技术劳动。因为非技术劳动的主要雇主是 \(Y\)，混合部门只雇一小部分，总的非技术劳动需求下降，\(w_U\) 下降。
+
+**命题 10**。同一组假设，冲击改为 \(\hat\beta>0\)、\(\hat\alpha=0\)。结论与命题 2 几乎相同：技术工资下降，非技术工资上升，工资不平等收窄。
+
+\[
+\frac{\hat w_S}{\hat\beta}
+=\frac{\beta g^Y_\beta}{g^Y}\cdot\frac{\Omega_4}{\Delta_3},\qquad
+\frac{\hat w_U}{\hat\beta}
+=-\frac{\beta g^Y_\beta}{g^Y}\cdot\frac{\Omega_5}{\Delta_3},\qquad
+\frac{\hat w_S-\hat w_U}{\hat\beta}
+=\frac{\beta g^Y_\beta}{g^Y}\cdot\frac{\Omega_6}{\Delta_3}.
+\]
+
+\(\Omega_4\) 在 \(\sigma^X_{SU}\approx 0\) 时由 (16) 保证为正的那些 \(\sigma^X_{SK}\)、\(\sigma^X_{UK}\)、\(\sigma_Y\) 项组成；\(\Omega_5\) 同样在该近似下为正。于是 \(\hat w_S/\hat\beta<0\)、\(\hat w_U/\hat\beta>0\)。差距的分子
+
+\[
+\Omega_6=
+\bigl[(\theta_{KX}+\theta_{SX})\lambda_{KX}\lambda_{UY}-\theta_{KX}\lambda_{KY}\lambda_{UX}\bigr]\sigma^X_{SK}
++(\theta_{UX}\lambda_{KX}\lambda_{UY}+\theta_{KX}\lambda_{KY}\lambda_{UX})\sigma^X_{UK}
++\lambda_{KY}\lambda_{UY}\sigma_Y
+\]
+
+在 (16) 下为正，故 \((\hat w_S-\hat w_U)/\hat\beta<0\)。勘注：证明第一句在得出 \(\Omega_4>0\) 之后，把结论误写成 \(\hat w_U/\hat\beta<0\)；该段的对象是技术工资，与公式 \(\hat w_S/\hat\beta\) 及直觉一致的是 \(\hat w_S/\hat\beta<0\)。
+
+直觉：\(\beta\) 提高后 \(Y\) 多雇非技术劳动和资本，\(w_U\) 与 \(r\) 上升，混合部门成本上升，对技术劳动的需求下降，\(w_S\) 下降，差距收窄。
+
+### 附录 A：只为第 3.4 节服务的局部稳定
+
+附录沿 Beladi, Chaudhuri and Yabuuchi（2008）写超额需求。调整速度 \(d_i>0\)（\(i=1,\ldots,5\)）：
+
+\begin{align*}
+\dot X&=d_1\bigl[p_X-(a_{SX}w_S+a_{UX}w_U+a_{KX}r)\bigr], \tag{A.1}\\
+\dot Y&=d_2\bigl[p_Y-(a_{UX}w_U+a_{KY}r)\bigr], \tag{A.2}\\
+\dot w_S&=d_3(a_{SX}X-L_S), \tag{A.3}\\
+\dot w_U&=d_4(a_{UX}X+a_{UY}Y-L_U), \tag{A.4}\\
+\dot r&=d_5(a_{KX}X+a_{KY}Y-K). \tag{A.5}
+\end{align*}
+
+(A.1)(A.3)(A.4)(A.5) 与 (13)(3)(14)(5) 对应。(A.2) 把非技术部门的单位劳动投入印成 \(a_{UX}\)，而 (2) 用的是 \(a_{UY}\)。雅可比行列式 \(|J|=H\Delta_3\)。\(H\) 由五个正的调整速度以及正的价格、禀赋组成，正文给出 \(H>0\)；连乘因子在排版上不完整，这里不逐项复原。劳斯–赫尔维茨定理被引用的部分是：阶数 \(n=5\) 时，局部稳定要求 \(|J|\) 与 \((-1)^5\) 同号，即 \(|J|<0\)。因为 \(H>0\)，这等价于 \(\Delta_3<0\)。附录没有检验其余赫尔维茨行列式，所以 \(\Delta_3<0\) 是为保证文中所引的那一条符号条件而施加的限制，不是从 (16)(17) 推导出来的。
+
+### 第 4 节如何概括这十条命题
+
+结论把基准经济概括为：技术部门交流强度上升扩大工资不平等，非技术部门交流强度上升缩小工资不平等。多数扩展与基准相同。例外是第 3.3 节：技术部门交流对差距的影响取决于 \(Y\) 里非技术劳动与技术品的替代弹性，非技术部门交流不改变工资比。这与命题 7 的 \(\sigma^Y_{UX}\gtrless 1\) 和命题 8 的 \((\hat w_S-\hat w_U)/\hat\beta=0\) 对应。结论没有再提命题 7 证明里 \(\sigma_1^\ast\)、\(\sigma_2^\ast\) 与 1 不是同一个阈值。
+
+作者列出三条未做的扩展：用 Segal（2006）的沟通机制给思想交流加微观基础；引入地理集聚，使知识溢出成为跨部门交流的渠道；改用动态一般均衡，把增长理论接进同一框架。这三条都说明当前模型是静态的、部门内的、约化形式的生产率移位。
+
+### 勘注
+
+1. 命题 4 的陈述把 \(\hat\beta>0\) 印成技术部门的冲击，并把工资写成 “unskilled and unskilled”。该段设定与命题 2 的对偶才是所证结论。
+2. 矩阵 (7) 第一行第三列印为 \(\theta_{KY}\)，与 (6) 的 \(\theta_{KX}\) 不同；作者又说两式只有 \(\hat\alpha\)、\(\hat\beta\) 的系数不同。若左端真与 (6) 相同，这一格应是 \(\theta_{KX}\)。
+3. (8)(9) 的全微分把 \(g^Y\) 的导数印成 \(g^Y_\alpha\)；\(g^Y\) 的自变量是 \(\beta\)。命题 6 的证明写“沿用命题 3”，实际沿用的是这对全微分。
+4. 命题 7 的陈述让技术工资在弹性大、小两种情形下都上升；证明给出可能下降的区域 \(\sigma^Y_{UX}<\sigma_1^\ast\)，直觉也写“技术工资不确定”。
+5. \(B_2\) 中 \((\theta_{SX}+\theta_{KX}\sigma_X)\) 把份额和份额乘弹性放在一起。笔记按印面抄录，不用它做额外推导。
+6. 第 3.4 节把 \(\sigma^X_{ij}\) 说成非技术部门的弹性；记号与命题用的是混合部门。证明在讨论技术工资时有一处把 \(\hat w_S/\hat\beta<0\) 印成 \(\hat w_U/\hat\beta<0\)。
+7. (A.2) 的单位劳动投入印成 \(a_{UX}\)，与仍成立的 (2) 中的 \(a_{UY}\) 不一致。
+8. 正文引用 Jahani et al.（2016），参考文献条目为 2017 年。
+
+## 估计与经验
+
+本文没有估计表、回归式、校准参数或数值模拟。全部定量内容是比较静态的符号，样本不存在。
+
+命题 2 之后有一段“与经验事实相符”，引用的是别人的结果，本文没有重估。Luo et al.（2017）被用来说明：个人社会互动链接的多样性可以当作思想交流程度的代理，并且与经济地位高度相关。Jahani et al.（正文写 2016，文献表为 2017）被用来说明：在控制教育、职业、年龄和性别之后，社会网络结构的多样性对个人收入仍有显著正影响，且对高教育者（作者视为技术工人）更大。作者由此口头对应到命题 1 和命题 2：技术部门交流加强会提高技术工人收入并扩大差距，非技术部门交流加强会提高非技术工人收入并缩小差距。正文没有转引这两篇文章的系数、标准误、样本期或国家。因此它们不能当作本文模型的拟合，也不能用来检验 \(\sigma^Y_{UX}\) 是否大于 1。
+
+## 文献谱系
+
+**思想的非竞争性与增长。** Arrow（1962）提供“干中学、知识随经验增长，以及一个人的干中学会外部地影响别人”这一背景。Shell（1966）把知识看成被生产出来的公共品，发明活动取决于投入的资源。Romer（1990）是本文明确跟随的一点：思想非竞争，使用不耗尽。Romer（1993）、Jones（2005）、Jones and Romer（2010）把非竞争性接到规模报酬与增长，本文只借来“交流可以表现为技术变动”，不写动态增长。Alvarez, Buera and Lucas（2013）让思想在李嘉图贸易里通过生意与竞争对手流动，引擎是增长。Buera and Lucas（2018）是思想流动与增长的综述。Akcigit, Celik and Greenwood（2016）把新思想放上专利市场买卖。这些文献在导言里标出本文不走的路：本文没有专利价格，也没有跨人学习的匹配，交流强度是部门级的外生外部性。
+
+**交流强度的可操作性与旁证。** Pentland（2020）用来说明基础设施会限制身体上的混合与思想交流，从而强度在原则上可以被政策推动；模型里没有基础设施变量。Luo et al.（2017）与 Jahani et al.（2017）只在命题 2 之后提供“网络多样性与收入、地位同向，且对高教育者更强”的定性旁证。Segal（2006）出现在结论，角色是将来可以为交流补上的机制设计微观基础，当前证明没有用它。
+
+**技术—非技术工资差距的三股理论。** 要素流动一股（Marjit and Kar, 2005；Anwar, 2006, 2008；Beladi, Kar and Marjit, 2013；Pi and Zhou, 2014）供给的是小国一般均衡与帽子运算的工作方式；本文的冲击换成 \(\alpha\)、\(\beta\)，命题 5–6 才把资本流动做到国外。技术变动一股（Ethier, 2005；Moore and Ranjan, 2005；Fang, Huang and Wang, 2008；Pi and Zhang, 2018b）与本文最近：交流被可视化成技术变动，但是移位分部门、可希克斯中性或劳动增进，不是单独的技能偏向技术变动参数。政府行为一股（Chaudhuri and Yabuuchi, 2007；Anwar and Sun, 2015；Pi and Zhou, 2012, 2014）被点名为既有框架里的第三类原因；本文没有税收、公共基础设施支出或劳动力市场管制的政策变量。
+
+**直接进入方程的两篇。** Jones（1965）定义 \(a_{ij}\) 与份额，第 2 节到第 3.4 节的矩阵都是这一传统的全微分。Pi and Zhang（2018a）只在第 3.3 节使用：中间品 \(X\) 全部由国内上游供给、不可进口，因而 \(p_X\) 内生。Beladi, Chaudhuri and Yabuuchi（2008）只在附录 A 使用：用超额需求微分方程和雅可比行列式的符号来要求 \(\Delta_3<0\)。
+
+**经验动机，不进入命题。** Wood（1997）、Khan（1998）、Feenstra and Hanson（2003）、Horgos（2009）代表“多国出现技术—非技术工资差距上升”。本文没有使用他们的样本。
+
+## 明确不覆盖
+
+本文不解释思想如何被发明，只把交流写成外部性；强度的政策工具（修路、搭社区桥、增加会议）没有进入均衡。交流限于部门内部，没有跨部门溢出；地理集聚被明确留给以后。模型是静态比较静态，没有增长路径、利率的跨期决定或思想存量。劳动力市场出清且劳动部门专用（除第 3.4 节非技术劳动可进入混合部门），没有失业、最低工资、城乡迁移或搜寻摩擦。除第 3.3 节的 \(p_X\) 外，产品价格外生，不做贸易自由化实验。没有政府预算。命题 5–6 里国际资本流动只表现为 \(r\) 外生，没有外资存量或福利。十条命题都是符号，没有定量的差距弹性。附录的稳定条件只服务第 3.4 节，且只检查了五阶雅可比行列式的符号。结论列出的微观沟通机制、集聚和动态一般均衡都还不是本文的定理。
+
+## 阅读路径
+
+先读第 1 节最后两段，确认冲击是部门交流强度、对象是工资比，而不是增长。再读第 2 节的生产函数、(1)–(5) 和矩阵 (6)，用 \(\Delta_1<0\) 直接核对命题 1、2 的三个符号；命题 2 那段社会网路文献可以跳过，它不参与证明。扩展按离基准的距离读：第 3.1 节只改右端的份额系数；第 3.2 节两部门在工资上脱钩，命题 5、6 各只动一种工资；第 3.3 节必须读完命题 7 的证明，不能只读命题陈述，因为 \(\sigma_1^\ast\)、\(\sigma_2^\ast\) 和 1 管的不是同一个对象，命题 8 则是“两种工资同比上升、差距不变”。第 3.4 节先看 (16) 与 \(\sigma^X_{SU}\approx 0\)，再看 \(\Omega_3\)、\(\Omega_6\) 的符号，\(\Omega_1\) 到 \(\Omega_5\) 的展开只在需要核对某一项时再读。附录 A 只需确认 \(\Delta_3<0\) 是局部稳定所要求的限制。第 4 节是十条命题的压缩，其中“非技术部门交流不影响工资差距”专指第 3.3 节，不要套回命题 2。
+
+## 术语对照
+
+| 中文 | English |
+|---|---|
+| 思想交流 | idea exchange |
+| 思想交流强度 | intensity of idea exchange |
+| 技术—非技术工资不平等 | skilled-unskilled wage inequality |
+| 技术部门 / 非技术部门 | skilled sector / unskilled sector |
+| 混合部门 | mixed sector |
+| 个体化效应 | individual effect of idea exchange |
+| 分配份额 | distributive share |
+| 配置份额 | allocative share |
+| 单位投入系数 | amount of a factor per unit of output, \(a_{ij}\) |
+| 替代弹性 | elasticity of substitution |
+| 零利润条件 | zero-profit condition |
+| 希克斯中性的生产率乘数 | Hicks-neutral productivity factor \(g(\cdot)\) multiplying \(F\) |
+| 劳动增进 | labor-augmenting, \(g(\cdot)\) multiplying labor only |
+| 相对变化率（帽子） | relative rate of change, hat |
+| 局部稳定 | local stability |
+
+术语表里已有的词，本篇没有用到需要改译的条目。\(g^X(\alpha)F(\cdot)\) 在正文中没有命名为 Hicks-neutral，这里按生产函数的位置如此称呼，以便和第 3.1 节只乘在劳动上的写法区分。
+
+## 来源定位
+
+笔记依据 `papers/pi-2023-idea-exchange-and-wage-inequality.pdf`（21 页，期刊页 69–89）。生产函数、零利润 (1)(2)、出清 (3)–(5) 与矩阵 (6)、\(\Delta_1\)、命题 1–2 在第 2 节。命题 3–4 与矩阵 (7) 在第 3.1 节；(8)(9) 与命题 5–6 在第 3.2 节；(10)(11)、矩阵 (12)、\(\Delta_2\)、\(B_1\)、\(B_2\) 与命题 7–8 在第 3.3 节；(13)(14)、矩阵 (15)、资本密集条件 (16)(17)、\(\Omega_1\)–\(\Omega_6\) 与命题 9–10 在第 3.4 节。动态系统 (A.1)–(A.5) 与 \(\Delta_3<0\) 在附录 A。第 4 节是结论概括，不是新的命题。

@@ -1,0 +1,457 @@
+---
+title: "重复数据里非正态测量误差下的斜率一致估计"
+subtitle: "Ullah, Shalabh, Mukherjee, Annals of Economics and Finance (2001)"
+description: "重复观测的超结构测量误差模型中，两条不一致最小二乘斜率的加权调和平均不依赖未知方差，且对斜率一致；不假定正态时给出相对偏误与相对均方误差。应用是 68 个国家、1977 与 1987 两年的汇率与贸易差额。"
+date: 2001-05-01
+categories: [AEF2001, 测量误差, 一致估计]
+paper-id: ullah-2001-consistent-estimation-of-regression-coefficients
+lang: zh-CN
+---
+
+## 导览
+
+| 项目 | 内容 |
+|---|---|
+| 作者 | Aman Ullah（Department of Economics, University of California, Riverside, California 92521, USA）；Shalabh（Department of Statistics, Panjab University, Chandigarh 160014, India；PDF 只印单一姓名，无姓与名的拆分）；Debasri Mukherjee（Department of Economics, University of California, Riverside, California 92521, USA） |
+| 出处 | *Annals of Economics and Finance*，第 2 卷，期刊页码 249–264。首页印 “2, 249–264 (2001)”，未印期号；书目作第 2 卷第 1 期、2001 年 5 月 |
+| DOI | 官方记录未见 DOI。正文链接 <http://aeconf.com/Articles/May2001/aef020112.pdf>。首页版权行印 1529-7373/2001，这是期刊编号，不是 DOI |
+| 日期 | 2001-05-01（发行月为 2001 年 5 月，日未知，取该月 1 日） |
+| 页数 | 16（`pdfinfo`） |
+
+本文只估计一元线性回归的斜率。真值不可见，每个个体有固定次数的重复观测，测量误差不必正态。把全部重复点放进最小二乘，和先对重复取平均再做最小二乘，两条斜率都不一致，而且使二者的线性组合一致的权重含有未知方差。作者改用加权调和平均，权重只取决于重复次数，得到的估计量不含未知参数，并且对斜率一致。第 3 节在四阶矩有限、不假定正态的条件下比较相对偏误和相对均方误差；第 5 节用 68 个国家两年的汇率与贸易差额做一次应用。关键词印为 Measurement Error、Replicated data、Nonnormal erros、Estimation，其中 erros 是印刷拼写。JEL 分类为 C1。致谢写明感谢 Q. Li 的评论，以及加州大学河滨分校 Academic Senate 对第一作者的资助。版权行为北京大学出版社，2001。
+
+## 问题与模型
+
+### 第 1 节提出的困难
+
+测量误差（measurement error）使最小二乘斜率既不一致，也谈不上无偏。经典测量误差模型要得到一致估计，必须在样本之外再给信息：误差方差已知、方差比已知，或另有工具变量（instrumental variable）。作者把这一点指向 Cheng and Van Ness（1999）、Fuller（1987）以及 Judge、Griffiths、Hill、Lee and Lütkepohl（1985）。即便已有重复观测（replicated observations），直接用带误差的原始点和先对重复聚合（aggregated，正文印作 cover replications，应读作对重复聚合）之后的点做最小二乘，斜率仍然不一致；这一事实作者指向 Richardson and Wu（1970）。
+
+用两条不一致估计的线性组合来恢复一致斜率，在面板文献里已有做法，作者点名 Bjørn（1992）和 Cragg（1999），但声明不综述该方向。他们要强调的只有一点：那些线性组合的权重含有测量误差方差，方差未知时无法计算。非线性组合可以避开这一点。本文取两条不一致斜率的加权调和平均（weighted harmonic mean），权重只含重复次数。
+
+全文安排：第 2 节模型与估计量，第 3 节不假定正态时的渐近比较，第 4 节证明，第 5 节经验例子。矩的计算在附录 A；正文没有附录 B。
+
+### 第 2 节的超结构重复测量模型
+
+真值之间的关系是
+
+$$
+Y_i=\alpha+\beta X_i,\qquad i=1,\ldots,n. \tag{1}
+$$
+
+$\alpha$ 是截距，$\beta$ 是斜率。观测到的是每个 $i$ 上的 $r$ 次重复：
+
+$$
+y_{ij}=Y_i+u_{ij},\qquad x_{ij}=X_i+v_{ij},\qquad j=1,\ldots,r. \tag{2,\,3}
+$$
+
+$u_{ij}$、$v_{ij}$ 分别是 $y$、$x$ 的测量误差。真值解释变量允许有不同的均值 $m_i$：
+
+$$
+X_i=m_i+w_i, \tag{4}
+$$
+
+$w_i$ 独立同分布，均值 0，方差 $\sigma_w^2$。作者称 (1)–(4) 为重复数据上的超结构模型（ultrastructural model），沿 Dolby（1976）。若 $m_1=\cdots=m_n$，退化为结构模型（structural model）；若 $\sigma_w^2=0$，退化为函数模型（functional model）。后文用 $d$ 把这两个边界写成同一个参数的端点。
+
+假设：$u_{ij}$ 独立同分布，均值 0，方差 $\sigma_u^2<\infty$；$v_{ij}$ 独立同分布，均值 0，方差 $\sigma_v^2<\infty$。$w_i$、$u_{ij}$、$v_{ij}$ 互相独立，分布不必正态。渐近框架是 $n\to\infty$ 而 $r$ 固定。$m_1,\ldots,m_n$ 的方差当 $n\to\infty$ 时的极限记为 $\sigma_m^2$，有限。因此重复次数不能靠增大样本来送进无穷。
+
+用全部 $nr$ 个点做最小二乘，斜率估计是
+
+$$
+b_1=\frac{\sum_i\sum_j(x_{ij}-\bar x)(y_{ij}-\bar y)}{\sum_i\sum_j(x_{ij}-\bar x)^2}, \tag{5}
+$$
+
+其中 $\bar x=(nr)^{-1}\sum_i\sum_j x_{ij}$，$\bar y$ 同样定义。先对重复取平均，令 $\bar x_i$、$\bar y_i$ 为个体均值，再做最小二乘：
+
+$$
+b_2=\frac{\sum_i(\bar x_i-\bar x)(\bar y_i-\bar y)}{\sum_i(\bar x_i-\bar x)^2}. \tag{6}
+$$
+
+概率极限（probability limit）是
+
+$$
+\operatorname{plim}_{n\to\infty} b_1=\frac{\sigma_m^2+\sigma_w^2}{\sigma_m^2+\sigma_w^2+\sigma_v^2}\,\beta, \tag{7}
+$$
+
+$$
+\operatorname{plim}_{n\to\infty} b_2=\frac{(\sigma_m^2+\sigma_w^2)r}{(\sigma_m^2+\sigma_w^2)r+\sigma_v^2}\,\beta. \tag{8}
+$$
+
+两条都是 $\beta$ 乘以小于 1 的衰减因子，除非 $\sigma_v^2=0$。记信号二阶矩 $\lambda=\sigma_m^2+\sigma_w^2$，噪声信号比 $\lambda_v=\sigma_v^2/\lambda$。则 (7)(8) 就是
+
+$$
+\operatorname{plim} b_1=\frac{\beta}{1+\lambda_v},\qquad \operatorname{plim} b_2=\frac{\beta}{1+\lambda_v/r}.
+$$
+
+$r\ge 2$ 时第二条的衰减更轻：平均掉一部分 $v$ 之后，分母里的测量误差方差从 $\sigma_v^2$ 变成 $\sigma_v^2/r$。两者仍然都不一致。
+
+### 线性组合为什么离不开未知方差
+
+考虑 $c b_1+(1-c)b_2$。正文写「选取 $0\le c\le 1$ 使该组合对 $\beta$ 一致」，并给出
+
+$$
+c=-\frac{\sigma_m^2+\sigma_w^2+\sigma_v^2}{(r-1)(\sigma_m^2+\sigma_w^2)},\qquad r\ge 2. \tag{9}
+$$
+
+把 (7)(8) 代入 $c\cdot\operatorname{plim} b_1+(1-c)\cdot\operatorname{plim} b_2$，确实得到 $\beta$，所以 (9) 作为概率极限意义上的权重是对的。但它依赖 $\sigma_m^2$、$\sigma_w^2$、$\sigma_v^2$，不能直接拿来算。
+
+勘注：(9) 的右端是负数，绝对值等于 $(\lambda+\sigma_v^2)/((r-1)\lambda)$，可以大于 1。它并不落在正文所写的区间 $[0,1]$ 里。原因是 $b_2$ 的衰减轻于 $b_1$，一致化需要向 $b_2$ 外侧外推，而不是在 $b_1$ 与 $b_2$ 之间做凸组合。后文的调和平均也是外推，只是外推发生在倒数尺度上，权重因此不再含方差。
+
+### 加权调和平均
+
+作者把非线性组合写成
+
+$$
+\frac{1}{b_H}=\frac{1-c}{b_1}+\frac{c}{b_2}, \tag{10}
+$$
+
+并称 $0\le c\le 1$ 是赋给 $b_2$ 的权重。使 $b_H$ 对 $\beta$ 一致的选择是
+
+$$
+c=\frac{r}{r-1},\qquad r\ge 2. \tag{11}
+$$
+
+由此
+
+$$
+b_H=\frac{(r-1)\,b_1 b_2}{r b_1-b_2}. \tag{12}
+$$
+
+勘注：(11) 给出 $c=r/(r-1)>1$，于是 (10) 里 $b_1$ 的权重 $1-c=-1/(r-1)<0$。这与 (10) 上一行「$0\le c\le 1$」矛盾，也说明 $b_H$ 不是 $b_1$、$b_2$ 的凸组合。式 (10) 与式 (9) 共用字母 $c$，两处含义不同：前者是含未知方差的线性权重，后者是只含 $r$ 的调和权重。
+
+(12) 不含任何未知参数。一致性可以不靠第 4 节的展开直接核对，关键是衰减因子的倒数对 $\lambda_v$ 是仿射的：
+
+$$
+\frac{1}{a_1}=1+\lambda_v,\qquad \frac{1}{a_2}=1+\frac{\lambda_v}{r},
+$$
+
+其中 $a_1$、$a_2$ 是 (7)(8) 里乘在 $\beta$ 上的因子。取 (11) 的权重，
+
+$$
+\frac{r}{r-1}\cdot\frac{1}{a_2}-\frac{1}{r-1}\cdot\frac{1}{a_1}=\frac{r(1+\lambda_v/r)-(1+\lambda_v)}{r-1}=1.
+$$
+
+因此 $\operatorname{plim}(1/b_H)=1/\beta$，即 $\operatorname{plim} b_H=\beta$。未知的 $\lambda_v$ 在倒数的线性组合里被消掉，所以权重不必知道方差。这是 (12) 能实施、而 (9) 不能实施的原因。$r=1$ 时两条估计量重合，分母 $r-1$ 为零，手续从定义上就要求至少两次重复。
+
+## 识别或主要命题
+
+本节的对象不是对 $\beta$ 的部分识别，而是：在第 2 节的假设下，$b_1$、$b_2$ 不一致，$b_H$ 一致；并在四阶矩有限时把三者的相对偏误、相对方差或相对均方误差展开到指定的阶。分布不必正态。峰度如何进入这些展开，是正文相对经典正态测量误差公式多出来的部分。
+
+### 比较用的参数
+
+第 3 节假定 $u_{ij}$、$v_{ij}$、$w_i$ 的矩至少到四阶有限。$\gamma_{2v}$、$\gamma_{2w}$ 是 $v_{ij}$ 与 $w_i$ 的 Pearson 峰度（Pearson's measure of kurtosis）；正态时二者为零。正文把大于零称为尖峰（leptokurtic），小于零称为低峰（platykurtic），正态或峰度为零称为常峰（mesokurtic）。再记
+
+$$
+q=\frac{\sigma_u^2}{\beta^2\sigma_v^2},\qquad 0<q<\infty, \tag{13}
+$$
+
+$$
+s_m^2=\frac1n\sum_i(m_i-\bar m)^2,\qquad 0\le s_m^2\le\infty, \tag{14}
+$$
+
+$$
+\theta=\frac{\sigma_v^2}{\sigma_v^2+\sigma_w^2+s_m^2},\qquad 0\le\theta\le 1, \tag{15}
+$$
+
+$$
+d=\frac{\sigma_w^2}{\sigma_w^2+s_m^2},\qquad 0\le d\le 1. \tag{16}
+$$
+
+$q$ 是因变量测量误差方差相对于 $(\beta\sigma_v)^2$ 的比。$\theta$ 是 $x$ 的测量误差方差在「测量误差 + $w$ 的方差 + 均值离散」中的份额，所以 $\theta$ 越大，衰减越重。$s_m^2$ 由固定的 $m_i$ 算出，是有限 $n$ 的量；第 2 节的 $\sigma_m^2$ 是它在 $n\to\infty$ 时的极限。展开式里的 $\theta$ 用的是 $s_m^2$，不是 $\sigma_m^2$。$d=0$ 时 $\sigma_w^2=0$，超结构模型退化为函数型；$d=1$ 时 $s_m^2=0$，退化为结构型。若 $\sigma_w^2=s_m^2=0$，则 $d$ 的定义式分母为零，正文没有单独处理这个空信号情形。下文的方差公式还要除以 $\theta$ 和 $1-\theta$，所以可用范围是 $0<\theta<1$，而不是定义式里写下的闭区间。
+
+并记
+
+$$
+k=\theta+r(1-\theta). \tag{21}
+$$
+
+$r\ge 2$ 且 $\theta\in[0,1]$ 时，$k\in[1,r]$。$\theta\in(0,1)$ 时 $k>1$。
+
+### Theorem 3.1：两条不一致估计的相对偏误与相对方差
+
+对象是 $b_1$ 与 $b_2$。假设是第 2 节的模型、互相独立、四阶矩有限，$n$ 大而 $r$ 固定。证明在第 4 节，用到附录 A 的矩。定理陈述的阶是：相对偏误到 $O(n^{-1/2})$，相对方差到 $O(n^{-1})$。
+
+相对偏误（relative bias）为
+
+$$
+\operatorname{RB}(b_1)=E\left(\frac{b_1-\beta}{\beta}\right)=-\theta, \tag{17}
+$$
+
+$$
+\operatorname{RB}(b_2)=E\left(\frac{b_2-\beta}{\beta}\right)=-\frac{\theta}{k}. \tag{18}
+$$
+
+相对方差（relative variance）为
+
+$$
+\begin{aligned}
+\operatorname{RV}(b_1)
+&=E\frac{(b_1-E b_1)^2}{\beta^2} \\
+&=\frac{\theta^2}{nr}\Biggl[\frac{q}{\theta}+\frac{1-\theta}{\theta}(1-2\theta+2\theta^2)+2rd(2-d)(1-\theta)^2 \\
+&\qquad+(1-\theta)^2(\gamma_{2v}+rd^2\gamma_{2w})\Biggr],
+\end{aligned} \tag{19}
+$$
+
+$$
+\begin{aligned}
+\operatorname{RV}(b_2)
+&=\frac{\theta^2}{nk^4}\Biggl[\frac{k^3 q}{\theta}+r\theta(1-\theta)+\frac{r^3(1-\theta)^3}{\theta}+2r^2 d(2-d)(1-\theta)^2 \\
+&\qquad+r^2(1-\theta)^2(\gamma_{2v}+d^2\gamma_{2w})\Biggr].
+\end{aligned} \tag{20}
+$$
+
+(19)(20) 的印刷把平方放在分子 $(b_j-Eb_j)$ 上。右端不含 $\beta$、是无量纲的，又与 (29)(30) 里相对误差 $(b_j-\beta)/\beta$ 的二阶矩对应，所以分母应按 $\beta^2$ 理解。第 4 节式 (33) 的定义行若只印一个 $\beta$，与这条右端不一致；下面引用时以无量纲的相对方差为准。
+
+由 (31)(32)，(29)(30) 里 $O(n^{-1/2})$ 项的期望是零，因此 (17)(18) 的余项实际上是 $O(n^{-1})$，而领先项 $-\theta$ 与 $-\theta/k$ 是 $O(1)$，不随 $n$ 消失。两条偏误都是负的：若 $\beta>0$，$b_1$ 与 $b_2$ 平均而言把斜率拉向零。因为 $k\ge 1$，有 $|\operatorname{RB}(b_2)|\le|\operatorname{RB}(b_1)|$。严格不等号在 $\theta\in(0,1)$ 且 $r\ge 2$ 时成立；$\theta=0$（没有 $x$ 的测量误差）时两者都是 0，$\theta=1$（没有信号）时 $k=1$，两者都是 $-1$。正文说 $b_2$ 的偏误绝对值「 invariably 」更小，边界 $\theta\in\{0,1\}$ 上这句话不成立。
+
+(19)(20) 不含三阶矩。尖峰（$\gamma_{2v}>0$ 或 $\gamma_{2w}>0$）使两条相对方差变大，低峰则相对于常峰变小。$q$ 以正号进入，因变量测量误差越大，相对方差越大。
+
+勘注：第 3 节正文写「起作用的是与 $w_i$ 和 $u_{ij}$ 相联的两个分布的峰度」。式 (19)(20) 里的峰度是 $\gamma_{2v}$ 与 $\gamma_{2w}$，不是 $u$ 的峰度。$u$ 只通过方差比 $q$ 出现。与这句话相反，后文对 $b_H$ 的文字（峰度来自解释变量的测量误差）才和公式一致。偏度在附录 (A.11) 的三次型里出现，但附录声明 $g$ 与 $t$ 的那些交叉乘积在所保留的阶上期望为零，所以这一阶的相对方差不受偏度影响。
+
+在相对方差的意义下，$b_2$ 优于 $b_1$ 当
+
+$$
+q<\frac{(1-\theta)T}{\theta(r-1)k^3}+\frac{(1-\theta)^2}{r-1}\left(k-\frac{r^3}{k^3}\right)\gamma_{2v}+\left(k-\frac{r^2}{k}\right)\theta r d^2\gamma_{2w}, \tag{22}
+$$
+
+其中
+
+$$
+T=k^4(1-2\theta+2\theta^2)-r^2\theta^2-r^4(1-\theta)^2+2\theta r d(2-d)(1-\theta)(k^4-r^2). \tag{23}
+$$
+
+这只比较 $O(n^{-1})$ 的方差，不比较均方误差。作者随后说明，两者都不一致，方差比较不是效率比较的合适标准。
+
+### Theorem 3.2：$b_H$ 的相对均方误差
+
+对象是 (12) 的 $b_H$。假设与 Theorem 3.1 相同，并要求 $r\ge 2$、$0<\theta<1$，否则 (24) 的分母为零。
+
+到 $O(n^{-1/2})$ 的偏误为零，这一点不同于 $b_1$、$b_2$ 的 $O(1)$ 偏误。相对均方误差（relative mean squared error）到 $O(n^{-1})$ 为
+
+$$
+\begin{aligned}
+\operatorname{RM}(b_H)
+&=\frac{\theta^2}{nr(1-\theta)^2}\Biggl[\frac{q}{r}\left(\frac{k}{\theta}+\frac{1}{[(r-1)(1-\theta)]^2}\right) \\
+&\qquad+\frac{1-\theta}{\theta}+\frac{2+\gamma_{2v}}{r-1}\Biggr],
+\end{aligned} \tag{24}
+$$
+
+并且在这一阶上它也就是 $b_H$ 的相对方差。印刷上 (24) 的大括号容易被拆开；这里按「$(q/r)$ 只乘第一组、$ (1-\theta)/\theta $ 与峰度项另作加项」来读。第 4 节说 (36) 化约后就是 (24)，中间没有逐步对项。把 (36) 按字面乘开，并不能逐项得到上述 (24)。笔记把 (24) 记为定理所声称的结论，把 (36) 记为推导中写下的中间式，不把二者的相等当作已经核对过的恒等式。
+
+(24) 仍不含偏度。与 (19)(20) 不同，(24) 不含 $d$ 和 $\gamma_{2w}$，只含 $v$ 的峰度 $\gamma_{2v}$。正文的解读是：$b_H$ 的这一阶渐近方差与分布是否偏斜无关；解释变量测量误差若为尖峰，渐近方差大于常峰或正态，低峰则小于正态。$\gamma_{2v}$ 在 (24) 里的系数是正的，这一句和所印公式的符号一致。$q$ 的系数也是正的。$\theta\to 1$ 时分母 $(1-\theta)^2\to 0$，近似方差失控，对应信号份额消失、调和平均所要外推的两条衰减估计都坍向零。
+
+效率比较用均方误差，不用方差。$b_1$、$b_2$ 的均方误差有 $O(1)$ 的领先项，分别是 $\theta^2$ 与 $(\theta/k)^2$，来自不消失的相对偏误的平方；$b_H$ 因为一致，这一领先项是 0，其相对均方误差从 $O(n^{-1})$ 开始。因此在 $O(n^{-1})$ 这一比较阶上，$b_1$ 与 $b_2$ 都被 $b_H$ 淘汰。这不是对三者 $O(n^{-1})$ 项的精细比较，也没有模拟来看中小 $n$ 时领先项何时开始主导。
+
+正文在该段又写「$b_H$ 一致并且有偏」。定理本身只说 $O(n^{-1/2})$ 的偏误项消失，从而这一阶的相对均方误差等于相对方差；它没有给出 $O(n^{-1})$ 的偏误显式。有偏指的是更高阶，不是 (17)(18) 那种不随 $n$ 消失的偏误。
+
+### 第 4 节的展开：偏误从哪里来，又如何在 $b_H$ 里消去
+
+证明把观测堆成向量。$u$、$v$ 为 $nr\times 1$，$w$、$m$ 为 $n\times 1$，$e_{nr}$、$e_n$ 为相应的全 1 向量。中心化与「先平均再中心化」用到
+
+$$
+\begin{aligned}
+A&=I_{nr}-\frac1{nr}e_{nr}e_{nr}',\\
+B&=\frac1r(I_n\otimes e_r')-\frac1n e_n e_{nr}',\\
+C&=I_n-\frac1n e_n e_n',\\
+D&=\frac1r(I_n\otimes e_r e_r')-\frac1n e_{nr}e_{nr}'.
+\end{aligned}
+$$
+
+$\otimes$ 是 Kronecker 积。$A$、$C$、$D$ 幂等，$B'B=D/r$，$BB'=C/r$，$AD=D$，$CB=B$，$\operatorname{tr} A=nr-1$，$\operatorname{tr} C=\operatorname{tr} D=n-1$。这些关系在附录里反复使用。
+
+然后把样本矩写成概率极限加上 $O_p(n^{-1/2})$ 的两块。块 $g_{\kappa\kappa}$、$g_{\kappa y}$ 含 $w$ 以及均值与测量误差的交叉；块 $t_{\kappa\kappa}$、$t_{\kappa y}$ 只含测量误差的二次型波动。对个体均值还有对应的 $t^\ast_{\kappa\kappa}$、$t^\ast_{\kappa y}$。具体地，(25)–(28) 写
+
+$$
+\begin{aligned}
+\frac1{nr}\sum_i\sum_j(x_{ij}-\bar x)(y_{ij}-\bar y)
+&=\beta\sigma_v^2\frac{1-\theta}{\theta}+n^{-1/2}(g_{\kappa y}+t_{\kappa y}),\\
+\frac1n\sum_i(\bar x_i-\bar x)(\bar y_i-\bar y)
+&=\beta\sigma_v^2\frac{1-\theta}{\theta}+n^{-1/2}(g_{\kappa y}+t^\ast_{\kappa y}),
+\end{aligned}
+$$
+
+方差矩 (27)(28) 的结构相同：领先项是 $\sigma_v^2$ 乘信号份额，再加上 $n^{-1/2}$ 的 $g$ 与 $t$。最小二乘是协方差与方差之比。把比值在领先项附近展开，得到相对误差
+
+$$
+\frac{b_1-\beta}{\beta}=-\theta+\frac{\theta}{\sqrt n}\bigl[g_{\kappa y}+t_{\kappa y}-(1-\theta)(g_{\kappa\kappa}+t_{\kappa\kappa})\bigr]+O_p(n^{-1}), \tag{29}
+$$
+
+$$
+\frac{b_2-\beta}{\beta}=-\frac{\theta}{k}+\frac{r\theta}{\sqrt{nk}}\,g_{\kappa y}+\cdots-\frac{r(1-\theta)}{k}(g_{\kappa\kappa}+t^\ast_{\kappa\kappa})+O_p(n^{-1}). \tag{30}
+$$
+
+(30) 的中间项在印刷上分三行，第二行是分母的倒数展开。常数项 $-\theta$ 与 $-\theta/k$ 就是衰减，来自 $x$ 的测量误差进入分母而不进入（与 $y$ 的误差交叉之后的）分子领先项。$O(n^{-1/2})$ 项期望为零，于是
+
+$$
+E\left(\frac{b_1-\beta}{\beta}\right)=-\theta+O(n^{-1}),\qquad
+E\left(\frac{b_2-\beta}{\beta}\right)=-\frac{\theta}{k}+O(n^{-1}), \tag{31,\,32}
+$$
+
+这就是 Theorem 3.1 的 (17)(18)。第 4 节把该定理称作 Theorem I，即 Theorem 3.1。
+
+相对方差只保留 $O(n^{-1})$。对 (29) 的随机项取二阶矩，
+
+$$
+\operatorname{RV}(b_1)=\frac{\theta^2}{n}E\bigl[g_{\kappa y}+t_{\kappa y}-(1-\theta)(g_{\kappa\kappa}+t_{\kappa\kappa})\bigr]^2, \tag{33}
+$$
+
+再代入附录的矩，得到 (19)。(20) 同样由 (30) 与附录得到，正文没有再写一遍。
+
+$b_H$ 的展开从 (12) 代数变形开始：
+
+$$
+\frac{b_H-\beta}{\beta}=\frac{r b_1(b_2-\beta)-b_2(b_1-\beta)}{\beta(r b_1-b_2)}. \tag{34}
+$$
+
+把 (29)(30) 代入。$O(1)$ 的衰减项 $-\theta$ 与 $-\theta/k$ 在这个分子里相消，剩下的是 $O_p(n^{-1/2})$。印刷上的结果是
+
+$$
+\begin{aligned}
+\frac{b_H-\beta}{\beta}
+&=\sqrt{\frac{\theta}{n(r-1)(1-\theta)}}\,\Biggl[(r-1)(g_{\kappa y}-g_{\kappa\kappa}) \\
+&\qquad-\frac{1}{1-\theta}(t_{\kappa y}-k t^\ast_{\kappa y})+(t_{\kappa\kappa}-r t^\ast_{\kappa\kappa})\Biggr]+O_p(n^{-1}).
+\end{aligned}
+$$
+
+平方后只留 $O(n^{-1})$，交叉项用附录里「$g$ 与 $t$ 的乘积期望为零」去掉，得到
+
+$$
+\begin{aligned}
+\operatorname{RM}(b_H)
+&=\frac{\theta^2}{n(r-1)^2(1-\theta)^2}E\Biggl[(r-1)^2(g_{\kappa y}-g_{\kappa\kappa})^2 \\
+&\qquad+\frac{1}{(1-\theta)^2}(t_{\kappa y}-k t^\ast_{\kappa y})^2+(t_{\kappa\kappa}-r t^\ast_{\kappa\kappa})^2\Biggr] \tag{35} \\
+&=\frac{\theta^2}{n(r-1)^2(1-\theta)^2}\Biggl[(r-1)^2\frac{(1-\theta)(q+1)}{\theta r} \\
+&\qquad+\frac{q}{r^2(1-\theta)^2}(r-2k+k^2)+\frac{r-1}{r}(2+\gamma_{2v})\Biggr]. \tag{36}
+\end{aligned}
+$$
+
+正文称 (36) 即 Theorem 3.2。如上所述，(36) 与所印 (24) 的逐项对应并没有写出来。相消的理由可以回到第 2 节：使概率极限一致的那个权重，恰好把 (29)(30) 的非随机衰减配成零，所以 $b_H$ 的误差从 $O_p(n^{-1/2})$ 开始，而 $b_1$、$b_2$ 的误差从 $O(1)$ 开始。
+
+### 附录 A 提供哪些矩
+
+附录在略去 $O(n^{-1})$ 之后列出 $g$ 与 $t$ 的二阶矩。(A.1)–(A.3) 是 $E(g_{\kappa\kappa}^2)$、$E(g_{\kappa y}^2)$、$E(g_{\kappa y}g_{\kappa\kappa})$，含 $(1-\theta)/\theta$、$d(2-d)$、$q$ 与 $\gamma_{2w}$，不含 $\gamma_{2v}$。测量误差二次型的矩更短：
+
+$$
+\begin{aligned}
+E(t_{\kappa y}^2)&=\frac{q}{r},&
+E(t^{\ast 2}_{\kappa y})&=\frac{q}{r^2},&
+E(t_{\kappa y}t^\ast_{\kappa y})&=\frac{q}{r^2},\\
+E(t_{\kappa\kappa}^2)&=\frac{2+\gamma_{2v}}{r},&
+E(t^{\ast 2}_{\kappa\kappa})&=\frac{2+\gamma_{2v}}{r^2},&
+E(t_{\kappa\kappa}t^\ast_{\kappa\kappa})&=\frac{2+\gamma_{2v}}{r^2}.
+\end{aligned}
+$$
+
+这是 (A.4)–(A.9)。$g$ 与 $t$ 的交叉，以及 $t_{\kappa\kappa}t_{\kappa y}$、$t_{\kappa\kappa}t^\ast_{\kappa y}$、$t_{\kappa y}t^\ast_{\kappa\kappa}$、$t^\ast_{\kappa y}t^\ast_{\kappa\kappa}$，在该阶期望为零。因此峰度进入 (19)(20)(24) 的通道是这些纯 $v$ 的四阶矩，以及 $g$ 里 $w$ 的四阶矩；偏度没有通道。
+
+计算工具是标准化变量的二次型矩。设 $z$ 的分量独立同分布，均值 0，方差 1，三阶矩 $\gamma_1$，四阶矩 $3+\gamma_2$，$H$ 为非随机对称阵，则
+
+$$
+\begin{aligned}
+E(z'Hz)&=\operatorname{tr} H, \tag{A.10}\\
+E(z'Hz\cdot z)&=\gamma_1(I\circ H)e, \tag{A.11}\\
+E(z'Hz\cdot zz')&=\gamma_2(I\circ H)+(\operatorname{tr} H)I+2H, \tag{A.12}
+\end{aligned}
+$$
+
+$\circ$ 是 Hadamard 积。正态时 $\gamma_1=\gamma_2=0$，(A.12) 退回高斯二次型的方差 $2H+(\operatorname{tr} H)I$。非正态被保留下来的就是 $\gamma_2$ 那一项，也就是定理里的 $\gamma_{2v}$ 与 $\gamma_{2w}$。附录后半把 $g_{\kappa\kappa}$、$g_{\kappa y}$ 展开成 $m$、$w$、$v$、$u$ 的型，用 $w$ 与 $v$ 独立去掉交叉项，再用上述恒等式与 $\operatorname{tr} C=n-1$ 一类关系收成 (A.1)–(A.3)。$t$ 的矩 (A.16)–(A.21) 同样只对 $u$、$v$ 用 (A.10)–(A.12)。正文没有把这些型再推回 (24) 的每一项。
+
+## 估计与经验
+
+全文没有模拟。唯一的数值结果在第 5 节，表没有编号。
+
+问题是贬值（devaluation，正文定义为汇率上升）会改善还是恶化贸易差额（trade balance）。汇率系数为正，表示贬值改善贸易差额；为负则恶化。作者先用四篇时间序列研究说明符号并不稳定，再用两年的跨国截面重做。样本与结果如下。
+
+| 项目 | 原文 |
+|---|---|
+| 模型 | (1)，$Y_i$ 为第 $i$ 国贸易差额，$X_i$ 为汇率 |
+| 重复 | $r=2$，年份 1977 与 1987，写成 $y_{it}=Y_i+u_{it}$，$x_{it}=X_i+v_{it}$ |
+| 国家数 | $i=1,\ldots,68$ |
+| 数据 | World Bank data 与 Penn-World Table |
+| 回归元 | 计算 $b_1$、$b_2$、$b_H$ 时用 $x_{i,t-1}$ 代替 $x_{it}$，以处理同时性（simultaneity） |
+
+第 5 节未编号表（原文只列 coefficient、S.E.、t 三列）：
+
+| 估计量 | 系数 | 标准误 | $t$ |
+|---|---:|---:|---:|
+| $b_1$ | 6.5 | 6.39 | 1.01 |
+| $b_2$ | 7.69 | 8 | 0.96 |
+| $b_H$ | 9.4 | 4.5 | 2.1 |
+
+$6.5/6.39\approx 1.02$ 与所印 $t=1.01$ 在舍入上相符，$7.69/8=0.961$ 与 $0.96$ 相符，$9.4/4.5\approx 2.09$ 与 $2.1$ 相符。$r=2$ 时 (12) 是 $b_H=b_1 b_2/(2b_1-b_2)$。代入 $6.5$ 与 $7.69$ 得 $49.985/(13-7.69)\approx 9.41$，与表中 $9.4$ 一致。因此表里的 $b_H$ 就是由同一行的 $b_1$、$b_2$ 按 (12) 算出的，不是另一套回归。
+
+作者的读法：两条不一致估计都低于一致估计 $b_H$，方向与 (17)(18) 的负相对偏误相符；校正测量误差并平滑掉时点冲击之后，$b_H$ 显著为正，贬值改善贸易差额，提高汇率可以作为缩小贸易逆差的工具。$t=2.1$ 是他们称为显著的依据。表没有给出自由度，也没有说明标准误是由 (24) 估出来的，还是普通最小二乘公式。若要用 (24)，必须再估计 $\theta$、$q$、$\gamma_{2v}$，正文没有这些估计。标准误的来源因此不能从论文里还原。
+
+这个应用把相隔十年的两年观测当成同一个潜在 $(Y_i,X_i)$ 的重复测量。正文自己的解释是：重复提高精度和自由度，时间上的重复则把时点冲击吸收进 $Y_{it}$、$X_{it}$ 的均值，从而留下平均的截面关系。它没有检验「真值在 1977 与 1987 之间不变」这一条。滞后 $x_{i,t-1}$ 也离开了 (3)：回归元不再是同期汇率的重复测量。两年面板里「$t-1$」是前一年（1976 与 1986）还是面板内的另一时点，正文没有说明。贸易差额和汇率的单位、是否取对数、68 国名单、各国汇率能否放进同一个 $X_i$，都没有报告，所以 $9.4$ 不能读成弹性，也不能跨研究比较大小。能核对的只有表内三个系数、三个标准误、三个 $t$，以及它们与 (12)、(17)、(18) 的方向关系。
+
+## 文献谱系
+
+测量误差教科书，用来说明「没有额外信息就没有一致估计」。Cheng and Van Ness（1999）与 Fuller（1987）是测量误差回归的专书；Judge、Griffiths、Hill、Lee and Lütkepohl（1985）是计量教科书。三者在第 1 节的角色相同：已知方差、已知方差比或工具变量，都是本文想避开的那类额外信息。本文不重述这些书里的估计量。
+
+重复观测下最小二乘仍然不一致。Richardson and Wu（1970）讨论变量误差模型里的最小二乘与分组估计。本文用它支持 (5)(6) 的概率极限：(7)(8) 是作者直接写出的，不是引用该文的定理编号。
+
+面板里用线性组合校正测量误差。Bjørn（1992）是面板测量误差的综述章节；Cragg（1999）是未发表稿，题目为用组平均数据校正测量误差。作者声明不进入细节，只把它们当作「线性组合权重含未知方差」的对照。本文的调和平均是针对这个缺陷，不是对这两篇估计量的修正版。
+
+模型形式。Dolby（1976）给出超结构关系，把函数型与结构型合成一种写法。本文 (4) 以及 $d=0$、$d=1$ 的边界就是这个框架加上固定次数的重复。没有 Dolby 的其他结论被引用。
+
+贸易差额的时间序列证据，只为第 5 节提供符号分歧，不进入估计理论。Moffett（1989）用美国时间序列，认为许多部门的贸易差额随贬值恶化。Rose（1991）用五个主要 OECD 国家的时间序列，汇率与贸易差额的关系为负且不显著。Brada、Kutan and Zhou（1997）做土耳其，贬值为正；正文写成 “Breda et al (1997)”，与参考文献里的 Brada 不是同一拼写。Shirvani and Wilbratte（1997）做美国与 G-7 的双边贸易，汇率在长期影响贸易差额，在极短期不显著。作者用这四篇对照「已有结论来自时间序列、符号不一致」，再把自己的两年跨国截面说成这一关系的第一次截面研究。这是作者的自我定位，不是对上述论文设定的复现。
+
+参考文献另有 Chacholiades（1990）的国际经济学教材。正文未见引用，不承担论证角色。Rose（1991）的题名涉及 Marshall–Lerner 条件，本文没有估计进出口弹性，也没有检验该条件。
+
+## 明确不覆盖
+
+本文不估计截距 $\alpha$。最小二乘写成离差形式之后，$\alpha$ 被消去，定理只涉及 $\beta$。
+
+回归元只有一个。没有多个带测量误差的解释变量，也没有一部分回归元无误差的混合情形。$u$、$v$、$w$ 互相独立，排除了测量误差与真值相关、古典相关性以外的内生性。异方差、序列相关、重复之间的相关都不在假设里。
+
+$r$ 固定且至少为 2，$n\to\infty$。重复次数不能随样本增大。$r=1$ 时 (11)(12) 无定义。
+
+线性组合 (9) 在方差未知时不能计算。正文没有给出 $\sigma_v^2$、$\lambda$ 的估计量去插入 (9)，也没有把插入后的可行线性组合与 $b_H$ 比较。
+
+Theorem 3.2 没有写出 $b_H$ 的 $O(n^{-1})$ 偏误。均方误差比较只在领先阶上进行：$O(1)$ 对 $O(n^{-1})$。没有 $b_H$ 与工具变量估计、与已知方差比的估计之间的渐近方差比较，也没有蒙特卡洛。
+
+(24) 里的 $\theta$、$q$、$\gamma_{2v}$ 在应用里都没有估计。第 5 节的标准误不能从定理公式还原，假设检验的渐近分布也没有证明。
+
+经验部分不覆盖：国家名单、变量定义与单位、汇率的可比性、1977 与 1987 年真值不变是否可信、滞后汇率的具体日历年，以及 Marshall–Lerner 条件。系数 9.4 只是该样本上 (12) 的一个数。
+
+(36) 与 (24) 的化简、(19) 与 (33) 分母上 $\beta$ 的幂次，笔记都标了勘注，不能把印刷公式当作已经互相复核的同一表达式。
+
+## 阅读路径
+
+先读第 2 节到 (12)。一致性只依赖衰减因子的倒数对噪声信号比是仿射的，不必先读展开。若只想知道权重为什么是 $r/(r-1)$，核对 (7)(8) 与 (10)(11) 即可；注意 (9) 和 (11) 的 $c$ 都落在 $[0,1]$ 之外。
+
+再读 Theorem 3.1 与 Theorem 3.2 的陈述，以及紧随其后的两段文字：负偏误的比较、峰度的方向、以及为何用均方误差而不是方差来淘汰 $b_1$、$b_2$。条件 (22) 可以跳过，它不参与后文。
+
+第 4 节只在需要看 $O(1)$ 项如何相消时再读。(29) 的常数项 $-\theta$ 与 (34) 的分子是主线；矩阵 $A,B,C,D$ 是为了定义 $g$ 与 $t$。附录 A 供核对「偏度不进入、$\gamma_{2v}$ 进入」时使用，不必逐式重推 (A.13)。
+
+第 5 节独立于展开式。读的时候把未编号表与 (12) 对一下，并单独记住：标准误的算法、变量单位和「两年即重复测量」都没有在理论假设里得到支持。
+
+## 术语对照
+
+| 中文 | English | 备注 |
+|---|---|---|
+| 测量误差 | measurement error | 关键词；本文同时出现在 $y$ 与 $x$ 上 |
+| 重复观测 | replicated observations / replicated data | $r$ 次，渐近中 $r$ 固定 |
+| 超结构模型 | ultrastructural model | Dolby（1976）；含异质均值与随机 $w_i$ |
+| 结构模型 | structural model | $m_i$ 全部相等，即 $d=1$ |
+| 函数模型 | functional model | $\sigma_w^2=0$，即 $d=0$ |
+| 加权调和平均 | weighted harmonic mean | (10)–(12)；权重不在 $[0,1]$ 内 |
+| 衰减因子 | attenuation factor | (7)(8) 中乘在 $\beta$ 上的比，正文未用此英文 |
+| 概率极限 | probability limit | (7)(8) |
+| 相对偏误 | relative bias | $\operatorname{RB}$，(17)(18) |
+| 相对方差 | relative variance | $\operatorname{RV}$，(19)(20) |
+| 相对均方误差 | relative mean squared error | $\operatorname{RM}$，(24) |
+| Pearson 峰度 | Pearson's measure of kurtosis | $\gamma_2$，正态时为 0 |
+| 尖峰 / 低峰 / 常峰 | leptokurtic / platykurtic / mesokurtic | 分别对应 $\gamma_2>0$、$<0$、$=0$ |
+| 聚合 | aggregated (over replications) | 先对 $j$ 平均再回归，即 $b_2$ |
+| 工具变量 | instrumental variable | 仅作为本文避开的经典办法被提到 |
+| 同时性 | simultaneity | 第 5 节改用滞后汇率的理由 |
+| 贬值 | devaluation | 正文定义为汇率上升 |
+| 贸易差额 | trade balance | 第 5 节的因变量 |
+
+术语表里尚无上述词。本篇用「结构模型 / 函数模型」专指测量误差文献里的 structural / functional relation，不与宏观经济里的结构式混用。
+
+## 来源定位
+
+本地 PDF 为 `papers/ullah-2001-consistent-estimation-of-regression-coefficients.pdf`，共 16 页。期刊页码 249–264，与 PDF 页码相差 248：例如 Theorem 3.1 在期刊第 253 页（PDF 第 5 页），Theorem 3.2 的 (24) 在期刊第 254 页（PDF 第 6 页），未编号经验表在期刊第 259 页（PDF 第 11 页）。
+
+模型 (1)–(4)、估计量 (5)(6)、概率极限 (7)(8)、线性权重 (9)、调和平均 (10)–(12) 在第 2 节。比较参数 (13)–(16) 与 $k$ 的 (21)、Theorem 3.1 的 (17)–(20)、方差优劣条件 (22)(23)、Theorem 3.2 的 (24) 在第 3 节。矩阵定义、相对误差 (29)–(32)、方差重构 (33)、$b_H$ 的 (34)–(36) 在第 4 节。矩 (A.1)–(A.12) 及随后的 (A.13)–(A.21) 在附录 A。经验数字只出现在第 5 节的未编号三列表，没有另给方程编号。

@@ -1,0 +1,710 @@
+---
+title: "停止主动组合管理"
+subtitle: "Choi, Koo 与 Kwak, Annals of Economics and Finance (2004)"
+description: "主动管理带来与财富无关的效用损失，并带有 α-无知型模糊厌恶；投资者可在停时切换到已知的被动价值函数。幂效用下继续主动管理当且仅当财富高于临界水平，该水平随模糊厌恶系数和效用损失上升；靠近临界水平时，风险资产金额高于无停时基准。"
+date: 2004-05-01
+categories: [AEF2004, 消费与投资, 最优停时]
+paper-id: choi-2004-optimal-stopping-of-active-portfolio-management
+lang: zh-CN
+---
+
+## 导览
+
+| 项目 | 内容 |
+|---|---|
+| 作者 | Kyoung Jin Choi，Department of Mathematics, KAIST（Korea Advanced Institute of Science and Technology），首页电子邮箱印作 lovechoi@mathx.kaist.ac.kr；Hyeng Keun Koo，School of Business Administration, Ajou University，首页电子邮箱印作 koo h@msn.com；Do Young Kwak，与 Choi 同一数学系，首页电子邮箱印作 kdy@kaist.ac.kr |
+| 出处 | *Annals of Economics and Finance*，第 5 卷，期刊页 93–126。页码印在首页页眉（`5, 93–126 (2004)`）；书目元数据未单列页码。期次未印在页眉上，书目与 URL 路径 `May2004/aef050106` 为 2004 年 5 月 |
+| DOI | 官方记录未见 DOI。原文 URL：<http://aeconf.com/Articles/May2004/aef050106.pdf>。首页版权行印 1529-7373/2002，是期刊编号，不是 DOI |
+| 日期 | 2004 年 5 月（YAML 记该月 1 日；日未知） |
+| 页数 | 34（`pdfinfo`） |
+| 分类号 | JEL G11，D81，C61 |
+
+投资者可以选择继续主动组合管理（active portfolio management），也可以在某个停时改做被动管理（passive management）。主动阶段的偏好是带模糊厌恶（ambiguity aversion）的随机微分效用（stochastic differential utility），并且每期承受与财富无关的效用损失（utility loss）；停时之后的价值由一个已知函数 \(h\) 给出，正文不另写被动市场。显式解在常数系数、单只风险资产和幂效用下得到：存在临界财富水平（critical wealth level），财富高于它才继续主动管理。该水平是模糊厌恶系数和效用损失的增函数。靠近临界水平时，有停时选择的投资者比永远不能停的投资者持有更多风险资产。致谢只感谢合作编辑 Guofu Zhou。本文不是同刊 2003 年 Sungsub Choi、Koo、Shim、Zariphopoulou 那篇投资机会集随财富一次扩大的文章；技术前作是这三位作者 2003 年的工作论文。
+
+## 问题与模型
+
+### 第 1 节：何时停止主动管理
+
+第 1 节把问题说成消费–投资选择（consumption-portfolio selection）与最优停时（optimal stopping）的混合。个人可以把财富交给共同基金、信托或银行账户；机构可以改成跟踪目标指数，以省下管理成本。若收益的均值、方差和驱动它们的因子都已知，则 Merton（1971，1973）的配方可用：\(n\) 个不确定性来源对应 \(n\) 基金分离，投资者只需购买与这些来源相关性最高的 \(n\) 只基金。作者认为这只是理想情形。参数并不充分已知，主动管理要求花时间理解因子并再平衡；若努力的成本盖过收益，投资者会把决定权交出去，或只放在货币市场。
+
+模型用两样东西表示这件事：主动管理的效用损失，以及对市场参数的模糊。结论依赖脚注 2 的成本结构：损失来自闲暇减少和搜集信息的辛苦，与财富水平无关。于是有规模效应，只有财富足够大才值得主动管理。脚注 2 明确把随资产规模非线性上升的交易成本留给以后；那种成本可能在两个临界财富之间才主动管理。脚注 1 说反向问题——何时从被动切回主动——原则上可做，但经济直觉只需先解「何时停止主动」；本文只做这一方向。
+
+定性结论先写在第 1 节，证明在第 4 节。投资者在财富高于某一阈值时主动管理，财富落到该阈值及以下时停止。市场越模糊，阈值越高，停得越早；主动管理的效用成本越大，阈值也越高。初始财富低于阈值的人立即选择被动。作者把这当作对「小财富者不持有股票」的部分解释，并引用 Bartaut and Haliassos（1995）；参考文献同样印成 Bartaut。通行拼写是 Bertaut。本文没有估计该事实，只借用观察。
+
+同一节还比较「可以停止」与「永远不能停止」的消费和组合。消费作为财富的函数在阈值处被描述为有一次大的跳跃：阈值以上近乎线性，财富很大时逼近经典问题；阈值附近，可以停止的投资者消费明显更高。组合在财富很大时同样逼近经典解，但财富从上方靠近临界水平时，投入风险资产的金额不降反升。直觉是：赌赢则财富上升、固定的效用损失相对变小；赌输则切换到被动、省下这份损失。第 4 节的闭式与图 4 是否真的给出消费水平的跳跃，见下文勘注。
+
+数学上，若偏好是冯·诺伊曼–摩根斯坦效用（von Neumann–Morgenstern utility），问题写成
+
+\[
+\sup_{(c,\pi,\tau)} E\Biggl[\int_0^\tau e^{-\beta t} u(c_t)\,dt + e^{-\beta\tau} U(X_\tau)\Biggr].
+\]
+
+Karatzas and Wang（2000）用鞅方法的对偶研究了这一类可自由选择的停时（discretionary stopping time）。Choi、Koo and Kwak（2003，工作论文，正文简称 CKK）把它推广到随机微分效用。本文把 CKK 用到主动与被动的切换上。模糊厌恶沿 Chen and Epstein（2002），而那篇文章把 Gilboa and Schmeidler（1989）的多先验偏好写成连续时间的随机微分效用，因而能放进 CKK 的框架。关键词里的最优切换（optimal switching）在正文中只作为单向停止出现，没有双向切换的变分不等式。
+
+脚注 3 提醒：时间可分的冯·诺伊曼–摩根斯坦效用里，相对风险厌恶（relative risk aversion）与跨期替代弹性（elasticity of intertemporal substitution）互为倒数。随机微分效用原则上可以把二者分开。第 4 节真正解出的聚合子仍是幂函数加线性贴现再加模糊惩罚，并没有使用把二者分开的 Duffie–Epstein 型聚合子。
+
+### 第 2.1 节：市场与定价核
+
+代理人无限期生存，经济里只有一种消费品。无风险资产价格
+
+\[
+dP_t^0 = P_t^0 r_t\,dt, \qquad P_0^0 = p_0,
+\]
+
+\(m\) 只风险资产
+
+\[
+dP_t^i = P_t^i\Biggl(\mu_t^i\,dt + \sum_{j=1}^m \sigma_t^{ij}\,dW_t^j\Biggr), \qquad P_0^i = p_i.
+\]
+
+\(W\) 是完备概率空间 \((\Omega,\mathcal F,P)\) 上的 \(m\) 维标准布朗运动，滤过是 \(W\) 生成的滤过再作 \(P\)-增广。利率 \(r_t\)、预期收益率 \(\mu_t^i\) 和波动率矩阵 \(\sigma_t\) 有界、关于该滤过循序可测，且 \(\sigma_t\) 几乎必然满秩，故无冗余资产。市场风险价格（market price of risk）
+
+\[
+\theta(t) = \sigma^{-1}(t)\bigl[\mu_t - r_t \mathbf 1_m\bigr].
+\]
+
+贴现过程 \(\zeta(t) = 1/P_t^0 = \exp(-\int_0^t r_s\,ds)\)，指数鞅
+
+\[
+Z_0(t) = \exp\Biggl(-\int_0^t \theta^*(s)\,dW_s - \frac12\int_0^t \|\theta(s)\|^2\,ds\Biggr),
+\]
+
+定价核（pricing kernel）\(H(t)=\zeta(t)Z_0(t)\)。新测度 \(\tilde P(A)=E[Z_0(T)1_A]\) 下，\(\tilde W_t = W_t + \int_0^t \theta(s)\,ds\) 是布朗运动。无限期概率空间的细节指向 Karatzas and Shreve（1998）第 1.7 节。这一小节的系数可以是随机的；第 4 节才收成常数。
+
+### 第 2.2 节：随机微分效用
+
+Duffie and Epstein（1992）的随机微分效用在这里把终端时刻改成停时。设 \(\tau\) 属于停时类 \(\mathcal S\)，终端报酬 \(Y\) 为 \(\mathcal F_\tau\)-可测。效用过程是倒向随机微分方程（backward stochastic differential equation）
+
+\[
+dY_t = -f(t,c_t,Y_t,Z_t)\,dt + Z_t^*\,dW_t, \qquad Y_\tau = Y
+\tag{1}
+\]
+
+的第一分量。\(f\) 称为跨期聚合子（intertemporal aggregator）或标准驱动。等价地，
+
+\[
+Y_t = E_t\Biggl[Y + \int_t^\tau f(s,c_s,Y_s,Z_s)\,ds\Biggr].
+\tag{2}
+\]
+
+**勘注.** (1) 的扩散项在排印上是 \(Z_t^*\,dW_T\)。终端条件已单独写成 \(Y_\tau=Y\)，扩散应是 \(dW_t\)。下文按 \(dW_t\) 理解。
+
+时间可分情形是 \(f(c,y)=u(c)-\beta y\)，\(\beta>0\)，于是 \(Y_t\) 回到贴现期望效用。模糊厌恶的例子取
+
+\[
+f(c,y,z) = u(c) - \beta_t y - \alpha_t\cdot |z|,
+\]
+
+其中 \(\beta_t>0\)，\(\alpha_t=(\alpha_t^1,\ldots,\alpha_t^m)\) 的分量都是正的适应过程，\(|z|\) 表示把 \(z\) 的各分量取绝对值后的向量。\(\alpha_t^i\) 是对第 \(i\) 个风险因子风险溢价之模糊的厌恶强度。这是 Chen and Epstein（2002）的效用。驱动 \(f\) 的技术假设不在本文重述，脚注 5 指向 CKK（2003）第 3 节，并说明第 4 节使用的效用满足那些假设；存在性另引 Duffie and Epstein（1992）、El Karoui and Mazliak（1996）、Pardoux and Peng（1999）、Schroder and Skiadas（1999）。
+
+### 第 2.3 节：控制、预算与值函数
+
+消费–组合计划 \((\pi,c)\) 循序可测，\(c\ge 0\) 几乎必然，且对每个有限 \(T\)，
+
+\[
+\int_0^T c(t)\,dt + \int_0^T \|\pi(t)\|^2\,dt < \infty.
+\]
+
+\(\pi_i(t)\) 是投入第 \(i\) 只股票的金额，不是比例。无风险头寸是剩余 \(\pi_0(t)=X_t-\sum_{i=1}^m \pi_i(t)\)，允许卖空。无摩擦时财富满足
+
+\[
+dX_t = \bigl(r_t X_t + \pi_t^*\sigma_t\theta_t - c_t\bigr)dt + \pi_t^*\sigma_t\,dW_t.
+\tag{3}
+\]
+
+初始财富 \(x\) 下可容许，是指 \(c(t)\ge 0\) 且 \(X_t\ge 0\) 对所有 \(t\in[0,T]\) 几乎必然。把 (3) 写成贴现形式，
+
+\[
+\zeta(t)X_t = x - \int_0^t \zeta(s)c(s)\,ds + \int_0^t \zeta(s)\pi^*(s)\sigma(s)\,d\tilde W_s.
+\tag{4}
+\]
+
+右端第三项是下有界的 \(\tilde P\)-局部鞅，由法图引理是上鞅。可选抽样给出，对每个停时 \(\tau\)，
+
+\[
+E\Biggl[H(\tau)X_\tau + \int_0^\tau H(s)c(s)\,ds\Biggr] \le x.
+\tag{5}
+\]
+
+投资者在集合 \(B(x)\) 上最大化 (1) 的初值 \(Y_0\)。\(B(x)\) 要求 \((c,\pi,\tau)\) 使 \(E\bigl[\int_0^\tau |f|\,dt + |h(X_\tau)|\bigr]<\infty\)，并且停时之前财富非负。终端报酬 \(Y=h(X_\tau)\)。值函数
+
+\[
+V(x) = \sup_{(c,\pi,\tau)\in B(x)} Y_0.
+\tag{6}
+\]
+
+由 El Karoui、Peng and Quenez（1997，2001）的正反向比较，财富过程非负等价于停时处的财富非负。于是问题可以改成选择停时 \(\tau\)、停时财富 \(\xi\) 和停时前的消费。定义 2.1：\((\xi,c,\tau)\) 对初始财富 \(x\) 可行，若存在组合使财富的倒向方程
+
+\[
+dX_t = (r_t X_t + \pi_t^*\sigma_t\theta_t - c_t)\,dt + \pi_t^*\sigma_t\,dW_t, \qquad X_\tau=\xi
+\tag{7}
+\]
+
+满足 \(X_0\le x\)。可行集记为 \(A(x)\)。效用仍由
+
+\[
+dY_t = -f(t,c_t,Y_t,Z_t)\,dt + Z_t^*\,dW_t, \qquad Y_\tau = h(\xi)
+\tag{8}
+\]
+
+给出。值函数改写为
+
+\[
+V(x) = \sup_{(\xi,c,\tau)\in A(x)} Y_0.
+\tag{9}
+\]
+
+## 识别或主要命题
+
+### 第 3 节：交换停时与拉格朗日乘子
+
+第 3 节是非马尔可夫的一般存在性，方法是鞅方法，也就是对偶。作者说明技术来自 CKK（2003）：正倒向随机微分方程加上 El Karoui、Peng and Quenez（1997，2001）的动态最大值原理。本文不重证驱动 \(f\) 的假设，只声明第 4 节的效用落在那些假设内。
+
+先固定停时 \(\tau\)，令 \(\Pi_\tau(x)\) 为使 \((\xi,c,\tau)\in A(x)\) 的 \((\xi,c)\)。固定停时的值是
+
+\[
+V(x;\tau) = \sup_{(\xi,c)\in\Pi_\tau} Y_0.
+\tag{10}
+\]
+
+对偶问题对 \(\nu>0\) 写成
+
+\[
+\tilde V(\nu;\tau) = \sup_{(\xi,c)\in L_\tau\times D_\tau} J_\tau(\xi,c;\nu),
+\tag{11}
+\]
+
+\[
+J_\tau(\xi,c;\nu) = Y_0 - \nu X_0.
+\tag{12}
+\]
+
+空间 \(L_\tau\times D_\tau\) 的定义在 CKK（2003）。凸对偶给出
+
+\[
+V(x;\tau) = \inf_{\nu>0}\bigl(\tilde V(\nu;\tau)+\nu x\bigr),
+\tag{13}
+\]
+
+再对停时取上确界，
+
+\[
+V(x) = \sup_{\tau} V(x;\tau).
+\tag{14}
+\]
+
+作者指出按 (13)、(14) 的顺序做有两个弱点。第一，即便对数效用，\(V(x;\tau)\) 通常也写不干净，Karatzas and Wang（2000）已经指出这一点。第二，鞅方法的要点是把动态预算收成一条静态预算（Cox and Huang，1989）；若每个停时各有一条静态预算，拉格朗日乘子就随 \(\tau\) 变，乘子不再是一个数。补救是对每个 \(\nu\) 先做停时问题：
+
+\[
+\tilde V(\nu) = \sup_{\tau\in\mathcal S} \tilde V(\nu;\tau).
+\tag{15}
+\]
+
+达到上确界的停时集合记为 \(\hat{\mathcal S}_\nu\)。对任意 \(\lambda>0\) 先对 \(\nu\) 取下确界再对 \(\tau\) 取上确界，得到
+
+\[
+V(x) \le \inf_{\lambda>0}\bigl(\tilde V(\lambda)+\lambda x\bigr).
+\tag{16}
+\]
+
+(16) 可以是严格不等式。定义 3.1 把使对偶在该 \(\nu\) 上达到最优的那些初始财富收成集合 \(G_\nu\)，\(G=\bigcup_{\nu>0} G_\nu\)。
+
+**定理 1.** 对任意 \(x\in G\)，存在消费、组合与停时达到 (9) 的上确界，并且
+
+\[
+V(x) = \inf_{\nu>0}\bigl(\tilde V(\nu)+\nu x\bigr).
+\tag{17}
+\]
+
+反过来，若存在 \(x\in(0,\infty)\) 以及计划 \((\xi^*,c^*,\tau^*)\) 使 (17) 成立，并且
+
+\[
+\lim_{\lambda\downarrow 0} D^+\tilde V(\lambda) = -\infty,
+\tag{18}
+\]
+
+则 \(x\in G\)。这里 \(D^+\) 是右导数。
+
+定理 1 给出的是：对 \(\tau\) 的上确界与对 \(\nu\) 的下确界何时可以交换。它把 Karatzas and Wang（2000）从时间可分效用延到随机微分效用。正文后文把这条定理称作 Theorem 3.1，编号就是定理 1。
+
+**推论 1.** 若 \(x\notin G\)，则有严格不等式（正文括号里称为对偶间隙（duality gap））
+
+\[
+V(x) < \inf_{\nu>0}\bigl(\tilde V(\nu)+\nu x\bigr).
+\]
+
+**勘注.** 推论 1 的英文写成 “strict equality”，公式本身是严格小于。按公式和对偶间隙的括号，应是严格不等式。
+
+**推论 2.** 若 \(\tilde V(\nu)\) 对所有 \(\nu>0\) 可微，则每个 \(x\in(0,\infty)\) 都有最优计划，且 (17) 成立。
+
+第 4 节能把值函数写成 \(\inf_\nu(\tilde V(\nu)+\nu x)\)，用的就是推论 2：自由边界上的光滑粘贴使对偶值函数可微。
+
+### 第 4.1 节：常系数、常值损失与幂效用
+
+第 4 节把一般问题收成可解的马尔可夫问题。脚注 7：这里风险资产只有一只，\(r,\mu,\sigma,\theta\) 都是常数；结果可以推广到 \(m\) 只风险资产，也可以推广到有界但非常数的系数，细节指向 CKK（2003），本文不写。效用损失 \(l(c,y,z)\) 取常数 \(l\)。聚合子是
+
+\[
+f(c,y,z) = u(c) - l - \beta y - \alpha\cdot |z|,
+\]
+
+其中 \(0\le \alpha\le \theta\)。\(\alpha\) 仍是对布朗风险溢价的模糊厌恶；限制 \(\alpha\le\theta\) 使有效风险价格不改变符号。效用过程为 (19a)，终端条件 \(Y_\tau=h(X_\tau)\) 为 (19b)。
+
+停时之后，一种自然的聚合子是去掉 \(l\)、保留模糊惩罚。作者不把被动管理的市场环境写出来，只在「全部投入无风险资产」这一种情形给出显式 \(h\)。一般情形假定投资者已知切换之后的价值，并把该价值的简化式写成 \(h(X)\)。因此 \(K_R\) 是外生常数：若钱交给某只基金，\(K_R\) 由该基金的特征决定，本文不从基金的收费或策略里推导它。
+
+目标仍是 (20)，即在 \(B(x)\) 上最大化 \(Y_0\)，动态预算是 (3) 的常数系数版 \(dX=(rX+\pi\sigma\theta-c)\,dt+\pi\sigma\,dW\)。静态预算是 \(E\bigl[H(\tau)\xi+\int_0^\tau H(s)c(s)\,ds\bigr]\le x\)。
+
+把 (19) 贴现并用伊藤公式，得到
+
+\[
+d(e^{-\beta t}Y_t) = -e^{-\beta t}(u(c_t)-l)\,dt + e^{-\beta t}\bigl(\alpha|Z_t|\,dt + Z_t\,dW_t\bigr).
+\tag{21}
+\]
+
+Chen and Epstein（2002）第 5 节的结论被直接引用：固定 \(\tau\) 的最优处 \(|Z_t|=Z_t\)。脚注 8：若 \(\theta>0\)，则 \(Z_t\) 与 \(V_t\) 同号。于是可以用指数鞅
+
+\[
+\Gamma(t)=\exp\bigl(-\alpha W(t)-\tfrac12\alpha^2 t\bigr)
+\]
+
+定义测度 \(P^\alpha(A)=E[\Gamma(T)1_A]\)。在 \(P^\alpha\) 下 \(\tilde W_t^\alpha = W_t+\alpha t\) 是布朗运动。对 (21) 从 \(t\) 积分到 \(\tau\) 再取 \(P^\alpha\) 期望，
+
+\[
+Y_t = E^\alpha\Biggl[\int_t^\tau e^{-\beta(s-t)}(u(c_s)-l)\,ds + e^{-\beta(\tau-t)}h(X_\tau)\Bigm|\mathcal F_t\Biggr].
+\tag{22}
+\]
+
+贝叶斯法则把它写回 \(P\) 下带 \(\Gamma\) 的期望。对偶泛函 \(J_\tau\) 是该期望减去 \(\nu\) 乘以静态支出。对消费和终端财富逐点做凸共轭（convex conjugate）\(\tilde g(y)=\sup_{x>0}(g(x)-xy)\)，得到
+
+\[
+\begin{aligned}
+\tilde V(\nu;\tau)
+&= E^\alpha\Biggl[\int_0^\tau e^{-\beta s}\tilde u\bigl(\nu e^{\beta s}H(s)\Gamma^{-1}(s)\bigr)\,ds\\
+&\qquad + e^{-\beta\tau}\Bigl(\tilde h\bigl(\nu e^{\beta\tau}H(\tau)\Gamma^{-1}(\tau)\bigr)+\frac l\beta\Bigr)\Biggr] - \frac l\beta.
+\end{aligned}
+\tag{23}
+\]
+
+最优消费和终端财富是共轭的导数，
+
+\[
+\hat c_\nu(t) = -\tilde u'\bigl(\nu e^{\beta t}\Gamma^{-1}(t)H(t)\bigr), \qquad 0\le t\le\tau,
+\tag{24}
+\]
+
+\[
+\hat\xi_\nu = -\tilde h'\bigl(\nu e^{\beta\tau}\Gamma^{-1}(\tau)H(\tau)\bigr).
+\tag{25}
+\]
+
+显式例子取 \(0<\gamma<1\)，
+
+\[
+u(x)=\frac{x^{1-\gamma}}{1-\gamma}, \qquad
+h(x)=\frac{x^{1-\gamma}}{K_R^\gamma(1-\gamma)}.
+\]
+
+\(\gamma\) 同时是期中消费和终端财富的风险厌恶参数。共轭为
+
+\[
+\tilde u(y)=\frac{\gamma}{1-\gamma} y^{-\frac{1-\gamma}{\gamma}}, \qquad
+\tilde h(y)=\frac{\gamma}{K_R(1-\gamma)} y^{-\frac{1-\gamma}{\gamma}}.
+\]
+
+\(h\) 正是消费财富比为 \(K_R\) 的幂效用值函数，其边际效用的反函数给出消费率 \(K_R x\)，终端财富对影子价格的需求是 \(\xi=y^{-1/\gamma}/K_R\)。无模糊、无停时的经典默顿问题有解的条件写成
+
+\[
+\tilde K = r + \frac{\beta-r}{\gamma} + \frac{(\gamma-1)\theta^2}{2\gamma^2} > 0.
+\]
+
+脚注 10：\(0<\gamma<1\) 是为了满足 CKK（2003）的存在性技术条件；\(1<\gamma\) 留待以后。因此下文所有「\(A\) 比 \(B\) 消费更多、持有更多风险资产」的比较都限制在这个区间，脚注 11 再次强调消费比较用到 \(0<\gamma<1\)。
+
+### 变分不等式、命题 1 与定理 2
+
+先按 (13)、(14) 的顺序做。对 \(\nu\) 取下确界后，
+
+\[
+\tilde V(x;\tau) = \frac{K_\tau^\gamma x^{1-\gamma}}{1-\gamma} + \frac l\beta E^\alpha[e^{-\beta\tau}] - \frac l\beta,
+\tag{26}
+\]
+
+其中 \(K_\tau\) 是状态价格与 \(\Gamma\) 的一个期望，同时含消费积分和终端项 \(1/K_R\)。**勘注.** (26) 左端仍用对偶的记号 \(\tilde V\)，但自变量已经是财富 \(x\)，它是原始值 \(V(x;\tau)\)。随后 \(V(x)=\sup_\tau \tilde V(x;\tau)\)。作者承认 (26) 对 \(\tau\) 的形状太复杂，显式最优停时求不出，于是改用定理 1 的交换顺序。
+
+定义影子价格过程 \(y_t^\nu=\nu e^{\beta t}H(t)\Gamma^{-1}(t)\)，初值 \(y_0=\nu\)。在 \(P^\alpha\) 下
+
+\[
+dy_t = y_t\Bigl[(\beta-r)\,dt - (\theta-\alpha)\,d\tilde W_t^\alpha\Bigr].
+\tag{28}
+\]
+
+有效风险价格是 \(\theta-\alpha\)：模糊厌恶把市场风险价格向下平移，但不改变利率。对偶停时问题是
+
+\[
+v(t,y)=\sup_{\tau>t} E^\alpha_{y_t=y}\Biggl[\int_t^\tau e^{-\beta s}\tilde u(y_s^\nu)\,ds + e^{-\beta\tau}\Bigl(\tilde h(y_\tau^\nu)+\frac l\beta\Bigr)\Biggr].
+\tag{29}
+\]
+
+微分算子
+
+\[
+\mathcal L = \frac{\partial}{\partial t} + \frac12(\theta-\alpha)^2 y^2\frac{\partial^2}{\partial y^2} + (\beta-r)y\frac{\partial}{\partial y}.
+\]
+
+**变分不等式 1.** 求 \(\bar y>0\) 以及 \(w\in C^1(\Omega)\cap C^2\bigl((0,\infty)\times(\mathbb R\setminus\{\bar y\})\bigr)\)，\(\Omega=(0,\infty)\times\mathbb R\)，使对所有 \(t>0\)：
+
+- (V.1) \(\mathcal L w + e^{-\beta t}\tilde u(y)=0\)，当 \(0<y<\bar y\)；
+- (V.2) \(\mathcal L w + e^{-\beta t}\tilde u(y)\le 0\)，当 \(\bar y\le y\)；
+- (V.3) \(w(t,y)\ge e^{-\beta t}(\tilde h(y)+l/\beta)\)，当 \(0<y\le\bar y\)；
+- (V.4) \(w(t,y)=e^{-\beta t}(\tilde h(y)+l/\beta)\)，当 \(\bar y\le y\)；
+- (V.5) \(w(t,y)>0\)，当 \(y>0\)。
+
+影子价格低对应财富高。继续区域是 \(y<\bar y\)，停止区域是 \(y\ge\bar y\)。障碍是终端共轭加上把常数损失 \(l\) 资本化之后的 \(l/\beta\)。
+
+**命题 1.** 设 \(\lambda>0\) 是
+
+\[
+\frac12(\theta-\alpha)^2\lambda^2 + \Bigl(\beta-r-\frac12(\theta-\alpha)^2\Bigr)\lambda - \beta = 0
+\tag{30}
+\]
+
+的正根。令
+
+\[
+\bar y = \Biggl(\frac{K_R K}{K_R-K}\cdot\frac{\lambda(1-\gamma)l}{(1-\gamma+\lambda\gamma)\beta}\Biggr)^{-\gamma/(1-\gamma)},
+\tag{31}
+\]
+
+\[
+\varphi(y)=
+\begin{cases}
+C y^\lambda + \dfrac{\gamma}{K(1-\gamma)} y^{-(1-\gamma)/\gamma}, & 0<y\le\bar y,\\[1mm]
+\dfrac{\gamma}{K_R(1-\gamma)} y^{-(1-\gamma)/\gamma} + \dfrac{l}{\beta}, & \bar y\le y,
+\end{cases}
+\]
+
+其中
+
+\[
+C = \frac{(1-\gamma)l}{(1-\gamma+\lambda\gamma)\beta}\,\bar y^{-\lambda},
+\tag{32}
+\]
+
+并且（见本命题后的勘注）
+
+\[
+K = r + \frac{\beta-r}{\gamma} + \frac{(\gamma-1)(\theta-\alpha)^2}{2\gamma^2}.
+\]
+
+若 \(K<K_R\) 且
+
+\[
+\frac{\lambda\gamma K}{(1-\gamma+\lambda\gamma)\beta}\le 1,
+\tag{33}
+\]
+
+则 \(w(t,y)=e^{-\beta t}\varphi(y)\) 解变分不等式 1。
+
+**勘注.** 命题 1 把 \(K\) 的最后一项分母印成 \(2\gamma\)。同页稍前的 \(\tilde K\) 分母是 \(2\gamma^2\)。附录 D 证明命题 2 时，把
+
+\[
+\frac{1}{2\gamma K}(\theta-\alpha)^2 + \frac{\gamma}{1-\gamma} + \frac rK
+\]
+
+收成 \(\beta/((1-\gamma)K)\)，这一步成立当且仅当最后一项分母是 \(2\gamma^2\)。\(\alpha=0\) 时该式才与 \(\tilde K\) 相同，也才配得上正文「市场有模糊时 \(\tilde K<K\)」这句话。下文的 \(K\) 用 \(2\gamma^2\)。单调性不受影响：\(0<\gamma<1\) 时 \((\gamma-1)<0\)，\(\alpha\) 上升使 \((\theta-\alpha)^2\) 下降，\(K\) 上升，无论分母是 \(2\gamma\) 还是 \(2\gamma^2\)。
+
+注 4.1：(30) 有一正根、一负根，且 \(\lambda>1\)。附录 C 把负根的系数取成 0。\(y\to 0\) 对应财富趋于无穷，负幂会在该端炸掉，只留下默顿特解和正幂修正项。
+
+若 \(\alpha\neq 0\)，则 \(\tilde K<K\)，从而在 \(K_R\) 足够大时仍有 \(K>0\)。若 \(K>K_R\)，则 (31) 给出的 \(\bar y\) 为负，自由边界不存在，最优停时平凡为 \(\tau=0\)（见定理 2 的区域）。\(K=K_R\) 同样平凡。作者用这一点解释「可以雇到一个比自己更懂市场、且不收费的管理人」：记 \(K_{\alpha_i}\) 为模糊系数 \(\alpha_i\) 对应的 \(K\)，\(\alpha_1>\alpha_2\) 等价于 \(K_{\alpha_1}>K_{\alpha_2}\)。若自己的 \(K\) 是 \(K_{\alpha_1}\)、对方提供的价值对应 \(K_R=K_{\alpha_2}\)，则立即把主动管理停掉。但管理人通常收费，所以不能因为对方更懂市场就断言 \(K>K_R\)。命题 1 因此不讨论 \(K\ge K_R\)。
+
+(31) 来自光滑粘贴（smooth-pasting）。附录 C 先解继续区域内的常微分方程：试 \(w=e^{-\beta t}\varphi(y)\)，特解系数由 \(K\) 定出，通解是特征根 \(\lambda\) 与负根的线性组合。价值匹配给出尚未用到光滑粘贴的系数 (C.3)。再令 \(\varphi\) 与障碍在 \(\bar y\) 处一阶导数相等，即 (C.4)，
+
+\[
+C\lambda\bar y^{\lambda-1} - \frac1K \bar y^{-1/\gamma} = -\frac1{K_R}\bar y^{-1/\gamma},
+\]
+
+与 (C.3) 一起得到 (31) 和 (32)。(V.2) 在 \(y>\bar y\) 上化成
+
+\[
+e^{-\beta t}\Biggl(\frac{(K_R-K)\gamma}{K_R(1-\gamma)} y^{-(1-\gamma)/\gamma} - l\Biggr)\le 0.
+\]
+
+\(y\) 的这个负幂在 \(y>\bar y\) 上递减，所以最紧的点在 \(\bar y\)；(33) 保证该点非正。(V.3) 等价于函数 \(m(y)\) 在 \((0,\bar y]\) 上非负。\(m(\bar y)=0\)，而 \(m'(y)<0\)，故最小值在右端点，不等式成立。
+
+**定理 2.** 若 \((\bar y, w)\) 解变分不等式 1，则 \(w\) 等于 (29) 的值函数 \(v\)，最优停时为
+
+\[
+\tau_\nu = \inf\{s>t: y_s\ge\bar y\}.
+\tag{34}
+\]
+
+证明只写一句：直接用 Øksendal（1998）定理 10.4.1。本文没有复述该验证定理的条件是否逐条满足。
+
+### 定理 3、命题 2 与定理 4
+
+由定理 2，\(\tilde V(\nu)\) 是 \(v(0,\nu)\)，即 \(\tilde V(\nu)=\varphi(\nu)-l/\beta\)。最优对偶停时是
+
+\[
+\tau_\nu=\inf\{t>0: y_t\ge\bar y\}.
+\tag{35}
+\]
+
+\(\tilde V\) 可微，导数在 \(0<\nu\le\bar y\) 为 \(C\lambda\nu^{\lambda-1}-(1/K)\nu^{-1/\gamma}\)，在 \(\nu\ge\bar y\) 为 \(-(1/K_R)\nu^{-1/\gamma}\)。包络条件（envelope condition）要求在 \(\nu^*>0\) 处 \(\tilde V'(\nu^*)=-x\)。
+
+**定理 3.** 令 \(\bar x = K_R^{-1}\bar y^{-1/\gamma}\)。问题 (20) 的值函数是
+
+\[
+V(x)=
+\begin{cases}
+C(\nu^*)^\lambda + \dfrac{\gamma}{K(1-\gamma)}(\nu^*)^{-(1-\gamma)/\gamma} + \nu^* x - \dfrac l\beta, & x\ge\bar x,\\[2mm]
+\dfrac{1}{K_R^\gamma(1-\gamma)} x^{1-\gamma}, & 0<x\le\bar x,
+\end{cases}
+\tag{36}
+\]
+
+其中 \(\nu^*\) 解
+
+\[
+-C\lambda\nu^{\lambda-1} + \frac1K \nu^{-1/\gamma} = x.
+\tag{37}
+\]
+
+注 4.2：(37) 把 \(\nu^*\in(0,\bar y)\) 与 \(x\in(\bar x,\infty)\) 做成一一对应。财富低于 \(\bar x\) 时，值函数就是被动价值 \(h(x)\)，常数损失 \(l/\beta\) 不再出现，因为已经停止主动管理。
+
+最优消费在停时之前是 \(\hat c_{\nu^*}(t)=(y_t^{\nu^*})^{-1/\gamma}\)，\(y\) 以 \(y_0=\nu^*\) 解 (28)。组合不从对偶状态直接读出，而从原始变量的汉密尔顿–雅可比–贝尔曼方程（Hamilton–Jacobi–Bellman equation）读出。自由边界 \(\bar x\) 已经由变分不等式和对偶关系决定，所以 HJB 只写在 \(\{x:\bar x<x\}\) 上。
+
+**命题 2.** (36)、(37) 满足
+
+\[
+\beta V(x) = \max_{c\ge 0,\,\pi}\Biggl\{\frac12\pi^2\sigma^2 V''(x) + \bigl(rx + \pi\sigma(\theta-\alpha)-c\bigr)V'(x) + u(c)-l\Biggr\},
+\]
+
+边界条件 \(V(\bar x)=h(\bar x)\)。最优控制为
+
+\[
+c^*(x)=(u')^{-1}(V'(x))=(\nu^*)^{-1/\gamma},
+\tag{39}
+\]
+
+\[
+\pi^*(x) = -\frac{(\theta-\alpha)V'(x)}{\sigma V''(x)} = -\frac{(\theta-\alpha)\nu^*}{\sigma(d\nu^*/dx)},
+\tag{40}
+\]
+
+\(\nu^*\) 由 (37) 确定。
+
+**勘注.** (38) 印出的漂移是 \(rx+\pi(\theta-\alpha)-c\)，\(\pi(\theta-\alpha)\) 上没有 \(\sigma\)。按这个印法，对 \(\pi\) 的一阶条件应是 \(\pi= -(\theta-\alpha)V'/(\sigma^2 V'')\)，与 (40) 少一个 \(\sigma\) 不符。附录 D 的 (D.1) 是
+
+\[
+\beta V = -\frac12(\theta-\alpha)^2\frac{(V')^2}{V''} + \frac{\gamma}{1-\gamma}(V')^{-(1-\gamma)/\gamma} + rx V' - l,
+\]
+
+它正好是「漂移里的超额收益系数为 \(\pi\sigma(\theta-\alpha)\)、最优金额为 (40)」代入后的结果。定理 4 的伊藤验证末行也把财富写成 \(dX=(rX+\pi(\theta-\alpha)\sigma-c)\,dt+\pi\sigma\,dW\)。上文 HJB 按这一致的写法表述；(38) 的印刷少了这个 \(\sigma\)。
+
+注 4.3 由 (37) 对 \(x\) 求导，利用 \(V'=\nu^*\)，得到
+
+\[
+V''(x)=\frac{d\nu^*}{dx} = -\Biggl(C\lambda(\lambda-1)(\nu^*)^{\lambda-2} + \frac1{\gamma K}(\nu^*)^{-1/\gamma-1}\Biggr)^{-1}
+\]
+
+的倒数关系，从而 (40) 化成
+
+\[
+\pi^*(x)=\frac{\theta-\alpha}{\sigma}\Biggl(\frac1{\gamma K}(\nu^*)^{-1/\gamma} + C\lambda(\lambda-1)(\nu^*)^{\lambda-1}\Biggr).
+\]
+
+时间齐次，把 (37) 里的 \(\nu\) 换成当前影子价格，就得到最优财富
+
+\[
+X^*(t) = -C\lambda (y_t^{\nu^*})^{\lambda-1} + \frac1K (y_t^{\nu^*})^{-1/\gamma}, \qquad 0\le t\le\tau_{\nu^*}.
+\tag{41}
+\]
+
+\(X^*(0)=x\)。第二项是无停时问题的财富–影子价格关系，第一项是自由边界带来的修正：同样的影子价格下，可以停止的投资者财富更低，或者说同样财富下影子价格更低、消费更高。
+
+**定理 4.** (36) 在策略 \((\pi^*,c^*,\tau^*)\) 上达到。停时之前
+
+\[
+c_t^*=(y_t^{\nu^*})^{-1/\gamma},
+\]
+
+\[
+\pi_t^*=\frac{\theta-\alpha}{\sigma}\Biggl(\frac1{\gamma K}(y_t^{\nu^*})^{-1/\gamma} + C\lambda(\lambda-1)(y_t^{\nu^*})^{\lambda-1}\Biggr),
+\]
+
+并且
+
+\[
+\tau^*=\inf\{t>0: X_t^*\le\bar x\},
+\tag{42}
+\]
+
+\(X^*\) 由 (41) 给出。
+
+(42) 与 (35) 是同一停时的两种写法。影子价格升到 \(\bar y\) 等价于财富降到 \(\bar x\)，因为 (37) 在 \(\nu^*=\bar y\) 处给出的财富正是 \(\bar x\)，而 \(\nu^*\) 随 \(x\) 严格递减。
+
+附录 D 证明命题 2 的步骤是：把 (39)、(40) 代入 HJB 得到 (D.1)，再用注 4.3 的 \((V')^2/V''\) 和 (30) 的特征方程消掉 \((\nu^*)^\lambda\) 的系数，最后用 \(K\) 的定义把 \((\nu^*)^{-(1-\gamma)/\gamma}\) 的系数收成 \(\beta/((1-\gamma)K)\)，右端等于 \(\beta V\)。证明定理 4 则对 (41) 用伊藤公式，第三组（含 \(\lambda\) 的二次变差与漂移）由 (30) 消掉，第四组由 \(K\) 的定义收成 \(-c_t^*\,dt\)，剩下的漂移和扩散配成 \(\pi_t^*\sigma(\theta-\alpha)\) 与 \(\pi_t^*\sigma\)。在 \(P^\alpha\) 下多出来的 \(-\pi\sigma\alpha\) 移回物理测度后，财富方程回到 (3) 的常数系数形式。因此 \((\pi^*,c^*)\) 确实生成 (41)，直到 \(\tau^*\)。
+
+### 临界财富随 \(\alpha\) 和 \(l\) 怎么变
+
+\(l=0\) 时 (31) 给出 \(\bar y\) 的有限值不再成立，正文写 \(\bar x=0\)。经典无限期问题里最优财富几乎必然保持为正，所以停时不会到达。条件是 \(K<K_R\)。\(l>0\) 则初始财富低于 \(\bar x\) 的人不应开始主动管理；富人一直主动管理到财富落到 \(\bar x\)。作者据此说：小财富偏好被动，大财富偏好主动。模型能说出这句话，是因为 \(l\) 不随财富扩大。
+
+若停止后只做消费–储蓄问题（consumption-saving problem），即钱进银行账户、不再持有风险资产，则
+
+\[
+K_R = r + \frac{\beta-r}{\gamma} > 0.
+\tag{43}
+\]
+
+此时只要 \(\theta-\alpha>0\) 就有 \(K<K_R\)，因为 \(K\) 比 (43) 多一项 \((\gamma-1)(\theta-\alpha)^2/(2\gamma^2)<0\)。财富小于 \(\bar x\) 的人立即停止，并且完全不持有风险资产。这是第 1 节用来对照 Bertaut and Haliassos（1995）的那个简单例子。它不是市场不参与的估计。
+
+由 (31) 和 \(\bar x=\bar y^{-1/\gamma}/K_R\)，
+
+\[
+\bar x = \frac1{K_R}\Biggl(\frac{K_R K}{K_R-K}\cdot\frac{\lambda(1-\gamma)l}{(1-\gamma+\lambda\gamma)\beta}\Biggr)^{1/(1-\gamma)}.
+\tag{44}
+\]
+
+在 \(0<K<K_R\) 上，\(\bar x\) 随 \(K\) 上升。\(K\) 又随 \(\alpha\) 上升，所以模糊厌恶越强，临界财富越高，只有更富的人才主动管理。\(l\) 以 \(1/(1-\gamma)\) 次方进入 (44)，\(l=0\) 时临界财富为 0，\(l\) 上升则临界财富上升。\(\alpha\) 还通过 \(\lambda\) 和 \(K\) 两条渠道起作用，正文没有把 \(\partial\bar x/\partial\alpha\) 的解析式全部展开，单调性用 \(K(\alpha)\) 的单调性和图来说明。
+
+图 1–3 用同一组市场参数：\(\mu=0.12\)，\(\sigma=0.20\)，\(r=0.04\)，\(\beta=0.10\)，\(\gamma=0.6\)。这些参数下 \(\theta=(0.12-0.04)/0.20=0.4\)，图 3 的说明写明 \(\theta=0.4\)。\(K_R\) 取消费–储蓄问题的值，即 (43)，不是另设一只基金。
+
+- 图 1：横轴 \(\alpha\) 从 0 到 0.15。下方曲线 \(l=0.3\)，上方曲线 \(l=0.6\)。两条都随 \(\alpha\) 上升。
+- 图 2：横轴 \(l\) 从 0 到 1。下方曲线 \(\alpha=0.05\)，上方曲线 \(\alpha=0.1\)。两条都随 \(l\) 上升，\(l=0\) 时临界财富为 0。
+- 图 3：把 \(\alpha\) 放到 0 到 0.35，仍是 \(l=0.3\) 与 \(l=0.6\)。\(\alpha\) 靠近 \(\theta=0.4\) 时临界财富趋向无穷。正文的说法是：临界财富对模糊非常敏感。\(\alpha\to\theta\) 时有效风险价格消失，\(K\) 从下方接近银行账户的 \(K_R\)，(44) 里的 \(K_R-K\) 趋向 0，\(\bar x\) 发散。此时任何有限财富都不再支持主动管理。
+
+图的纵轴刻度是画出来的，正文没有逐点列表。除下文单独给出的 \(\bar x\approx 6.6\) 外，笔记不从曲线上读取数值。
+
+### 与永远不能停止的投资者比较
+
+注 4.4 给出没有停时控制、但仍然承担常数效用损失 \(l\) 和模糊系数 \(\alpha\) 的无限期问题。值函数
+
+\[
+V_\infty(x)=\frac{1}{K^\gamma(1-\gamma)}x^{1-\gamma}-\frac l\beta.
+\]
+
+消费与风险资产金额为 \(c^\infty(t)=(y_t^{\tilde\nu})^{-1/\gamma}\)、\(\pi^\infty(t)=(\theta-\alpha)/(\sigma\gamma K)\,(y_t^{\tilde\nu})^{-1/\gamma}\)，其中 \(\tilde\nu=(Kx)^{-\gamma}\)，财富 \(X^\infty(t)=K^{-1}(y_t^{\tilde\nu})^{-1/\gamma}\)。这就是有效夏普比率为 \(\theta-\alpha\) 的默顿策略：风险资产占财富的比例是 \((\theta-\alpha)/(\gamma\sigma)\)，消费占财富的比例是 \(K\)。\(V_\infty\) 比「已经停止」的 \(h\) 多减一项 \(l/\beta\)，因为这个基准永远付得出效用损失。
+
+设投资者 A 可以选择停止，投资者 B 不能。初始财富同为 \(x>\bar x\)。由 (37)，
+
+\[
+c^*(0)-c^\infty(0) = KC\lambda(\nu^*)^{\lambda-1}>0.
+\]
+
+A 的初始消费更高。风险资产金额之差为
+
+\[
+\pi^*(0)-\pi^\infty(0)=\frac{\theta-\alpha}{\sigma}\Biggl(C\lambda(\lambda-1)+\frac{C\lambda}{\gamma}\Biggr)(\nu^*)^{\lambda-1}>0,
+\]
+
+因为 \(\lambda>1\)、\(C>0\)、\(0<\gamma<1\)。A 在风险资产上的金额也更高。两项差都含 \((\nu^*)^{\lambda-1}\)：财富远高于 \(\bar x\) 时 \(\nu^*\) 很小，差额消失；财富靠近 \(\bar x\) 时 \(\nu^*\) 靠近 \(\bar y\)，差额变大。这就是第 1 节说的「略高于临界水平时更敢冒险」。
+
+图 4–6 的参数在图 1 的市场系数之外再取 \(\alpha=0.2\)、\(l=0.5\)。正文给出该组参数下 \(\bar x\approx 6.6\)。图 4 画三条消费–财富曲线，横轴大约到 25：最低的是 B，即永不停止的基准消费；中间是只做消费–储蓄的被动消费；最高的是 A 在主动区域内的消费。图 5 把横轴放到大约 100，A 与 B 在财富远高于阈值时靠拢，被动曲线不再画出。正文的解释是：富人碰到临界水平的概率很小，所以 A 的行为接近 B。图 6 画风险资产金额，横轴大约到 100：B 近乎过原点的直线，A 在临界财富附近呈 U 形，左端高于直线，财富变大后向直线靠拢。
+
+U 形的经济理由仍是 \(l\) 为常数。财富只比 \(\bar x\) 略高时，这份固定损失相对主动管理的好处显得大，投资者有动机把财富推离边界；成功则损失相对变小，失败则停时、省下损失。财富已经很高时，损失相对好处变小，风险承担回到 B 的线性规则。作者明确说，若 \(l(c,y,z)\) 不是常数，风险资产金额是否还呈 U 形并不清楚。他们猜想：若 \(l\) 随财富上升，U 形会减弱或消失。这是猜想，不是定理。
+
+**勘注（消费在 \(\bar x\) 处是否跳跃）.** 第 1 节和第 4 节正文都说消费函数在临界财富处有一次跳跃，图 4 也画成主动曲线在 \(\bar x\) 附近突然抬起、不与过原点的被动直线相接。按定理 3 和定理 4，主动区域在边界上 \(\nu^*=\bar y\)，\(c^*(\bar x)=\bar y^{-1/\gamma}\)。又因 \(\bar x=\bar y^{-1/\gamma}/K_R\)，故 \(c^*(\bar x)=K_R\bar x\)。停止后若执行消费–储蓄规则，消费率正是 \(K_R x\)，二者在 \(\bar x\) 处相等。光滑粘贴只保证对偶值函数 \(C^1\)，消费水平应连续，斜率一般不连续。图 4 的断开与这个闭式不一致。笔记把「跳跃」当作作者对图的描述，不把它写成定理结论。闭式能支持的是：A 在 \(x>\bar x\) 的消费高于 B，并且随着 \(x\downarrow\bar x\) 这种差距扩大；低于 \(\bar x\) 之后投资者已经离开主动问题，消费由 \(h\) 所代表的被动规则决定。
+
+### 附录：最优性原理与 \(\alpha\)-无知
+
+附录 A 记录固定 \(\tau\) 时对偶问题 (11) 的随机最大值原理，细节指向 El Karoui、Peng and Quenez。附录写的年份是 2002；参考文献里同一组作者是 1997 和 2001，没有 2002 年条目。设 \((\xi^0,c^0)\) 给定，\((Y^0,Z^0)\) 与 \((X^0,\pi^0)\) 是相应的效用和财富。伴随过程 \(\Gamma\) 与 \(\tilde H\) 分别沿着效用驱动和财富系数的导数做线性倒向方程，初值都是 1；(A.2) 在线性财富下退回定价核 \(H\)。
+
+**定理 5.** \((\xi^0,c^0)\) 是 (11) 的最优解，当且仅当几乎必然 \(\Lambda_\tau h'(\xi^0)=\nu\tilde H_\tau\)，并且对几乎所有 \((t,\omega)\)，
+
+\[
+\Lambda_t f_c(t,c_t^0,Y_t^0,Z_t^0) = \nu\tilde H_t b_c(t,c_t^0,Y_t^0,Z_t^0), \qquad 0\le t\le\tau.
+\]
+
+这是 (A.3) 和 (A.4)。(24)、(25) 是它在第 4 节聚合子上的特例：消费的边际效用等于影子价格乘状态价格密度的调整，终端财富同理。
+
+附录 B 把第 4 节的效用放回 Chen and Epstein（2002）的递归多先验。对消费过程 \(c\)，每个与 \(P\) 等价的先验 \(Q\) 给出一个随机微分效用 \(V_t^Q\)。偏好取
+
+\[
+V_t = \min_{Q\in\mathcal P} V_t^Q.
+\tag{B.2}
+\]
+
+密度生成元 \(\kappa\) 是使 \(z^\kappa\) 为 \(P\)-鞅的过程，\(Q^\kappa\) 由 \(dQ^\kappa/dP=z_T^\kappa\) 定义。给定生成元集合 \(\Xi\)，先验集是 \(\mathcal P_\Xi=\{Q^\kappa:\kappa\in\Xi\}\)。Chen and Epstein 定理 2.2 把 (B.2) 写成带惩罚的倒向方程：漂移里出现 \(\max_{\kappa\in\Xi}\kappa_t\cdot\sigma_t\)。\(\alpha\)-无知是他们的 \(\kappa\)-ignorance 换了符号：
+
+\[
+\Xi=\bigl\{\kappa: \sup_{0\le t\le T}|\kappa_t^i|\le\alpha_i,\; i=1,\ldots,m\bigr\}.
+\]
+
+于是 \(\max_{\kappa\in\Xi}\kappa\cdot\sigma=\alpha\cdot|\sigma|\)，效用过程的惩罚就是 \(\alpha\cdot|\sigma_t|\)。本文的 \(|Z|\) 是同一项。附录只复述这个构造，不证明多先验表示定理。
+
+## 估计与经验
+
+本文没有估计表，也没有市场数据或投资者样本。第 4 节的六幅图是给定参数下的算例，用来看临界财富和策略的形状，不是校准到某一数据集。
+
+全篇正文写出的数量只有这些。市场参数在图 1–3 与图 4–6 中相同：\(\mu=0.12\)，\(\sigma=0.20\)，\(r=0.04\)，\(\beta=0.10\)，\(\gamma=0.6\)，因而 \(\theta=0.4\)。图 1 比较 \(l=0.3\) 与 \(l=0.6\)，\(\alpha\in[0,0.15]\)。图 2 比较 \(\alpha=0.05\) 与 \(\alpha=0.1\)，\(l\in[0,1]\)。图 3 把 \(\alpha\) 放到 \([0,0.35]\)，以显示 \(\alpha\to\theta\) 时临界财富发散。图 4–6 另取 \(\alpha=0.2\)、\(l=0.5\)，正文写阈值 \(\bar x\approx 6.6\)。\(K_R\) 在这些图里都是消费–储蓄问题的 (43)，正文没有把它算成一个小数印出来。曲线上其余读数都没有列表，笔记不补。
+
+可以核对、且不依赖从图上估读的比较静态是：(44) 中 \(\bar x\) 随 \(l\) 上升；在 \(0<K<K_R\) 内 \(\bar x\) 随 \(K\) 上升，而 \(K\) 随 \(\alpha\) 上升；\(l=0\) 时 \(\bar x=0\)；银行账户情形下 \(\theta>\alpha\) 保证 \(K<K_R\)；\(x>\bar x\) 时 \(c^*>c^\infty\) 且 \(\pi^*>\pi^\infty\)，差额含 \((\nu^*)^{\lambda-1}\)，财富越高差额越小。
+
+## 文献谱系
+
+**可自由选择的停时，是本文的直接前作。** Karatzas and Wang（2000）在时间可分效用下证明了消费、组合与停时混合问题的值函数存在，并用鞅对偶分析停时。本文定理 1 和推论 1–2 是把「先对每个 \(\nu\) 做停时、再对 \(\nu\) 取下确界」这一交换顺序扩到随机微分效用；作者写明不等式 (16) 何时成为等式，是沿他们的思路。CKK（2003）工作论文题为 *Optimal retirement of portfolio choice problem with stochastic differential utility*，提供驱动假设、正倒向方程和动态最大值原理下的存在性。本文第 3 节整节是该工作论文的素描，第 4 节才是新的应用：效用损失 \(l\)、模糊系数 \(\alpha\)，以及主动/被动这一经济解释。不要把这篇工作论文和同刊 2003 年 Sungsub Choi、Koo、Shim、Zariphopoulou 关于财富依赖投资机会集的文章当成同一篇；后一篇本文没有引用，模型也不同——那里的临界财富是外生的菜单开关，这里的临界财富是内生停时边界。
+
+**无停时的消费–投资，提供基准解和鞅方法。** Markowitz（1959）被当作静态组合选择的起点，不进入推导。Samuelson and Merton（1969）与 Merton（1969，1971）用动态规划解连续时间多期问题。注 4.4 的 \(V_\infty\)、消费财富比 \(K\) 和风险资产比例 \((\theta-\alpha)/(\gamma\sigma)\) 就是这份经典解在有效风险价格改为 \(\theta-\alpha\)、并减去资本化损失 \(l/\beta\) 之后的形式。Merton（1973）的 \(n\) 基金分离在第 1 节被当作「参数已知」时的理想菜单；本文的出发点正是投资者并不知道这份菜单，所以分离定理不能把主动管理消掉。Pliska（1986）、Cox and Huang（1989）、Karatzas（1989）是鞅方法的来源。正文点名 Cox and Huang（1989）：对偶的用处是把动态预算收成静态预算。第 3 节后半就是在说，停时若留在外面，静态预算会有无穷多条，这个用处会丢掉。
+
+**递归效用与倒向方程，提供偏好和伴随过程，不提供第 4 节的自由边界。** Kreps and Porteus（1978）、Epstein and Zin（1989）是离散时间递归效用。Duffie and Epstein（1992）把它们的连续时间极限定义成随机微分效用。Duffie and Skiadas（1994）、Schroder and Skiadas（1999）、Skiadas（1998）研究的是没有本文这种停时选择的随机微分效用消费–投资问题，正文放在引言的方法谱系里，第 4 节的解不引用他们的一阶条件。El Karoui、Peng and Quenez（1997，2001）提供倒向方程的比较定理和约束下递归效用的动态最大值原理；定义 2.1 把财富非负收成终端非负、附录的定理 5，都靠这一组结果。脚注 5 另引 El Karoui and Mazliak（1996）与 Pardoux and Peng（1999）作为倒向方程有解的文献，没有在正文里使用其中的估计或例子。
+
+**模糊厌恶决定有效风险价格 \(\theta-\alpha\)。** Gilboa and Schmeidler（1989）的最大最小期望效用是多先验的起点。Epstein and Wang（1994，1995）把奈特不确定性放进跨期资产定价。Chen and Epstein（2002）证明一类模糊厌恶可以表示成带 \(\alpha\cdot|z|\) 惩罚的随机微分效用，从而能嵌进 CKK。附录 B 只素描他们的 \(\kappa\)-无知，并改称为 \(\alpha\)-无知。正文还借用他们第 5 节的结论：最优处 \(|Z_t|=Z_t\)，所以测度变换的漂移是 \(+\alpha t\) 而不是更一般的 \(\kappa_t\)。限制 \(0\le\alpha\le\theta\) 也来自这条符号约定。本文没有讨论学习、没有让 \(\alpha\) 随时间下降，也没有做他们那篇里的均衡资产收益。
+
+**验证定理和参与事实各只用一次。** 定理 2 的证明是引用 Øksendal（1998）定理 10.4.1，不展开。Bertaut and Haliassos（1995）只负责「很少人持有股票」这句经验陈述；正文两次都印成 Bartaut，参考文献亦然。模型与该文的家庭数据没有对接。
+
+参考文献里还有 Cuoco and Cvitanić（1998）、Karatzas、Lehoczky and Shreve（1987）、Karatzas、Lehoczky、Sethi and Shreve（1986）、Luenberger（1969）。正文和附录都没有用到它们。前三篇属于大投资者或有限期限组合的技术文献，Luenberger 是向量空间优化的书。它们不构成本文论证的一步。
+
+## 明确不覆盖
+
+\(\gamma\ge 1\) 没有解。脚注 10 写明 \(0<\gamma<1\) 是 CKK（2003）存在性所需，\(1<\gamma\) 是以后的工作。脚注 11 的消费比较也只在这个区间内成立。
+
+效用损失不是一般的 \(l(c,y,z)\)。常数 \(l\) 是 U 形风险承担和「小财富立即停止」的原因。作者猜想损失若随财富增加，U 形会减弱或消失，但没有证明。脚注 2 排除了与管理规模不成比例的交易成本；那种成本下可能出现两个阈值，本文没有自由边界的个数定理。
+
+只解了从主动到被动。脚注 1 认为反向切换的直觉可以由本文推想，模型本身没有写。被动阶段除「全部存入无风险资产、\(K_R=r+(\beta-r)/\gamma\)」以外，都压进外生的 \(h\)。管理人更懂市场却收费的情形只在文字上警告不能直接令 \(K>K_R\)，没有把费用写进 \(K_R\)。
+
+第 4 节是单风险资产、常系数。脚注 7 说多资产和有界随机系数可以沿 CKK（2003）推广，本文没有写出对应的自由边界。市场在主动阶段是完全的：\(\sigma\) 满秩，卖空不禁止，唯一的约束是财富非负。没有劳动收入、没有有限期限、没有借贷限额或卖空禁令。
+
+引言说随机微分效用可以分开风险厌恶与跨期替代弹性。解出来的例子并没有分开：聚合子对消费仍是幂函数，二者互为倒数，模糊只通过 \(\alpha|Z|\) 进入。也没有习惯、递归风险敏感或其他驱动。
+
+没有均衡。价格、\(\theta\) 和 \(\alpha\) 都是外生的，停止决策不影响资产价格。也没有估计：图 1–6 不能当作股票市场参与率的证据。对偶间隙在推论 1 里是 \(x\notin G\) 的严格不等式；第 4 节因为 \(\tilde V\) 可微，推论 2 把间隙排空，所以显式解不覆盖「对偶达不到原始值」的那些财富。
+
+## 阅读路径
+
+先读第 1 节和脚注 1、2，确认成本与财富无关、并且只做单向停止。第 2.3 节的 (6) 与 (9) 是原始问题；若只关心经济结论，第 2.1–2.2 节的一般随机系数可以快读，记住定价核 \(H\) 和聚合子里的 \(\alpha\cdot|z|\) 即可。
+
+第 3 节不必跟完 CKK 的证明。需要留下的是定理 1 与推论 2：为什么可以先对每个拉格朗日乘子解停时、再对乘子取下确界，以及可微时没有对偶间隙。第 4.1 节从 (23) 起进入显式对偶。(26) 是一条走不通的路，真正的解从变分不等式 1 开始。
+
+命题 1 的 (31)、(32)、(33) 和定理 2 的 (34) 是自由边界。定理 3 的 (36)、(37) 是值函数，定理 4 的 (42) 把停时写回财富。注 4.4 和 (44) 是与经典解、与 \(\alpha\) 和 \(l\) 的比较。读图 4 时以闭式为准：正文说的消费跳跃与 \(c^*(\bar x)=K_R\bar x\) 不一致。附录 B 只在需要核对 \(\alpha\) 从何而来时读；附录 C、D 是验证，不增加经济结论。
+
+## 术语对照
+
+| 中文 | English |
+|---|---|
+| 主动组合管理 | active portfolio management |
+| 被动管理 | passive management |
+| 消费–投资选择 | consumption-portfolio selection |
+| 最优停时 | optimal stopping |
+| 可自由选择的停时 | discretionary stopping time |
+| 随机微分效用 | stochastic differential utility |
+| 模糊厌恶 | ambiguity aversion |
+| \(\alpha\)-无知 | \(\alpha\)-ignorance |
+| 效用损失 | utility loss |
+| 临界财富水平 | critical wealth level |
+| 跨期聚合子 | intertemporal aggregator |
+| 倒向随机微分方程 | backward stochastic differential equation |
+| 定价核 | pricing kernel |
+| 市场风险价格 | market price of risk |
+| 凸共轭 | convex conjugate |
+| 对偶间隙 | duality gap |
+| 变分不等式 | variational inequality |
+| 自由边界 | free boundary |
+| 光滑粘贴 | smooth-pasting |
+| 包络条件 | envelope condition |
+| 消费–储蓄问题 | consumption-saving problem |
+| 递归多先验 | recursive multiple priors |
+| 相对风险厌恶 | relative risk aversion |
+| 跨期替代弹性 | elasticity of intertemporal substitution |
+
+术语表里已有的固定译名，本篇没有用到。
+
+## 来源定位
+
+笔记依据 `papers/choi-2004-optimal-stopping-of-active-portfolio-management.pdf`，`pdfinfo` 为 34 页，对应期刊页 93–126。市场与定价核在第 2.1 节，随机微分效用的 (1)、(2) 在第 2.2 节，财富与预算 (3)–(5)、值函数 (6)、(9) 在第 2.3 节。对偶顺序 (13)–(16)、定理 1、推论 1 与推论 2 在第 3 节。常数系数问题、共轭与 (23)–(26) 在第 4.1 节。变分不等式 1、命题 1 的 (30)–(33)、定理 2 的 (34) 在第 4.2 节。定理 3 的 (36)、(37)、命题 2 的 (39)、(40)、定理 4 的 (42)、临界财富 (44) 和注 4.4 在第 4.3 节。图 1–3 的参数写在图注中，\(\bar x\approx 6.6\) 写在图 4 的正文说明里。定理 5 即附录 A 的 (A.3)、(A.4)；\(\alpha\)-无知在附录 B；命题 1 的验证在附录 C 的 (C.1)–(C.4)；命题 2 与定理 4 的验证在附录 D 的 (D.1) 及随后的伊藤展开。\(K\) 的分母、HJB (38) 的 \(\sigma\)、推论 1 的 “equality”、(1) 的 \(dW_T\)，以及图 4 与闭式在消费连续性上的不一致，已在正文以勘注标明。

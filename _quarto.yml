@@ -1,0 +1,30 @@
+project:
+  type: website
+  output-dir: _site
+  render:
+    - "*.qmd"
+    - "notes/**/*.qmd"
+    - "docs/*.qmd"
+    - "!scratch/**"
+
+website:
+  title: "Annals of Economics and Finance 精读站"
+  description: "《经济学与金融学年刊》2000–2026 年论文的中文精读笔记"
+  search:
+    location: navbar
+    type: overlay
+  navbar:
+    left:
+      - href: index.qmd
+        text: 首页
+      - href: notes/index.qmd
+        text: 笔记
+      - href: glossary.qmd
+        text: 术语表
+      - href: docs/writing.qmd
+        text: 体例
+
+format:
+  html:
+    theme: cosmo
+    lang: zh-CN

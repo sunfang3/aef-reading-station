@@ -1,0 +1,271 @@
+---
+title: "不可分商品与货币的均衡存在条件"
+subtitle: "Fujishige、Yang, Annals of Economics and Finance (2002)"
+description: "多种不可分商品与一种可分货币的交换经济里，偏好不必对货币拟线性。竞争均衡存在当且仅当凸化需求所满足的线性不等式还有整点解；保留价值为 M♮-凹或满足总替代且货币足够多时，该条件自动成立。"
+date: 2002-05-01
+categories: [AEF2002, 不可分商品, 竞争均衡]
+paper-id: fujishige-2002-existence-of-an-equilibrium-in-a-general
+lang: zh-CN
+---
+
+## 导览
+
+| 项目 | 内容 |
+|---|---|
+| 作者 | Satoru Fujishige，大阪大学基础工学研究科系统科学专攻（Division of Systems Science, Graduate School of Engineering Science, Osaka University, Osaka 560-8531, Japan）；Zaifu Yang，耶鲁大学考尔斯经济学研究基金会（Cowles Foundation for Research in Economics, Yale University, New Haven, CT 06520-8281, USA），横滨国立大学经营学部（Faculty of Business Administration, Yokohama National University, Yokohama 240-8501, Japan）。姓名与单位只以 PDF 首页为准 |
+| 出处 | *Annals of Economics and Finance*，第 3 卷，期刊页 135–147。页码印在 PDF 页眉（`3, 135–147 (2002)`）；页眉未印期号。书目记为 2002 年 5 月第 1 期，元数据未单列页码 |
+| DOI | 官方记录未见 DOI。原文 URL：<http://aeconf.com/Articles/May2002/aef030108.pdf>。首页印有 `1529-7373/2002`，是刊号片段，不是 DOI |
+| 日期 | 2002 年 5 月（YAML 记该月 1 日；日未知） |
+| 页数 | 13（`pdfinfo`） |
+| 分类号 | JEL C78，D44，D71 |
+
+有限个代理人交换有限种不可分商品（indivisible goods），另有一种完全可分的货币。每人可以持有每种商品的多个单位，效用依赖商品束和货币余额，不要求对货币拟线性（quasilinear）。第 2 节把均衡写成需求对应的整点选择，并给出充要条件里真正有内容的一条：凸包上的市场不等式若有解，则需求本身里也有解。第 3 节用立方体上的平稳点加上货币加总得到存在性。第 4 节说明，消费集的凸包若是整的广义拟阵多面体，或保留价值是 M♮-凹（或等价的总替代），这条整点条件自动成立，从而收回一人一件、拟线性多件和 Kelso–Crawford 型模型里已有的存在定理。
+
+## 问题与模型
+
+第 2 节。记 \(I_k=\{1,\ldots,k\}\)。\(m\) 个代理人 \(I_m\) 交换 \(n\) 种不可分商品 \(I_n\)。代理人 \(i\) 的商品禀赋为 \(\omega^i\in\mathbb{Z}_+^n\)，货币禀赋为 \(m_i\)。社会商品禀赋 \(W=\sum_{i=1}^m\omega^i\)。效用 \(u_i:\mathbb{Z}^n\times\mathbb{R}\to\mathbb{R}\)。消费集 \(Y^i=X^i\times\mathbb{R}_+\)，其中 \(X^i\subset\mathbb{Z}_+^n\) 有界，且至少含 \(\omega^i\) 与 \(0_n\)。有界性被写成现实限制：没有人消费无限件不可分商品；后文上半连续也用到 \(X^i\) 有限。
+
+价格 \(p\in\mathbb{R}_+^n\)。需求对应（demand correspondence）只记录商品束。货币因为后面的弱单调可以全部留下，所以
+
+\[
+\begin{aligned}
+D_i(p)=\{x\mid {}&u_i(x,\,p^\top\omega^i+m_i-p^\top x)\\
+&=\max\{u_i(y,s)\mid y\in X^i,\; s\ge 0,\; p^\top y+s\le p^\top\omega^i+m_i\}\}.
+\end{aligned}
+\]
+
+**定义 2.1.** \((p,x^1,\ldots,x^m)\in\mathbb{R}_+^n\times D_1(p)\times\cdots\times D_m(p)\) 是竞争均衡（competitive equilibrium），若 \(\sum_{i=1}^m x^i=W\)。货币没有单独的出清式。若每人把预算剩余都留在手中，商品精确出清会自动使货币加总回到 \(\sum m_i\)；定义 2.1 不把这件事写成独立条件。
+
+取临界值（critical value）\(t_m>\sum_{i\in I_m}m_i\)。集合 \(P\) 是这样的价格：存在 \((x^1,\ldots,x^m)\in\mathrm{Co}(D_1(p))\times\cdots\times\mathrm{Co}(D_m(p))\)，使
+
+\[
+\begin{aligned}
+\sum_{i=1}^m x^i_j&\le W_j &&\text{若 }p_j=0,\\
+\sum_{i=1}^m x^i_j&=W_j &&\text{若 }0<p_j<t_m,\\
+\sum_{i=1}^m x^i_j&\ge W_j &&\text{若 }p_j\ge t_m.
+\end{aligned}
+\tag{1}
+\]
+
+\(P\) 包含一切均衡价格：均衡需求是凸包里的点，且精确出清，因而满足 (1)。零价格允许超额供给，不低于 \(t_m\) 的价格允许超额需求。中间价格必须正好出清。
+
+假设如下。
+
+- **A1.** 对每个 \(i\) 和每个 \(x\in\mathbb{Z}^n\)，\(u_i(x,\cdot)\) 连续且对货币不减。
+- **A2.** 对每个 \(i\) 和每个 \(s\in\mathbb{R}_+\)，\(x\ge y\) 蕴涵 \(u_i(x,s)\ge u_i(y,s)\)（\(x,y\in X^i\)）。商品弱合意。自由处置（free disposal）足以推出它。
+- **A3.** 每个 \(m_i>0\)，且 \(u_i(\omega^i,m_i)\ge\max_{x\in X^i}u_i(x,0)\)。自有禀赋加上自己的货币，至少不差于任何「只拿商品、货币为零」的状态。
+- **A4.** 若 \(P\) 非空，则存在某个 \(p\in P\)，使 \(D_1(p)\times\cdots\times D_m(p)\) 里也有一组向量满足 (1)。
+
+A1–A3 被作者称为几乎最低限度的条件：A1 弱于文献里常见的货币严格单调或拟线性。A4 称为整点不等式可满足性（integral inequality satisfiability），正文缩写 IIS。它说的是：不等式 (1) 若在各需求的凸包里有解，则在需求本身（整向量）里也有解。勘注：正文有一处把 (1) 写成 “inequalities (2.1)”，指的就是这一组式子。作者指出 A4 对均衡是必要的，因为均衡价格落在 \(P\) 里，其需求选择就是整点解。充分性要到定理 3.2 才与 A1–A3 合成充要条件。A4 弱于「每个 \(p\in P\) 都有整点解」：只要有一个价格即可。
+
+紧接着的两人例子说明 A1–A3 不够。代理人 1 有 1 单位货币和物品 \(A\)，代理人 2 有 1 单位货币和物品 \(B\)。效用 \(u_i(S,s)=V_i(S)+s\)，\(V_1(\emptyset)=V_2(\emptyset)=0\)，\(V_1(A)=7/6\)，\(V_1(B)=1\)，\(V_1(AB)=4/3\)，\(V_2(A)=1/3\)，\(V_2(B)=1/4\)，\(V_2(AB)=5/6\)。正文断言 \(\bar p=(p_A,p_B)=(1/2,1/3)\) 是唯一可能的均衡价格，即 \(P=\{\bar p\}\)，并给出 \(D_1(\bar p)=\{\{A\},\{B\}\}\)、\(D_2(\bar p)=\{\emptyset,\{A,B\}\}\)。按这些保留价值可以复核需求，但正文没有写效用算术，也没有写为什么其他价格都不在 \(P\) 中。在 \(\bar p\) 处，代理人 1 的财富为 \(3/2\)：留空得 \(3/2\)，只留 \(A\) 或只买 \(B\) 都得 \(13/6\)，两件都拿得 \(2\)，故需求正是 \(\{A\}\) 与 \(\{B\}\)。代理人 2 的财富为 \(4/3\)：留空或两件都拿得 \(4/3\)，只拿 \(A\) 得 \(7/6\)，只留 \(B\) 得 \(5/4\)，故需求是 \(\emptyset\) 与 \(\{A,B\}\)。四个整点组合都不能把 \(A\)、\(B\) 各出清一件；而各取凸组合的一半，两人的期望持有都是 \((1/2,1/2)\)，加总等于 \(W\)。因此凸包满足 (1)，需求本身不满足，A4 失败，均衡不存在。A3 在此例成立：\(m_i=1\) 不小于 \(\max V_i-V_i(\omega^i)\)（分别是 \(1/6\) 与 \(7/12\)）。
+
+## 识别或主要命题
+
+第 3 节先把存在性放在价格立方体上，再把 A4 收成充要条件。记凸化超额需求
+
+\[
+\psi(p)=\sum_{i=1}^m D_i(p)-\{W\},\qquad
+\varphi(p)=\sum_{i=1}^m\mathrm{Co}(D_i(p))-\{W\}.
+\]
+
+任取 \(\bar m\ge t_m\)，立方体 \(C^n(\bar m)=\{p\in\mathbb{R}_+^n\mid p_l\le\bar m,\; l\in I_n\}\)。
+
+**定理 3.1.** 在 A1–A4 下，经济至少有一个竞争均衡，且其价格 \(p^*\in C^n(\bar m)\)。
+
+证明分三步。定位在立方体里，只是说存在一个坐标都不超过 \(\bar m\) 的均衡价格，不是说一切均衡价格都被总货币卡住。
+
+第一步只用 A1–A3，证明 \(\varphi\) 是上半连续（upper semi-continuous）、非空紧凸值的对应。\(X^i\) 有限，预算内的商品束非空（\(0_n\) 与 \(\omega^i\) 都买得起），货币不减使最优货币余额可以取成预算剩余，所以 \(D_i(p)\) 非空。上半连续的非机械步骤是排除「极限束掉出需求」。设 \(p^h\to p^*\)，\(x^h\in D_i(p^h)\)，\(x^h\to x^*\)。有限性使 \(x^h\) 终究等于 \(x^*\)，预算不等式传到极限。若 \(x^*\notin D_i(p^*)\)，则对每个 \(x\in D_i(p^*)\)，
+
+\[
+u_i\bigl(x^*,\,(p^*)^\top(\omega^i-x^*)+m_i\bigr)
+<u_i\bigl(x,\,(p^*)^\top(\omega^i-x)+m_i\bigr).
+\tag{2}
+\]
+
+此时必有某个 \(\bar x\in D_i(p^*)\) 使预算严格松：\((p^*)^\top\bar x<(p^*)^\top\omega^i+m_i\)。否则每个最优束都花光货币，(2) 与 A3 给出 \(u_i(x,0)\le u_i(\omega^i,m_i)\)，从而 \(\omega^i\) 自己最优；但 \(m_i>0\) 使 \(\omega^i\) 的预算严格松，矛盾。再由 A1，\(p^*\) 附近 \(\bar x\) 仍严格优于 \(x^*\) 且买得起，与 \(x^h\in D_i(p^h)\) 矛盾。有限个上半连续对应之和仍上半连续，故 \(\psi\) 上半连续；\(\psi(p)\) 有限，凸化 \(\varphi(p)\) 闭，凸化保持上半连续。勘注：这一步把代理人写成 \(i\in I_n\)，应为 \(i\in I_m\)。
+
+第二步证明 \(P\) 非空，仍不用 A4。正文说 \(\varphi\) 满足平稳点定理（stationary point theorem；Hartman and Stampacchia, 1966）的条件，故存在 \(\bar p\in C^n(\bar m)\) 与 \(y^i\in\mathrm{Co}(D_i(\bar p))\)，使
+
+\[
+\begin{aligned}
+\sum_i y^i_j&\le W_j &&\text{若 }\bar p_j=0,\\
+\sum_i y^i_j&=W_j &&\text{若 }0<\bar p_j<\bar m,\\
+\sum_i y^i_j&\ge W_j &&\text{若 }\bar p_j=\bar m.
+\end{aligned}
+\tag{3}
+\]
+
+因为 \(\bar m\ge t_m\)，(3) 的三种价格区间都落入 (1)：贴零是超额供给，开区间上是等式（因而也满足 \(0<p_j<t_m\) 所要求的等式，以及 \(t_m\le p_j<\bar m\) 所允许的「不少于 \(W_j\)」），贴上界 \(\bar m\) 时是超额需求且价格不低于 \(t_m\)。所以 \(\bar p\in P\)。正文没有把 Hartman–Stampacchia 的变分不等式再写一遍，直接使用 (3) 的符号。
+
+第三步用 A4。\(P\) 非空，故有 \(p^*\in P\) 和 \(x^i\in D_i(p^*)\) 满足与 (1) 相同的不等式；正文把这组不等式编号为 (4)。勘注：(4) 的陈述在引入 \(x^i\) 之后仍印成 \(y^i\)，随后的 \(I_1,I_2,I_3\) 又改回 \(x^i\)。按后文，应是这组 \(x^i\)。令
+
+\[
+\begin{aligned}
+I_1&=\{l\mid \sum_i x^i_l<W_l\},&
+I_2&=\{l\mid \sum_i x^i_l=W_l\},&
+I_3&=\{l\mid \sum_i x^i_l>W_l\}.
+\end{aligned}
+\]
+
+由 (4)，\(I_1\) 上 \(p^*=0\)，\(I_3\) 上 \(p^*\ge t_m\)。\(I_3\) 必须为空。各人预算 \((p^*)^\top x^i\le (p^*)^\top\omega^i+m_i\) 相加，\(I_1\) 的价格为零、\(I_2\) 的超额为零，只留下
+
+\[
+\sum_{l\in I_3}p^*_l\Bigl(\sum_i x^i_l-W_l\Bigr)\le\sum_i m_i.
+\]
+
+\(x^i\) 与 \(W\) 都是整数，\(I_3\) 上每个超额至少为 1，于是 \(\sum_{l\in I_3}p^*_l\le\sum_i m_i\)。每个 \(p^*_l\) 都不超过这个和，但又 \(\ge t_m>\sum_i m_i\)，矛盾。因此凡 \(p^*_j>0\) 都已精确出清。
+
+若 \(I_1\) 非空，还要把零价格上的短缺补成等式。正文取非负整向量 \(y^i\)，使 \(\sum_i y^i=W-\sum_i x^i\)、\(y^i\) 只在 \(I_1\) 上非零，且 \(x^{*i}=x^i+y^i\in X^i\)。零价格使支出不变。A2 给出 \(u_i(x^{*i},\,(p^*)^\top(\omega^i-x^{*i})+m_i)\ge u_i(x^i,\,(p^*)^\top(\omega^i-x^i)+m_i)\)，所以 \(x^{*i}\) 仍在 \(D_i(p^*)\) 里，且加总为 \(W\)。勘注：在已写出的假设里，\(X^i\) 只是含 \(\omega^i\) 与 \(0_n\) 的有界集，正文没有证明剩余的零价格商品可以拆进各个 \(X^i\)。第 4 节的应用把消费集放到大得能装下 \(W\) 或单位向量，这一步才明显可行。一般定理的这一段是断言，不是推导。
+
+**定理 3.2.** 在 A1–A3 下，存在价格在 \(\mathbb{R}_+^n\) 里的竞争均衡，当且仅当 A4 成立。
+
+必要性：有均衡则其价格属于 \(P\)，均衡需求就是 (1) 的整点解。充分性就是定理 3.1 的三步。因此在 A1–A3 已经加上之后，A4 不能再减弱。这是正文相对 Bikhchandani and Mamer (1997)、Murota and Tamura (2001) 的差别：那两篇的充要条件限于货币拟线性，这里的效用只受 A1–A3 约束。
+
+若 \(u_i(x,s)=f^i(x)+s\) 且 \(f^i(0_n)=0\)，称 \(f^i\) 为保留价值函数（reservation value function）。
+
+**定理 3.3.** 设 \(u_i(x,s)=f^i(x)+s\)，\(f^i(0_n)=0\)，\(f^i\) 在 \(X^i\) 上弱递增（weakly increasing：\(x\le y\) 则 \(f^i(x)\le f^i(y)\)），且 \(m_i\ge\max_{x\in X^i}f^i(x)-f^i(\omega^i)\)。则存在竞争均衡且价格在 \(\mathbb{R}_+^n\) 中，当且仅当 A4 成立。
+
+拟线性使 A1 自动成立，弱递增就是 A2，货币下界就是 A3，因为 \(u_i(\omega^i,m_i)=f^i(\omega^i)+m_i\)，而 \(u_i(x,0)=f^i(x)\)。之后直接用定理 3.2。作者认为这稍宽于 Bikhchandani and Mamer (1997)。该文可收成：一名卖方（虚构代理人）持有 \(\{e(1),\ldots,e(n)\}\) 且 \(u_0(x,m)=m\)；\(m\) 名买方没有商品、只有货币，\(m_i>f^i(1_n)\)；买方拟线性，\(f^i(0_n)=0\) 且弱递增；\(X^i=\{x\in\mathbb{Z}_+^n\mid x\le 1_n\}\)。他们给出该市场上均衡存在的充要条件。Bevia, Quinzii and Silva (1999) 则在相近模型里证明：弱递增、子模且具有基数性质的保留价值满足 Kelso and Crawford (1982) 的总替代，从而均衡存在。基数性质的定义正文没有复述。
+
+第 4 节把 A4 落到离散凸结构上。集合函数 \(f:2^{I_n}\to\mathbb{R}\) 是子模（submodular）的，若
+
+\[
+f(S)+f(T)\ge f(S\cup T)+f(S\cap T),\qquad\forall S,T\subseteq I_n,
+\tag{5}
+\]
+
+并约定 \(f(\emptyset)=0\)。Frank (1984) 的广义拟阵多面体（generalized polymatroid）为
+
+\[
+P(f,g)=\{x\in\mathbb{R}^n\mid \forall S\subseteq I_n:\ g(S)\le x(S)\le f(S)\},
+\tag{6}
+\]
+
+其中 \(f\) 与 \(-g\) 子模，且 \(f(S)-g(T)\ge f(S\setminus T)-g(T\setminus S)\)。非空多面体称为整的（integral），若每个非空面都含整点。\(f,g\) 只取整值时 \(P(f,g)\) 是整的；两个整 g-多面体之和仍是整 g-多面体，并且
+
+\[
+(P+Q)\cap\mathbb{Z}^n=(P\cap\mathbb{Z}^n)+(Q\cap\mathbb{Z}^n).
+\]
+
+这是后面把凸包里的点拆成需求整点的理由。
+
+Murota (1998)、Murota and Shioura (1999) 的 M♮-凹：\(g:\mathbb{Z}^n\to\mathbb{R}\cup\{-\infty\}\) 的有效定义域（effective domain）\(\mathrm{dom}(g)=\{z\mid g(z)>-\infty\}\) 非空有界，且对 \(x,y\in\mathrm{dom}(g)\) 与 \(k\in\mathrm{supp}^+(x-y)\)，
+
+\[
+\begin{aligned}
+g(x)+g(y)\le\max\Bigl[&g(x-e(k))+g(y+e(k)),\\
+&\max_{l\in\mathrm{supp}^-(x-y)}\bigl\{g(x-e(k)+e(l))+g(y+e(k)-e(l))\bigr\}\Bigr],
+\end{aligned}
+\]
+
+其中 \(\mathrm{supp}^+(x-y)=\{k\mid x_k>y_k\}\)，\(\mathrm{supp}^-(x-y)=\{k\mid x_k<y_k\}\)。交换公理允许把 \(x\) 多出来的一件直接挪给 \(y\)，或与 \(y\) 多出来的另一件对换。
+
+**定理 4.1.** 有效定义域非空有界的 \(g\) 是 M♮-凹的，当且仅当：(i) \(\mathrm{dom}(g)\) 的凸包是整 g-多面体；(ii) 对每个 \(p\in\mathbb{R}^n\)，
+
+\[
+Y(p)=\arg\max\{g(z)-p^\top z\mid z\in\mathbb{Z}^n\}
+\tag{7}
+\]
+
+的凸包是整 g-多面体，且 \(Y(p)=\mathrm{Co}(Y(p))\cap\mathbb{Z}^n\)。
+
+这是 Murota and Shioura (1999) 的刻画，正文直接编号引用，没有重证。
+
+**引理 4.1.** 若对每个 \(i\) 和每个 \(p\in\mathbb{R}_+^n\)，\(\mathrm{Co}(D_i(p))\) 是整 g-多面体，且 \(D_i(p)=\mathrm{Co}(D_i(p))\cap\mathbb{Z}^n\)，则 A4 成立。
+
+证明用到上面的和与交。设价格 \(p\) 与凸包中的 \((x^1,\ldots,x^m)\) 对 \(I_n\) 的一个划分 \((J_1,J_2,J_3)\) 满足与 (1) 同型的不等式 (8)：\(J_1\) 上加总不超过 \(W\)，\(J_2\) 上相等，\(J_3\) 上不低于 \(W\)。各 \(\mathrm{Co}(D_i(p))\) 之和仍是整 g-多面体，且该和的整点正好是各组需求整点之和。盒子 \(B\) 按 (9) 取坐标区间 \([0,W_j]\)（\(j\in J_1\)）、\(\{W_j\}\)（\(j\in J_2\)）、\([W_j,+\infty)\)（\(j\in J_3\)）。(8) 使这个和与 \(B\) 的交非空；整 g-多面体与整盒子的非空交仍是整 g-多面体，因而含整点。该整点拆回各 \(D_i(p)\)，得到满足 (8) 的整需求。勘注：引理把划分的底集印成 \(V\)，并写 \(Z^V\)、\(R^V\)；商品集合前文是 \(I_n\)，这里应看成同一个底集。
+
+一人一件的模型由此落入定理 3.2。Quinzii (1984)、Gale (1984)、Svensson (1984)、Kaneko and Yamamoto (1986) 里，不可分物品与代理人人数相同，共同消费集 \(X^i=\{0_n,e(1),\ldots,e(n)\}\)（正文把代理人指标也写成 \(i\in I_n\)，与人数等于物品数一致）。正文说 A1–A3 易于由他们的条件核对，但没有把那些条件重抄一遍。\(X^i\) 的任意子集的凸包都是整 g-多面体，需求是其子集合，故 \(\mathrm{Co}(D_i(p))\) 也是，引理 4.1 给出 A4。
+
+**定理 4.2.** 设每人禀赋 \((\omega^i,m_i)\)，\(u_i(x,s)=f^i(x)+s\)，\(f^i(0_n)=0\)，\(f^i\) 在公共消费集 \(X=\{x\in\mathbb{Z}^n\mid 0_n\le x\le W\}\) 上弱递增且 M♮-凹，并且 \(m_i\ge f^i(W)-f^i(\omega^i)\)。则存在竞争均衡，价格在 \(\mathbb{R}_+^n\) 中。
+
+A1–A3 明显。A4 不能直接对 \(D_i(p)\) 用定理 4.1，因为预算约束可能破坏 g-多面体。改看无预算约束的
+
+\[
+Y_i(p)=\{x\mid f^i(x)-p^\top x=\max_{y\in X}(f^i(y)-p^\top y)\}.
+\]
+
+定理 4.1 使 \(\mathrm{Co}(Y_i(p))\) 为整 g-多面体且整点就是 \(Y_i(p)\)。货币下界使预算并不收紧需求：若 \(x^*\in Y_i(p)\)，最优性给出 \(f^i(x^*)-p^\top x^*\ge f^i(\omega^i)-p^\top\omega^i\)；弱递增使 \(f^i(x^*)\le f^i(W)\)，因而
+
+\[
+m_i+f^i(\omega^i)-p^\top x^*\ge f^i(W)-p^\top x^*\ge f^i(\omega^i)-p^\top\omega^i,
+\]
+
+第一段用 \(m_i\ge f^i(W)-f^i(\omega^i)\)，第二段用最优性与 \(f^i(W)\ge f^i(x^*)\)。整理得 \(p^\top x^*\le p^\top\omega^i+m_i\)，所以 \(x^*\in D_i(p)\)。反向包含是定义，故 \(Y_i(p)=D_i(p)\)。引理 4.1 给出 A4，定理 3.3（或 3.2）给出均衡。
+
+最后一型是带预算的 Kelso–Crawford 交换版本。每人起初拥有物品集 \(N_i\)（可为空）和货币 \(m_i\)，\(I_n\) 是全体物品。效用 \(u_i(S,s)=f^i(S)+s\)，\(f^i(\emptyset)=0\)，\(f^i\) 对集合包含弱递增。需求是在买得起的子集里最大化 \(f^i(T)-\sum_{h\in T}p_h\)，收入为 \(N_i\) 的售价加 \(m_i\)。消费集是 \(\{0,1\}^n\)，社会上每种物品一件。正文没有写 \(N_i\) 两两不交；若要把禀赋加总理解成 \(1_n\)，不交是应有的读法，但不是印出来的假设。
+
+总替代（gross substitutes）条件 **(GS)**：若 \(p\le q\)，且 \(A\in D_i(p)\)，则存在 \(B\in D_i(q)\)，使 \(\{j\in A\mid p_j=q_j\}\subseteq B\)。价格上升时，价格没变的物品仍可留在某个新需求里。这是 Kelso and Crawford (1982) 无预算总替代的延伸。Roth and Sotomayor (1990, p.183) 指出预算约束可以使核为空；这里用货币下界把预算从需求里拿掉，和定理 4.2 同一手法。
+
+**定理 4.3.** 设 \(u_i(S,s)=f^i(S)+s\)，\(f^i(\emptyset)=0\)，\(f^i\) 弱递增，\(m_i\ge f^i(I_n)-f^i(N_i)\)，且每个 \(f^i\) 满足 (GS)。则存在竞争均衡，价格在 \(\mathbb{R}_+^n\) 中。
+
+正文不直接证 4.3，而把它归到 4.2。桥梁是他们自己的注记，在此编号为：
+
+**定理 4.4**（Fujishige and Yang, 2000，本文不证明）. 弱递增的保留价值满足 (GS)，当且仅当它是 M♮-凹的。
+
+有效定义域是 \(2^{I_n}\)。于是定理 4.3 的假设满足定理 4.2，均衡存在。Kelso and Crawford (1982) 与 Bevia et al. (1999) 被点名为 (GS) 的两个子类；Gul and Stacchetti (1999) 给出另外两个与 (GS) 等价的条件。这三处条件正文都没有重写。
+
+## 估计与经验
+
+本文无估计表，也没有计算出一个均衡价格或配置。全文唯一的数字例子是第 2 节的两人经济：货币禀赋各为 1，保留价值为 \(7/6\)、\(1\)、\(4/3\) 与 \(1/3\)、\(1/4\)、\(5/6\)，候选价格 \((1/2,1/3)\)。它用来显示凸包可以出清而整点需求不能，不是均衡的数值解。
+
+## 文献谱系
+
+问题从哪里来，不进入证明。Lerner (1944)、Debreu (1959) 代表把凸性和完全可分当作标准分析的起点。Scarf (1986, 1994) 说明不可分性使生产集的邻域系统和资源配置都离开凸经济；引言只用这个困难，第 3 节的平稳点不依赖 Scarf 的邻域系统。
+
+无货币或一人一件，是被收回的特例，不是证明工具。Shapley and Scarf (1974) 是没有可分商品的房屋市场，引言用它标出「加上货币」之前的模型，本文的均衡定义不讨论他们的核。Quinzii (1984)、Gale (1984)、Svensson (1984)、Kaneko and Yamamoto (1986) 是一人至多一件不可分物品、外加货币。第 4 节只取他们共同的消费集 \(\{0_n,e(1),\ldots,e(n)\}\)：其任意子集的凸包是整 g-多面体，引理 4.1 因而给出 A4。正文说 A1–A3 也由他们的条件满足，但没有逐条对照。
+
+拟线性、每人可买卖多件，是充要条件的直接前史。Bikhchandani and Mamer (1997) 的角色是定理 3.3 所对照的市场：一名只关心货币的卖方、买方消费集为 \(\{0,1\}^n\)、货币足够多。本文的充要条件仍是 A4，但效用可以不拟线性，商品也可以多单位。Bevia, Quinzii and Silva (1999) 提供一条足够条件：弱递增、子模、带基数性质则满足总替代；基数性质本身未在本文定义。Gul and Stacchetti (1999) 只被用来说明还有与总替代等价的条件，等价命题没有抄进第 4 节。Murota and Tamura (2001) 处理的是拟线性下均衡的计算；本文明确把充要条件从拟线性里解放出来，但不给出算法。
+
+不必拟线性、但仍比本文窄的存在性结果，用来说明 A4 把它们盖住。Laan, Talman and Yang (1997)、Yang (2000)、Danilov, Koshevoy and Murota (2001) 都允许非拟线性，代理人可以买卖多件。引言声称本文的充要条件覆盖这些文献里的大多数存在条件；第 4 节真正写完的覆盖是一人一件的消费集，以及 M♮-凹这一条，并没有把上述三篇的假设逐条嵌进 A1–A4。Danilov et al. (2001) 在第 4 节另有一个技术角色：与 Murota and Tamura (2001) 一起，作为整 g-多面体之和仍可按整点分解的相关出处。
+
+离散凸工具只为引理 4.1 和定理 4.2–4.4 服务。Fujishige (1991) 是子模函数 (5) 的背景，没有单独的定理被调用。Frank (1984) 提供 g-多面体 (6) 及其交叉不等式。Murota (1998) 与 Murota and Shioura (1999) 提供 M♮-凹的交换公理和定理 4.1 的刻画。Fujishige and Yang (2000) 就是定理 4.4，把 (GS) 和 M♮-凹接上，本文不证。Kelso and Crawford (1982) 是 (GS) 的出处；定理 4.3 把预算写进需求之后，又用 \(m_i\ge f^i(I_n)-f^i(N_i)\) 使预算在需求处不起作用。Roth and Sotomayor (1990, p.183) 只提供一句警告：预算约束可以使核为空。本文不讨论核，这句话用来解释为什么要把货币设得足够大。
+
+证明里唯一的拓扑工具是 Hartman and Stampacchia (1966)。它只负责在 \(C^n(\bar m)\) 上给出满足 (3) 的平稳点。不可分性造成的困难全部留在 A4、引理 4.1 和第三步的整数超额上，不在这个不动点定理里。
+
+## 明确不覆盖
+
+没有生产，也没有第二种可分商品。货币是唯一的连续坐标。代理人、商品种类和每人的消费集都有限，没有连续统经济。
+
+不证明第一或第二福利定理，不刻画核，也不讨论防策略操纵。Roth and Sotomayor 关于预算与核的评注停留在引文，定理 4.3 只得到竞争均衡。
+
+A4 在一般效用下是抽象的整点条件，不是可直接检验的价格不等式。正文给出的足够结构只有：需求凸包为整 g-多面体（引理 4.1）、一人一件的单位向量消费集、以及货币足够多时的 M♮-凹或 (GS)。子模加基数性质、Gul and Stacchetti 的等价条件都没有在本文里展开。
+
+定理 4.1 与定理 4.4 是引用，不是本文的证明。第 3 节也不重证 Hartman–Stampacchia。
+
+一般定理里，零价格商品的剩余如何放进有界消费集 \(X^i\)，第三步没有证明。两人反例里「\(\bar p\) 是唯一候选价格」也只是断言。本文不给算法；计算问题留在 Murota and Tamura (2001)。没有随机禀赋、没有不完全信息、没有动态交易。
+
+## 阅读路径
+
+先读第 2 节的需求、定义 2.1、(1) 和 A1–A4，再用两人例子看清：凸组合可以出清，四个整点选择都不行。不必先接受「\(\bar p\) 唯一」，需求集合本身已经说明 A4 可以独立于 A1–A3 失败。
+
+第 3 节按三步读。第一步只为了 \(\varphi\) 能放进平稳点定理，关键是 A3 推出最优束里有预算松弛，否则上半连续在花光货币的束上会断。第二步从 (3) 走到 \(P\neq\emptyset\) 时，注意上界是 \(\bar m\ge t_m\)，不是 \(t_m\) 本身。第三步的矛盾只用整数超额至少为 1：\(I_3\) 上的价格既要 \(\ge t_m\)，又被总货币压到 \(t_m\) 以下。补零价格短缺的那一段要连着第 4 节的消费集一起看。
+
+第 4 节不必按离散优化教材读完。引理 4.1 是整 g-多面体在盒子上仍有整点、且和可以拆开。定理 4.2 的实质是货币下界使无预算的 \(Y_i(p)\) 已经落在预算内，预算不再破坏 M♮-凹需求的整性。定理 4.3 不另有证明，读的时候直接用定理 4.4 把它送回定理 4.2。
+
+## 术语对照
+
+| 中文 | English |
+|---|---|
+| 不可分商品 | indivisible goods |
+| 拟线性 | quasilinear |
+| 需求对应 | demand correspondence |
+| 竞争均衡 | competitive equilibrium |
+| 临界值 | critical value，正文的 \(t_m\) |
+| 整点不等式可满足性 | integral inequality satisfiability，正文称 IIS；即 A4 |
+| 保留价值函数 | reservation value function |
+| 弱递增 | weakly increasing |
+| 自由处置 | free disposal |
+| 上半连续 | upper semi-continuous |
+| 平稳点定理 | stationary point theorem |
+| 子模 | submodular |
+| 广义拟阵多面体 | generalized polymatroid，正文亦称 g-polymatroid |
+| 整的 | integral，每个非空面含整点 |
+| 有效定义域 | effective domain |
+| M♮-凹 | M♮-concave |
+| 总替代 | gross substitutes，正文条件 (GS) |
+
+## 来源定位
+
+正文依据 `papers/fujishige-2002-existence-of-an-equilibrium-in-a-general.pdf`。期刊页 135–136 为摘要与第 1 节，137–139 为第 2 节，139–142 为第 3 节，142–146 为第 4 节，146–147 为参考文献。需求写在期刊页 137，定义 2.1 与不等式 (1)、A1–A4 在 138，两人例子的保留价值在 138–139。\(\psi\)、\(\varphi\) 与立方体在 139。定理 3.1 在 139，其证明中的 (2) 在 139、(3) 在 140、(4) 与 \(I_1,I_2,I_3\) 的货币矛盾在 140–141。定理 3.2、定理 3.3 在 141。子模 (5) 与 g-多面体 (6) 在 142，M♮-凹交换公理与定理 4.1 的 (7) 在 143，引理 4.1 及其 (8)、(9) 在 143–144，定理 4.2 在 144–145，(GS)、定理 4.3 与定理 4.4 在 145–146。首页无 DOI。

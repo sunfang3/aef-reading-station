@@ -1,0 +1,869 @@
+---
+title: "不完全市场中的最优组合"
+subtitle: "Yong, Annals of Economics and Finance (2000)"
+description: "不假设波动率满秩时，自融资的终端效用最大化由伴随倒向方程的一阶条件刻画；生存财富为 0 或 −∞ 且系数光滑时最优组合存在。幂效用收成随机 Riccati 方程，只在系数不依赖价格时解出。"
+date: 2000-11-01
+categories: [AEF2000, 最优投资组合, 倒向随机微分方程]
+paper-id: yong-2000-optimal-portfolios-in-an-incomplete-market
+lang: zh-CN
+---
+
+## 导览
+
+| 项目 | 内容 |
+|---|---|
+| 作者 | Jiongmin Yong，复旦大学非线性科学数学实验室、数学系与数学金融研究所，上海 200433 |
+| 出处 | *Annals of Economics and Finance*，第 1 卷第 2 期，期刊页 359–381。页码印在 PDF 页眉；书目元数据未单列页码 |
+| DOI | 官方记录未见 DOI。原文 URL：<http://aeconf.com/Articles/Nov2000/aef010206.pdf> |
+| 日期 | 2000 年 11 月（YAML 记该月 1 日；日未知） |
+| 页数 | 23（`pdfinfo`） |
+| 分类号 | JEL G0，G1，G6 |
+
+市场不假设股票数与布朗运动维数的大小关系，也不假设波动率满秩，因而一般是不完全的。投资者自融资，只在终端最大化严格递增、严格凹的效用，没有消费。直接用极小化序列得不到存在性：效用可以取 −∞，组合在全空间取值，财富对组合是线性的。正文的路线是：先写最优的必要条件，再用凹性与状态方程的线性说明它也充分；然后用倒向随机微分方程（backward stochastic differential equation, BSDE）的比较定理造出满足该条件的组合。幂效用另走一条随机 Riccati 方程，一般可解性作者明确留作开放，只在系数不依赖对数价格时解出。
+
+## 问题与模型
+
+### 价格与自融资财富
+
+第 1 节从 Black–Scholes 型市场出发。有 \(n+1\) 种连续交易资产。第 0 种是债券，其余 \(n\) 种是股票。价格 \(P_i\) 满足
+
+\[
+\begin{aligned}
+dP_0(t)&=r(t)P_0(t)\,dt,\\
+dP_i(t)&=b_i(t)P_i(t)\,dt+P_i(t)\sum_{j=1}^d\sigma_{ij}(t)\,dW_j(t),
+\quad 1\le i\le n,\\
+P_i(0)&=p_i,\qquad 0\le i\le n.
+\end{aligned}
+\tag{1.1}
+\]
+
+\(r\) 是债券利率，\(b_i\) 是升值率（appreciation rate），\(\sigma_{ij}\) 是波动率（volatility）。\(W=(W_1,\ldots,W_d)\) 是完备滤过空间 \((\Omega,\mathcal{F},\{\mathcal{F}_t\}_{t\ge 0},\mathbb{P})\) 上的 \(d\) 维标准布朗运动，\(\{\mathcal{F}_t\}\) 是 \(W\) 的自然滤过。记 \(b=(b_1,\ldots,b_n)^\top\)，\(\sigma=(\sigma_{ij})_{n\times d}\)。
+
+Musiela、Rutkowski（1997）给出的完备性条件是 \(n\ge d\) 且 \(\sigma(t)\) 在 \([0,T]\) 上几乎必然满秩。本文既不假设满秩，也不在 \(n\ge d\) 与 \(n<d\) 之间作选择。因此所论市场一般是不完全市场（incomplete market）。
+
+对数价格（log-price）\(X_i=\ln P_i\) 用 Itô 公式写成 (1.2)：债券分量就是 \(\int r\)，股票分量的漂移比 \(b\) 少一项 \(\hat\sigma_i(t)=\frac12\sum_{j=1}^d|\sigma_{ij}(t)|^2\)。后文不用这个 Itô 修正的特殊形式，而采用更一般的系数，允许依赖股票对数价格：
+
+\[
+\begin{aligned}
+dX_0(t)&=r(t,X(t))\,dt,\\
+dX(t)&=b(t,X(t))\,dt+\sigma(t,X(t))\,dW(t),\\
+X_0(0)&=x_0,\qquad X(0)=x.
+\end{aligned}
+\tag{1.3}
+\]
+
+\(r,b,\sigma\) 再依赖 \(X_0\) 不会增加困难，正文不写。投资者不能控制 \(X\)；\(X\) 是外生的信号与价格状态。
+
+初值禀赋（initial endowment）\(y\in\mathbb{R}\)。投资自融资（self-financing）：\([0,T]\) 上除 \(y\) 外没有资金进出。财富过程（wealth process）\(Y\) 在每个 \(t\) 拆成 \(n+1\) 份市值，
+
+\[
+Y(t)=\sum_{i=0}^n\pi_i(t),\qquad
+\pi_0(t)\equiv Y(t)-\sum_{i=1}^n\pi_i(t).
+\tag{1.4}
+\]
+
+组合过程是股票市值 \(\pi=(\pi_1,\ldots,\pi_n)\)，不是财富比例，也不是股数。标准计算给出
+
+\[
+\begin{aligned}
+dY(t)&=\bigl(r(t,X(t))Y(t)+\langle h(t,X(t)),\pi(t)\rangle\bigr)dt
++\langle\pi(t),\sigma(t,X(t))\,dW(t)\rangle,\\
+Y(0)&=y,
+\end{aligned}
+\tag{1.5}
+\]
+
+\[
+h(t,x)\equiv b(t,x)-r(t,x)\mathbf{1},
+\tag{1.6}
+\]
+
+\(\mathbf{1}\) 是分量全为 1 的向量。\(h\) 是超额升值率。作者指出下面有些讨论不必用 (1.6)，但为确定起见始终保留。三元组 \((r,b,\sigma)\) 称为一个市场。显式解是 (1.9)：贴现因子 \(e^{\int r}\) 乘上初值、超额收益积分和随机积分。
+
+**(A1)** \(r:[0,T]\times\mathbb{R}^n\times\Omega\to[0,\infty)\)，\(b\) 取值于 \(\mathbb{R}^n\)，\(\sigma\) 取值于 \(\mathbb{R}^{n\times d}\)。对每个固定的 \(x\)，\(t\mapsto(r,b,\sigma)(t,x)\) 适应；存在 \(L>0\)，使对一切 \(t\) 与 \(x,\tilde x\)，
+
+\[
+\begin{aligned}
+|b(t,x)-b(t,\tilde x)|+|\sigma(t,x)-\sigma(t,\tilde x)|&\le L|x-\tilde x|,\\
+|r(t,x)|+|b(t,0)|+|\sigma(t,x)|&\le L,
+\end{aligned}
+\tag{1.7}
+\]
+
+几乎必然成立。利率只要求有界，不要求对 \(x\) Lipschitz；\(b\) 与 \(\sigma\) 对 \(x\) Lipschitz，并且 \(b(\cdot,0)\) 与 \(\sigma\) 有界。
+
+**(A1)\('\)** \(r,b,\sigma\) 是确定性光滑映射，各阶所需导数有界，并且满足 (A1)。作者注明实际上 \(C^4\) 就够，写成光滑只为省事。(A1)\('\) 是 (A1) 的特例，系数不再是随机场。
+
+(A1) 下，(1.3) 对每个初值 \(x\in\mathbb{R}^n\) 有唯一强解 \(X\)。此后默认 (A1)，\(X\) 由 \(x\) 唯一决定。
+
+可行组合（feasible portfolio）的集合是
+
+\[
+\begin{aligned}
+\Pi[0,T]\equiv\Bigl\{\pi:\ &[0,T]\times\Omega\to\mathbb{R}^n,\ \mathcal{F}_t\text{ 适应},\\
+&\langle h(\cdot,X),\pi\rangle,\ |\sigma(\cdot,X)^\top\pi|^2
+\in L^1_{\mathcal{F}}(0,T;\mathbb{R})\Bigr\}.
+\end{aligned}
+\tag{1.8}
+\]
+
+\(L^1_{\mathcal{F}}\) 指适应过程满足 \(\mathbb{E}\int_0^T|\varphi|\,ds<\infty\)。于是超额收益项绝对可积，波动暴露平方可积，(1.5) 有唯一强解 \(Y(\cdot;y,\pi)\)。这个集合依赖 \(r,b,\sigma\) 和初值对数价格 \(x\)。组合本身不受卖空或财富非负的约束；非负只通过效用在负财富处取 −∞ 间接出现。
+
+### 问题 (C)
+
+效用 \(g:\mathbb{R}\to[-\infty,\infty)\) 严格递增、严格凹，刻画投资者在终端 \(T\) 对风险与收益的态度。目标泛函
+
+\[
+J(y,\pi(\cdot))=\mathbb{E}\bigl[g\bigl(Y(T;y,\pi(\cdot))\bigr)\bigr].
+\tag{1.10}
+\]
+
+**问题 (C)**：给定 \(y\)，求 \(\bar\pi\in\Pi[0,T]\) 使
+
+\[
+J(y,\bar\pi)=\sup_{\pi\in\Pi[0,T]}J(y,\pi).
+\tag{1.11}
+\]
+
+达到上确界的 \(\bar\pi\) 称为最优组合（optimal portfolio），对应的 \(Y\) 称为最优财富过程，\((Y,\bar\pi)\) 称为最优对。这是随机最优控制： (1.5) 是状态方程，\(Y\) 是状态，\(\pi\) 是控制。
+
+\(g\) 的值域可以盖住整个 \((-\infty,\infty)\)，甚至在某些点取 −∞，而 \(\pi\) 又跑遍 \(\mathbb{R}^n\)。因此不能靠极小化序列的弱紧性直接证明存在。全文结构：第 2 节讨论可行、有限与可解；第 3 节给充要条件与存在性；第 4 节对幂效用作 Riccati 构造。
+
+## 识别或主要命题
+
+本节没有统计识别。选择准则是问题 (C) 的终端期望效用。命题按原文编号。
+
+### 效用、三类初值集合
+
+定义
+
+\[
+\mathcal{D}(g)\equiv\{y\in\mathbb{R}:g(y)>-\infty\},\qquad
+y_0\equiv\inf\mathcal{D}(g).
+\tag{2.1–2.2}
+\]
+
+\(y_0\) 称为生存终端财富（subsistence terminal wealth），用语来自 Karatzas、Shreve（1998）。
+
+**(A2)** \(g\) 上半连续，\((y_0,\infty)\subseteq\mathcal{D}(g)\subseteq[y_0,\infty)\)。在 \((y_0,\infty)\) 上 \(g\in C^2\)，
+
+\[
+g'(y)>0,\quad g''(y)<0,
+\tag{2.4}
+\]
+
+\[
+\lim_{y\to\infty}g'(y)=0,\qquad\lim_{y\downarrow y_0}g'(y)=\infty.
+\tag{2.5}
+\]
+
+边际的反函数 \((g')^{-1}:(0,\infty)\to(y_0,\infty)\) 满足
+
+\[
+\bigl|(g')^{-1}(z)\bigr|\le C\bigl(|z|^\alpha+|z|^{-\alpha}\bigr),
+\quad z\in(0,\infty).
+\tag{2.6}
+\]
+
+(2.4) 就是严格递增且严格凹。(2.3) 表示定义域是 \((y_0,\infty)\) 或 \([y_0,\infty)\)（后者要求 \(y_0>-\infty\)）。式 (2.6) 里的 \(\alpha\) 正文没有先声明「存在 \(\alpha>0\)」；它是使该多项式增长成立的正指数，与下面例子里的幂次不必是同一个数。
+
+(2.7) 列出三个满足 (A2) 的例子，\(y_0=-\infty\) 或 \(0\)：
+
+\[
+\begin{aligned}
+g(y)&=1-e^{-\lambda y},\quad y\in\mathbb{R},\ \lambda>0;\\
+g(y)&=y^\alpha\ (y\ge 0),\quad -\infty\ (y<0),\quad 0<\alpha<1;\\
+g(y)&=\ln y\ (y>0),\quad -\infty\ (y\le 0).
+\end{aligned}
+\]
+
+指数效用有上界 1；幂效用与对数效用随 \(y\to\infty\) 趋于 \(+\infty\)，并且在负财富或非正财富处为 −∞。
+
+**定义 2.1** 把初值分成三类。问题 (C) 在 \(y\) 处可行（feasible），若存在 \(\pi\in\Pi[0,T]\) 使 \(J(y,\pi)\) 为有限数；在每个 \(y\) 都可行则称问题可行。在 \(y\) 处有限（finite），若
+
+\[
+\sup_{\pi\in\Pi[0,T]}J(y,\pi)\in(-\infty,\infty);
+\tag{2.8}
+\]
+
+处处有限则称问题有限。在 \(y\) 处（唯一）可解（solvable），若存在（唯一）\(\pi\) 使 (2.8) 的上确界被达到。\(\mathcal{Y}_0,\mathcal{Y}_f,\mathcal{Y}_s\) 分别是可行、有限、可解的初值集合，因而
+
+\[
+\mathcal{Y}_s\subseteq\mathcal{Y}_f\subseteq\mathcal{Y}_0.
+\tag{2.9}
+\]
+
+**命题 2.1** 设 (A1)、(A2) 成立。
+
+（i）\(\mathcal{Y}_0\) 包含 \(\mathcal{D}(g)\cap[0,\infty)\)。
+
+（ii）若 \(\mathcal{Y}_f\neq\emptyset\)，则 \(\mathcal{Y}_f\supseteq(\inf\mathcal{Y}_f,\infty)\)。
+
+（iii）若再加上 \(g\) 有上界，则 \(\mathcal{Y}_f=\mathcal{Y}_0\)。
+
+（iv）若 \(\lim_{y\to\infty}g(y)=+\infty\) 且 \(\mathcal{Y}_f\neq\emptyset\)，则
+
+\[
+h(t,X(t))\in\mathcal{R}\bigl(\sigma(t,X(t))\bigr)
+\equiv\bigl\{\sigma(t,X(t))\theta:\theta\in\mathbb{R}^d\bigr\},
+\tag{2.13}
+\]
+
+对几乎一切 \(t\in[0,T]\)，几乎必然成立。
+
+（v）只要 \(\mathcal{Y}_s\neq\emptyset\)，不必假设 (2.12)，(2.13) 仍然成立。
+
+（i）的理由：\(y\in\mathcal{D}(g)\cap[0,\infty)\) 时取 \(\pi=0\)。由 (1.9) 与 \(r\ge 0\)，\(Y(T;y,0)=e^{\int_0^T r}\,y\ge y\)，终端财富仍落在 \(\mathcal{D}(g)\) 里，\(J\) 有限。（iii）显然：有上界就把「可行」提升为「有限」。
+
+（iv）是反证。记 \(G_t\) 为 \(h(t,X(t))\) 不落在 \(\sigma(t,X(t))\) 值域中的集合；它等价于存在 \(\zeta\in\mathcal{N}(\sigma^\top)\) 使 \(\langle h,\zeta\rangle\neq 0\)，见 (2.17)。若 (2.13) 失败，Filippov 型选择给出 \(\zeta\in L^\infty_{\mathcal{F}}(0,T;\mathbb{R}^n)\)，使
+
+\[
+\sigma(t,X(t))^\top\zeta(t)=0,\qquad
+\bigl|\langle h(t,X(t)),\zeta(t)\rangle\bigr|\le 1.
+\tag{2.18}
+\]
+
+令 \(\pi(t)=\zeta(t)\,\mathrm{sgn}\langle h,\zeta\rangle\)（\(\mathrm{sgn}\,0=0\)），则波动暴露为零，而 \(\langle h,\pi\rangle=|\langle h,\zeta\rangle|\)。使内积非零的时间集有正概率、正 Lebesgue 测度，见 (2.19)。沿这个方向把零风险的正超额放大，\(\lambda\to\infty\) 时终端财富在一个正概率集上趋于 \(+\infty\)；由 (2.12)，\(J\to\infty\)，与 \(y\in\mathcal{Y}_f\) 矛盾。（v）同样构造：把该方向加到已经最优的组合上，终端财富严格变好，效用期望上升，与最优矛盾。因此 (2.13) 是可解集非空的必要条件；在效用无上界时，它也是有限集非空的必要条件。
+
+(2.13) 等价于存在适应过程 \(\theta\)，使
+
+\[
+h(t,X(t))=\sigma(t,X(t))\theta(t),\qquad t\in[0,T],\ \text{a.s.}
+\tag{2.26}
+\]
+
+勘注：(2.26) 前的句子把 \(\theta\) 的值域印成 \(\mathbb{R}^n\)。(A3) 与命题 2.2 都印成 \(\mathbb{R}^d\)。\(\sigma\) 是 \(n\times d\)，\(h=\sigma\theta\) 要求 \(\theta\in\mathbb{R}^d\)。下文按 \(\mathbb{R}^d\) 写。
+
+**(A3)** 存在 \(\theta(\cdot)\in L^\infty_{\mathcal{F}}(0,T;\mathbb{R}^d)\) 使 (2.26) 成立。有界性比单纯的适应过程略强。满足 (2.26) 的 \(\theta\) 称为风险溢价（risk premium）。此时财富方程改写成
+
+\[
+dY=\bigl(rY+\langle\sigma^\top\pi,\theta\rangle\bigr)dt+\langle\sigma^\top\pi,dW\rangle,
+\quad Y(0)=y.
+\tag{2.27}
+\]
+
+不完全性体现在 \(\theta\) 一般不唯一：\(\sigma\) 的核方向可以任意加。
+
+### 无套利与等价鞅测度
+
+**定义 2.2** 市场在 \([0,T]\) 上有套利机会（arbitrage opportunity），若存在 \(\pi\in\Pi[0,T]\)，使 \(y=0\) 时的财富满足 \(Y(T;0,\pi)\ge 0\) 几乎必然，且 \(\mathbb{P}(Y(T;0,\pi)>0)>0\)。否则称市场无套利（no-arbitrage）。含义是不能用零初值制造几乎必然非负、又以正概率严格为正的终端财富。
+
+系数依赖 \(X\) 时，先在 (A1) 下解出 \(X\)，再把 \(r(\cdot,X)\)、\(b(\cdot,X)\)、\(\sigma(\cdot,X)\) 看成已知过程，等价鞅测度可以照样定义。
+
+**定义 2.3** 设 (A1) 成立，\(X\) 是 (1.3) 的解。概率 \(\mathbb{Q}\sim\mathbb{P}\) 是市场的等价鞅测度（equivalent martingale measure），若每种债券贴现价格 \(\hat P_i(t)\equiv P_i(t)/P_0(t)\) 在 \(\mathbb{Q}\) 下为鞅。这里 \(P_i(t)=e^{X_i(t)}\)。
+
+**命题 2.2** 设 (A1) 成立。下列四条有 (i)\(\Rightarrow\)(ii)\(\Rightarrow\)(iii)\(\Rightarrow\)(iv)，但一般不能回头。
+
+（i）存在 \(\theta(\cdot)\in L^1_{\mathcal{F}}(0,T;\mathbb{R}^d)\)，满足 Novikov 型条件
+
+\[
+\mathbb{E}\exp\Bigl(\tfrac12\int_0^T|\theta(t)|^2\,dt\Bigr)<\infty,
+\tag{2.29}
+\]
+
+并且 (2.26) 成立。勘注：印刷文字是 “such that (2.29) holds”，与 (2.29) 自己重复。由后文 (iv) 写成 “(2.26) holds”、以及 (2.32) 的用法，这里应是 (2.26)。
+
+（ii）存在等价鞅测度。
+
+（iii）市场无套利。
+
+（iv）存在适应过程 \(\theta\) 使 (2.26) 成立，不要求 (2.29)。
+
+证明说与系数不依赖 \(X\) 的标准情形相同，没有展开。作者强调 (i) 与 (iv) 不必等价，并给了一个不在有界系数类里的例子：取标量 \(\beta\in L^1_{\mathcal{F}}\setminus L^2_{\mathcal{F}}\)，则
+
+\[
+\mathbb{E}\exp\Bigl(\tfrac12\int_0^T\beta^2\,dt\Bigr)
+\ge\tfrac12\mathbb{E}\int_0^T\beta^2\,dt=\infty.
+\tag{2.30}
+\]
+
+再令 \(n=d\)、\(\sigma=I\)、\(b(t,x)=\beta(t)\bar b\)、\(r(t,x)=\beta(t)\)，其中 \(\bar b\in\mathbb{R}^n\) 且 \(\bar b\neq\mathbf{1}\)。则 (2.26) 迫使 \(\theta=\beta(\bar b-\mathbf{1})\)，它不满足 (2.29)。所以 (iv) 严格弱于 (i)。这个 \(\beta\) 无界，并不满足 (A1) 的一致有界；反例说明的是「值域条件」与「指数可积」这两句话本身不等价，不是说 (A1) 内部也能把 Novikov 条件省掉。
+
+在 (A1)、(A3) 与 (2.29) 下，等价鞅测度可以写成
+
+\[
+\mathbb{Q}(B)=\int_B\exp\Bigl(-\tfrac12\int_0^T|\theta|^2\,ds-\int_0^T\langle\theta,dW\rangle\Bigr)\,d\mathbb{P},
+\quad B\in\mathcal{F}_T.
+\tag{2.32}
+\]
+
+Girsanov 变换 \(\widetilde W(t)=W(t)+\int_0^t\theta\) 在 \(\mathbb{Q}\) 下是布朗运动，(2.27) 变成纯贴现漂移 \(rY\,dt\) 加 \(\widetilde W\) 的随机积分。
+
+### 可行初值的预算下界
+
+**命题 2.3** 设 (A1)–(A3) 成立，\(\mathbb{Q}\) 由 (2.32) 给出，
+
+\[
+\eta_0=\mathbb{E}_{\mathbb{Q}}\Bigl[e^{-\int_0^T r(\tau,X(\tau))\,d\tau}\,y_0\Bigr].
+\tag{2.33}
+\]
+
+则
+
+\[
+\mathcal{Y}_0\subseteq
+\begin{cases}
+(\eta_0,\infty),& y_0\notin\mathcal{D}(g),\\
+[\eta_0,\infty),& y_0\in\mathcal{D}(g).
+\end{cases}
+\tag{2.34}
+\]
+
+若再假设 (A1)\('\)，则 (2.34) 成为等式。
+
+必要性：\(y\in\mathcal{Y}_0\) 时存在可行 \(\pi\) 使 \(Y(T)\in\mathcal{D}(g)\)，因而 \(Y(T)>y_0\)（若 \(y_0\in\mathcal{D}(g)\) 则 \(\ge\)）。在 \(\mathbb{Q}\) 下，
+
+\[
+Y(T)=e^{\int_0^T r}\Biggl(y+\int_0^T e^{-\int_0^t r}\langle\sigma^\top\pi,d\widetilde W\rangle\Biggr).
+\]
+
+对 \(\mathbb{Q}\) 取期望，随机积分项被拿掉，得到 \(y>\eta_0\) 或 \(y\ge\eta_0\)。这里默认该随机积分是真鞅，正文没有另写可积性检验；它靠的是 \(\pi\in\Pi[0,T]\) 与 \(\theta\) 的 (A3) 有界性，但没有写成引理。
+
+充分性只用 (A1)\('\)。对任意常数 \(\tilde y_0>y_0\)，考虑终端条件为常数的 BSDE
+
+\[
+\begin{aligned}
+d\widetilde Y&=\bigl(r\widetilde Y+\langle h,\tilde\pi\rangle\bigr)dt
++\langle\sigma^\top\tilde\pi,dW\rangle,\\
+\widetilde Y(T)&=\tilde y_0.
+\end{aligned}
+\tag{2.41}
+\]
+
+用 Yong（1999）的想法：设 \(\widetilde Y(t)=\tilde v(t,X(t))\)。Itô 展开后，扩散项要求 \(\sigma^\top(\tilde\pi-\tilde v_x)=0\)，自然的选择是
+
+\[
+\tilde\pi(t)=\tilde v_x(t,X(t)).
+\tag{2.44}
+\]
+
+漂移对齐得到线性抛物方程
+
+\[
+\tilde v_t+\tfrac12\mathrm{tr}(\sigma\sigma^\top\tilde v_{xx})
++r\langle\mathbf{1},\tilde v_x\rangle-r\tilde v=0,
+\quad\tilde v(T,x)=\tilde y_0.
+\tag{2.45}
+\]
+
+作者引用 Yong（1999）：\(r,\sigma\) 光滑时 (2.45) 有唯一古典解。于是 \((\widetilde Y,\tilde\pi)\) 是 (2.41) 的适应解，并且 \(\widetilde Y(0)=\mathbb{E}_{\mathbb{Q}}[e^{-\int r}\tilde y_0]\)。映射 \(\tilde y_0\mapsto\widetilde Y(0)\) 严格递增，故每个 \(y>\eta_0\) 都等于某个 \(\tilde y_0>y_0\) 的复制成本，从而 \(y\in\mathcal{Y}_0\)。\(y_0\in\mathcal{D}(g)\) 的闭端点同样处理。
+
+这一步的结构正是本文处理不完全性的办法：不求 \(\sigma\) 的逆，只要求 \(\sigma^\top(\pi-v_x)=0\)，用 \(\pi=v_x\) 就能配上扩散。常数终端财富在 \(r\) 依赖 \(X\) 时并不能只靠债券复制，因为 \(e^{\int r(s,X(s))\,ds}\) 是随机的；股票头寸用来对冲利率对 \(X\) 的暴露。方程 (2.45) 在 \(\sigma\sigma^\top\) 退化时是退化抛物方程，古典解的存在只引用 Yong（1999），本文不证。第 4 节作者自己承认一般退化方程难解，所以命题 2.3 的等式这一半是条件性的：它依赖该引用里的古典解。
+
+命题 2.3 之后正文写明：有了 (A3)，(2.34) 可以取等；命题 2.2 说明 (A3) 对 \(\mathcal{Y}_f\neq\emptyset\) 几乎必要；但是从 (A1)–(A3) 直接推出 \(\mathcal{Y}_f\neq\emptyset\)，作者说看不到证明。有限性与可解性要等到第 3 节更强的光滑假设。
+
+勘注：命题 2.1(ii) 的证明写 “by the convexity of \(g\)”。(A2) 是 \(g''<0\)，即严格凹，不是凸。所印估计是
+
+\[
+\mathbb{E} g\bigl(Y(T;\hat y,\pi)\bigr)
+\le\mathbb{E} g\bigl(Y(T;y,\pi)\bigr)
++\mathbb{E}\bigl[e^{\int r}(\hat y-y)\bigr],
+\]
+
+再由 \(r\) 有界得到 (2.16) 里的 \(e^{\|r\|_\infty T}(\hat y-y)\)。这相当于把效用增量估成财富增量本身，即边际不超过 1。(2.7) 的幂效用与对数效用在靠近生存财富时 \(g'\to\infty\)，指数效用的 \(g'\) 上界是 \(\lambda\) 而不是 1。因此这几行不能覆盖 (A2) 的全部例子。结论「有限性沿初值向上封闭」是否仍真，正文没有另外的证明。下文引用 (2.10) 时只把它当作命题 2.1 的陈述，不把这段估计当作已核验的不等式。
+
+### 充要条件
+
+第 3 节用最大值原理的变分想法（Yong、Zhou（1999））。设 (A1)–(A3) 成立，\(y\in\mathcal{Y}_s\)，\(\bar\pi\) 最优，\(\bar Y=Y(\cdot;y,\bar\pi)\)。对另一个使 \(J\) 有限的 \(\pi\)，凸组合 \(\pi_\delta=\bar\pi+\delta(\pi-\bar\pi)\)，\(\delta\in(0,1)\)。由 \(g\) 凹，\(J(y,\pi_\delta)\) 夹在有限数之间。最优性给出
+
+\[
+0\ge\frac1\delta\bigl(J(y,\pi_\delta)-J(y,\bar\pi)\bigr)
+\ge J(y,\pi)-J(y,\bar\pi).
+\]
+
+令 \(\delta\to 0\)，得到
+
+\[
+0\ge\mathbb{E}\bigl[g'(\bar Y(T))\eta(T)\bigr]
+\ge\mathbb{E}\bigl[g(Y(T;y,\pi))-g(\bar Y(T))\bigr],
+\tag{3.4}
+\]
+
+其中变分系统（variational system）是线性化的财富方程
+
+\[
+\begin{aligned}
+d\eta&=\bigl(r\eta+\langle\theta,\sigma^\top(\pi-\bar\pi)\rangle\bigr)dt
++\langle\sigma^\top(\pi-\bar\pi),dW\rangle,\\
+\eta(0)&=0.
+\end{aligned}
+\tag{3.5}
+\]
+
+暂时假设
+
+\[
+g'(\bar Y(T))\in L^2_{\mathcal{F}_T}(\Omega;\mathbb{R}).
+\tag{3.6}
+\]
+
+(3.5) 的伴随方程（adjoint equation）是 BSDE
+
+\[
+\begin{aligned}
+d\varphi(t)&=-r(t,X(t))\varphi(t)\,dt+\langle\psi(t),dW(t)\rangle,\\
+\varphi(T)&=g'(\bar Y(T)).
+\end{aligned}
+\tag{3.7}
+\]
+
+Itô 乘积把终端配对成积分：
+
+\[
+\mathbb{E}\bigl[g'(\bar Y(T))\eta(T)\bigr]
+=\mathbb{E}\int_0^T\langle\varphi\theta+\psi,\sigma^\top(\pi-\bar\pi)\rangle\,dt.
+\tag{3.8}
+\]
+
+与 (3.4) 合起来，必要条件是：对一切使 \(J(y,\pi)\) 有限的 \(\pi\)，
+
+\[
+0\ge\mathbb{E}\int_0^T
+\bigl\langle\sigma(t,X(t))\bigl[\varphi(t)\theta(t)+\psi(t)\bigr],
+\pi(t)-\bar\pi(t)\bigr\rangle\,dt.
+\tag{3.9}
+\]
+
+反过来，若 \(\bar\pi\) 使 (3.9) 成立，对另一个 \(J\) 有限的 \(\pi\) 作 Taylor 展开：
+
+\[
+\begin{aligned}
+J(y,\pi)-J(y,\bar\pi)
+&=\mathbb{E}\int_0^T\langle\varphi\theta+\psi,\sigma^\top(\pi-\bar\pi)\rangle\,dt\\
+&\quad+\tfrac12\mathbb{E}\bigl[g''(\widetilde Y)(Y(T)-\bar Y(T))^2\bigr]\\
+&\le\tfrac12\mathbb{E}\bigl[g''(\widetilde Y)(\Delta Y)^2\bigr]\le 0.
+\end{aligned}
+\tag{3.10}
+\]
+
+最后一步用 \(g''<0\)。因此一阶条件也充分。
+
+**定理 3.1** 设 (A1)–(A3) 成立，\(\bar\pi\in\Pi[0,T]\)，对应财富满足 (3.6)。则 \((\bar Y,\bar\pi)\) 是问题 (C) 的最优对，当且仅当 (3.9) 成立，其中 \((\varphi,\psi)\) 是 (3.7) 的适应解。
+
+勘注：(3.10) 前的正文再次写 “convexity of \(g\)”。计算里用的是 \(g''\) 的负号，也就是凹性；若真是凸的，二阶项不能放进 \(\le 0\)。
+
+(3.9) 是积分形式的变分不等式，还不是点点的最大值条件。因为 \(\pi\) 无约束，后文把被积因子收成零。值域也改写成股票坐标里的风险溢价。由
+
+\[
+\mathcal{R}(\sigma)=\mathcal{N}(\sigma^\top)^\perp=\mathcal{R}(\sigma\sigma^\top),
+\tag{3.11}
+\]
+
+(2.13) 等价于存在适应的 \(\hat\theta:[0,T]\times\Omega\to\mathbb{R}^n\)，使
+
+\[
+h(t,X(t))=\sigma(t,X(t))\sigma(t,X(t))^\top\hat\theta(t).
+\tag{3.12}
+\]
+
+与 (2.26) 的关系是 \(\theta=\sigma^\top\hat\theta\)。\(\theta\) 在布朗运动坐标里，\(\hat\theta\) 在组合坐标里。
+
+**(A3)\('\)** 存在光滑且所需导数有界的 \(\hat\theta:[0,T]\times\mathbb{R}^n\to\mathbb{R}^n\)，使对一切 \((t,x)\)，
+
+\[
+h(t,x)=\sigma(t,x)\sigma(t,x)^\top\hat\theta(t,x).
+\tag{3.13}
+\]
+
+此时 (2.27) 写成
+
+\[
+\begin{aligned}
+dY&=\bigl(rY+\langle\sigma^\top\pi,\sigma^\top\hat\theta\rangle\bigr)dt
++\langle\sigma^\top\pi,dW\rangle,\\
+Y(0)&=y.
+\end{aligned}
+\tag{3.14}
+\]
+
+### 存在性
+
+**定理 3.2** 设 (A1)\('\)、(A2)、(A3)\('\) 成立，并且 \(y_0=0\) 或 \(y_0=-\infty\)。则
+
+\[
+\mathcal{Y}_s=\mathcal{Y}_f=\mathcal{Y}_0=\mathcal{D}(g).
+\tag{3.15}
+\]
+
+因此每个 \(y\in\mathcal{D}(g)\) 都存在最优组合。
+
+\(y_0\) 限制成这两个值，是为了让 (2.33) 的预算下界 \(\eta_0\) 与 \(y_0\) 重合：\(y_0=0\) 时贴现因子再怎么随机，\(\eta_0=0\)；\(y_0=-\infty\) 时下界就是 \(-\infty\)。若 \(0<y_0<\infty\) 且 \(r\) 不恒为零，\(\eta_0=y_0\mathbb{E}_{\mathbb{Q}}[e^{-\int r}]<y_0\)，可行集可以伸到 \(\mathcal{D}(g)\) 的下方，(3.15) 的四集合相等不再按这个证明成立。指数效用对应 \(y_0=-\infty\)，对数与 (2.7) 的幂效用对应 \(y_0=0\)，都在定理范围内。定理要的是存在，不是唯一。
+
+证明分两步。先对 \(y\in(y_0,\infty)\) 构造满足 (3.6) 与点点条件
+
+\[
+\varphi(t)\theta(t)+\psi(t)=0
+\tag{3.17}
+\]
+
+的组合。点点条件强于 (3.9)，再由定理 3.1 即最优。令 \(\theta(t)=\sigma(t,X(t))^\top\hat\theta(t,X(t))\)。若 (3.17) 成立，代入 (3.7) 得
+
+\[
+d\varphi=-\varphi\bigl(r\,dt+\langle\theta,dW\rangle\bigr).
+\tag{3.18}
+\]
+
+解是
+
+\[
+\varphi(t)=\varphi(0)\,\rho(t),\qquad
+\rho(t)=\exp\Biggl(-\int_0^t\Bigl(r+\tfrac12|\theta|^2\Bigr)d\tau
+-\int_0^t\langle\theta,dW\rangle\Biggr).
+\tag{3.19–3.20}
+\]
+
+系数在 (A1)\('\)、(A3)\('\) 下有界，故对每个实数 \(\alpha\)，\(\mathbb{E}|\rho(T)|^\alpha\le C_\alpha\)。选择 \(\varphi(0)\) 使终端边际配上：
+
+\[
+g'(\bar Y(T))=\varphi(0)\rho(T),
+\quad\text{即}\quad
+\bar Y(T)=(g')^{-1}\bigl(\varphi(0)\rho(T)\bigr).
+\tag{3.22–3.23}
+\]
+
+(2.6) 与 (3.21) 给出 \(\mathbb{E}|(g')^{-1}(\varphi(0)\rho(T))|^2\le C\)，常数只依赖 \(|\varphi(0)|\)，于是 (3.6) 有望成立。终端条件不再是常数，命题 2.3 的做法要改。令 \(\xi=\ln\varphi\)，则
+
+\[
+d\xi=-\Bigl(r+\tfrac12\bigl|\sigma^\top\hat\theta\bigr|^2\Bigr)dt
++\langle\hat\theta,\sigma\,dW\rangle.
+\tag{3.26}
+\]
+
+\((X,\xi)\) 与财富 BSDE
+
+\[
+\begin{aligned}
+d\bar Y&=\bigl(r\bar Y+\langle h,\bar\pi\rangle\bigr)dt+\langle\sigma^\top\bar\pi,dW\rangle,\\
+\bar Y(T)&=(g')^{-1}\bigl(\varphi(T)\bigr)=(g')^{-1}(e^{\xi(T)})
+\end{aligned}
+\tag{3.25}
+\]
+
+构成解耦的正倒向随机微分方程（forward-backward stochastic differential equation, FBSDE）。设 \(\bar Y(t)=u(t,X(t),\xi(t))\)。扩散对齐给出组合的反馈
+
+\[
+\bar\pi(t)=u_x(t,X,\xi)+u_\xi(t,X,\xi)\,\hat\theta(t,X),
+\tag{3.29}
+\]
+
+\(u\) 满足线性（对 \(u\) 而言）抛物方程
+
+\[
+\begin{aligned}
+&u_t+\tfrac12\mathrm{tr}\bigl[(u_{xx}+2u_{x\xi}\hat\theta^\top+u_{\xi\xi}\hat\theta\hat\theta^\top)\sigma\sigma^\top\bigr]\\
+&\quad+r\langle u_x,\mathbf{1}\rangle
+-u_\xi\Bigl[r+\tfrac12|\sigma^\top\hat\theta|^2+\langle h,\hat\theta\rangle\Bigr]-ru=0,\\
+&u(T,x,\xi)=(g')^{-1}(e^\xi).
+\end{aligned}
+\tag{3.30}
+\]
+
+(3.29) 的两项分别是对对数价格状态与对对偶密度对数的对冲；第二项在市场退化时仍然只通过 \(\hat\theta\) 进入，不需要 \(\sigma^{-1}\)。正文写 “similar to [9]” 即有古典解 \(u\)，然后 (3.27) 与 (3.29) 给出 (3.25) 的适应解。参考文献表本身不编号，[9] 按字母序对不上 Yong（1999）；四步格式（Four-Step-Scheme）的书是 Ma、Yong（1999），常数终端情形引用的是 Yong（1999）。古典解再次是外部输入，退化抛物的困难没有在本文消除。
+
+剩下是射击 \(\varphi(0)\) 使 \(\bar Y(0)=y\)。由 (2.5) 与 BSDE 比较定理（正文写 “see [1]”，表中第一篇是 Chen、Yong（2000）的线性二次控制，比较定理的通常出处是 El Karoui、Peng、Quenez（1997）或 Pardoux、Peng（1990））：
+
+\[
+\begin{aligned}
+\varphi(0)\to 0&\Rightarrow(g')^{-1}(\varphi(0)\rho(T))\to\infty,\ \bar Y(0)\to+\infty,\\
+\varphi(0)\to+\infty&\Rightarrow(g')^{-1}(\varphi(0)\rho(T))\to y_0,\ \bar Y(0)\to y_0.
+\end{aligned}
+\tag{3.32}
+\]
+
+方向来自 Inada 条件：边际小对应财富大，边际大对应财富靠近生存水平。比较定理把终端的单调性传到初值。正文断言 \(\varphi(0)\mapsto\bar Y(0)\) 连续，故存在 \(\varphi(0)\) 打中任何 \(y\in(y_0,\infty)\)。这些极限与连续性都没有写成估计，只是引用比较定理。
+
+勘注：印刷句是 “there exists a \(\varphi(0)\in(y_0,\infty)\)”。\(\varphi(0)\) 是正的边际标度。\(y_0=0\) 时 \((y_0,\infty)=(0,\infty)\)，与 \(g'\) 的值域一致；\(y_0=-\infty\) 时该区间含负数，与 \(\varphi=\varphi(0)\rho>0\) 不符。同一段还有 “the there exists” 的语病。两端极限本身写的是 \(\varphi(0)\to 0\) 与 \(\varphi(0)\to+\infty\)，射击变量应取正数。
+
+\(y_0\notin\mathcal{D}(g)\) 的情形到此结束。若 \(y_0=0\in\mathcal{D}(g)\)，还要证明 \(0\in\mathcal{Y}_s\)。由 (A3)\('\) 市场无套利，\(y=0\) 的最优组合是 \(\pi=0\)：任何使 \(Y(T)\ge 0\) 且以正概率严格为正的零初值策略都是套利，而一旦 \(Y(T)\) 以正概率为负，对数与幂效用的 \(J\) 就是 \(-\infty\)。因此在生存财富处，零组合达到 \(g(0)\)（当 \(0\in\mathcal{D}(g)\)）。
+
+读注，不是正文的编号结论：定理 3.2 不保证唯一。若 \(\sigma^\top\Delta\pi=0\)，则由 (3.13)，\(\langle h,\Delta\pi\rangle=\langle\hat\theta,\sigma\sigma^\top\Delta\pi\rangle=0\)，财富方程 (1.5) 不变。\(\sigma^\top\) 的非平凡核——这正是秩不足的不完全情形——上的适应扰动只要保持 (1.8) 的可积性，就不改变 \(J\)。最优市值在这个核方向上可以随意挪。定义 2.1 把「唯一可解」单独定义，定理 3.2 没有使用它。
+
+存在性证明里还有一处引用笔误：构造 (3.25) 时正文说 “the technique used in the proof of Proposition 2.6”。全文没有命题 2.6，所指是命题 2.3 里终端为常数的四步格式。引言把 Yong、Zhou（1999）印成 “Yong and Zou (1999)”；Kramkov、Schachermayer（1999）在正文两处印成 Kramakov。
+
+### 幂效用与随机 Riccati 方程
+
+第 4 节把效用收成 \(\gamma\in(0,1)\) 的幂效用
+
+\[
+g(y)=\frac1\gamma y^\gamma\ (y\ge 0),\qquad -\infty\ (y<0).
+\tag{4.1}
+\]
+
+它与 (2.7) 的 \(y^\alpha\) 只差一个正的常数因子，最优组合相同，\(y_0=0\) 且 \(g(0)=0\in\mathcal{D}(g)\)。假设 (A1)\('\) 与 (A3)\('\)。推导先是形式的。考虑
+
+\[
+dp=\eta\,dt+\langle\sigma^\top\zeta,dW\rangle,\qquad p(T)=1,
+\tag{4.2}
+\]
+
+\(\eta\) 待定。\(\sigma\) 不必可逆，适应解是否存在稍后处理。设已有适应解且 \(p(t)>0\)。对财富的幂用 Itô 公式：
+
+\[
+d[Y^\gamma]
+=\Bigl\{\gamma Y^{\gamma-1}(rY+\langle\sigma^\top\hat\theta,\sigma^\top\pi\rangle)
++\tfrac{\gamma(\gamma-1)}{2}Y^{\gamma-2}|\sigma^\top\pi|^2\Bigr\}dt
++\gamma Y^{\gamma-1}\langle\sigma^\top\pi,dW\rangle.
+\tag{4.3}
+\]
+
+再乘 \(p\)：
+
+\[
+\begin{aligned}
+d[pY^\gamma]
+&=\Bigl\{\eta Y^\gamma+p\Bigl[\gamma Y^{\gamma-1}(rY+\langle\sigma^\top\hat\theta,\sigma^\top\pi\rangle)\\
+&\quad+\tfrac{\gamma(\gamma-1)}{2}Y^{\gamma-2}|\sigma^\top\pi|^2\Bigr]
++\gamma Y^{\gamma-1}\langle\sigma^\top\zeta,\sigma^\top\pi\rangle\Bigr\}dt+\cdots\,dW.
+\end{aligned}
+\tag{4.4}
+\]
+
+终端 \(p(T)=1\)，故
+
+\[
+\begin{aligned}
+J(y,\pi)
+&=\tfrac1\gamma\mathbb{E}[Y(T)^\gamma]
+=\tfrac1\gamma p(0)y^\gamma\\
+&\quad+\mathbb{E}\int_0^T\Biggl\{\Biggl[\frac\eta\gamma+rp
++p\frac{|\sigma^\top(\hat\theta+\hat\zeta)|^2}{2(1-\gamma)}\Biggr]Y^\gamma\\
+&\qquad-\tfrac\gamma2\,p\,Y^{\gamma-2}
+\Bigl|\sigma^\top\Bigl[\pi-\frac{\hat\theta+\hat\zeta}{1-\gamma}Y\Bigr]\Bigr|^2\Biggr\}dt,
+\end{aligned}
+\tag{4.5}
+\]
+
+其中 \(\hat\zeta=\zeta/p\)。平方项的中心就是候选组合。为了消掉与 \(\pi\) 无关、但仍可能为负的那一块，取
+
+\[
+\eta=-\gamma p\Biggl[r+\frac{|\sigma^\top(\hat\theta+\hat\zeta)|^2}{2(1-\gamma)}\Biggr].
+\tag{4.7}
+\]
+
+于是 \((p,\hat\zeta)\) 满足
+
+\[
+\begin{aligned}
+dp&=p\Biggl\{-\gamma\Biggl[r+\frac{|\sigma^\top(\hat\theta+\hat\zeta)|^2}{2(1-\gamma)}\Biggr]dt
++\langle\sigma^\top\hat\zeta,dW\rangle\Biggr\},\\
+p(T)&=1,
+\end{aligned}
+\tag{4.8}
+\]
+
+等价地，用 \(\zeta=p\hat\zeta\)，
+
+\[
+dp=-\gamma\Biggl[rp+\frac{|\sigma^\top(p\hat\theta+\zeta)|^2}{2(1-\gamma)p}\Biggr]dt
++\langle\sigma^\top\zeta,dW\rangle,
+\quad p(T)=1.
+\tag{4.9}
+\]
+
+这就是随机 Riccati 方程（stochastic Riccati equation）。它与 Chen、Yong（2000）、Yong（2000）里线性二次控制的 Riccati 方程同类，但这里的原问题不是线性二次的：非线性来自幂效用的 Itô 修正，不是二次代价。
+
+令 \(\hat p=\log p\)，\((\hat p,\hat\zeta)\) 满足带二次项的 BSDE (4.10)，终端 \(\hat p(T)=0\)。漂移是
+
+\[
+-\Biggl[r\gamma+\frac{\gamma|\sigma^\top\hat\theta|^2}{2(1-\gamma)}
++\frac{\gamma}{1-\gamma}\langle\sigma^\top\hat\theta,\sigma^\top\hat\zeta\rangle
++\frac{1}{2(1-\gamma)}|\sigma^\top\hat\zeta|^2\Biggr].
+\]
+
+选定 (4.7) 之后，(4.5) 变成
+
+\[
+J(y,\pi)
+=\tfrac1\gamma p(0)y^\gamma
+-\tfrac\gamma2\,\mathbb{E}\int_0^T p\,Y^{\gamma-2}
+\Bigl|\sigma^\top\Bigl[\pi-\frac{\hat\theta+\hat\zeta}{1-\gamma}Y\Bigr]\Bigr|^2dt.
+\tag{4.11}
+\]
+
+\(p\) 不依赖 \(\pi\)。因此若
+
+\[
+\bar\pi(t)=\frac{\hat\theta(t,X(t))+\hat\zeta(t)}{1-\gamma}\,\bar Y(t)
+\tag{4.12}
+\]
+
+落在 \(\Pi[0,T]\) 里，则
+
+\[
+J(y,\pi)\le J(y,\bar\pi)=\tfrac1\gamma p(0)y^\gamma,
+\qquad\pi\in\Pi[0,T].
+\tag{4.13}
+\]
+
+最优财富比例是 \((\hat\theta+\hat\zeta)/(1-\gamma)\)：第一项是 myopic 的超额收益需求，第二项是 \(p\) 的波动带来的对冲。把 (4.12) 代回 (3.14)，
+
+\[
+\begin{aligned}
+d\bar Y&=\bar Y\Biggl\{r
++\Biggl\langle\sigma^\top\frac{\hat\theta+\hat\zeta}{1-\gamma},
+\sigma^\top\hat\theta\Biggr\rangle\Biggr\}dt
++\frac{\bar Y}{1-\gamma}\langle\sigma^\top(\hat\theta+\hat\zeta),dW\rangle,\\
+\bar Y(0)&=y.
+\end{aligned}
+\tag{4.14}
+\]
+
+**命题 4.1** 设 (A1)\('\)、(A3)\('\) 成立。若 (4.8) 有适应解 \((p,\hat\zeta)\)，并且由 (4.12) 与正文 (4.16) 定义的 \(\bar\pi\) 可行，则 \(\bar\pi\) 是最优组合，\(\bar Y\) 是相应的最优财富。
+
+勘注：(4.15)–(4.16) 把 (4.14) 写成对数财富的显式指数，印刷的有限变差项是
+
+\[
+r+\frac{\bigl|\sigma^\top(\gamma\hat\theta+\hat\zeta)\bigr|^2}{2(1-\gamma)^2}
+-\tfrac12\bigl|\sigma^\top\hat\theta\bigr|^2.
+\]
+
+对 (4.14) 直接用 Itô 公式，扩散系数是 \(\sigma^\top(\hat\theta+\hat\zeta)/(1-\gamma)\)，有限变差应为
+
+\[
+r+\frac{\langle\sigma^\top(\hat\theta+\hat\zeta),\sigma^\top\hat\theta\rangle}{1-\gamma}
+-\frac{\bigl|\sigma^\top(\hat\theta+\hat\zeta)\bigr|^2}{2(1-\gamma)^2}.
+\]
+
+二者不相等。特例 \(\hat\zeta=0\) 时，正确的超额项是 \(|\sigma^\top\hat\theta|^2(1-2\gamma)/(2(1-\gamma)^2)\)，印刷式是它的相反数。因此 (4.16) 不是 (4.14) 的解。最优性在 (4.11)–(4.13) 已经由平方配成得到，并不依赖 (4.16)。命题 4.1 若改成「\(Y\) 是 (4.14) 的解」，结论不变；按印刷的 (4.16) 取财富，则与 (4.12) 的闭环方程不一致。
+
+(4.8) 何时有解，正文只处理了两个层次。若 \(n=d=1\) 且 \(\sigma(t,X(t))^{-1}\) 有界，Lepeltier、San Martin（1998）给出 (4.10) 的极大适应解，\(\hat p\in L^\infty_{\mathcal{F}}\)，\(\hat\zeta\in L^2_{\mathcal{F}}\)，从而 (4.8) 有解。维数与秩都不加限制时，Kramkov、Schachermayer（1999）的渐近弹性方法作者认为用不上。
+
+一般情形再用四步格式。设 \(p(t)=v(t,X(t))\)。扩散对齐得 \(\sigma^\top(v_x-v\hat\zeta)=0\)，故取
+
+\[
+\hat\zeta(t)=\frac{v_x(t,X(t))}{v(t,X(t))}.
+\tag{4.20}
+\]
+
+\(v\) 应满足
+
+\[
+\begin{aligned}
+&v_t+\tfrac12\mathrm{tr}(\sigma\sigma^\top v_{xx})
++\Biggl\langle b+\frac{\gamma}{1-\gamma}\sigma\sigma^\top\hat\theta,\,v_x\Biggr\rangle\\
+&\quad+\Biggl(\gamma r+\frac{\gamma|\sigma^\top\hat\theta|^2}{2(1-\gamma)}\Biggr)v
++\frac{\gamma|\sigma^\top v_x|^2}{2(1-\gamma)\,v}=0,\\
+&v\big|_{t=T}=1.
+\end{aligned}
+\tag{4.21}
+\]
+
+若 (4.21) 有古典解，且 \(v\)、\(v\) 的偏导数以及 \(1/v\) 都有界，则 (4.17) 与 (4.20) 给出 (4.8) 的适应解，命题 4.1 的条件满足，\(\bar\pi\) 最优。问题于是收成解 (4.21)。作者写明：一般可解性困难，因为非线性项含 \(v_x\) 的二次式，而且方程退化。一般情形 “left widely open”。
+
+能解的特例是系数不依赖 \(x\)。
+
+**(A1)\(''\)** \(r:[0,T]\to[0,\infty)\)，\(b:[0,T]\to\mathbb{R}^n\)，\(\sigma:[0,T]\to\mathbb{R}^{n\times d}\) 有界。即系数与对数价格无关，也不再要求对 \(x\) 光滑。
+
+**(A3)\(''\)** 存在有界 \(\hat\theta:[0,T]\to\mathbb{R}^n\)，使
+
+\[
+h(t)\equiv b(t)-r(t)\mathbf{1}=\sigma(t)\sigma(t)^\top\hat\theta(t).
+\tag{4.22}
+\]
+
+此时可找与 \(x\) 无关的 \(v\)。(4.21) 退化成常微分方程
+
+\[
+v_t+\Biggl(\gamma r+\frac{\gamma|\sigma^\top\hat\theta|^2}{2(1-\gamma)}\Biggr)v=0,
+\quad v(T)=1,
+\tag{4.23}
+\]
+
+解为
+
+\[
+v(t)=\exp\int_t^T\Biggl(\gamma r(s)+\frac{\gamma\bigl|\sigma(s)^\top\hat\theta(s)\bigr|^2}{2(1-\gamma)}\Biggr)ds.
+\tag{4.24}
+\]
+
+于是 \(p(t)=v(t)\)，\(\hat\zeta(t)=0\)。命题 4.1 的条件成立（在把财富理解为 (4.14) 而非印刷的 (4.16) 的意义下，见上款勘注），最优组合是
+
+\[
+\bar\pi(t)=\frac{\hat\theta(t)}{1-\gamma}\,\bar Y(t).
+\]
+
+没有跨期对冲项。最优值是 \(\frac1\gamma v(0)y^\gamma\)。因为 \(h=\sigma\sigma^\top\hat\theta\)，进入财富的只是 \(\sigma^\top\hat\theta\)；\(\hat\theta\) 在 \(\ker(\sigma^\top)\) 里的分量不改变 \(Y\) 的律，但会原样出现在 \(\bar\pi=\hat\theta Y/(1-\gamma)\) 里，所以显式组合仍然只在核方向上确定到一个零风险、零超额的加项。这与定理 3.2 之后的读注一致，而且不需要 \(\sigma\) 满秩。
+
+## 估计与经验
+
+本文无估计表，也无数值例、无校准。系数 \(r,b,\sigma\)、维数 \(n,d\)、期限 \(T\) 与风险厌恶 \(\gamma\) 都是抽象对象。(2.7) 与 (4.1) 只是满足 (A2) 的函数例子，没有代入具体市场路径。
+
+## 文献谱系
+
+教科书与完备市场里的标准投资问题是背景，不是定理来源。Karatzas、Shreve（1998）提供生存终端财富这一用语，以及扩散市场里最优投资的标准结果；Musiela、Rutkowski（1997）提供 (1.1) 的完备性准则（\(n\ge d\) 且满秩）和自融资财富方程，本文的模型恰好把该准则拿掉；Pliska（1997）同样被引言列为标准结果的入口。这三本的延伸文献正文没有逐条使用。
+
+不完全市场里效用最大化的另一条路线是 Kramkov、Schachermayer（1999）：用效用的渐近弹性讨论最优投资的存在。引言说该文是「不同的方法」；第 4 节说，由于本文不限制 \(n,d\) 与 \(\sigma\) 的秩，他们的技术用不上。它不是引理，而是作者明确避开的对偶–弹性路线。正文拼写作 Kramakov。
+
+BSDE 这一支提供工具。Pardoux、Peng（1990）是适应解存在性的起点，参考文献列出，证明里没有单独引用其定理。El Karoui、Peng、Quenez（1997）是金融中的 BSDE 综述，引言列入相关工作；第 3 节的比较定理若按内容应对到这篇或 Pardoux、Peng，但印刷编号是 [1]。Lepeltier、San Martin（1998）只在一个地方进入论证：\(n=d=1\) 且 \(\sigma^{-1}\) 有界时，(4.10) 有极大适应解。Ma、Yong（1999）是四步格式的来源，命题 2.3、定理 3.2 与 (4.17)–(4.21) 都是「先猜马尔可夫形式，再让 PDE 吸收漂移」这一格式；引言也把它列为相关工作。
+
+作者自己的序列分成三截。Yong（1999）讨论不完全市场里带财富与组合约束的欧式或有要求权，命题 2.3 的线性 PDE (2.45) 与「\(\pi=v_x\)」直接来自那里；本文的问题 (C) 没有那些约束，可行集只有 (1.8)。Yong 关于美式要求权的待刊稿只出现在引言和参考文献，证明未用。Yong、Zhou（1999）是随机控制、哈密顿系统与 HJB 方程的书，第 3 节的变分与伴随方程以它为最大值原理的背景；引言误作 Yong and Zou。Chen、Yong（2000）与 Yong（2000）只提供随机 Riccati 方程的类比，说明 (4.9) 长得像线性二次控制里的方程；正文明确说第 4 节的问题本身不是线性二次的，所以那两篇不是归约。
+
+## 明确不覆盖
+
+不处理消费，无论是中间消费还是劳动收入。目标只在终端 \(T\)，时域有限。
+
+不假设、也不讨论市场完备。没有构造全体等价鞅测度，没有最小鞅测度或方差最优对冲。命题 2.2 只排了一条从 Novikov 条件到无套利再到值域条件的蕴含，证明从略。
+
+没有组合约束。卖空、财富非负、禁止某些资产，都不在 \(\Pi[0,T]\) 里；Yong（1999）的约束复制不在本文定理内。财富可以为负，除非效用在该处取 −∞。
+
+定理 3.2 要求系数确定性且光滑，生存财富只限 \(0\) 与 \(-\infty\)。随机系数的 (A1)、(A3) 停在命题 2.1–2.3：作者写明看不到从这组假设推出 \(\mathcal{Y}_f\neq\emptyset\) 的直接证明。\(0<y_0<\infty\) 的效用不在存在性定理里。
+
+(3.30) 与 (4.21) 的古典解没有在本文证明。(4.21) 的一般可解性作者明确留开：二次梯度项加退化。因此幂效用的最优组合，除 \(n=d=1\) 且波动率可逆、以及系数不依赖 \(x\) 的 (4.24) 之外，没有一般的存在证明。命题 4.1 是条件命题：先假定 Riccati 方程有使 (4.12) 可行的解。
+
+不讨论均衡价格形成。\(r,b,\sigma\) 是给定的，投资者不影响 \(X\)。也没有交易费用、跳跃或离散时间。
+
+第 4 节的显式解不是数值实验。没有参数表，也没有把 (4.24) 算成某个市场的金额。
+
+## 阅读路径
+
+先读第 1 节到问题 (C)。需要看清的只有三件事：组合是市值 \(\pi\) 不是比例；可行集 (1.8) 只卡可积性；市场不完全是因为不再假设 \(\sigma\) 满秩。
+
+第 2 节的骨架是命题 2.1(v) 与命题 2.2：可解性迫使超额升值率落在 \(\sigma\) 的值域里，而 Novikov 条件强于这条值域条件。命题 2.3 的预算下界 \(\eta_0\) 解释定理 3.2 为什么把 \(y_0\) 限制在 \(0\) 与 \(-\infty\)。PDE (2.45) 可以先当成「常数终端财富的复制成本」，不必进入第 3 节的对偶变量。
+
+定理 3.1 是全文的判据：伴随 BSDE (3.7) 加上变分不等式 (3.9)。存在性证明可以按「(3.17) 把伴随收成 \(\rho\)，终端财富用 \((g')^{-1}(\varphi(0)\rho(T))\)，四步格式解 (3.30)，再射击 \(\varphi(0)\)」这一条读。比较定理与古典解是黑箱。
+
+第 4 节若只想看闭式解，从 (4.1) 跳到 (4.22)–(4.25) 即可：系数不依赖价格时，对冲项 \(\hat\zeta=0\)，比例 \(\hat\theta/(1-\gamma)\)，最优值 \(\frac1\gamma v(0)y^\gamma\)。中间的 (4.5)–(4.13) 用来理解这个比例为什么是平方项的中心。(4.15)–(4.16) 建议改用 (4.14) 的 Itô 修正，见上文勘注。
+
+预备知识是 Itô 公式、Girsanov 定理，以及 BSDE 适应解与比较定理的陈述。不必先读 Kramkov、Schachermayer 的对偶证明；本文没有用它。四步格式只需知道「马尔可夫 ansatz 把 FBSDE 变成 PDE」这一句，Ma、Yong（1999）的一般理论不是阅读前提。
+
+## 术语对照
+
+| 中文 | English | 备注 |
+|---|---|---|
+| 不完全市场 | incomplete market | 本文不假设 \(n\) 与 \(d\) 的关系，也不假设 \(\sigma\) 满秩 |
+| 自融资 | self-financing | \([0,T]\) 上除初值外无资金进出 |
+| 财富过程 | wealth process | \(Y\)，式 (1.5) |
+| 组合过程 | portfolio process | 股票市值 \(\pi\)，不是财富比例 |
+| 可行组合 | feasible portfolio | 集合 \(\Pi[0,T]\)，式 (1.8) |
+| 对数价格 | log-price | \(X_i=\ln P_i\) |
+| 升值率 | appreciation rate | \(b\) |
+| 超额升值率 | excess appreciation | 正文的 \(h=b-r\mathbf{1}\)，未另起英文名 |
+| 风险溢价 | risk premium | 满足 (2.26) 的 \(\theta\)；\(\hat\theta\) 是其组合坐标版本 |
+| 生存终端财富 | subsistence terminal wealth | \(y_0=\inf\mathcal{D}(g)\) |
+| 问题可行 / 有限 / 可解 | feasible / finite / solvable | 定义 2.1，分别对应 \(\mathcal{Y}_0,\mathcal{Y}_f,\mathcal{Y}_s\) |
+| 套利机会 | arbitrage opportunity | 定义 2.2 |
+| 无套利 | no-arbitrage | 定义 2.2 的否定 |
+| 等价鞅测度 | equivalent martingale measure | 定义 2.3；债券贴现价格为鞅 |
+| 债券贴现价格 | bond-discounted price | \(\hat P_i=P_i/P_0\) |
+| 倒向随机微分方程 | backward stochastic differential equation | BSDE |
+| 正倒向随机微分方程 | forward-backward stochastic differential equation | FBSDE；正文亦写 forward- backward |
+| 变分系统 | variational system | 式 (3.5) |
+| 伴随方程 | adjoint equation | 式 (3.7) |
+| 最优对 | optimal pair | \((Y,\pi)\) |
+| 四步格式 | Four-Step-Scheme | Ma、Yong（1999）；用于 (2.45)、(3.30)、(4.21) |
+| 随机 Riccati 方程 | stochastic Riccati equation | 式 (4.9) |
+| 幂效用 | power utility | (2.7) 与 (4.1)；第 4 节用 \(y^\gamma/\gamma\) |
+
+## 来源定位
+
+PDF 路径：`papers/yong-2000-optimal-portfolios-in-an-incomplete-market.pdf`。期刊页 359–381 与 PDF 第 1–23 页对齐（期刊页 = 358 + PDF 页码）。首页无 DOI，只有 ISSN 1529-7373/2000 与 Peking University Press 版权行。
+
+模型：价格 (1.1)、对数价格 (1.2)–(1.3) 在期刊页 359–360；自融资财富 (1.4)–(1.6) 与假设 (A1)、(A1)\('\) 在页 360–361；可行集 (1.8)、财富表示 (1.9)、问题 (C) 即 (1.10)–(1.11) 在页 361–362。
+
+第 2 节：效用 (2.1)–(2.7) 在页 363–364；定义 2.1 与命题 2.1 在页 364–366，值域条件 (2.13) 与 (2.26) 在页 365–366。定义 2.2、2.3 与命题 2.2 在页 367–368；(2.29) 那一行印成 “such that (2.29) holds”。等价鞅测度 (2.32) 与命题 2.3 的 (2.33)–(2.34) 在页 368–369；复制 BSDE (2.41) 与 PDE (2.45) 在页 370。
+
+第 3 节：变分 (3.1)–(3.6)、伴随 (3.7)、充要条件 (3.9) 与定理 3.1 在页 371–373。定理 3.1 的印刷从页 372 末行跨到页 373。(A3)\('\)、(3.13)–(3.14) 与定理 3.2 的陈述在页 373；证明中的 (3.17)–(3.25) 在页 374；(3.26)–(3.32) 在页 375；\(y=0\) 的零组合在页 376 首段。不存在的 “Proposition 2.6” 在页 374 末。
+
+第 4 节：幂效用 (4.1) 至 (4.7) 在页 376–377；Riccati 方程 (4.8)–(4.11) 在页 377；(4.12)–(4.16) 与命题 4.1 在页 378。对数财富 (4.15) 的有限变差与 (4.14) 不一致，见上文勘注。四步格式 (4.17)–(4.21) 在页 379；(A1)\(''\)、(A3)\(''\) 与显式解 (4.22)–(4.25) 在页 380。作者承认一般情形开放，同页末段。
+
+参考文献在页 380–381。引言页 363 的 “Yong and Zou (1999)” 与参考文献中的 Yong and X. Y. Zhou (1999) 不是同一拼写；Kramkov 在页 363 与页 379 印成 Kramakov。全文没有表，也没有编号算例。

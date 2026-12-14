@@ -1,0 +1,376 @@
+---
+title: "效用函数形式与两部门小型开放经济的不确定性"
+subtitle: "Zhang, Annals of Economics and Finance (2008)"
+description: "在可消费非贸易品和内生时间偏好下，比较 KPR 与 Bennett–Farmer 两类不可分效用。要素密集度逆转时，前者的局部不确定性不依赖消费曲率；后者还要求曲率参数 σ 高于由时间偏好决定的下界。"
+date: 2008-05-01
+categories: [AEF2008, 不确定性, 小型开放经济]
+paper-id: zhang-2008-does-the-utility-function-form-matter-for
+lang: zh-CN
+---
+
+## 导览
+
+| 项目 | 内容 |
+|---|---|
+| 作者 | Yan Zhang（Economics Department, New York University, 269 Mercer Street, 7th Floor, New York, 10003 6687, USA）。首页印电子邮箱 laurencezhang@yahoo.com。脚注说明本文是博士论文第 4 章，并致谢 Jess Benhabib、Kim Jinill、Pierpaolo Benigno、Viktor Tsyrennikov、Shenghao Zhu 与主编 Heng-fu Zou |
+| 出处 | *Annals of Economics and Finance*，第 9 卷第 1 期，2008 年，期刊页 91–101。首页刊头印 “ANNALS OF ECONOMICS AND FINANCE 9-1, 91–101 (2008)”。页眉简称 “DOES THE UTILITY FUNCTION FORM MATTER”，是标题缩写，不是另一套卷期 |
+| DOI | 官方记录未见 DOI。首页版权行印 1529-7373/2008，这是刊号加年份，不是 DOI。原文：<http://aeconf.com/Articles/May2008/aef090104.pdf> |
+| 日期 | 2008-05-01（期次为 2008 年 5 月，日未知，取该月 1 日）。PDF 元数据的 CreationDate 为 2008-03-28，不是发行日 |
+| 页数 | 11（`pdfinfo`；与期刊页 91–101 一致） |
+| 分类 | 关键词：Indeterminacy; Endogenous time preference。JEL：E32, F4 |
+
+PDF 标题是 *Does the Utility Function Form Matter for Indeterminacy in a Two Sector Small Open Economy*，与指定篇名一致，没有冒号，Two Sector 也不加连字符。这是 Yan Zhang 2008 年的不确定性笔记，不是 2007 年关于危机与消费的文章。全文是纯理论：第 1 节提出问题，第 2 节分两种不可分效用写出两部门小型开放经济，引理 1、命题 1 对应 KPR 形式，引理 2、命题 2 对应 Bennett–Farmer 形式，第 99 页在附录前有一段不编号的收束。附录 A、B 给出要素比例和动态方程。没有图，没有表，没有校准。
+
+## 问题与模型
+
+### 第 1 节：曲率与效用形式是不是一回事
+
+不确定性（indeterminacy）在本文中的定义是：从同一初值出发，存在无穷多个均衡，并且全都收敛到唯一稳态（steady state）。早期封闭经济文献，作者归到 Benhabib–Farmer–Guo 与 Bennett–Farmer 这一类，关心的是不确定性条件在经验上是否说得通；后来的结果则表明，不必再靠很大的递增报酬或外部性（external effects）。偏好仍会起作用。Kim（2005）在新古典增长模型里讨论效用曲率（utility curvature）和不确定性，结论是两者之间没有稳健的一般关系，Benhabib–Farmer–Guo 的不确定性在 Greenwood 等的效用下甚至可以消失。那些模型限于单部门封闭经济。
+
+开放经济这边，Weder（2001）、Meng and Velasco（2004）把 Benhabib and Farmer（1996）、Benhabib and Nishimura（1998）的两部门封闭模型扩成开放经济，得到：很小的外部性就足以产生不确定性，而且与消费的跨期弹性无关。Meng and Velasco（2003）再进一步，说明劳动供给弹性（elasticity of labor supply）也与不确定性无关。本文要补的是：若效用不可分，这一性质是否还在。作者比较的两种形式是 King、Plosser and Rebelo（1988，正文简称 KPR）与 Bennett and Farmer（2000）。答案是：对 KPR 为是，对 Bennett–Farmer 为否。把结果送出来的两个装置是内生时间偏好（endogenous time preference），以及非贸易品可以进入消费。
+
+印出的瞬时效用是
+
+\[
+u^{\mathrm{KPR}}=\frac{\bigl[C^{\theta}(1-l)^{1-\theta}\bigr]^{1-\sigma}-1}{1-\sigma},
+\qquad
+u^{\mathrm{Bennett\text{-}Farmer}}=\frac{\bigl[C\exp\bigl(-l^{1+\chi}/(1+\chi)\bigr)\bigr]^{1-\sigma}-1}{1-\sigma}.
+\]
+
+脚注 1 说明 Bennett–Farmer 原文的效用略更一般，但推广不会明显改变结果，并指向 Kim（2005）；本文没有把那个更一般的形式再证一遍。Meng and Velasco（2003）与 Bian and Meng（2004）已经在 GHH 效用以及可分形式 \(c^{1-\sigma}/(1-\sigma)-l^{1+\chi}/(1+\chi)\) 下证明过上述独立性。作者仍把不可分形式单列，理由是 KPR 效用与平衡增长路径（balanced growth path）相容，也与数据里很高的实际汇率（real exchange rate）波动相容（引 Sarno，2001），并且对若干宏观变量的短期动态比可分效用更说得通。这些是引用，不是本文的估计。
+
+勘注：效用写成 \(\{[\cdot]^{1-\sigma}-1\}/(1-\sigma)\) 时，\(\sigma\) 处在相对风险厌恶的位置，复合品的跨期替代弹性是 \(1/\sigma\)。第 99 页把 \(\sigma\) 称为不变的跨期替代弹性（constant intertemporal elasticity of substitution）。下文保持正文符号，不把命题里的 \(\sigma\) 改记成 \(1/\sigma\)。\(\sigma\) 越大，这一参数化下的曲率越高。
+
+### 第 2.1 节：KPR 形式下的两部门小型开放经济
+
+小型开放经济（small open economy）里有一个无限期代表行为人，最大化
+
+\[
+U=\int_{0}^{\infty}\frac{\bigl[C_t^{\theta}(1-l_t)^{1-\theta}\bigr]^{1-\sigma}-1}{1-\sigma}\,
+\exp\Bigl(-\int_{0}^{t}\rho(\bar C_s)\,ds\Bigr)\,dt,
+\tag{1}
+\]
+
+其中 \(\sigma>0\)，\(\theta\in(0,1)\)。消费综合指数是
+
+\[
+C_t=\bigl[\omega (C_t^{T})^{-\mu}+(1-\omega)(C_t^{N})^{-\mu}\bigr]^{-1/\mu}.
+\]
+
+\(C_t^{T}\) 是贸易品消费，\(C_t^{N}\) 是非贸易品消费。\(\omega\in(0,1)\) 是贸易品在综合指数中的份额。\(1/(1+\mu)\) 是两类消费之间的替代弹性。规格沿 Mendoza and Uribe（1999）。勘注：正文把这个加总印成 isolated aggregator；由弹性 \(1/(1+\mu)\) 和后面的 \(\Delta\)，它就是常替代弹性加总。
+
+贴现率取修正的宇泽型（modified Uzawa），正文点名 Schmitt-Grohé and Uribe（2003）与 Campbell and Cochrane（1999）。它严格为正，并且是经济范围平均消费的增函数，
+
+\[
+\rho'(\bar C_s)>0. \tag{2}
+\]
+
+行为人把平均消费 \(\bar C_t\) 当作给定；均衡时 \(\bar C_t=C_t\)。脚注 3 把平均消费放进贴现率解释成消费外部性的嫉妒（jealousy）或赞赏，并指向资产定价里的 Campbell and Cochrane（1999）。勘注：正文把 Campbell 印成 Campell，参考文献拼写是 Campbell；正文引 Schmitt-Grohé and Uribe（2003），参考文献印 2002，页码 163–185 对的是 *Journal of International Economics* 2003 年那篇。
+
+经济可以充分国际借贷。净外国债券（net foreign bonds）\(d_t\) 支付外生的世界利率（world interest rate）\(r\)。正文说债券以消费品为单位计价；由（5）可见，它与贸易品产量同单位，非贸易品要乘相对价格才进入预算。
+
+贸易品部门生产计价物 \(y_{1t}\)。非贸易品 \(y_{2t}\) 既可以消费，也可以用作投资 \(i_t\)，相对价格为 \(p_t\)。两种产品都用非贸易资本和劳动，技术与 Benhabib and Nishimura（1998）相同，是带要素投入外部性的柯布–道格拉斯函数：
+
+\[
+y_{1t}=l_{1t}^{\alpha_0}k_{1t}^{\alpha_1}\bar l_{1t}^{a_0}\bar k_{1t}^{a_1},
+\qquad
+y_{2t}=l_{2t}^{\beta_0}k_{2t}^{\beta_1}\bar l_{2t}^{b_0}\bar k_{2t}^{b_1},
+\tag{3}
+\]
+
+\[
+k_{1t}+k_{2t}=k_t,\qquad l_{1t}+l_{2t}=l_t. \tag{4}
+\]
+
+带横杠的量是外部性所取的加总投入；厂商在决策时把它当作给定，均衡时等于部门自身的投入。\(l_{1t},k_{1t}\) 是贸易品厂商使用的劳动和资本，\(l_{2t},k_{2t}\) 对应非贸易品部门。
+
+假设 1。式（3）的技术是社会规模报酬不变（social constant returns to scale）、私人规模报酬递减（private decreasing returns to scale），即
+
+\[
+a_0+\alpha_0+\alpha_1+a_1=\beta_0+\beta_1+b_1+b_0=1,
+\]
+
+且各指数非负。等式只约束社会指数之和。私人递减靠外部性为正来体现；若外部性全为零，私人报酬也是不变的。正文没有另写 \(\alpha_0+\alpha_1<1\)。私人报酬递减时厂商有正利润，因而需要固定进入成本阻止进入。脚注 6 把固定成本引起的动态递增报酬推给 Meng and Velasco（2004），本文的动态系统里没有这个成本。
+
+债券与资本的积累是
+
+\[
+\dot d_t=rd_t+y_{1t}+p_ty_{2t}-C_t^{T}-p_tC_t^{N}-p_ti_t, \tag{5}
+\]
+
+\[
+\dot k_t=i_t. \tag{6}
+\]
+
+二者合成总财富 \(z_t=p_tk_t+d_t\) 的方程
+
+\[
+\dot z_t=rz_t+y_{1t}+p_ty_{2t}-C_t^{T}-p_tC_t^{N}+k_t(\dot p_t-rp_t). \tag{7}
+\]
+
+脚注 7 说，用（7）与直接用（5）（6），不确定性结论相同。行为人在（3）（4）（7）下选择两种消费、劳动供给及其配置、资本配置、投资和 \(d_t\)，初值 \(k_0,d_0\) 给定。汉密尔顿函数是（8）：效用项已经乘上 \(\exp(-\int_0^t\rho)\)，约束项配协态 \(\varphi_t\)，资本与劳动的租金 \(u_t,w_t\) 配约束（4）。贴现因子只乘在效用上，不乘在约束上。
+
+记 \(\alpha=\alpha_0+a_0\)，\(\beta=\beta_0+b_0\)。一阶条件里与后面动态有关的是：两种消费的边际条件（9）（10），劳动（11），协态
+
+\[
+r_t\varphi_t=-\dot\varphi_t, \tag{12}
+\]
+
+两部门资本租金与工资分别相等的（13）（14），以及非贸易品相对价格
+
+\[
+\dot p_t=p_t\bigl(r-\beta_1 l_{2t}^{\beta}k_{2t}^{-\beta}\bigr). \tag{15}
+\]
+
+（12）里的 \(r_t\) 按前文就是常数世界利率，因此协态以速率 \(r\) 下降；\(\rho\) 不再出现在（12）里，它留在（9）–（11）的贴现因子中。市场出清写成非贸易资本积累和经常账户（current account）：
+
+\[
+\dot k_t=y_{2t}-C_t^{N}, \tag{16.1}
+\]
+
+\[
+\dot d_t=rd_t+y_{1t}-C_t^{T}. \tag{16.2}
+\]
+
+附录 A 先解出要素比例，再代入，得到 \((C_t,p_t,k_t,d_t)\) 的四维系统。（A.1）是私人要素密集度：
+
+\[
+\frac{l_{1t}/k_{1t}}{l_{2t}/k_{2t}}=\frac{\alpha_0\beta_1}{\alpha_1\beta_0}.
+\]
+
+非贸易品部门的劳动–资本比为 \(l_{2t}/k_{2t}=g(p_t)\)。（A.2）给出
+
+\[
+g(p_t)=(\xi p_t)^{1/\bigl[(\alpha_0+a_0)(\beta_1+b_1)-(\alpha_1+a_1)(\beta_0+b_0)\bigr]},
+\]
+
+\(\xi=(\beta_1/\alpha_1)(\alpha_0\beta_1/(\alpha_1\beta_0))^{-\alpha}>0\)。第 96 页正文把同一个函数写成 \(\xi\) 乘 \(p\) 的幂，而不是 \((\xi p)\) 的幂。勘注：两处差在 \(\xi\) 放在幂的里面还是外面；稳态条件 \(r=\beta_1 g^{\beta}(p^{\ast})\) 仍只要求 \(g\) 随 \(p\) 单调，命题不使用 \(\xi\) 的具体位置。
+
+消费与劳动的静态关系在（A.4）（A.6）：
+
+\[
+l_t=1-\frac{1-\theta}{\theta(1-\omega)}C_t\Delta^{(1+\mu)/\mu},
+\quad
+\Delta=\Bigl[\omega\Bigl(\frac{\omega}{1-\omega}p_t\Bigr)^{-\mu/(\mu+1)}+(1-\omega)\Bigr],
+\]
+
+\[
+C_t^{N}=C_t\Delta^{1/\mu},
+\qquad
+C_t^{T}=\Bigl(\frac{\omega}{1-\omega}p_t\Bigr)^{1/(\mu+1)}C_t\Delta^{1/\mu}.
+\]
+
+由此得到正文的动态系统：
+
+\[
+\dot C_t=C_t\bigl[\rho(C_t)-\beta_1 g^{\beta}(p_t)\bigr]\Bigl(-\frac{1}{\theta\sigma}\Bigr), \tag{17}
+\]
+
+\[
+\dot p_t=p_t\bigl[r-\beta_1 g^{\beta}(p_t)\bigr], \tag{18}
+\]
+
+以及资本（19）和债券（20）。（19）的第一项系数是 \(\beta_1\alpha_0 g^{\beta}(p_t)/(\beta_1\alpha_0-\beta_0\alpha_1)\)，后两项分别减去与劳动供给、非贸易消费对应的漏出。（18）不再含效用参数：相对价格只由世界利率和非贸易品部门的边际资本产出比较决定。（17）里的 \(\theta\sigma\) 只缩放消费的调整速度。
+
+封闭经济文献里常见的是二维微分系统。这里是四维，因为债券和资本分开记账，消费综合指数和相对价格都可以跳。
+
+### 第 2.2 节：Bennett–Farmer 形式改的是消费方程
+
+第 2.2 节把瞬时效用换成
+
+\[
+u^{\mathrm{Bennett\text{-}Farmer}}
+=\frac{\bigl[C\exp\bigl(-l^{1+\chi}/(1+\chi)\bigr)\bigr]^{1-\sigma}-1}{1-\sigma},
+\qquad \chi,\sigma>0.
+\]
+
+技术、资源约束和价格方程（18）保持不变。变的是劳动供给和消费的欧拉方程。附录 B 的（B.1）是
+
+\[
+l_t=\Biggl[\frac{1-\omega}{C_t\Delta^{1/\mu}+1}\,\beta_0 g^{\beta-1}(p_t)\Biggr]^{1/\chi}.
+\]
+
+劳动不再像 KPR 那样从综合消费里线性拆出，而与 \(C_t\) 和 \(p_t\) 缠在指数效用里。（B.2）是原（9）在这一效用下的对应式。（B.3）即正文的消费动态：分子含 \(\rho(C_t)-r+\dot p_t m'(p_t)/m(p_t)\)，以及 \(n'(p)\dot p_t C_t^{-1/\chi}\)；分母是
+
+\[
+-\sigma-\frac{1+\chi}{\chi}n(p_t)C_t^{-(1+\chi)/\chi}.
+\]
+
+其中
+
+\[
+n(p_t)=\frac{\sigma-1}{1+\chi}
+\Biggl[\frac{1-\omega}{\Delta^{1/\mu}+1}\,\beta_0 g^{\beta-1}(p_t)\Biggr]^{(1+\chi)/\chi},
+\quad
+m(p_t)=\frac{p_t}{1-\omega}\Delta^{(1+\mu)/\mu}.
+\]
+
+勘注：（B.1）的分母是 \(C_t\Delta^{1/\mu}+1\)，加号在指数之外。\(n(p_t)\) 和命题 2 里同一位置的分母在排印上紧贴 \(\Delta\) 的指数，这里按（B.1）理解成 \(\Delta^{1/\mu}+1\)，而不是 \(\Delta\) 的指数等于 \(1/\mu+1\)。资本方程换成（B.5），债券仍是（B.6），只是劳动项改用（B.1）。
+
+价格块（18）仍然不经过效用。曲率要影响局部稳定性，只能通过消费方程分母的符号，而不能再像封闭经济那样直接改投资决策。
+
+## 识别或主要命题
+
+对象都是上述常微分方程在稳态附近的线性化。没有估计量。作者声称的命题就是引理 1、命题 1、引理 2、命题 2，加上第 99 页对曲率独立性的收束。
+
+### 引理 1：KPR 系统有唯一稳态
+
+引理 1。上面的常微分方程系统存在唯一稳态。
+
+假设是系统（17）–（20）呈块递归，且 \(\rho\) 单调。对象是 \((C,p,k)\) 的稳态；债券只在引理 2 里被点名。结论是 \(p^{\ast}\)、\(C^{\ast}\)、\(k^{\ast}\) 都唯一。
+
+证明写的是：由（18），\(r=\beta_1 g^{\beta}(p^{\ast})\)，故 \(p^{\ast}\) 唯一；代入（17），\(r=\rho(C^{\ast})=\beta_1 g^{\beta}(p^{\ast})\)，再由 \(\rho\) 单调得到 \(C^{\ast}\) 唯一；给定这两者，（19）给出唯一的 \(k^{\ast}\)。证明没有验证 \(g^{\beta}\) 的单调性和值域，把 \(p^{\ast}\) 的唯一性直接当成那个等式的推论。勘注：引理 1 写到 \(k^{\ast}\) 就停。引理 2 补了一句，\(d^{\ast}\) 由最后一条方程在 \(C^{\ast},p^{\ast},k^{\ast}\) 给定后决定。对（20）而言，只要 \(r\neq 0\)，同样的一步就确定 \(d^{\ast}\)。稳态里 \(\rho(C^{\ast})=r\)，所以世界利率通过内生贴现钉住消费水平；若贴现不随消费变化，这一步钉不住 \(C^{\ast}\)。
+
+在唯一稳态附近线性化，雅可比是块三角的。四个特征值就是对角元：
+
+\[
+-\frac{C^{\ast}\rho'(C^{\ast})}{\theta\sigma}<0,
+\qquad
+r>0,
+\]
+
+以及
+
+\[
+j_{22}=\frac{\beta r}{-(\alpha_0+a_0)(\beta_1+b_1)+(\alpha_1+a_1)(\beta_0+b_0)}, \tag{21}
+\]
+
+\[
+j_{33}=\frac{z_1}{\beta_1\alpha_0-\beta_0\alpha_1},
+\qquad
+z_1=\beta_1\alpha_0 g^{\beta}(p^{\ast}). \tag{22}
+\]
+
+\(\beta r>0\)，\(z_1>0\)。非对角元 \(j_{12},j_{31},j_{32},j_{41},j_{42},j_{43}\) 印在矩阵里，正文没有给它们的符号，特征值也不依赖它们。第 97 页把消费特征值里的稳态消费写成小写 \(c\) 并在 \(\rho'\) 的自变量上加横杠，与（17）的 \(C\) 是同一对象。
+
+### 命题 1：KPR 下不确定性只看密集度逆转
+
+命题 1。若非贸易品部门从私人角度看是劳动密集（正文写 \(j_{22}<0\)）、从社会角度看是资本密集（正文写 \(j_{33}<0\)），则存在一个连续统的均衡收敛到该唯一稳态。
+
+勘注：两处命题都把 exists 印成 exits。更要紧的是括号安反了。按（A.1），\(j_{33}<0\) 当且仅当 \(\beta_1\alpha_0-\beta_0\alpha_1<0\)，即 \(\beta_0/\beta_1>\alpha_0/\alpha_1\)，非贸易品部门的私人劳动–资本比更高，这是私人劳动密集。按（21），\(j_{22}<0\) 当且仅当 \((\alpha_0+a_0)(\beta_1+b_1)>(\alpha_1+a_1)(\beta_0+b_0)\)，即非贸易品部门的社会资本–劳动指数比更高，这是社会资本密集。命题想说的经济条件仍是「私人劳动密集、社会资本密集」这一要素密集度逆转（factor intensity reversal）；两个特征值同为负才使不确定维数为一。括号里的 \(j_{22}\)、\(j_{33}\) 与这两句话对调了。下面按符号条件叙述，不按被安反的括号。
+
+作者给出的计数是：非贸易资本 \(k_t\) 是前定变量（predetermined variable），连续演化；\(p_t\) 与 \(C_t\) 是跳跃变量（jump variable）。不确定维数为一，要求 \(j_{22}\) 与 \(j_{33}\) 都为负。四维系统里还有债券。对角元 \(r>0\) 总是不稳定根。若 \(k\) 与 \(d\) 都前定、\(C\) 与 \(p\) 都跳跃，则两个特征值为负还不够形成鞍点；第三个负根来自消费特征值 \(-C^{\ast}\rho'/(\theta\sigma)\)。三个稳定根对两个前定变量，不稳定根只剩 \(r\)，维数正好是一。正文只点名 \(k\) 为前定。若把 \(d\) 也当成跳跃变量，稳定根会比「维数为一」多出一维，与这句话不合。因此「维数为一」隐含 \(d\) 前定，尽管经常账户那一行没有单独标明。
+
+在这个符号条件下，作者说不确定性条件与 Meng and Velasco（2003）相当：外部性可以任意小，只要密集度条件成立。条件本身不含 \(\sigma\) 和 \(\theta\)。消费特征值在 \(\sigma>0\)、\(\theta\in(0,1)\)、\(\rho'>0\) 时始终为负，所以曲率和劳动–闲暇配置的弹性不改变稳定根的个数。这就是 KPR 情形下「曲率与不确定性相互独立」。
+
+直觉写在命题之后：开放经济里，效用曲率不影响投资决策，因为行为人可以向世界借贷来为消费融资；封闭经济做不到这一点。对照是 Benhabib and Nishimura（1998）的两部门封闭模型，那里的不确定性要求线性或接近线性的效用。本文没有把那篇的证明重做一遍，只把「不必接近线性」当作开放经济结果的差异。
+
+「任意小的外部性」不是命题 1 里的另一个不等式。密集度逆转在私人指数已经接近时，可以由很小的部门外部性翻转社会排名；作者说这一点由命题可以直接看出，并与 Meng and Velasco（2003）相同。正文没有给外部性的数值上界。
+
+### 引理 2 与命题 2：Bennett–Farmer 下还要看 \(\sigma\)
+
+引理 2。第二种效用下的常微分方程系统存在唯一稳态。
+
+证明与引理 1 相同：\(p^{\ast}\) 由 \(r=\beta_1 g^{\beta}(p^{\ast})\) 定，\(C^{\ast}\) 由 \(\rho(C^{\ast})=r\) 和 \(\rho\) 单调定，\(k^{\ast}\) 由资本方程定，\(d^{\ast}\) 由最后一条方程定。价格稳态仍不经过 \(\chi\) 或 \(\sigma\)。
+
+线性化之后，价格、资本、债券三行的对角结构不变，\(j_{22}\) 与 \(j_{33}\) 的表达式也与（21）（22）相同，只是 \(z_1\) 改记成 \(z_2=\beta_1\alpha_0 g^{\beta}(p^{\ast})\)。消费特征值换成
+
+\[
+-\frac{c\,\rho'(C)}{\sigma+\dfrac{1+\chi}{\chi}n(p)\,C^{-(1+\chi)/\chi}}.
+\]
+
+正文写：当 \(\sigma\ge \eta(r)/(1+\eta(r))\) 时，这个特征值小于零；另一个特征值仍是 \(r>0\)。
+
+命题 2。定义
+
+\[
+\eta(r)=C^{-(1+\chi)/\chi}\frac{1}{1+\chi}
+\Biggl[\frac{1-\omega}{\Delta(p)^{1/\mu}+1}\,\beta_0 g^{\beta-1}(p)\Biggr]^{(1+\chi)/\chi}>0.
+\]
+
+当 \(\sigma>\eta(r)/(1+\eta(r))\)，并且非贸易品部门满足与命题 1 相同的密集度条件（\(j_{22}<0\) 且 \(j_{33}<0\)，括号安反的问题同命题 1），则存在连续统均衡收敛到唯一稳态。当 \(\sigma\in[0,\eta(r)/(1+\eta(r)))\) 时，即使要素密集度逆转成立，也没有不确定性。
+
+脚注 8 说明旧稿在这条命题上有错，并经 Jess Benhabib 指出；\(p^{\ast},C^{\ast}\) 在稳态都是 \(r\) 的函数，所以下界写成 \(\eta(r)\)。\(\eta(r)\) 的式子在命题里没有给每个变量加星号，用的就是这组稳态。
+
+这里的假设分成两层。技术层与命题 1 相同：社会规模报酬不变、私人指数给出的密集度逆转，使 \(j_{22}\) 与 \(j_{33}\) 同为负。偏好层是 \(\sigma\) 相对于 \(\eta(r)\) 的位置，以及 \(\rho'>0\) 使消费特征值的分子为正。对象仍是稳态附近收敛到同一稳态的均衡连续统，维数的计数方式与命题 1 相同，只是消费根的符号不再自动为负。
+
+勘注：特征值那一行用 \(\sigma\ge\eta/(1+\eta)\) 保证消费根为负，命题 2 的不确定区域用严格大于，确定性区域是左闭右开区间 \([0,\eta/(1+\eta))\)。等号放在哪一侧，两处不完全一致。效用定义又写 \(\sigma>0\)，区间却包含 0。脚注 10 单独讨论 \(\sigma=0\) 的 GHH 情形，不把 0 当成 Bennett–Farmer 效用的内点。
+
+\(\eta(r)\) 依赖稳态的 \(C^{\ast}\) 和 \(p^{\ast}\)，而这两者由 \(\rho(C^{\ast})=r=\beta_1 g^{\beta}(p^{\ast})\) 定。所以下界依赖内生时间偏好的具体形式。脚注 9 把这句话说成：不确定区域的下界取决于内生时间偏好的形式。若时间偏好是常数且等于给定的世界利率 \(r\)，雅可比出现零根，作者认为即便不确定性存在，也难再写出充分条件。零根对应 \(\rho'=0\)：消费特征值的分子消失，稳态的 \(\rho(C)=r\) 也不再能单独解出 \(C^{\ast}\)。
+
+### 第 99 页的收束：三种形式独立，一种不独立
+
+收束不是编号定理。作者说，Kim（2005）关于效用形式的结论，搬到小型开放经济之后会明显改变。本文检查了不确定性文献里常用的两类不可分效用。加上 Meng and Velasco 与 Bian and Meng 已有的结果，开放经济里曲率与不确定性的独立性，对三种常用效用是稳健的；Bennett–Farmer 是例外，因为结论还依赖内生时间偏好的形式。
+
+三种是：GHH、可分的 \(c^{1-\sigma}/(1-\sigma)-l^{1+\chi}/(1+\chi)\)，以及本文的 KPR。第四种 Bennett–Farmer 不在其内。和第 1 节的「对 KPR 为是、对 Bennett–Farmer 为否」是同一句结论，这里把它和前人的两种形式放在一起计数。
+
+与 Weder（2001）、Meng and Velasco（2003，2004）相比，本文是在带闲暇的不可分效用下写出不确定性的闭式条件。Bennett–Farmer 下，不确定性仍依赖 \(\sigma\)。作者把 \(\sigma\) 落在 \([0,\eta(r)/(1+\eta(r)))\) 却得到确定性称作意外，并猜想这可能来自 Bennett–Farmer 效用的非凹性，引用 Hintermaier（2003）。这是猜想，不是本文的命题。脚注 10 补充：GHH 形式下，开放经济在 \(\sigma=0\) 时仍有不确定性。因此「\(\sigma\) 很小就确定」并不是开放经济本身的一般性质，而是这一效用形式加上内生贴现之后的结果。
+
+## 估计与经验
+
+本文没有样本、没有估计式、没有校准，也没有数值例子。全文无表、无图。命题里出现的量都是符号：世界利率 \(r\)、曲率 \(\sigma\)、劳动曲率 \(\chi\)、消费份额 \(\theta\) 和 \(\omega\)、替代参数 \(\mu\)，以及技术指数。\(\eta(r)\) 是稳态上的解析下界，不是某个国家、某一段时期的估计。
+
+Sarno（2001）被用来说明 KPR 效用与很高的实际汇率波动相容。正文没有引用那篇文章里的数字，也没有用汇率数据检验本文的密集度条件。脚注 10 里的 \(\sigma=0\) 是 GHH 情形的边界参数，不是回归系数。
+
+因此，命题 1 和命题 2 的适用程度，在本文内部无法用「外部性有多小」或「\(\sigma\) 通常落在区间的哪一侧」来核对。这两件事都留在所引文献里。
+
+## 文献谱系
+
+本文的问题从封闭经济的曲率结果转到开放经济的效用形式。文献按这个顺序起作用，而不是按年份并列。
+
+Kim（2005）是直接对照。他在单部门封闭的新古典增长模型里表明，曲率与不确定性没有稳健关系，Benhabib–Farmer–Guo 的不确定性在 GHH 效用下可以消失。本文问的是：开放经济里已经得到的「与曲率无关」，换到 KPR 和 Bennett–Farmer 之后还在不在。Kim（2005）也被脚注 1 用来挡住 Bennett–Farmer 更一般的函数形式，本文不再证。
+
+开放经济的直接前驱有三篇，角色不同。Weder（2001）把小型开放的拉姆齐经济做成不确定性模型；第 99 页用它作比较对象，强调本文在带闲暇的不可分效用下给出闭式条件。Meng and Velasco（2004）把 Benhabib and Farmer（1996）与 Benhabib and Nishimura（1998）扩成开放经济，得到很小的外部性即可、且与消费跨期弹性无关；脚注 6 还把固定进入成本与动态递增报酬完全推给这一篇，本文不建进入成本。Meng and Velasco（2003）再证明与劳动供给弹性无关，但是脚注 2 说他们没有可消费的非贸易品，也没有内生贴现，因而推不出不可分效用下的充分条件。本文的模型选择就是冲着这个缺口：加上这两件装置之后，KPR 情形的充分条件可以写成与（21）（22）相同的密集度符号。
+
+Bian and Meng（2004）与 Meng and Velasco（2003）合在一起，覆盖 GHH 和可分效用。第 99 页把它们的结论与本文的 KPR 结果加成「三种形式都独立」。参考文献把作者印成 Yong Bian and Qinglai Meng；正文有时写 Bian and Meng，有时写 Meng and Bian，是同一篇 *Economics Letters* 2004 年文章。
+
+技术与早期不确定性模板来自封闭经济。Benhabib and Farmer（1994）、Farmer and Guo（1994）是正文所称 Benhabib–Farmer–Guo 模型的来源：封闭经济、较大的递增报酬，以及在 GHH 下可以消失的那条结果。Benhabib and Farmer（1996）提供部门特定外部性的两部门结构，是 Weder 和 Meng–Velasco 所扩展的封闭模型之一。Benhabib and Nishimura（1998）提供本文（3）式的规模报酬不变技术，也是命题 1 之后的反差：封闭经济要接近线性效用才有不确定性。Benhabib and Farmer（1999）只在首页脚注里作为综述出现，不进入证明。Bennett and Farmer（2000）是第 2.2 节效用函数的来源。King、Plosser and Rebelo（1988）是第 2.1 节效用的来源，并被用来说明这类偏好与平衡增长相容。
+
+Greenwood、Hercowitz and Huffman 的效用是封闭经济里使不确定性消失的那一种。勘注：参考文献把这篇文章印成 1988 年的卷次配 1998 年，*American Economic Review* 第 78 卷、402–417 页对应的是 1988 年。脚注 10 用 GHH 在 \(\sigma=0\) 时仍然不确定，来衬托 Bennett–Farmer 在低 \(\sigma\) 处确定性的特殊性。Hintermaier（2003）只支撑第 99 页的猜想：Bennett–Farmer 效用的非凹性也许解释了低 \(\sigma\) 区间的确定性。本文没有复述他的最低规模报酬结果。
+
+另外一组文献负责偏好和两部门开经济的记账，不负责不确定性定理。Mendoza and Uribe（1999）给出贸易品与非贸易品的消费加总，脚注 2、4 也用它说明非贸易品可以消费。Sen and Turnovsky（1995）是同一脚注里的两部门依附经济；参考文献把作者顺序印成 Turnovsky and Sen。Uzawa（1968）是内生时间偏好的出处，参考文献没有写全名。Schmitt-Grohé and Uribe 提供「如何闭合小型开放经济」的修正宇泽贴现；年份错位见上一节勘注。Campbell and Cochrane（1999）只解释平均消费进贴现率时的嫉妒或习惯，不提供密集度条件。Sarno（2001）只提供「KPR 与高实际汇率波动相符」这句动机；参考文献把姓名顺序印成 Lucio, Sarno。
+
+## 明确不覆盖
+
+本文不估计任何经济体的外部性、替代弹性或要素份额，也不报告不确定区域在校准参数下有多宽。
+
+它不处理可分效用和 GHH 效用的证明，只引用 Meng and Velasco（2003）与 Bian and Meng（2004）。Bennett–Farmer 原文里略更一般的效用也不在证明内。
+
+单部门封闭经济没有重新求解。Kim（2005）只作为问题的来源。封闭经济里接近线性效用才能不确定这一条，也只作为对照句出现。
+
+动态系统是稳态附近的线性化。没有全局动力学，没有显式的太阳黑子过程，也没有脉冲响应。首页定义的不确定性是收敛到同一稳态的均衡连续统。
+
+固定进入成本没有写进（5）–（8）。正利润和动态递增报酬都推给 Meng and Velasco（2004）。
+
+时间偏好若是常数且等于 \(r\)，作者只指出雅可比有零根、充分条件难以写出，没有在这种情形下再给一条命题。
+
+非贸易品的相对价格 \(p_t\) 不是名义汇率，模型里没有货币、没有价格粘性，也没有第三个部门。债券以贸易品为单位计价，没有主权违约或借贷约束。
+
+平均消费对单个行为人是外生的，没有策略互动，也没有比较不同均衡的福利。引理的唯一性依赖 \(\rho\) 单调和 \(g^{\beta}(p)\) 能唯一解出 \(p^{\ast}\)；后一个性质没有单独证明。
+
+## 阅读路径
+
+先读第 1 节的两句答案，确认本文只在 KPR 与 Bennett–Farmer 之间作比较，GHH 和可分效用是引用而不是推导。再读第 2.1 节到假设 1、（17）和（18）：价格动态不含效用参数，消费动态里的 \(\theta\sigma\) 只缩放速度。引理 1 和命题 1 可以接着读；（21）（22）的符号是整个 KPR 情形的条件。读命题 1 时用（A.1）核对私人密集度，避免被括号里写反的 \(j_{22}\)、\(j_{33}\) 带偏。
+
+第 2.2 节不必重读技术，只看（B.1）和消费方程的分母。引理 2 与引理 1 是同一套块递归。命题 2 的新内容是 \(\sigma\) 相对 \(\eta(r)\) 的不等式，以及低 \(\sigma\) 区间即使密集度逆转也不不确定。最后读第 99 页：三种形式与一种例外、零贴现率时的零根，以及指向 Hintermaier（2003）的非凹性猜想。附录 A、B 只在需要核对 \(g(p)\)、\(\Delta\) 和 \(n(p)\) 时回查。参考文献里的 Kim（2005）与 Meng and Velasco（2003）是两篇真正的对照，其余综述和资产定价论文不承载命题。
+
+## 术语对照
+
+| 中文 | English | 备注 |
+|---|---|---|
+| 不确定性 | indeterminacy | 同一初值出发、收敛到唯一稳态的均衡连续统 |
+| 效用曲率 | utility curvature | 本文参数化里随 \(\sigma\) 上升 |
+| 不可分效用 | nonseparable utility | KPR 与 Bennett–Farmer 两类 |
+| 内生时间偏好 | endogenous time preference | 修正宇泽型，\(\rho'>0\) |
+| 小型开放经济 | small open economy | 世界利率外生 |
+| 非贸易品 | nontradable / nontraded goods | 正文两词都用；可消费也可投资 |
+| 贸易品 | traded goods | 计价物由贸易品部门生产 |
+| 要素密集度逆转 | factor intensity reversal | 私人劳动密集而社会资本密集 |
+| 前定变量 | predetermined variable | 正文点名非贸易资本 |
+| 跳跃变量 | jump variable | 相对价格与消费综合指数 |
+| 社会规模报酬不变 | social constant returns to scale | 假设 1 的指数和为 1 |
+| 私人规模报酬递减 | private decreasing returns to scale | 由正的外部性体现 |
+| 跨期替代弹性 | intertemporal elasticity of substitution | 正文如此称呼 \(\sigma\)；见第 1 节勘注 |
+| 劳动供给弹性 | elasticity of labor supply | Meng and Velasco（2003）的对象 |
+| 世界利率 | world interest rate | 常数 \(r\) |
+| 经常账户 | current account | （16.2）（20） |
+| 平衡增长路径 | balanced growth path | 只作为选用 KPR 的理由 |
+| 实际汇率 | real exchange rate | 只出现在对 Sarno（2001）的引用里 |
+| 净外国债券 | net foreign bonds | 与贸易品同单位 |
+| 嫉妒 | jealousy | 平均消费进入贴现率的解释 |
+
+全站术语表里尚无上表各词。不确定性、内生时间偏好、要素密集度逆转、不可分效用、小型开放经济若在其他篇重复出现，可以再考虑收入术语表。
+
+## 来源定位
+
+笔记依据 `papers/zhang-2008-does-the-utility-function-form-matter-for.pdf`，共 11 页。效用定义在第 92–93 页和第 2 节开头。假设 1 与技术（3）（4）、预算（5）–（7）在第 94 页。汉密尔顿函数（8）与一阶条件（9）–（15）在第 95 页。市场出清（16.1）（16.2）与 KPR 动态系统（17）–（20）在第 96 页。引理 1、特征值（21）（22）与命题 1 在第 96–97 页。Bennett–Farmer 的消费动态在第 97–98 页。引理 2 与命题 2 在第 98–99 页，不编号的收束在第 99 页。附录 A 的（A.1）–（A.6）在第 99–100 页，附录 B 的（B.1）–（B.6）在第 100 页。参考文献在第 101 页。

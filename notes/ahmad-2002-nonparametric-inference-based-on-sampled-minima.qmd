@@ -1,0 +1,564 @@
+---
+title: "基于抽样极小值的非参数推断"
+subtitle: "Ahmad, Annals of Economics and Finance (2002)"
+description: "只观测每组 k 个独立样本的极小值时，用生存函数的 k 次根恢复原分布，并给出经验分布与样本矩的偏差和均方误差。拟合优度不直接代入克拉默–冯米泽斯泛函，而用加权经验生存过程使原假设与备择下都有渐近正态。"
+date: 2002-11-01
+categories: [AEF2002, 非参数推断, 拟合优度]
+paper-id: ahmad-2002-nonparametric-inference-based-on-sampled-minima
+lang: zh-CN
+---
+
+## 导览
+
+| 项目 | 内容 |
+|---|---|
+| 作者 | Ibrahim A. Ahmad（Department of Statistics, University of Central Florida, Orlando, Florida 32816） |
+| 出处 | *Annals of Economics and Finance*，第 3 卷，期刊页码 453–469。首页印 “3, 453–469 (2002)”，未印期号；书目作第 3 卷第 2 期、2002 年 11 月。元数据无期刊页码，页码取自 PDF |
+| DOI | 官方记录未见 DOI。正文链接 <http://aeconf.com/Articles/Nov2002/aef030208.pdf>。首页版权行印 1529-7373/2002，这是期刊编号，不是 DOI |
+| 日期 | 2002-11-01（发行月为 2002 年 11 月，日未知，取该月 1 日） |
+| 页数 | 17（`pdfinfo`） |
+
+本文处理一种分组抽样：把 $kn$ 个独立同分布单元分成 $n$ 组、每组 $k$ 个，只记录每组的极小值，用这 $n$ 个抽样极小值（sampled minima）对原始分布 $F$ 做非参数估计和拟合优度检验。分布函数用经验生存函数的 $k$ 次根来估，矩写成对极小值分布的加权积分，检验则避开直接代入后退化的 $L_2$ 距离，改用 Ahmad（1993）的加权经验过程，使 $\sqrt n$ 尺度上原假设与固定备择都渐近正态。全文无数据、无模拟。关键词为 Sampled minima、Empirical distribution、Sample moments、Mean square error、Goodness of fit tests、Asymptotic normality。JEL 为 C12、C14。版权行为北京大学出版社，2002。
+
+## 问题与模型
+
+### 抽样方案与 $F$ 和 $G$ 的关系
+
+第 1 节把方案说成经济、医学与可靠性研究里可用的一种设计，但后文没有经济结构模型，对象始终是分布函数。潜在样本是 $nk$ 个独立同分布随机变量，来自分布函数 $F$。记第 $i$ 组为 $X_{i1},\ldots,X_{ik}$，只观测
+
+$$
+Z_i=\min_{1\le j\le k}X_{ij},\qquad i=1,\ldots,n.
+$$
+
+勘注：摘要写 $kn$ 个单元，正文同一段又写 $nk$ 个变量，二者相等；渐近是观测个数 $n\to\infty$，$k$ 视为固定的设计整数，虽然后面的均方误差表达式把 $k$ 当成可以连续比较的正数。
+
+$Z_i$ 的分布函数是
+
+$$
+G(x)=1-(1-F(x))^k.
+$$
+
+记生存函数（survival function）$\bar F=1-F$、$\bar G=1-G$，则 $\bar G=\bar F^k$，因而在 $\bar G(x)>0$ 处
+
+$$
+F(x)=1-\bar G(x)^{1/k},\qquad \bar F(x)=\bar G(x)^{1/k}. \tag{2}
+$$
+
+经验分布函数（empirical distribution function）$G_n(x)=n^{-1}\sum_{i=1}^n I(Z_i\le x)$，$\bar G_n=1-G_n$。代入 (2) 得到 $F$ 的估计
+
+$$
+F_n(x)=1-\bar G_n(x)^{1/k}, \tag{3}
+$$
+
+第 2 节式 (8) 与 (3) 相同。点态或一致的相合、以及渐近正态，作者认为都可以从 $G_n$ 的相应性质推过来；均方误差要单独展开。
+
+若数据是寿命，风险率（hazard rate）$h_F(x)=f(x)/\bar F(x)$（$\bar F(x)>0$），$h_G$ 同样定义，则
+
+$$
+h_G(x)=k\,h_F(x),\qquad x>0. \tag{1}
+$$
+
+理由是极小值的密度 $g(x)=k\bar F^{k-1}(x)f(x)$，再除以 $\bar G=\bar F^k$ 就得到 $k$ 倍的 $h_F$。因此从 $Z_i$ 做 $F$ 的风险分析在关系上是直接的。正文只写下 (1)，没有构造 $h_F$ 的估计量，也没有给出它的均方误差。
+
+### 矩的表示
+
+$X$ 的 $\gamma$ 阶矩 $\mu_\gamma=EX^\gamma=\int x^\gamma\,dF(x)$ 可以改写成只含 $G$ 的积分。由 $dG=k\bar F^{k-1}\,dF$ 与 $\bar F=\bar G^{1/k}$，
+
+$$
+dF=\frac1k\,\bar G^{-(k-1)/k}\,dG,
+$$
+
+所以
+
+$$
+\mu_\gamma=\frac1k\int x^\gamma\,\bar G(x)^{-(k-1)/k}\,dG(x). \tag{4}
+$$
+
+把 $G$ 换成 $G_n$ 得到插入估计
+
+$$
+\mu_{n,\gamma}=\frac1k\int x^\gamma\,\bar G_n(x)^{-(k-1)/k}\,dG_n(x)=(kn)^{-1}\sum_{i=1}^n Z_i^\gamma\,\bar G_n(Z_i)^{-(k-1)/k}. \tag{5}
+$$
+
+作者接着给一个 $L$ 统计量形式，印刷上也标成 (5)。按第 2 节重写后的式 (23)，它是
+
+$$
+\mu_{\gamma,n}=\Big(\frac{n-1}n\Big)^{(k-1)/k}(kn)^{-1}\sum_{i=1}^n Z_{(i)}^\gamma\Big/\Big(\frac{n-i+1}n\Big)^{(k-1)/k},
+$$
+
+$Z_{(1)},\ldots,Z_{(n)}$ 是 $Z_1,\ldots,Z_n$ 的次序统计量（order statistics）。勘注：期刊页 454 上这一行的分母印成 $[(n-i+1/n)]$，分组含糊；页 458 的 (23) 明确写成 $((n-i+1)/n)^{(k-1)/k}$。式 (5) 在 $Z_i$ 处使用含自身的 $\bar G_n$，而 (23) 多了 $((n-1)/n)^{(k-1)/k}$。定理 3 讨论的是后者。
+
+### 为什么不把 $F_n$ 直接代进克拉默–冯米泽斯泛函
+
+要检验 $H_0:F=F_0$ 对 $H_1:F\neq F_0$。第 1 节说 $F_0$ 可以完全已知，也可以只知到有限个参数；第 3 节实际只做完全已知的单样本问题。完全样本上常用的是克拉默–冯米泽斯统计量（Cramér–von Mises statistic），即 $F$ 与 $F_0$ 的 $L_2$ 距离。这里作者改用生存函数 $k$ 次幂的加权距离。$\psi$ 是定义在 $[0,1]$ 上的已知权，
+
+$$
+\Delta(k)=\int\big(\bar F^k(x)-\bar F_0^k(x)\big)^2\psi(F_0(x))\,dF_0(x). \tag{6}
+$$
+
+因为 $\bar F^k=\bar G$、$\bar F_0^k=\bar G_0$，(6) 就是 $\bar G$ 与 $\bar G_0$ 的平方距离，只是积分测度是 $\psi(F_0)\,dF_0$，不是 $dG_0$。作者不在 $G$ 的尺度上随便选一个距离，理由是那不会把组大小 $k$ 反映进统计量；$k$ 进入 (6) 的方式，是被积函数写成 $\bar F$ 的 $k$ 次幂，并且零分布（下文定理 4、定理 5）显含 $k$。
+
+若把 $\bar F_n=\bar G_n^{1/k}$ 直接代入 (6)，记所得统计量为 $\Delta_{n,k}$，则在原假设下 $\sqrt n\,\Delta_{n,k}=o_p(1)$。这和完全样本上的克拉默–冯米泽斯统计量一样：距离本身是 $O_p(n^{-1})$，极限不是正态，而是经验过程平方积分的加权卡方型泛函（作者指向 Shorack and Wellner 1986，印刷为 Schorak，以及 D'Agostino and Stephens 1986）。作者因此借用 Ahmad（1993），构造另一个估计 $\hat\Delta_{n,k}(\gamma)$，$0<\gamma\le 1$，使它在 $H_0$ 与 $H_1$ 下都渐近正态；原假设下还可分布无关（distribution-free），固定备择下概率极限就是 $\Delta(k)$，从而功效在 $\sqrt n$ 尺度上可以由这个正态近似读出。正文没有算数值功效。
+
+$L_p$ 版本是
+
+$$
+\Delta(k,p)=\int\big(\bar F^k(x)-\bar F_0^k(x)\big)^p\psi(F_0(x))\,dF_0(x),\qquad p\ge 2. \tag{7}
+$$
+
+后文把 $p$ 限制为不小于 2 的整数，以便作二项式展开。勘注：奇数 $p$ 时 (7) 是 $(\bar F^k-\bar F_0^k)^p$ 的积分，不是绝对值的 $p$ 次幂，可以取负，不宜再叫 $L_p$ 范数；偶数 $p$ 才是非负距离。引言把 Csörgő and Horváth（1993，印刷为 Csorgo）当作把克拉默–冯米泽斯推广到一般 $p$ 的动机，本文只给出抽样极小值下、整数 $p$ 的一个可渐近正态化的估计。
+
+未标积分限的积分都在整个实数轴上。证明凡作者认为需要写出的，都放在附录。
+
+## 识别或主要命题
+
+本节没有「识别」定理。对象是 $F$ 与它的矩，以及 $F=F_0$ 的拟合优度泛函。五个编号结果都在 $n\to\infty$、$k$ 固定的展开或极限陈述里。定理 1–3 是把经验分布函数写成正态变量后的形式泰勒展开，称为到 $n$ 的二阶或一阶，没有写出余项的矩条件。定理 4–5 是 U 统计量投影，假设写在权数组上。
+
+### 第 2 节定理之前：$F_n$ 的渐近正态与相合
+
+设 $\bar F(x)>0$。作者引用 Rao（1973）第 385 页第 (1) 款，称 $F_n(x)$ 渐近正态，均值 $F(x)$，方差
+
+$$
+\frac{1}{nk^2}\frac{1-\bar F^k(x)}{\bar F^{k-2}(x)}.
+$$
+
+这是德尔塔法的直接结果，虽然正文没有用这个名字。$\bar G_n(x)$ 的方差是 $G(x)\bar G(x)/n$。$\bar G^{1/k}$ 对 $\bar G$ 的导数是 $k^{-1}\bar G^{1/k-1}$，而 $\bar G=\bar F^k$、$G=1-\bar F^k$，于是
+
+$$
+\mathrm{Var}(F_n(x))\approx\frac1{k^2}\bar F^{2-k}(x)\cdot\frac{1-\bar F^k(x)}{n}=\frac{1}{nk^2}\frac{1-\bar F^k(x)}{\bar F^{k-2}(x)}.
+$$
+
+相合性作者用不等式 (9) 从 $G_n$ 搬到 $F_n$。因 $|F_n-F|=|\bar F_n-\bar F|$，而 $a^k-b^k$ 可以分解成 $(a-b)$ 乘一组幂和，$a=\bar F_n$、$b=\bar F$、$a^k=\bar G_n$。印刷的分解是
+
+$$
+|\bar F_n^k-\bar F^k|\Big(\sum_{i=1}^k \bar F_n^{\,i}\bar F^{\,k-i}\Big)^{-1},
+$$
+
+再改写成 $\bar G$ 的幂之后，对充分大的 $n$ 声称
+
+$$
+|F_n(x)-F(x)|\le k^{-1}\frac{|\bar G_n(x)-\bar G(x)|}{\bar G(x)+\varepsilon}\le(\varepsilon k)^{-1}|G_n(x)-G(x)|. \tag{9}
+$$
+
+勘注：(9) 作为上界，分母应是 $\bar G(x)$ 减去一个小量而不是加上 $\varepsilon$；和式的指标与指数也与 $a^k-b^k=(a-b)\sum_{i=0}^{k-1}a^{k-1-i}b^i$ 不完全一致。定性结论仍在：在 $\bar F(x)$ 远离 0 的点，$|F_n-F|$ 被 $|G_n-G|$ 的常数倍控制，所以 $G_n$ 的弱相合、强相合可以点态搬到 $F_n$。右尾 $\bar F\to 0$ 时常数爆炸，全文没有给出全实轴上的一致相合证明。
+
+### 定理 1：经验分布估计的偏差与均方误差
+
+附录把 $\bar G_n$ 写成 $\bar G+W\sqrt{\bar G G/n}$，$W$ 为标准正态，再把 $\bar G_n^{1/k}$ 对 $W n^{-1/2}$ 作泰勒展开，用到 $W^4$ 项，见 (A.1)。奇数阶矩为零，$EW^2=1$。对生存函数估计 $\bar F_n:=\bar G_n^{1/k}$ 取期望，得到 (A.2)。作者把 (A.2) 的偏差称为 $\mathrm{Bias}(F_n(x))$，并写成定理 1。
+
+**定理 1**（第 2 节；假设是上述到二阶的形式展开，$n$ 大，$\bar F(x)>0$）。对象是 $F_n(x)$。结论是
+
+$$
+\begin{aligned}
+\mathrm{Bias}(F_n(x))
+&\simeq
+-\frac{k-1}{2nk^2}\frac{1-\bar F^k(x)}{\bar F^{k-1}(x)}
+-\frac{(k-1)(k-2)(k-3)}{8n^2k^4}\frac{\big(1-\bar F^k(x)\big)^2}{\bar F^{2k-1}(x)},
+\end{aligned} \tag{10}
+$$
+
+$$
+\begin{aligned}
+\mathrm{mse}(F_n(x))
+&\simeq
+\frac{1}{nk^2}\frac{1-\bar F^k(x)}{\bar F^{k-2}(x)}
+-\frac{(k-1)(k-2)(2k+1)}{4n^2k^4}\frac{\big(1-\bar F^k(x)\big)^2}{\bar F^{2k-2}(x)}.
+\end{aligned} \tag{11}
+$$
+
+(11) 的首项就是上面的渐近方差。(A.3) 用同一正态近似展开 $E\bar F_n^2$，与 (A.2) 合起来得到 (11)。
+
+勘注：(A.1)–(A.2) 展开的是 $E\bar F_n-\bar F$，首项为负。这与 $k>1$ 时 $u\mapsto u^{1/k}$ 凹、因而 $E\bar G_n^{1/k}\le\bar G^{1/k}$ 的方向一致。但 $F_n=1-\bar F_n$，所以 $EF_n-F=-(E\bar F_n-\bar F)$，首项应为正：$F_n$ 倾向于把 $F$ 估大。定理 1 把生存函数估计的偏差标成 $\mathrm{Bias}(F_n)$。均方误差不受这个符号影响，因为 $(F_n-F)^2=(\bar F_n-\bar F)^2$。
+
+为了选择组大小 $k$，作者不用逐点的 (11)，而用加权积分
+
+$$
+\delta_k=\int E(F_n(x)-F(x))^2\,\bar F^{2k-2}(x)\,dF(x). \tag{12}
+$$
+
+权 $\bar F^{2k-2}$ 把 (11) 的分母消掉。把 $u=\bar F$ 从 0 积到 1，首项
+
+$$
+\int_0^1\frac{1-u^k}{nk^2}\,u^{k}\,du=\frac{1}{nk(k+1)(2k+1)},
+$$
+
+二阶项同样可积，得到
+
+$$
+\delta\simeq\frac1n\left\{\frac{1}{k(k+1)(2k+1)}-\frac{(k-1)(k-2)}{2nk^2(k+1)}\right\}. \tag{13}
+$$
+
+正文说 (13)「容易看出」，没有再写积分。首项随 $k$ 增大而下降，但作者没有在整数 $k$ 上求出极小值，也没有把总潜在样本量 $kn$ 固定后再比较。二阶项是 $O(n^{-2})$，对大 $n$ 不改变「$k$ 越大、这个加权均方误差越小」的方向。
+
+### 定理 2：核分布估计与最优带宽的阶
+
+另一类估计是核估计（kernel estimate）。$K$ 是已知分布函数，$\{a_n\}$ 是正带宽（bandwidth），下文把 $a_n$ 写成 $a$。$G$ 的核分布估计是
+
+$$
+\hat G_n(x)=\frac1n\sum_{i=1}^n K\Big(\frac{Z_i-x}{a}\Big), \tag{14}
+$$
+
+再套 (2)，
+
+$$
+\hat F_n(x)=1-\hat{\bar G}_n(x)^{1/k}. \tag{15}
+$$
+
+作者引用 Azzalini（1981）与 Lejeune and Sarda（1992）；参考文献把 Lejeune 印成 Jejeune。
+
+**定理 2**（第 2 节）。假设 $F$ 两次可微。对象是 $\hat F_n(x)$。到 $n$ 的一阶，
+
+$$
+\mathrm{Bias}(\hat F_n(x))\simeq\frac{a^2}{2k}\sigma_k^2\Big(f'(x)-\frac{f^2(x)}{\bar F(x)}\Big), \tag{16}
+$$
+
+$$
+\begin{aligned}
+\mathrm{mse}(\hat F_n(x))
+&\simeq
+\frac{1-\bar F^k(x)}{nk^2\bar F^{k-2}(x)}
+-\frac{a}{nk^2}S(k)\frac{f(x)}{\bar F^{k-1}(x)}
++\sigma_k^4 a^4\frac{\big(kf'(x)\bar F(x)-k(k-1)f^2(x)\big)^2}{k^2\bar F^k(x)}.
+\end{aligned} \tag{17}
+$$
+
+其中 $k(\cdot)$ 是核 $K$ 的密度，$R(k)=\int k^2(u)\,du$，$S(k)=\int u\,k(u)K(u)\,du$。勘注：$\sigma_k^2$ 在定理中没有定义。附录 (A.4) 把它放在核分布展开的 $a^2 g'(x)$ 项上，位置相当于核密度的二阶矩 $\int u^2 k(u)\,du$；下标 $k$ 与组大小相同，容易读串。$R(k)$ 定义了，但 (17)–(20) 都没有用到它。核分布函数在 $1/n$ 阶的方差来自 $G\bar G/n$，密度意义下的 $\int k^2$ 不会进入这一阶。
+
+附录 (A.4) 引用 Wand and Jones（1995），把 $\hat G_n$ 写成
+
+$$
+\hat G_n(x)\simeq G(x)-\frac{a^2}{2}g'(x)\sigma_k^2-\frac{a^4}{24k}g^{(3)}(x)\nu_k(4)+o_p(a^4)
+$$
+
+加上随机项 $W\big(G\bar G/n-(a/n)g(x)S(k)\big)^{1/2}$ 这一量级。再用 $(1-\theta)^{1/k}\approx 1-\theta/k-\theta^2(k-1)/(2k^2)$ 得到 (A.5)，声称代入 $\bar G=\bar F^k$ 即得 (16)。均方误差用 $(1-\theta)^{2/k}$ 的展开，收成 (A.7)，再代入
+
+$$
+g(x)=kf(x)\bar F^{k-1}(x),\qquad
+g'(x)=kf'(x)\bar F^{k-1}(x)-k(k-1)f^2(x)\bar F^{k-2}(x).
+$$
+
+勘注有两处。第一，(A.4) 的四阶项分母是 $24k$，标准核展开的分母是 $24$ 乘核的四阶矩，组大小 $k$ 不该出现在这里。第二，(16) 的印刷形式与链式法则对不上。$\hat{\bar G}^{1/k}$ 对 $\hat{\bar G}$ 的导数带来因子 $k^{-1}\bar G^{1/k-1}$，而 $g'$ 中 $f^2$ 项的系数是 $(k-1)$ 不是 $1$。把 (A.4) 的偏差 $-(a^2/2)\sigma_k^2 g'$ 乘上这个导数，括号应是 $f'-(k-1)f^2/\bar F$，并且 $1/k$ 会被 $g'$ 里的 $k$ 消掉。(17) 的 $a^4$ 项同样把 $g'$ 收成 $kf'\bar F-k(k-1)f^2$，分母是 $k^2\bar F^k$，与 (A.7) 里平方偏差项是否还带 $k^{-2}\bar G^{-2(k-1)/k}$ 并不一致。下面 (19) 的首项可以单独核对，偏差项则只宜当作印刷结果。
+
+全局准则换成另一个权。正文把被极小化的对象写成 $\mathrm{mse}\,\bar F_n(x)$，符号与 $\hat F_n$ 混用。定义
+
+$$
+\delta_{n,k}(a)=\int E\big(\mathrm{mse}(\hat F_n(x))\big)\,\bar F^k(x)\,dF(x). \tag{18}
+$$
+
+$\mathrm{mse}$ 已经是期望，外面的 $E$ 是多余的。把 (17) 的方差项乘 $\bar F^k$ 再对 $dF$ 积分，
+
+$$
+\int_0^1\frac{1-u^k}{nk^2}u^{2}\,du=\frac{1}{3nk(k+3)},
+$$
+
+与 (19) 的第一项相符。作者写下的整体展开是
+
+$$
+\delta_{n,k}(a)=\frac{1}{3nk(k+3)}-\frac{a}{nk}S(k)U(f)+\frac{a^4}{4}\sigma_k^4 V_k(f), \tag{19}
+$$
+
+其中
+
+$$
+V_k(f)=\int\big(f'(x)\bar F(x)-(k-1)f^2(x)\big)^2\,dF(x),
+$$
+
+$$
+U(f)=\int \bar F^2(x)f(x)\,dF(x),
+$$
+
+并假定这些积分有限。对 $a$ 求导并令其为零，
+
+$$
+a_{\mathrm{opt}}=\left(\frac{S(k)U(f)}{kn\sigma_k^4 V_k(f)}\right)^{1/3}. \tag{20}
+$$
+
+这个临界点确实是 (19) 的驻点，阶是 $n^{-1/3}$。核分布函数的方差是 $O(n^{-1})$、偏差平方是 $O(a^4)$，最优带宽是 $n^{-1/3}$ 而不是密度估计里的 $n^{-1/5}$。作者指出：与容量为 $kn$ 的直接抽样相比，阶相同，常数不同，所以数据依赖的带宽也不会相同。$a_{\mathrm{opt}}$ 依赖未知的 $f$ 或 $F$。数据依赖的选法正文明确推到别处；密度 $f$ 本身的估计也推到另一篇研究。因此本文没有可用的带宽数值，也没有 $\hat F_n$ 与 $F_n$ 的数值比较。
+
+### 定理 3：样本矩是广义 $L$ 估计
+
+第 2 节后半估计 $\mu_r=E(X^r)$。正确的换元仍是 (4) 那个负指数。勘注：式 (21) 把指数印成正的 $\bar G^{(k-1)/k}$，与 (4)、与下文估计量分母上的正幂都不一致，应按 (4) 读。
+
+基于 $G(x)=1-\bar F^k(x)$ 的样本，估计量是
+
+$$
+\mu_{r,n}=\Big(\frac{n-1}n\Big)^{(k-1)/k}(nk)^{-1}\sum_{i=1}^n Z_i^r\big/\bar G_n(Z_i)^{(k-1)/k}. \tag{22}
+$$
+
+用次序统计量写成
+
+$$
+\mu_{r,n}=\Big(\frac{n-1}n\Big)^{(k-1)/k}(nk)^{-1}\sum_{i=1}^n Z_{(i)}^r\Big/\Big(\frac{n-i+1}n\Big)^{(k-1)/k}. \tag{23}
+$$
+
+((n-1)/n) 的来源见附录 (A.8)–(A.9)。留一生存函数
+
+$$
+\bar G_{i,(n-1)}(Z_i)=(n-1)^{-1}\sum_{j\neq i}I(Z_j>Z_i),
+$$
+
+而 $\bar G_n(Z_i)=((n-1)/n)\bar G_{i,(n-1)}(Z_i)$，因为 $I(Z_i>Z_i)=0$。于是 (22) 里的常数与 $\bar G_n$ 相乘后，等价于
+
+$$
+\mu_{r,n}=\frac1{nk}\sum_{i=1}^n Z_i^r\big/\bar G_{i,(n-1)}(Z_i)^{(k-1)/k}.
+$$
+
+作者指出 (23) 是广义 $L$ 估计（generalized L-estimate），极限正态可引用 Jurečková and Sen（1996，印刷为 Jureckova）关于 $L$ 统计量的现成结果，不必再证。偏差和均方误差则直接做。
+
+**定理 3**（第 2 节）。到二阶，在 $A_{r,k}(F)$ 存在且有限时，
+
+$$
+\mathrm{Bias}(\mu_{r,n})\simeq\frac{(k-1)(k-2)}{2k^2(n-1)}A_{r,k}(F), \tag{24}
+$$
+
+$$
+\begin{aligned}
+\mathrm{mse}(\mu_{r,n})
+&\simeq
+\frac{\sigma_r^2}{nk^2}
++\frac{(k-1)(2k-1)}{2k^4}\frac1n\big[C_{r,k}(F)-\mu_r A_{r,k}(F)\big]
++\frac{(k-1)(3k-1)}{n(n-1)k^4}\cdot\frac{1}{n(n-1)}B_{r,k}(F),
+\end{aligned} \tag{25}
+$$
+
+其中 $\sigma_r^2=V(X^r)$，
+
+$$
+A_{r,k}(F)=\int x^r\bar F^{-k}(x)\big(1-\bar F^k(x)\big)\,dF(x),
+$$
+
+$$
+B_{r,k}(F)=\int x^{2r}\bar F^{-2k}(x)\big(1-\bar F^k(x)\big)^2\,dF(x),
+$$
+
+$$
+\begin{aligned}
+C_{r,k}(F)
+&=k^2\iint x^r y^r\big(\bar F(x)\bar F(y)\big)^{-2k}
+\big(\bar F^k(\min(x,y))-\bar F^k(x)\bar F^k(y)\big)\,dF(x)\,dF(y).
+\end{aligned}
+$$
+
+勘注三处，都影响 (24)(25) 能否当作可用的二阶公式。
+
+第一，附录在 (A.12) 之后把偏差写成
+
+$$
+E\mu_{r,n}\simeq\mu_r+\frac{(k-1)(2k-1)}{2k^2(n-1)}\int x^r\,\bar G(x)^{(2k-1)/k}\cdots\,dG(x),
+$$
+
+系数是 $(k-1)(2k-1)$，不是定理所印的 $(k-1)(k-2)$。留一比例 $R=\bar G_{i,(n-1)}/\bar G$ 的相对方差是 $G/((n-1)\bar G)$。令 $\alpha=(k-1)/k$，则 $E[R^{-\alpha}\mid Z_i=z]\approx 1+\alpha(\alpha+1)G(z)/(2(n-1)\bar G(z))$，而 $\alpha(\alpha+1)/2=(k-1)(2k-1)/(2k^2)$。再乘 $1/k$、用 $dG=k\bar F^{k-1}\,dF$ 化到 $dF$，积分正好变成 $A_{r,k}(F)$，偏差系数是 $(k-1)(2k-1)/(2k^2(n-1))$。定理 3 的 $(k-2)$ 与这段附录不一致。
+
+第二，(25) 里 $B_{r,k}$ 的系数在期刊页 458 排成两个分母 $n(n-1)k^4$ 与 $n(n-1)$ 的乘积。若两个都保留，该项是 $O(n^{-3})$，低于定理声明保留的二阶。附录 (A.14) 的二阶系数是单个 $1/(n-1)$。(A.14) 印刷的组合系数是 $(k-1)(3k-1)/k^2$；对 $(1+u)^{-2\alpha}$ 的二阶项，对应系数应是 $\alpha(2\alpha+1)=(k-1)(3k-2)/k^2$，与印刷又差一档。
+
+第三，$C_{r,k}$ 的因子 $\big(\bar F(x)\bar F(y)\big)^{-2k}$ 是两个生存函数共用一个指数。若本意是各自的 $-k$ 次，乘积的指数不是 $-2k$。正文没有把 (A.18) 逐项收成 (25) 的代数写全，只说「代入均方误差的定义即得」。
+
+因此定理 3 里可以稳定使用的部分是：$\mu_{r,n}$ 是 (22)(23) 的广义 $L$ 估计，首阶方差项的量级是 $\sigma_r^2/(nk^2)$，极限正态引用 $L$ 统计量的已知结果；印刷的偏差系数和 $B_{r,k}$、$C_{r,k}$ 的具体倍数不宜直接当计算式。
+
+### 第 3 节：单样本拟合优度
+
+检验 $H_0:F=F_0$ 对 $H_1:F\neq F_0$，$F_0$ 为已知分布函数。样本来自 $G(x)=1-\bar F^k(x)$。$F=F_0$ 等价于 $\bar F^k=\bar G=\bar G_0$。作者仍估计 (6)，而不是 $G$ 与 $G_0$ 对 $dG_0$ 的距离。估计量把平方拆开：
+
+$$
+\begin{aligned}
+\hat\Delta_{n,\gamma}(k)
+&=\int \overline{F}_n^{2k}(x)\,\Psi(F_0(x))\,dF_0(x)
+-2\int \bar F_{n,\gamma}^k(x)\,\bar F_0^k(x)\,\Psi(F_0(x))\,dF_0(x)
++C_0(k).
+\end{aligned} \tag{26}
+$$
+
+权函数在 (6) 里是 $\psi$，从 (26) 起印成 $\Psi$，下文按同一权理解。常数
+
+$$
+C_0(k)=\int \bar F_0^{2k}(x)\,\Psi(F_0(x))\,dF_0(x)
+$$
+
+已知且为正。平方项用二阶 U 统计量（U-statistic）估计 $\bar G^2=\bar F^{2k}$：
+
+$$
+\overline{F}_n^{2k}(x)=\frac{2}{n(n-1)}\sum_{i<j}I\big(\min(Z_i,Z_j)>x\big). \tag{27}
+$$
+
+交叉项不用普通经验生存函数，而用加权和
+
+$$
+\bar F_{n,\gamma}^k(x)=n^{-1}\sum_{i=1}^n C_{i,n}(\gamma)\,I(Z_i>x). \tag{28}
+$$
+
+$\{C_{i,n}(\gamma)\}$ 是三角阵列，满足 $n^{-1}\sum_i C_{i,n}(\gamma)\to 1$，并且 $n^{-1}\sum_i C_{i,n}^2(\gamma)\to C^2(\gamma)>1$，$0<\gamma\le 1$。Ahmad（1993）的一个具体选择是奇数下标 $C_{i,n}(\gamma)=1-\gamma$、偶数下标 $C_{i,n}(\gamma)=1+\gamma$，此时 $C^2(\gamma)=1+\gamma^2$。权不全相等，是为了把原假设下退化的二次型泛函变成非退化的线性投影：若所有 $C_{i,n}=1$，则 $C^2=1$，下文零方差里的因子 $C^2(\gamma)-1$ 为零，$\sqrt n$ 尺度上没有正态极限，又退回克拉默–冯米泽斯那一类极限。
+
+**定理 4**（第 3 节）。假设 $n\to\infty$，权满足上一段的两个极限，$F_0$ 已知。对象是 $\hat\Delta_{n,\gamma}(k)-\Delta(k)$。结论：$\sqrt n\big(\hat\Delta_{n,\gamma}(k)-\Delta(k)\big)$ 依分布收敛到均值 $0$、方差 $\sigma_{k,\gamma}^2$ 的正态，$ \sigma_{k,\gamma}^2$ 由附录 (A.24) 给出。原假设下 $\Delta(k)=0$，零方差是
+
+$$
+\begin{aligned}
+\sigma_{k,\gamma}^{(0)2}
+&=(C^2(\gamma)-1)\Bigg\{
+\iint \bar F_0^k\big(\max(x,y)\big)\,\bar F_0^k(y)\,\Psi(F_0(x))\Psi(F_0(y))\,dF_0(x)\,dF_0(y)
+-\Big(\int \bar F_0^{2k}(x)\Psi(F_0(x))\,dF_0(x)\Big)^2
+\Bigg\}.
+\end{aligned} \tag{29}
+$$
+
+$\Psi(u)=1$ 时
+
+$$
+\sigma_{k,\gamma}^{(0)2}=\frac{4k\big(C^2(\gamma)-1\big)}{(2k+1)^2(3k+2)}. \tag{30}
+$$
+
+奇数–偶数权下 $C^2(\gamma)-1=\gamma^2$，(30) 变成 $4k\gamma^2/((2k+1)^2(3k+2))$，只依赖 $k$ 与 $\gamma$，不依赖 $F_0$。这就是引言说的原假设下分布无关：临界值不必估计 $F$。一般的 $\Psi$ 仍可用已知的 $F_0$ 数值积分 (29)，但 (29) 的印刷被积函数与 (30) 对不齐，见下面定理 5 的勘注。
+
+$L_p$ 情形把 (7) 按二项式拆开。记
+
+$$
+\delta_{r,p}\big(\bar F^{kr},\bar F_0^{k(p-r)},\Psi\big)
+=\int \bar F^{kr}(x)\,\bar F_0^{k(p-r)}(x)\,\Psi(F_0(x))\,dF_0(x),
+$$
+
+$r=1,\ldots,p$，以及已知常数 $C_0=\int \bar F_0^{kp}\Psi(F_0)\,dF_0$。则
+
+$$
+\Delta(k,p)=C_0-p\,\delta_{1,p}\big(\bar F^k,\bar F_0^{k(p-1)},\Psi\big)
++\sum_{r=2}^p(-1)^r\binom{p}{r}\delta_{r,p}\big(\bar F^{kr},\bar F_0^{k(p-r)},\Psi\big). \tag{31}
+$$
+
+勘注：(31) 的和式里符号印成 $(-1)^p$，不随 $r$ 改变；估计量 (32) 印成 $(-1)^r$。二项式 $(a-b)^p$ 要求的是 $(-1)^r$。应按 (32) 的符号读 (31)。
+
+估计量把 $r=1$ 的因子换成加权经验生存 (28)，把 $r\ge 2$ 的因子换成 $r$ 阶 U 统计量：
+
+$$
+\begin{aligned}
+\hat\Delta_{n,\gamma}(k,p)
+&=C_0-p\,\hat\delta_{1,p}\big(\bar F_{n,\gamma}^k,\bar F_0^{k(p-1)},\Psi\big)
++\sum_{r=2}^p(-1)^r\binom{p}{r}\delta_{r,p}\big(\overline{F}_n^{kr},\bar F_0^{k(p-r)},\Psi\big),
+\end{aligned} \tag{32}
+$$
+
+$$
+\overline{F}_n^{kr}(x)=\binom{n}{r}^{-1}\sum_{1\le i_1<\cdots<i_r\le n}I\big(\min(Z_{i_1},\ldots,Z_{i_r})>x\big). \tag{33}
+$$
+
+(33) 估计的是 $\bar G^r=\bar F^{kr}$，因为 $r$ 个独立的 $Z$ 都大于 $x$ 的概率是 $\bar G(x)^r$。勘注：(32) 左端在期刊页 460 印成 $\hat\Delta_{n,\nu}$，定理 5 又写 $\hat\Delta_{n,\gamma}$，是同一个统计量。
+
+**定理 5**（第 3 节）。假设与定理 4 相同，并且 $p\ge 2$ 为整数。对象是 $\hat\Delta_{n,\gamma}(k,p)-\Delta(k,p)$。结论：$\sqrt n$ 倍后渐近正态，均值 $0$，方差由 (A.24) 给出。原假设下方差是
+
+$$
+\begin{aligned}
+\sigma_{k,p,\gamma}^{(0)2}
+&=p^2(C^2(\gamma)-1)\Bigg\{
+\iint \bar F_0^k\big(\max(x,y)\big)\,\bar F_0^{k(p-1)}(x)\,\bar F_0^{k(p-1)}(y)
+\Psi(F_0(x))\Psi(F_0(y))\,dF_0(x)\,dF_0(y)
+-\Big(\int \bar F_0^{kp}(x)\Psi(F_0(x))\,dF_0(x)\Big)^2
+\Bigg\}.
+\end{aligned} \tag{34}
+$$
+
+$\Psi(u)=1$ 时正文写成
+
+$$
+\sigma_{k,p,\gamma}^{(0)2}=\frac{p^2 k\big(C^2(\gamma)-1\big)}{(kp+1)(2kp-k+2)}. \tag{35}
+$$
+
+$p=2$ 时定理 5 应当回到定理 4，作者因此只证定理 5。
+
+(34) 的结构可以读懂。加权和 (28) 的未加权版本是经验生存过程。对已知测度 $w(x)\,dF_0(x)$ 积分后，一个观测的影响函数是 $\xi(Z)=\int I(Z>x)w(x)\,dF_0(x)$，方差为
+
+$$
+\iint P(Z>\max(x,y))\,w(x)w(y)\,dF_0(x)\,dF_0(y)-\Big(\int P(Z>x)w(x)\,dF_0(x)\Big)^2.
+$$
+
+原假设下 $P(Z>x)=\bar F_0^k(x)$。交叉项的权是 $w=\bar F_0^{k(p-1)}\Psi$，前面再乘二项式一阶系数 $p$，就得到 (34) 花括号外的 $p^2$ 和花括号内的 $\bar F_0^k(\max)\bar F_0^{k(p-1)}(x)\bar F_0^{k(p-1)}(y)$。因子是 $C^2(\gamma)-1$ 而不是 $C^2(\gamma)$，因为 $C_{i,n}\equiv 1$ 时 U 统计量部分的投影与这个线性项在原假设下对消，$\sqrt n$ 项消失；权的波动留下超额方差 $C^2(\gamma)-1$。
+
+勘注：(35) 与 (30)、(34) 互相不一致。令 $S=\bar F_0(X)$、$T=\bar F_0(Y)$ 在 $F_0$ 连续时为独立的 $(0,1)$ 均匀变量，$\bar F_0(\max(x,y))=\min(S,T)$，$\Psi=1$，则 (34) 的花括号等于
+
+$$
+E\big[\min(S,T)^k S^{k(p-1)}T^{k(p-1)}\big]-\big(E[S^{kp}]\big)^2
+=\frac{k}{(kp+1)^2(2kp-k+2)}.
+$$
+
+乘上 $p^2(C^2(\gamma)-1)$ 得
+
+$$
+\frac{p^2 k\big(C^2(\gamma)-1\big)}{(kp+1)^2(2kp-k+2)}.
+$$
+
+$p=2$ 时这正是 (30)。(35) 少一个 $(kp+1)$。反过来，(29) 若按印刷只含 $\bar F_0^k(\max)\bar F_0^k(y)$、外面又没有因子 $4$，直接积分也得不到 (30)。与 (34) 在 $p=2$ 的特例以及与 (30) 一致的读法，是零方差用 (34) 的被积函数，特殊情形 $\Psi=1$ 用上面这个带 $(kp+1)^2$ 的分母，而不是 (35)。
+
+### 附录里定理 5 的证明结构
+
+(A.19) 把 $\hat\delta_{1,p}$ 写成 $n^{-1}\sum_i C_{i,n}(\gamma)\xi_{k,p,F_0}(Z_i)$，其中 $\xi$ 是从 $Z_i$ 积到无穷的那一段 $\bar F_0^{k(p-1)}\Psi\,dF_0$。对 $r\ge 2$，(A.20) 把 $\hat\delta_{r,p}$ 写成核 $\varphi_{k,r,p,F_0}(Z_{i_1},\ldots,Z_{i_r})$ 的 U 统计量。(A.21) 取给定一个自变量后的条件期望 $\varphi^{(1)}$。(A.22) 是标准投影：
+
+$$
+\hat\delta_{k,r,p}=\frac rn\sum_{i=1}^n\varphi^{(1)}_{k,r,p}(Z_i)+o_p(n^{-1/2}),\qquad r=2,\ldots,p.
+$$
+
+于是 $\hat\Delta_{n,\gamma}(k,p)-\Delta(k,p)$ 等于这些投影的线性组合加 $o_p(n^{-1/2})$，见 (A.23)。勘注：(A.23) 的符号印成 $(-1)^n$，应为 $(-1)^r$。
+
+$\sqrt n$ 倍后的渐近方差 (A.24) 是该线性组合的方差：含 $n\mathrm{Var}(\hat T_{k,1,p})$、$n\mathrm{Var}(\hat T_{k,r,p})$ 以及全部协方差。极限核分别是 (A.25)–(A.28)，每一项都是 $\bar F^k(\min)$ 或正文写成的 $\bar F^k(\max)$ 型二重积分减去两个一维积分的乘积。原假设下这些花括号变成同一个数。(A.29) 把系数收成 $p^2(C^2(\gamma)-1)$：完全相等的权 $C_i=1$ 时，$(1-1)^p=0$ 使一阶投影系数总和抵消；权的二阶矩超出 $1$ 的部分留在线性项上。$\Psi=1$ 时作者说直接积分得到 (35)。按上一段的计算，这一句的结果应多一个 $(kp+1)$。
+
+## 估计与经验
+
+本文没有数据，没有模拟，没有数值表，也没有算例。组大小 $k$、带宽 $a$ 和权波动 $\gamma$ 都只留在解析式里。
+
+可以核对、且不依赖未知 $F$ 的数量只有原假设下 $\Psi=1$ 的零方差。(30) 给出 $4k(C^2(\gamma)-1)/((2k+1)^2(3k+2))$。取奇数–偶数权时 $C^2(\gamma)=1+\gamma^2$，例如 $k=1$ 退回普通样本，零方差为 $4\gamma^2/(9\cdot 5)=4\gamma^2/45$；这个 $k=1$ 的数值正文没有写，只是 (30) 的代入。$k>1$ 时同一公式把组大小算进临界值。备择下的方差仍是 (A.24)，依赖未知的 $F$，本文没有估计它，也没有局部备择的收敛速度。
+
+(13) 与 (20) 是设计公式，不是估计结果。(13) 的首项 $1/(nk(k+1)(2k+1))$ 随 $k$ 下降，作者没有列出使 $\delta$ 最小的整数 $k$。(20) 的 $a_{\mathrm{opt}}$ 依赖 $U(f)$ 与 $V_k(f)$，阶为 $n^{-1/3}$，正文声明数据依赖的实现以后再做。因此读完本文并不能对一个具体样本算出 $F_n$ 或 $\hat\Delta_{n,\gamma}$ 的数值临界值以外的调参结果；连临界值也只在 $\Psi=1$ 且采用 (30) 而不是 (35) 时才是闭式。
+
+## 文献谱系
+
+文献很少，按本文使用方式分成四簇。
+
+抽样极小值下的分布变换本身没有引用先驱。$G=1-\bar F^k$ 与 $h_G=kh_F$ 是第 1 节自己写下的关系。经济、医学、可靠性只作为抽样方案可能用到的场合，没有对应的应用论文。
+
+经验过程与经典拟合优度。Shorack and Wellner（1986；正文与参考文献都印成 Schorak）和 D'Agostino and Stephens（1986；参考文献把 Marcel Dekker 印成 Marcell-Dekker）用来说明：把 $F_n$ 直接代入 (6) 之后，$n$ 倍距离的原假设极限不是正态。Csörgő and Horváth（1993）用来说明 $L_p$、$p\ge 2$ 的加权近似已经有人做；本文不是把那套加权近似搬到极小值上，只是把整数 $p$ 的泛函 (7) 估计成若干个 U 统计量。
+
+给拟合优度一个正态原假设极限的直接前作是 Ahmad（1993）。那篇文章修改若干拟合优度统计量，使原假设极限变成正态。本文的 $C_{i,n}(\gamma)$、条件 $C^2(\gamma)>1$，以及奇数–偶数取值，都指向那一篇。新的部分是：距离放在 $\bar F^k$ 上，样本是极小值，并且 $p>2$ 时用 (32)(33) 的高阶 U 统计量。定理 4 是 $p=2$ 的特例，证明上被定理 5 覆盖。
+
+估计量的分析工具有三处，都是引用现成展开，不是本文的对象。Rao（1973，第 385 页）支撑 $F_n(x)$ 的渐近正态。Azzalini（1981）、Lejeune and Sarda（1992）是核分布函数估计的来源；Wand and Jones（1995）提供附录 (A.4) 的核偏差与方差展开。Jurečková and Sen（1996）用来确认 (23) 作为广义 $L$ 估计的极限正态，定理 3 因此不再证明分布收敛，只做形式偏差。
+
+## 明确不覆盖
+
+复合原假设。第 1 节允许 $F_0$ 只知到一组参数，第 3 节从标题到定理都要求 $F_0$ 完全已知。参数要估计时，(26) 的 $C_0$ 与 $\bar F_0$ 不再是常数，零方差 (29)(34) 也不能直接使用。
+
+两样本。第 3 节标题写明 one-sample。没有第二个样本、没有两分布差的泛函。
+
+风险率与密度。式 (1) 只是 $h_G=kh_F$。没有 $h_F$ 或 $f$ 的估计量。核密度被明确推到另一项研究；带宽的数据依赖选择也推到别处。
+
+相依与随机组大小。$nk$ 个潜在变量独立同分布，$k$ 非随机。组内相关、不同组的 $k$ 不同、删失、或只在一部分组里观测极小值，都不在模型里。
+
+一致相合的尾部，以及定理 1–3 的余项。(9) 在 $\bar F(x)\to 0$ 时常数发散。三个估计定理都是正态近似加泰勒展开，没有给出使 $O(n^{-3})$ 余项成立的矩或光滑条件。定理 2 要求 $F$ 两次可微，但 (A.4) 写到 $g^{(3)}$ 与 $o_p(a^4)$。
+
+功效的定量结果。固定备择下 $\sqrt n(\hat\Delta-\Delta)$ 渐近正态且 $\Delta(k)>0$（$p$ 为偶数时），所以检验一致，作者说功效不难算。正文没有局部备择、没有功效函数、没有 $\gamma$ 的选择。$\gamma$ 越大，$C^2-1=\gamma^2$ 越大，原假设下的极限方差越大，偏离正态退化区越远，但有限样本的偏差–方差折中没有讨论。奇数 $p$ 时 (7) 可以是负数，备择的方向要按 (7) 的符号而不是按范数来读。
+
+经济含义。抽样方案被说成或许能用于经济学，论文没有经济变量、没有市场或住户的抽样设计，也没有把 $F$ 解释成收入、持续期或报价的分布。
+
+## 阅读路径
+
+先读第 1 节到式 (3) 和 (1)，确认只观测极小值时 $\bar G=\bar F^k$。式 (4)(5) 是矩；(6)(7) 是检验泛函，并记住直接代入 $F_n$ 为什么没有正态极限。
+
+第 2 节按 $F_n$、核估计、矩的顺序读。定理 1 的 (11)(13) 与渐近方差一致，可用；定理 1 的偏差 (10) 是 $E\bar F_n-\bar F$，不是 $EF_n-F$。定理 2 采用 (19) 的首项与 (20) 的阶 $n^{-1/3}$ 即可，(16) 的系数不必当作已核对的恒等式。定理 3 读 (22)(23) 和「这是广义 $L$ 估计」这一句；偏差公式 (24) 与附录的 $(k-1)(2k-1)$ 冲突，以勘注里的留一展开为准时系数应是后者。
+
+第 3 节先看 (26)–(28) 的加权理由，再看定理 4 的 (30)。定理 5 的证明在附录最后，只需跟踪投影 (A.22) 与原假设下系数收成 $p^2(C^2-1)$ 的 (A.29)。零方差的闭式以 (30) 以及由 (34) 积出的、分母含 $(kp+1)^2$ 的式子为准，不要用印刷的 (35)。参考文献只为了核对 Ahmad（1993）的权，以及经典极限为什么不是正态。
+
+## 术语对照
+
+| 中文 | English |
+|---|---|
+| 抽样极小值 | sampled minima |
+| 经验分布函数 | empirical distribution function |
+| 生存函数 | survival function |
+| 风险率 | hazard rate |
+| 均方误差 | mean square error |
+| 核估计 | kernel estimate |
+| 带宽 | bandwidth |
+| 次序统计量 | order statistics |
+| 广义 $L$ 估计 | generalized L-estimate |
+| 拟合优度 | goodness of fit |
+| 克拉默–冯米泽斯统计量 | Cramér–von Mises statistic |
+| U 统计量 | U-statistic |
+| 分布无关 | distribution-free |
+| 原假设 / 备择假设 | null hypothesis / alternative hypothesis |
+
+## 来源定位
+
+本地 PDF：`papers/ahmad-2002-nonparametric-inference-based-on-sampled-minima.pdf`。期刊页 453–469，共 17 页。抽样与 $G$、$F$ 的关系在第 1 节，风险率 (1)、反演 (2)(3)、矩 (4)(5)、距离 (6)(7)。$F_n$ 的方差与不等式 (9)、定理 1 的 (10)–(13) 在第 2 节前半；核估计 (14)–(20) 与定理 2 在同一节；矩估计 (21)–(25) 与定理 3 在该节后半。单样本检验 (26)–(35) 与定理 4、定理 5 在第 3 节。展开 (A.1)–(A.29) 在附录。参考文献在期刊页 469。

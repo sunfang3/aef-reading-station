@@ -1,0 +1,482 @@
+---
+title: "无关风险与非系统性风险的定价"
+subtitle: "Binh 与 Jhang, Annals of Economics and Finance (2015)"
+description: "完备市场里，两名投资者对总股利的长期均值意见不同，并误把这个分歧记在与总风险正交的无关风险上。消费份额、无风险利率和市场组合超额收益因此都含有信念差核；全文没有估计，也没有把额外溢价算成一个数。"
+date: 2015-11-01
+categories: [AEF2015, 无关风险, 异质信念]
+paper-id: binh-2015-extraneous-risk-pricing-of-non-systematic-risk
+lang: zh-CN
+---
+
+## 导览
+
+| 项目 | 内容 |
+|---|---|
+| 作者 | Ki Beom Binh，Department of Economics, Myongji University，电邮 bink1@mju.ac.kr。Hogyu Jhang（通讯作者），Department of Finance, Scheller College of Business, Georgia Institute of Technology，电邮 hogyu.jhang@scheller.gatech.edu。姓名与单位以 PDF 首页英文为准。星号脚注感谢首尔大学金融与银行研究所（IREC, The Institute of Finance and Banking）的资助，并感谢首尔大学研讨班。这两位不是本站其他笔记里的作者，正文也没有第三位合作者 |
+| 出处 | *Annals of Economics and Finance*，第 16 卷第 2 期，期刊页 335–352。运行刊头印 `16-2, 335–352 (2015)`，与官方第 16 卷第 2 期一致 |
+| DOI | 官方记录未见 DOI。首页下方的 `1529-7373/2015` 是刊号片段，不是 DOI。原文 URL：<http://aeconf.com/Articles/Nov2015/aef160205.pdf> |
+| 日期 | 2015 年 11 月（YAML 记该月 1 日；日未知。URL 路径为 `Nov2015`） |
+| 页数 | 18（`pdfinfo`；与期刊页 335–352 的页数一致） |
+| 分类号 | JEL G00、G02、G10、G11、G12。关键词：Extraneous risk; Heterogeneous beliefs; General equilibrium |
+| 标题 | PDF 印出的英文标题是 *Extraneous Risk: Pricing of Non-Systematic Risk*，与书目字符串一致 |
+
+全文问的是：不靠不完全市场（incomplete market），也不靠组合分散不足（under-diversification），非系统性风险能不能在完备市场的总量均衡里被定价。作者的装置是两名投资者对总股利漂移的长期均值意见不同，而且在形成这个均值时把与总风险正交的无关风险（extraneous risk）当成了信息来源。第 1 节把这条路线从资本资产定价模型（CAPM）传统、异质信念（heterogeneous beliefs）和特质消费风险三条文献里分开。第 2 节写连续时间纯交换经济：客观股利 (1)–(2)、主观漂移 (3)、信念差核 (5)、价格 (6) 和感知随机折现因子 (7)。第 3 节是均衡。定义 3.1 规定配置与支撑价格；命题 1 给状态价格、消费分享和消费扩散；命题 2 给无风险利率；命题 3 给总风险与无关风险的市场价格；式 (25) 是市场组合价格的积分表示，作者声明一般没有闭式；命题 4 把市场组合的期望超额收益写成风险价格与扩散系数的乘积，并在客观测度下多出两项信念缺口。注 3.1 把存在性推给 Basak（2000，2005）。注 3.2 和第 4 节都把定量模拟留到以后。附录 A 是四个命题的证明提纲，没有另外的编号命题。全文没有表、没有图、没有校准数字。
+
+下文公式以能与前后式对上的那一行为准。排印问题集中在此，后文按编号引用。
+
+1. 式 (2) 的客观漂移由总风险 \(dB^A\) 驱动，扩散系数是 \(\sigma_{\mu_\delta,A}\mu_{\delta,t}\)。式 (3) 的主观漂移由无关风险 \(dB^{I,(i)}\) 驱动，扩散系数是常数 \(\sigma_I\)。等价测度变换只能改漂移，不能改驱动布朗运动的身份，也不能把与 \(\mu_{\delta,t}\) 成比例的扩散换成常数。式 (4) 只在两名投资者的无关风险布朗运动之间做漂移平移，没有把 (3) 送回 (2)。
+2. 式 (7) 在无关风险项前印成加号。式 (10) 把 \(r\,dt+\kappa_A\,dB^A+\kappa_I\,dB^I\) 整体放进负号。命题 4 把超额收益写成 \(\kappa_A\sigma_{P_m,A}+\kappa_I\sigma_{P_m,I}\)，用的是 (10) 这一套，不是 (7) 的加号。
+3. 式 (9) 在总风险上同时有市场组合权重和个股权重，在无关风险上只印出个股的 \(\varphi_s^{(i)}\sigma_{P_s,I}\)，市场组合的 \(\sigma_{P_m,I}\) 和 \(dB^I\) 都没有印全。后文定价走鞅方法，不引用这条财富动态的逐项系数。
+4. 式 (14) 定义 \(\lambda_t=\lambda_1\xi_t^{(2)}/(\lambda_2\xi_t^{(1)})\)，\(\lambda_0=\lambda_1/\lambda_2\)。命题 1 正文把同一符号写成 \(\lambda_t\equiv\xi_t^{(1)}/\xi_t^{(2)}\)，既丢掉拉格朗日乘子，又把分子分母对调。消费分享 (20) 与 (14) 一致，与这句对调后的定义不一致。
+5. 式 (16) 的权重是 \((\lambda_t/\lambda_1)\,u(c_1)+(1/\lambda_2)\,u(c_2)\)。个体一阶条件给出 \(u'(c_2)=\lambda_t u'(c_1)\)，与之对齐的第一项分母应是 \(\lambda_2\)，不是 \(\lambda_1\)。命题 1 又把两名投资者的状态价格都写成同一个 \(U'(D_t;1/\lambda_1,\lambda_t/\lambda_2)\)。附录说由 (A.1) 解出的是 \(\xi_t^{(2)}\)，并不声称二者相等。
+6. 式 (19) 把 \(d\lambda_t/\lambda_t\) 写成没有漂移的 \(\bar\eta_t\,dB^{I,(2)}\)。在这个前提下，\(\omega=(1+\lambda^{1/\gamma})^{-1}\) 的 Itô 修正里，第一项与 \(\phi=\lambda^{1/\gamma}/(1+\lambda^{1/\gamma})\) 成正比，第二项与 \(\phi^2\) 成正比。式 (22) 把两项都乘在 \(\phi^2\) 上。
+7. 式 (A.4) 第一行印成 \(c_1\mu_{c_1}^{(1)}+\mu_{c_2}^{(2)}=D\mu_D\)，\(\mu_{c_2}^{(2)}\) 前没有 \(c_2\)，而且两个漂移带不同投资者的测度上标。式 (22) 的 \(\mu_{c_1}^{(1)}\) 已经用 \(-(c_2/c_1)\bar\eta_t\sigma_{c_2,I}\) 做了测度换算，不是 (A.4) 第一行的字面抄写。
+8. 式 (23) 第三项的权重是 \(\phi^2=(1-\omega)^2\)。把命题 1 的 \(\sigma_{c_k,I}\) 代进 (A.2)、(A.5)，再在同一测度下用 \(A=\gamma/D\) 加总，无关风险造成的预防性储蓄项是 \(-\frac12\frac{1+\gamma}{\gamma}\omega(1-\omega)\bar\eta_t^2\)。\(\omega(1-\omega)\) 与 \((1-\omega)^2\) 都非负，所以第三项压低利率的方向不依赖这个权重；幅度依赖消费份额。
+9. 式 (25) 在 \((1+\lambda_t^{1/\gamma})^\gamma\) 之外只乘了当期 \(D_t\) 的一次方。由 \(c_{2,t}=D_t/(1+\lambda_t^{1/\gamma})\) 和 \(u'(c)=c^{-\gamma}\)，状态价格比会给出 \(D_t^\gamma\)。积分号里的股利在窄栏里仍印成时刻 \(t\)。效用 (11) 没有时间贴现因子。
+10. 式 (26)、(27) 把与 \(d\lambda_t/\lambda_t\) 的协方差乘上 \(A_k/A\)。式 (24) 和式 (28) 第二行用的是 \(A/A_k\)，二者互为倒数。参数形式 (24) 与 (28) 的消费份额权重一致。若把该协方差理解成 \(\sigma_{P_m,I}\bar\eta_t\)，协方差项的系数应为 \(A/A_k\)。
+11. 正文把 Detemple 与 Murthy 写成 1997、把 Diether、Malloy 与 Scherbina 写成 2002，脚注 11 把 Bhamra 与 Uppal 写成 2010；参考文献分别是 1994、2005 和 2013。Hollifield 通篇印成 Hollifiled，正文的 Dybvig 印成 Dvbvig，脚注 8 的 Menzly 印成 Menzley。Mankiw（1986）、Constantinides 与 Duffie（1996）、Constantinides 与 Ghosh（2014）出现在第 1 节，参考文献里没有。
+
+## 问题与模型
+
+### 第 1 节要绕开的是分散，不是再加一个因子
+
+第 1 节。传统资产定价在作者的叙述里有两个含义：经济主体都按同一套理性看法观察现象；被定价的只有系统性风险。基准是 CAPM。套利定价模型和线性因子模型允许多个因子，但仍假定主体理性。作者用两条经验方向说这两个含义站不住。
+
+第一条是投资者之间的意见分歧（difference of opinions）。离散时间文献被点名为 Harrison 与 Kreps（1978）、Varian（1985，1989）、Abel（1989）、Harris 与 Raviv（1993）。连续时间被点名为 Williams（1977）、Wang（1996）、Detemple 与 Murthy、Basak（2005）。Lintner（1969）、Miller（1977）、Jarrow（1980）被用来说明，两期模型里异质信念会让卖空约束更要紧；脚注 1 用 Sun 与 Yang（2003）补充：异质信念加卖空约束时竞争均衡仍可存在。截面上被点名的是 Diether、Malloy 与 Scherbina 的分析师预测分歧、Buraschi 与 Jiltsov（2006）的期权交易量、Xiong 与 Yan（2010）的通胀信念与债券收益率波动，以及 Gallmeyer 与 Hollifield（2008）里卖空约束经意见分歧影响均衡数量。这些论文提供的是动机，不是后文的估计矩。
+
+第二条是非系统性风险也会被定价。作者把它和无关风险、特质风险并称。分散不足时特质风险显然会留下价格；即便组合看起来分散良好，Ang、Hodrick、Xing 与 Zhang（2006）仍记录特质收益波动在截面上被定价。消费增长的特质风险一条是 Mankiw（1986）和 Constantinides 与 Duffie（1996）的逆周期特质波动，Constantinides 与 Ghosh（2014）的不完全市场与家庭消费增长截面的左偏，以及 Storesletten、Telmer 与 Yaron（2004，2007）的逆周期劳动收入方差。脚注 2 把非系统性风险的更早讨论指到 Cass 与 Shell（1983）的太阳黑子（sunspots）。后文不构造太阳黑子均衡。
+
+本文的做法写在同一节的后半：在完备金融市场里给总量上的非系统性风险定价。常规完备市场会把非系统性风险分散掉，所以既有定价多半放在带未保险劳动收入的不完全市场，或放在有约束因而分散不足的组合上。作者用异质信念绕开这一步，并加进两条假设。第一，投资者对总股利过程的平均增长率同意各自保留分歧（agree to disagree）。脚注 5 把这句话的依据写成 Varian（1985）、Harris 与 Raviv（1993）和 Morris（1994）；正文此处还并列 Varian（1989）和 Basak（2000）。第二，投资者在评价总股利增长的均值时发生混淆，把本应来自总风险 \(dB^A\) 的修正写成无关风险。作者说这是理性疏忽（rational inattention）的部分应用：有限认知先处理重要信息，次要的个体信息上更容易出现不同解释；他们进一步假定这种解释会被误带到总股利均值上。同一段写明，并没有经验证据表明投资者真的用非系统性信息误读总股利均值，这条假设的技术用途是让非系统性风险在完备市场均衡里留下来。脚注 6 把本文和「信念分歧只经过总风险」的文献分开。
+
+同一节预告均衡含义，都是定性的。无关风险经信念差进入总资产和个股。均衡消费被无关风险经信念差改写。无风险利率低于常规对照，原因是无关风险多出来的消费波动带来预防性储蓄（precautionary savings）。总超额收益也被信念差改写，但相对常规对照是高是低有几种可能，关键是信念差的幅度。结构预告是第 2 节模型、第 3 节均衡数量，证明和额外结果在附录。第 3 节开头把讨论对象写成特质现金流风险的定性影响。
+
+### 客观股利只含总风险，主观漂移改由无关风险驱动
+
+第 2 节。经济是连续时间纯交换（pure exchange）证券市场，单一易腐消费品为计价物。投资者只有两类，一乐观、一悲观。正文写模型与 Basak（2005）和 Gallmeyer 与 Hollifield（2008）相近。脚注 3 把生产经济里的信念差指给 Detemple 与 Murthy，把交换经济里的一组论文列成 Zapatero（1998）、Basak（2000，2005）、Buraschi 与 Jiltsov（2006）、Jouini 与 Napp（2007）、Gallmeyer 与 Hollifield（2008）、David（2008）、Dumas、Kurshev 与 Uppal（2009）、Weinbaum（2009）。脚注 4 预告：信念的绝对水平不重要，重要的是信念差的幅度。卖空约束出现在所引的 Gallmeyer 与 Hollifield 里，不出现在后文的预算里。
+
+第 2.1 节。两名投资者共同观察总现金流。客观过程是
+
+\[
+d\delta_t=\mu_{\delta,t}\,dt+\sigma_{\delta,A}\,dB^A,\qquad \delta_t\equiv\ln D_t,
+\tag{1}
+\]
+
+\[
+d\mu_{\delta,t}=(\bar\mu_\delta-\mu_{\delta,t})\,dt+\sigma_{\mu_\delta,A}\,\mu_{\delta,t}\,dB^A.
+\tag{2}
+\]
+
+\(D_t\) 是时刻 \(t\) 的总现金流。漂移 \(\mu_{\delta,t}\) 均值回复到长期均值 \(\bar\mu_\delta\)，回复的新息仍是总风险 \(dB^A\)，扩散系数与当时的 \(\mu_{\delta,t}\) 成比例。正文没有限制 \(\mu_{\delta,t}>0\)。
+
+分歧的对象是这个长期均值，不是已实现的 \(\delta_t\)。投资者 \(i\) 的看法记为 \(\bar\mu_\delta^{(i)}\)。混淆被写成：评价该均值时使用与 \(dB^A\) 正交的无关风险，而不是总风险。无关风险在这里被定义成统计上与总风险正交、来自与总量无关的公司层信息、因而本来可以被分散掉的风险。为了简单，它被取成与总风险独立的一个布朗运动。主观漂移是
+
+\[
+d\mu_{\delta,t}=\bigl(\bar\mu_\delta^{(i)}-\mu_{\delta,t}\bigr)\,dt+\sigma_I\,dB^{I,(i)},\qquad i=1,2.
+\tag{3}
+\]
+
+勘注 1：(2) 与 (3) 不是同一半鞅在两个等价测度下的写法。后文的定价只用 (3) 以及下面的 (4)，不再回到 (2) 的扩散系数 \(\sigma_{\mu_\delta,A}\mu_{\delta,t}\)。理性疏忽在这一节只被用来给 (3) 提供叙述，没有信息流量约束，也没有投资者把认知资源分配到信号上的一阶条件。信念不是滤波后的后验均值，长期均值 \(\bar\mu_\delta^{(i)}\) 被当成已知常数；没有学习。
+
+由 (3) 写出的一致性条件是
+
+\[
+dB^{I,(i)}=dB^I+\frac{\bar\mu_\delta-\bar\mu_\delta^{(i)}}{\sigma_I}\,dt.
+\tag{4}
+\]
+
+两名投资者的主观布朗运动之差因此是有限变差的：
+
+\[
+dB^{I,(2)}-dB^{I,(1)}=\bar\eta_t\,dt,
+\qquad
+\bar\eta_t\equiv\frac{\bar\mu_\delta^{(1)}-\bar\mu_\delta^{(2)}}{\sigma_I}.
+\tag{5}
+\]
+
+\(\bar\eta_t\) 称为信念差核（belief difference kernel）。若两项长期均值都是常数，\(\bar\eta_t\) 不随时间变化，时间下标只是沿用。脚注 4 所说「只有信念差的幅度要紧」，指的就是这个差，而不是 \(\bar\mu_\delta^{(i)}\) 各自离客观 \(\bar\mu_\delta\) 有多远。命题 4 的客观溢价用的是后者，和 \(\bar\eta_t\) 不是同一个对象。若投资者 2 更乐观，\(\bar\mu_\delta^{(2)}>\bar\mu_\delta^{(1)}\)，则 \(\bar\eta_t<0\)。命题 4 的讨论采用这个符号。
+
+### 完备市场靠市场组合加一只个股撑起两个风险价格
+
+第 2.2 节。市场是完备的。风险资产有两项：市场组合，以及一只代表性个股；另有一项无风险资产，利率 \(r_t\)。个股同时暴露于系统性风险和无关风险。脚注 8 说，为了和总股利一致，可以把个股股利 \(D_{s,t}\) 写成加总等于 \(D_t=e^{\delta_t}\)，更一般的做法是 Menzly、Santos 与 Veronesi（2004）的份额过程（share process）\(s_t=D_s(t)/D(t)\)，并假定每只个股只有一个无关风险暴露。后文没有使用 \(s_t\)，也没有给个股股利另写一个随机微分方程。
+
+作者对「无关风险分散不掉」的论证是：投资者仍经无关风险对总股利增长率的均值做出不同评价，所以分散之后无关风险还在。于是市场组合和个股都被写成同时含 \(dB^A\) 和 \(dB^{I,(i)}\) 的感知价格。这不是从 (1) 推出的。客观总股利 (1) 没有 \(dB^I\)。市场组合若是总股利的索取权，它的红利本身不含无关风险；无关风险要进入价格，只能经过状态价格或经过 \(\lambda_t\)，不能经过红利扩散。式 (6) 把 \(\sigma_{P_m,I}\) 直接放进感知价格，是在均衡求解之前写下的风险暴露，不是命题 1 的推论。
+
+感知价格是
+
+\[
+\begin{aligned}
+\frac{dP_{m,t}+D_t}{P_{m,t}}
+&=\mu_{P_m,t}^{(i)}\,dt+\sigma_{P_m,A}\,dB^A+\sigma_{P_m,I}\,dB^{I,(i)},\\
+\frac{dP_{s,t}+D_{s,t}}{P_{s,t}}
+&=\mu_{P_s,t}^{(i)}\,dt+\sigma_{P_s,A}\,dB^A+\sigma_{P_s,I}\,dB^{I,(i)}.
+\end{aligned}
+\tag{6}
+\]
+
+完备性使感知随机折现因子（stochastic discount factor）写成
+
+\[
+\frac{d\xi_t^{(i)}}{\xi_t^{(i)}}=-r_t\,dt-\kappa_A^{(i)}\,dB^A+\kappa_I^{(i)}\,dB^{I,(i)}.
+\tag{7}
+\]
+
+\(\kappa_A^{(i)}\)、\(\kappa_I^{(i)}\) 是感知的总风险价格和无关风险价格。波动率矩阵把它们映到超额收益。正文接着给出
+
+\[
+\begin{aligned}
+\mu_{P_m}^{(1)}-\mu_{P_m}^{(2)}&=\sigma_{P_m,I}\,\bar\eta_t,\\
+\mu_{P_s}^{(1)}-\mu_{P_s}^{(2)}&=\sigma_{P_s,I}\,\bar\eta_t,\\
+\kappa_A^{(1)}-\kappa_A^{(2)}&=0,\\
+\kappa_I^{(1)}-\kappa_I^{(2)}&=\bar\eta_t.
+\end{aligned}
+\tag{8}
+\]
+
+前两行和 (5) 一致：同一价格过程用 \(dB^{I,(2)}=dB^{I,(1)}+\bar\eta_t\,dt\) 改写时，漂移差等于该布朗运动上的扩散系数乘 \(\bar\eta_t\)。后两行是作者对风险价格的结论：系统性风险的市场价格在两名投资者之间相同，无关风险的市场价格相差信念差核。勘注 2：若 (7) 的无关风险项真是加号，超额收益里与 \(\kappa_I\) 相乘的符号会和总风险相反；(8) 的第四行和命题 4 都没有做这个区分。下文把 \(\kappa\) 理解成 (10) 和命题 4 里、两项都进入折现因子负号的风险价格。
+
+### 偏好相同，乘子与随机权重共用 \(\lambda\)
+
+第 3.1 节。给定价格，投资者 \(i\) 的财富满足一条自融资方程，消费占财富的比例是 \(\tilde c_{i,t}=c_{i,t}/W_t^{(i)}\)，市场组合和个股的财富权重是 \(\varphi_m^{(i)}\)、\(\varphi_s^{(i)}\)，无风险权重 \(b_{i,t}=1-\varphi_m^{(i)}-\varphi_s^{(i)}\)。勘注 3 只涉及 (9) 最后一行的排印。正文随 Dybvig 与 Huang（1988）对财富加非负约束，以排除套利；参考文献的拼写是 Dybvig，正文印成 Dvbvig。
+
+状态价格密度写成
+
+\[
+d\xi_t^{(i)}=-\xi_t^{(i)}\bigl(r_t\,dt+\kappa_A^{(i)}\,dB^A+\kappa_I^{(i)}\,dB^{I,(i)}\bigr).
+\tag{10}
+\]
+
+完备性把动态消费—组合问题收成静态问题，用的是鞅方法（Martingale method）：
+
+\[
+\max_{c_k}E^{(k)}\int_0^\infty u_k(c_k(t))\,dt,
+\quad
+E^{(k)}\int_0^\infty \xi_t^{(k)}c_k(t)\,dt\le W^{(k)}(0)\equiv\omega_k P(0).
+\tag{11}
+\]
+
+\(P_t\) 是两名投资者持有的总财富。脚注 9 说 \(P_t\) 就是市场组合 \(P_m(t)\)。\(\omega_k\) 是初始财富份额。偏好相同，都是幂效用（power utility）
+
+\[
+u(c)=\frac{c^{1-\gamma}}{1-\gamma}.
+\]
+
+积分没有 \(e^{-\rho t}\)。正文没有写 \(\gamma>0\)、\(\gamma\neq 1\)，也没有讨论 \(\rho=0\) 时无限期积分是否有限。最优消费的一阶条件是
+
+\[
+c_{i,t}=I_i\bigl(\xi_t^{(i)}/\lambda_i\bigr),
+\tag{12}
+\]
+
+\(1/\lambda_i\) 是投资者 \(i\) 的拉格朗日乘子，\(I_i\) 是边际效用的反函数，乘子把静态预算取成等式。对幂效用，\(I(y)=y^{-1/\gamma}\)，所以 \(c_{i,t}=(\lambda_i/\xi_t^{(i)})^{1/\gamma}\)，\(u'(c_{i,t})=\xi_t^{(i)}/\lambda_i\)。这里的 \(\lambda_i\) 是常数。下一节的 \(\lambda_t\) 是随机权重。两个对象共用字母。初始份额 \(\omega_k\) 和后文的消费份额 \(\omega(\lambda_t)\) 也共用字母。
+
+## 识别或主要命题
+
+全文的命题都在「若均衡存在」或定义已经给定价格系统的前提下改写均衡量。没有一个式子把 \(\bar\eta_t\) 或 \(\gamma\) 识别成回归系数。注 3.1 不证明存在性。
+
+### 定义 3.1：感知价格下各自最优，价格跨投资者一致，市场出清
+
+假设是偏好、禀赋和信念分散已经给定。对象是配置 \((c_i^\ast,\varphi_m^{(i),\ast},\varphi_s^{(i),\ast},b_i^\ast)\) 和支持它的价格系统 \((r,\mu_{P_m}^{(i)},\mu_{P_s}^{(i)},\sigma_{P_m},\sigma_{P_s})\)。结论有三条：给定该投资者自己的感知价格，配置解他的消费—组合问题；证券价格在投资者之间一致；\(t\ge 0\) 时所有市场出清。
+
+商品市场出清被写成
+
+\[
+c_1^\ast(\xi_t^{(1)}/\lambda_1,t)+c_2^\ast(\xi_t^{(2)}/\lambda_2,t)=D_t\equiv e^{\delta_t}.
+\tag{13}
+\]
+
+定义要求组合权重也最优，命题 1 至命题 4 都没有给出 \(\varphi_m\)、\(\varphi_s\)。个股在定义里有价格，在四个命题里没有单独的价格公式。它的作用停在第 2.2 节：两个独立风险配两项风险资产，使无关风险有一个市场价格。
+
+求解用带随机权重的代表性投资者效用。脚注 10 把这个方法追溯到 Huang（1987）和 Cuoco 与 He（1994）。随机比是
+
+\[
+\lambda_t\equiv\frac{\lambda_1\xi_t^{(2)}}{\lambda_2\xi_t^{(1)}},\qquad \lambda_0=\frac{\lambda_1}{\lambda_2}.
+\tag{14}
+\]
+
+Itô 公式给出
+
+\[
+\frac{d\lambda_t}{\lambda_t}=\bar\eta_t\,dB^{I,(2)}.
+\tag{15}
+\]
+
+作者把 \(\lambda_t\) 称为信念差过程（belief difference process）：它由信念差核完全描述。脚注 11 指向 Gallmeyer 与 Hollifield（2008）和 Bhamra 与 Uppal。正文还说 (15) 是两名投资者概率密度之间的拉东–尼科迪姆导数。按 (14)，\(\lambda_t\) 是状态价格密度之比再乘常数 \(\lambda_1/\lambda_2\)，状态价格密度之比才是测度变换的密度过程；差一个常数不影响 (15) 的扩散，但「导数」一词多乘了 \(\lambda_1/\lambda_2\)。
+
+代表性投资者的效用印成
+
+\[
+U(C,\lambda)=\max_{c_1+c_2\le D}\frac{\lambda_t}{\lambda_1}u(c_{1,t})+\frac{1}{\lambda_2}u(c_{2,t}),
+\tag{16}
+\]
+
+均衡时总消费 \(C\equiv D\)。勘注 5：这个权重和个体一阶条件 \(u'(c_2)=\lambda_t u'(c_1)\) 不一致。后文分享规则不从 (16) 的印刷权重推出。
+
+### 命题 1：消费份额随 \(\lambda_t\) 动，无关风险只因信念差进入消费
+
+假设是均衡存在、幂效用、商品出清 (13)，以及 \(\lambda_t\) 按 (14) 定义。对象是两名投资者的均衡状态价格密度、预算所决定的乘子比、消费分享和消费的扩散系数。
+
+命题陈述的状态价格是
+
+\[
+\xi_t^{(1)}=U'(D_t;1/\lambda_1,\lambda_t/\lambda_2),\qquad
+\xi_t^{(2)}=U'(D_t;1/\lambda_1,\lambda_t/\lambda_2).
+\tag{17}
+\]
+
+勘注 5：印刷上二者是同一个函数值。(14) 要求 \(\xi^{(2)}/\xi^{(1)}=\lambda_t\lambda_2/\lambda_1\)，一般不相等。乘子比由投资者 1 的预算约束定，式 (18) 把初始财富约束改写成禀赋流 \(\epsilon_{1,t}\) 与 \(U'\) 的期望相等；式子在窄栏里把 \(I_1(\lambda_1,U')\) 和 \(\epsilon_{1,t}\) 挤在同一行。命题正文把 \(\lambda_t\) 又定义成 \(\xi_t^{(1)}/\xi_t^{(2)}\)，并重写
+
+\[
+\frac{d\lambda_t}{\lambda_t}=\bar\eta_t\,dB^{I,(2)}.
+\tag{19}
+\]
+
+勘注 4。最优分享规则是
+
+\[
+c_{2,t}=\omega(\lambda_t)D_t,\qquad
+c_{1,t}=(1-\omega(\lambda_t))D_t,\qquad
+\omega(\lambda_t)\equiv\bigl(1+\lambda_t^{1/\gamma}\bigr)^{-1}.
+\tag{20}
+\]
+
+这一行和 (12)、(14) 一致，不必经过 (16)。因为 \(c_2/c_1=\lambda_t^{-1/\gamma}\)，再加总到 \(D_t\) 就得到 \(\omega\)。\(\lambda_t\) 只由无关风险驱动，所以消费份额的波动来自无关风险；总股利水平仍把总风险送进每个人的消费。没有信念差时 \(\bar\eta_t=0\)，\(\lambda_t\) 停在常数，份额不再被无关风险推动。作者紧接着写的第二句是：即便有信念差，若分歧只经过总风险，无关风险也进不了均衡。这是对脚注 6 的复述，不是 (20) 里的另一条公式。
+
+消费的扩散被写成
+
+\[
+\frac{dc_{i,t}}{c_{i,t}}=\mu_{c_i}^{(i)}\,dt+\sigma_{c_i,A}\,dB^A+\sigma_{c_i,I}\,dB^{I,(i)},\qquad i=1,2.
+\tag{21}
+\]
+
+系数是
+
+\[
+\begin{aligned}
+\mu_{c_2}^{(2)}
+&=\mu_D-\frac{1}{2\gamma}\Bigl(\frac{1}{\gamma}-1\Bigr)
+\Bigl(\frac{\lambda_t^{1/\gamma}}{1+\lambda_t^{1/\gamma}}\Bigr)^2\bar\eta_t^2
++\frac{1}{\gamma^2}
+\Bigl(\frac{\lambda_t^{1/\gamma}}{1+\lambda_t^{1/\gamma}}\Bigr)^2\bar\eta_t^2,\\
+\mu_{c_1}^{(1)}
+&=\Bigl(1+\frac{c_2}{c_1}\Bigr)\mu_D-\frac{c_2}{c_1}\mu_{c_2}^{(2)}
+-\frac{c_2}{c_1}\bar\eta_t\sigma_{c_2,I},\\
+\sigma_{c_1,A}&=\sigma_{c_2,A}=\sigma_D,\\
+\sigma_{c_2,I}
+&=-\frac{\lambda_t^{1/\gamma}}{1+\lambda_t^{1/\gamma}}\frac{1}{\gamma}\bar\eta_t,\\
+\sigma_{c_1,I}
+&=-\frac{c_2}{c_1}\sigma_{c_2,I}
+=-\lambda_t^{-1/\gamma}\sigma_{c_2,I},
+\end{aligned}
+\tag{22}
+\]
+
+其中 \(\mu_D=\mu_{D,t}\equiv\mu_{\delta,t}+\frac12\sigma_{\delta,A}^2\)，\(\sigma_D\equiv\sigma_{\delta,A}\)。这是 \(D=e^\delta\) 的通常换算：对数过程 (1) 的水平过程以 \(\mu_\delta+\frac12\sigma_{\delta,A}^2\) 为漂移、以 \(\sigma_{\delta,A}\) 为扩散。
+
+\(\sigma_{c_i,A}=\sigma_D\) 是因为份额 \(\omega(\lambda_t)\) 不对 \(dB^A\) 加载，总风险一对一进入两个人的消费增长率。令 \(\phi=\lambda_t^{1/\gamma}/(1+\lambda_t^{1/\gamma})\)。在 (14) 下 \(\phi=1-\omega\)。\(\sigma_{c_2,I}=-\phi\bar\eta_t/\gamma\) 与 \(d\omega/\omega\) 在 (19) 下的扩散一致。\(\sigma_{c_1,I}=-(c_2/c_1)\sigma_{c_2,I}\) 是出清 \(c_1\sigma_{c_1,I}+c_2\sigma_{c_2,I}=0\)：客观总股利没有无关风险，两个人的无关风险暴露必须对消。于是 \(\sigma_{c_1,I}=\omega\bar\eta_t/\gamma\)。附录 (A.4) 的后两行写的就是这两条扩散约束；第一行缺 \(c_2\)，见勘注 7。
+
+勘注 6 只涉及 \(\mu_{c_2}^{(2)}\) 的第一项 Itô 修正。\(\mu_{c_1}^{(1)}\) 那一行是在投资者 1 的测度下重写出清：由 (5)，\(dB^{I,(2)}=dB^{I,(1)}+\bar\eta_t\,dt\)，投资者 2 的消费漂移换测度时要加上 \(\sigma_{c_2,I}\bar\eta_t\)。这一行和印刷的 (A.4) 第一行不是同一句话。
+
+命题 1 之后的文字结论是：均衡消费配置被无关风险经信念差明显改写；这与未保险劳动收入风险影响个人消费的既有结果在方向上同类，但这里的市场是完备的。消费波动同时含总风险暴露和无关风险暴露。证明只说：状态价格来自 Karatzas、Lehoczky 与 Shreve（1990）并允许投资者各自的随机折现因子；信念差的扩散是 Itô 公式加 \(\lambda_t\) 的定义；由出清解出 \(\xi_t^{(2)}\)，代回 (12) 得分享规则，再对分享规则用 Itô 公式得扩散。附录 (A.1) 在窄栏里没有把乘子和 \(\xi^{(2)}\) 的位置印清楚，不能当作可独立核对的展开。
+
+注 3.1 标题是均衡的存在性。结论是：加上一些技术条件可以证明存在，细节略去，论证依靠 Basak（2000）和 Basak（2005）。本文没有列出那些技术条件，也没有核对 Basak 的假设是否覆盖勘注 1 里的混淆。
+
+### 命题 2：利率的前两项是幂效用常规项，第三项来自无关风险
+
+假设是命题 1 的消费扩散、幂效用，以及附录里绝对风险厌恶和谨慎参数的定义。对象是均衡无风险利率 \(r_t\)。附录 (A.2) 定义投资者 \(k\) 的绝对风险厌恶 \(A_k=-u''(c_k)/u'(c_k)=\gamma/c_k\)、谨慎参数 \(P_k=-u'''(c_k)/u''(c_k)=(1+\gamma)/c_k\)，以及代表性投资者的
+
+\[
+A(t)=\frac{1}{1/A_1+1/A_2}=\frac{\gamma}{D_t},\qquad
+P(t)=\sum_{k=1}^{2}\Bigl(\frac{A}{A_k}\Bigr)^2 P_k=\frac{1+\gamma}{D_t}.
+\]
+
+\(A=\gamma/D\) 用的是总消费，和单一代表性幂效用行为人相同。命题 2 的第一行是
+
+\[
+r(t)=A(t)\Biggl(\sum_{k=1}^{2}c_k(t)\mu_{c_k}^{(k)}
+-\frac12\sum_{k=1}^{2}P_k(t)c_k(t)^2\bigl(\sigma_{c_k,A}^2+\sigma_{c_k,I}^2\bigr)\Biggr).
+\tag{23}
+\]
+
+第二行印成
+
+\[
+r(t)=\gamma\mu_D-\frac12\gamma(1+\gamma)\sigma_{D,A}^2
+-\frac12\frac{1+\gamma}{\gamma}
+\Bigl(\frac{\lambda_t^{1/\gamma}}{1+\lambda_t^{1/\gamma}}\Bigr)^2\bar\eta_t^2.
+\]
+
+证明路线写在附录。对 \(u'(c_k)=\xi^{(k)}/\lambda_k\) 用 Itô 公式，按 \(dt\)、\(dB^A\)、\(dB^{I,(k)}\) 配系数，得到 (A.3)。利率那一条在除以边际效用之后是 (A.5)：
+
+\[
+\frac{r_t}{A_k}=c_k\mu_{c_k}^{(k)}-\frac12 P_k c_k^2\bigl(\sigma_{c_k,A}^2+\sigma_{c_k,I}^2\bigr).
+\]
+
+因为 \(1/A=1/A_1+1/A_2\)，把两名投资者的 (A.5) 相加就得到 (23) 的第一行。这一步把带上标 \((k)\) 的漂移直接相加。上标是该投资者自己的测度，见勘注 7。第二行被说成是把 \(A\)、\(A_k\)、\(P_k\) 和消费分享的扩散代回去的结果，附录没有把代数写出来。
+
+前两项是作者所谓的常规项。\(\gamma\mu_D\)：总股利增长高，无风险利率高。\(-\frac12\gamma(1+\gamma)\sigma_{D,A}^2\)：总股利波动引起预防性储蓄，利率下降。第三项是无关风险经信念差多出来的消费波动，作者说它一律降低无风险利率。对照是 Basak（2005）和 Gallmeyer 与 Hollifield（2008）：在那些模型里，信念差并不一律压低均衡无风险利率。本文把「一律更低」归到幂效用，加上信念差经过无关风险而不是经过总风险。
+
+勘注 8：第三项为负这个方向，用 \(\omega(1-\omega)\) 或用印刷的 \((1-\omega)^2\) 都能得到，因为 \(\bar\eta_t^2\) 前的系数是正的、\(\gamma>0\) 时 \((1+\gamma)/\gamma>0\)。份额在 0 或 1 时，正确加总的那一项为零：消费全归一名投资者之后，另一名投资者的无关风险暴露不再进入总量预防性储蓄。印刷的 \((1-\omega)^2\) 在 \(\omega\to 1\) 时反而最大，和「风险从悲观一方转到乐观一方」的后文解释不在同一个权重上。\(\bar\eta_t=0\) 时第三项消失，利率退回单一幂效用行为人面对过程 (1) 的利率。正文没有把这个特例单独编号。
+
+### 命题 3：总风险价格相同，无关风险价格反号
+
+假设仍是命题 1 的分享规则，以及绝对风险厌恶 \(A_k=\gamma/c_k\)。对象是总风险的市场价格 \(\theta_A\) 和两名投资者各自的无关风险市场价格 \(\theta_I^{(k)}\)。结论是
+
+\[
+\begin{aligned}
+\theta_A(t)&=\gamma\sigma_{D,A},\\
+\theta_I^{(2)}(t)
+&=-\bar\eta_t\frac{A(t)}{A_1(t)}
+=-\bar\eta_t\frac{c_1(t)}{D_t}
+=-\bar\eta_t\bigl(1-\omega(\lambda_t)\bigr),\\
+\theta_I^{(1)}(t)
+&=\bar\eta_t\frac{A(t)}{A_2(t)}
+=\bar\eta_t\frac{c_2(t)}{D_t}
+=\bar\eta_t\,\omega(\lambda_t).
+\end{aligned}
+\tag{24}
+\]
+
+证明只写「由定义和最优消费分享规则」。用 (A.3) 可以把这句话补上：配 \(dB^{I,(k)}\) 的系数给出 \(\theta_I^{(k)}=\gamma\sigma_{c_k,I}\)。代入 (22) 的 \(\sigma_{c_2,I}=-\,(1-\omega)\bar\eta_t/\gamma\) 和 \(\sigma_{c_1,I}=\omega\bar\eta_t/\gamma\)，就得到 (24) 的后两行。\(A/A_1=c_1/D=1-\omega\) 是 (A.2) 的直接结果。总风险一行是 \(\theta_A=\gamma\sigma_D\)，两个人相同，因为 \(\sigma_{c_1,A}=\sigma_{c_2,A}=\sigma_D\)。
+
+(24) 与 (8) 的差一致：\(\theta_I^{(1)}-\theta_I^{(2)}=\bar\eta_t=\kappa_I^{(1)}-\kappa_I^{(2)}\)。水平值在命题 4 里被直接当作 \(\kappa_I^{(k)}\) 使用。作者的读法是：投资者在总风险上没有分歧，所以总风险价格相同；无关风险价格由信念差核连在一起，符号相反，因为一名乐观、一名悲观。相对同质模型，风险从较悲观的投资者转到较乐观的投资者，乐观一方承担更多风险。反号被说成是这个转移的表现。若 \(\bar\eta_t<0\)（投资者 2 更乐观），则 \(\theta_I^{(2)}=-\bar\eta_t(1-\omega)>0\)，\(\theta_I^{(1)}=\bar\eta_t\omega<0\)。乐观一方的无关风险价格为正。这和「乐观一方要求更高的超额收益」要到命题 4 才和 \(\sigma_{P_m,I}\) 乘在一起。
+
+市场组合的感知价格在命题 3 和命题 4 之间被写成
+
+\[
+P_{m,t}=\frac{D_t}{\bigl(1+\lambda_t^{1/\gamma}\bigr)^\gamma}
+E_t^{(2)}\int_t^\infty\bigl(1+\lambda_u^{1/\gamma}\bigr)^\gamma D_u^{1-\gamma}\,du.
+\tag{25}
+\]
+
+积分变量在印刷上与上限之外的 \(D_t\) 一样带时刻 \(t\)。这里写成 \(u\)，只为和上限分开。期望是投资者 2 的测度。作者说这个表示一般没有闭式，除一个没有写出来的特例外。脚注 12：若能把 \((1+\lambda_t^{1/\gamma})^\gamma\) 的扩散近似成漂移和扩散都是常数的过程，可以得到闭式；后文会说明这种近似并不现成，股价波动和交易量只能做数值。正文没有给出那个数值。
+
+勘注 9：按 \(c_2=\omega D\) 和没有时间贴现的幂效用，投资者 2 的状态价格比是 \((c_{2,t}/c_{2,u})^\gamma\)，价格应是
+
+\[
+P_{m,t}=\frac{D_t^\gamma}{\bigl(1+\lambda_t^{1/\gamma}\bigr)^\gamma}
+E_t^{(2)}\int_t^\infty\bigl(1+\lambda_u^{1/\gamma}\bigr)^\gamma D_u^{1-\gamma}\,du.
+\]
+
+印刷式少一个 \(D_t^{\gamma-1}\)。\(\gamma=1\) 时两项重合，但正文没有把对数效用标成那个「特例」。脚注 12 要近似的过程是 \((1+\lambda^{1/\gamma})^\gamma\)，近似之后价格—股利比仍依赖这个过程的参数，正文没有做。
+
+### 命题 4：客观超额收益在同质项之外多两项信念缺口
+
+假设是风险的市场价格取命题 3，资产的期望超额收益等于风险价格与该资产价格扩散系数的乘积。这一句的依据在证明里写成「见 Duffie（2001）」，没有再从 (6) 和 (10) 推一遍。对象是市场组合的期望超额收益。个股没有对应的命题。
+
+投资者 2 和投资者 1 的感知超额收益印成
+
+\[
+\begin{aligned}
+\mu_{P_m}^{(2)}-r
+&=\kappa_A\sigma_{P_m,A}+\kappa_I^{(2)}\sigma_{P_m,I}\\
+&=\gamma\sigma_{D,A}\sigma_{P_m,A}-\bar\eta_t\bigl(1-\omega(\lambda_t)\bigr)\sigma_{P_m,I}\\
+&=A(t)\operatorname{Cov}\Bigl(\frac{dP_{m,t}+D_t}{P_{m,t}},dD_t\Bigr)
+-\frac{A_1(t)}{A(t)}\operatorname{Cov}\Bigl(\frac{dP_{m,t}+D_t}{P_{m,t}},\frac{d\lambda_t}{\lambda_t}\Bigr),
+\end{aligned}
+\tag{26}
+\]
+
+\[
+\begin{aligned}
+\mu_{P_m}^{(1)}-r
+&=\kappa_A\sigma_{P_m,A}+\kappa_I^{(1)}\sigma_{P_m,I}\\
+&=\gamma\sigma_{D,A}\sigma_{P_m,A}+\bar\eta_t\,\omega(\lambda_t)\sigma_{P_m,I}\\
+&=A(t)\operatorname{Cov}\Bigl(\frac{dP_{m,t}+D_t}{P_{m,t}},dD_t\Bigr)
++\frac{A_2(t)}{A(t)}\operatorname{Cov}\Bigl(\frac{dP_{m,t}+D_t}{P_{m,t}},\frac{d\lambda_t}{\lambda_t}\Bigr).
+\end{aligned}
+\tag{27}
+\]
+
+第一行就是命题 3 的 \(\theta\) 乘上价格扩散：\(\kappa_A=\gamma\sigma_{D,A}\)，\(\kappa_I^{(2)}=-\bar\eta_t(1-\omega)\)，\(\kappa_I^{(1)}=\bar\eta_t\omega\)。在投资者 2 更乐观、因而 \(\bar\eta_t<0\) 的约定下，\(-\bar\eta_t(1-\omega)>0\)。若 \(\sigma_{P_m,I}>0\)，投资者 2 的感知超额收益高于同质项 \(\gamma\sigma_{D,A}\sigma_{P_m,A}\)，投资者 1 的低于同质项。作者的句子是：乐观一方要求更高的期望超额收益，悲观一方要求更低的；风险从悲观一方转到乐观一方。同质项本身不依赖 \(\bar\eta_t\)。
+
+协方差改写把同质项写成总绝对风险厌恶乘收益与股利增量的协方差，把无关风险项写成与 \(d\lambda/\lambda\) 的协方差。勘注 10：印刷系数是 \(A_k/A\)，参数行和 (24) 是 \(A/A_k\)。\(d\lambda/\lambda=\bar\eta\,dB^{I,(2)}\) 时，后一个协方差的扩散部分是 \(\sigma_{P_m,I}\bar\eta_t\)，要回到参数行必须乘 \(A/A_k\)，不是 \(A_k/A\)。
+
+客观测度下的超额收益是
+
+\[
+\begin{aligned}
+\mu_{P_m}-r
+&=\gamma\sigma_{P_m,A}\sigma_{D,A}
++(1-\omega(\lambda_t))\frac{\bar\mu_\delta-\bar\mu_\delta^{(1)}}{\sigma_I}\sigma_{P_m,I}
++\omega(\lambda_t)\frac{\bar\mu_\delta-\bar\mu_\delta^{(2)}}{\sigma_I}\sigma_{P_m,I}\\
+&=A(t)\operatorname{Cov}\Bigl(\frac{dP_{m,t}+D_t}{P_{m,t}},dD_t\Bigr)\\
+&\quad+\frac{A(t)}{A_1(t)}\frac{\bar\mu_\delta-\bar\mu_\delta^{(1)}}{\sigma_I}\sigma_{P_m,I}
++\frac{A(t)}{A_2(t)}\frac{\bar\mu_\delta-\bar\mu_\delta^{(2)}}{\sigma_I}\sigma_{P_m,I}.
+\end{aligned}
+\tag{28}
+\]
+
+这里没有投资者上标。第一项仍是同质情形。后两项是各人感知的长期均值相对客观 \(\bar\mu_\delta\) 的缺口，分别乘该人的消费份额 \((1-\omega)\) 和 \(\omega\)，再乘 \(\sigma_{P_m,I}/\sigma_I\)。因为 \(A/A_1=1-\omega\)、\(A/A_2=\omega\)，(28) 的两行彼此一致，也和 (24) 的份额权重一致。它们不是 \(\bar\eta_t=(\bar\mu_\delta^{(1)}-\bar\mu_\delta^{(2)})/\sigma_I\) 的消费份额加权。客观溢价依赖的是每个人离真相有多远，感知溢价依赖的是两人之间的差。
+
+作者对 (28) 的读法有三层，都不是定理。第一，计量若只看同质项，会随信念差的幅度产生偏差。第二，若股权溢价之谜（equity premium puzzle）来自同质情形，则额外两项有可能正到足以贴近观察到的期望超额收益。第三，额外两项为正的几种可能：若两名投资者的感知长期均值都低于真实值，则 \(\bar\mu_\delta-\bar\mu_\delta^{(i)}>0\)，在 \(\sigma_{P_m,I}>0\) 时两项都为正；若一正一负，符号由相对财富决定。举例时作者说，乐观者的感知均值高于真实值、悲观者的低于真实值，就要靠相对财富把两项调成正的。这个例子里乐观者的缺口 \(\bar\mu_\delta-\bar\mu_\delta^{(2)}\) 为负，并不是「两项都低于真实值」的情形。正文没有给出一组 \(\bar\mu_\delta^{(i)}\)、\(\omega\) 和 \(\sigma_{P_m,I}\) 使额外项确实为正，也没有写「观察到的」超额收益是多少。
+
+注 3.2。市场组合的价格或价格—股利比在现有设定下没有闭式。若能近似 \((1+\lambda_t^{1/\gamma})^\gamma\) 的过程，就可以写出价格扩散，再模拟收益水平并考察总量股权溢价。作者补了一句：收益过程一旦被模拟，收益水平和平均收益不因使用主观测度还是客观测度而改变，理由是观察一致性（observational consistency）。这句话没有证明。注的重点是：不管闭式还是近似，只有扩散过程更具体，才能讨论无关风险经信念差的数量效果。全文停在这里，没有近似式，也没有模拟。
+
+## 估计与经验
+
+本文没有估计表，没有样本，也没有数值算例。第 1 节预告的利率下降和超额收益的几种可能，都没有配参数。式 (25)、脚注 12 和注 3.2 把股价波动、交易量和股权溢价的模拟留到以后。第 4 节重复这一点：均衡量被无关风险改写，这与消费和组合收益受特质风险影响的近期文献方向一致；数量含义值得以后再做。式 (28) 里「额外项可能为正」不是计算结果。
+
+## 文献谱系
+
+只写本文实际分派的角色。年份按正文引用；勘注 11 的文献表年份不在这里重判谁对。
+
+系统性风险传统。CAPM、套利定价模型和线性因子模型被第 1 节当成对照：理性主体看法相同，定价的是系统性因子。Lintner（1965）在脚注 3 被改列进异质信念的早期工作，不承担 CAPM 公式的角色。本文没有写出一条 beta 定价并把它和 (28) 比较。
+
+意见分歧，并且分歧经过总风险。Harrison 与 Kreps（1978）、Varian（1985，1989）、Abel（1989）、Harris 与 Raviv（1993）、Morris（1994）支撑「同意各自保留分歧」。Williams（1977）、Wang（1996）、Detemple 与 Murthy、Basak（2005）是连续时间异质信念的位置。脚注 3 里的 Zapatero、Jouini 与 Napp、David、Dumas、Kurshev 与 Uppal、Weinbaum 只标出交换经济这一支，没有进入 (14)–(28)。Basak（2000）有两处角色：它本身是带无关风险的动态均衡资产定价，注 3.1 又用它和 Basak（2005）代替存在性证明。脚注 6 声称本文与这一支的差别在于信念分歧经过无关风险，而不是经过总风险。式 (3) 是这个差别的全部形式化。
+
+卖空约束。Lintner（1969）、Miller（1977）、Jarrow（1980）、Sun 与 Yang（2003）、Gallmeyer 与 Hollifield（2008）被用来说明，分歧文献里约束常常是价格效应的条件。本文的预算没有卖空约束。Gallmeyer 与 Hollifield 同时是模型声明上的近亲（第 2 节）和利率对照（命题 2 之后）：他们那里信念差不一律压低无风险利率。Sun 与 Yang 是本刊 2003 年的文章，脚注 1 只用它的存在性结果，不使用它的零贝塔定价。
+
+分歧的经验与交易量。Diether、Malloy 与 Scherbina，Buraschi 与 Jiltsov（2006），Xiong 与 Yan（2010）说明意见分歧会进入收益截面、期权交易量或债券波动。本文不匹配这些矩。脚注 12 把交易量留成将来的数值对象。
+
+特质风险被定价的另一条路。Ang、Hodrick、Xing 与 Zhang（2006）是截面上特质波动被定价的经验句子。Mankiw（1986）、Constantinides 与 Duffie（1996）、Constantinides 与 Ghosh（2014）、Storesletten、Telmer 与 Yaron（2004，2007）是不完全市场或未保险劳动收入上的消费异质性。第 1 节把它们写成本文不走的路：那些论文靠市场不完备或分散不足，本文声称靠信念差在完备市场里留下无关风险。命题 1 的文字只说消费被无关风险改写与这些结果「定性一致」，没有把 (22) 嵌进他们的矩。
+
+太阳黑子与理性疏忽。Cass 与 Shell（1983）只在脚注 2 给非系统性风险一个更早的名字，模型里没有外生的太阳黑子协调。Sims（2003，2006）和 Xiong 与 Peng（2006）给式 (3) 提供叙述。作者写明没有证据表明投资者用非系统性信息误读总股利均值，所以这一簇不是假设的经验基础。
+
+工具。Karatzas、Lehoczky 与 Shreve（1990）被附录用来支持状态价格的存在形式。Huang（1987）、Cuoco 与 He（1994）是随机权重代表性投资者的出处。Duffie（2001）是命题 4 里「超额收益等于风险价格与扩散系数之积」的出处。Dybvig 与 Huang（1988）只负责财富非负。Menzly、Santos 与 Veronesi（2004）的份额过程停在脚注 8。Bhamra 与 Uppal 只在脚注 11 与 Gallmeyer 与 Hollifield 一起被指向信念差过程。
+
+## 明确不覆盖
+
+不覆盖不完全市场，也没有未保险劳动收入。不覆盖卖空约束或任何其他交易限制；财富非负只被用来排除套利，没有进入四个命题的结论。不覆盖学习：\(\bar\mu_\delta^{(i)}\) 不是后验均值，\(\bar\eta_t\) 在长期均值为常数时是常数。不覆盖理性疏忽的信息选择，式 (3) 没有认知成本。
+
+不给个股的均衡价格、贝塔或截面回归。份额过程 \(s_t\) 没有被用。市场组合价格 (25) 没有闭式，脚注 12 和注 3.2 提到的波动率、交易量和股权溢价模拟都没有做。式 (28) 没有数值，不能当成对股权溢价之谜的数量解释。组合权重 \(\varphi_m\)、\(\varphi_s\) 没有解出。存在性条件没有列出。
+
+效用没有习惯、没有递归偏好、没有跨期替代弹性与 \(\gamma\) 的分离，也没有时间贴现。投资者只有两名，风险厌恶相同。客观过程 (2) 的扩散系数在命题里不再出现。生产经济只在脚注 3 被点名。
+
+## 阅读路径
+
+先读第 1 节后半的两条假设，再读第 2.1 节的 (3)–(5)，确认无关风险是被写进主观漂移的，不是写进客观股利 (1) 的。第 2.2 节的 (8) 是后文风险价格之差的来源。均衡只需要定义 3.1、(14)、(20)、命题 2 的第二行、命题 3 和命题 4 的 (28)。式 (25) 用来说明价格没有闭式即可。附录 (A.2)–(A.5) 是利率和风险价格的证明骨架；(A.1) 排印不足，不能代替命题 1。注 3.1 和注 3.2 各只有一段。第 4 节不增加公式。
+
+核对印刷时按勘注的编号回到 (7)、(9)、(14) 与命题 1 的定义句、(16)、(17)、(22) 的漂移、(23) 的权重、(25)、(26) 的系数。参考文献里的年份差见勘注 11，不影响 (5) 和 (28) 的符号。
+
+## 术语对照
+
+| 中文 | English | 备注 |
+|---|---|---|
+| 无关风险 | extraneous risk | 与总风险正交；不译成外生风险 |
+| 非系统性风险 | non-systematic risk | 标题用词；正文常与无关风险、特质风险并列 |
+| 特质风险 | idiosyncratic risk | 引不完全市场和劳动收入文献时的用词 |
+| 异质信念 | heterogeneous beliefs | |
+| 意见分歧 | difference of opinions | |
+| 同意各自保留分歧 | agree to disagree | 脚注 5 |
+| 信念差核 | belief difference kernel | \(\bar\eta_t\)，式 (5) |
+| 信念差过程 | belief difference process | \(\lambda_t\)，式 (15) |
+| 理性疏忽 | rational inattention | 只作 (3) 的叙述 |
+| 纯交换 | pure exchange | |
+| 完备金融市场 | complete financial market | |
+| 随机折现因子 | stochastic discount factor | 式 (7)、(10) |
+| 状态价格密度 | state price density | |
+| 风险的市场价格 | market price of risk | \(\kappa\) 与 \(\theta\) 在 (8) 和 (24) |
+| 鞅方法 | Martingale method | 式 (11) |
+| 幂效用 | power utility | 无时间贴现 |
+| 消费分享规则 | consumption sharing rule | 式 (20) |
+| 随机权重 | stochastic weight | 式 (14)、(16) |
+| 绝对风险厌恶 | absolute risk aversion | \(A_k=\gamma/c_k\)，式 (A.2) |
+| 谨慎参数 | prudence | \(P_k=(1+\gamma)/c_k\) |
+| 预防性储蓄 | precautionary savings | 命题 2 的第二、三项 |
+| 份额过程 | share process | 脚注 8，后文未用 |
+| 观察一致性 | observational consistency | 注 3.2，无证明 |
+| 太阳黑子 | sunspots | 仅脚注 2 |
+
+## 来源定位
+
+笔记依据 `papers/binh-2015-extraneous-risk-pricing-of-non-systematic-risk.pdf`，`pdfinfo` 为 18 页，刊头页码 335–352。第 1 节在期刊页 335–338。客观股利 (1)、(2) 在期刊页 338，主观漂移 (3)、(4) 在期刊页 339，信念差核 (5) 在期刊页 340。价格 (6) 在期刊页 340，折现因子 (7) 与风险价格差 (8) 在期刊页 341。财富 (9) 跨期刊页 341–342，静态问题 (11) 和一阶条件 (12) 在期刊页 342。定义 3.1 在期刊页 342–343，出清 (13)、权重 (14)–(16) 在期刊页 343。命题 1 的 (17)–(22) 跨期刊页 343–344，注 3.1 在期刊页 345。命题 2 的 (23) 在期刊页 345，命题 3 的 (24) 和价格 (25) 在期刊页 346，命题 4 的 (26)–(28) 在期刊页 347，注 3.2 在期刊页 348。第 4 节在期刊页 349。附录 (A.1) 在期刊页 349，(A.2)–(A.5) 在期刊页 350，命题 3 和命题 4 的证明各一句，在期刊页 351。参考文献在期刊页 351–352。

@@ -1,0 +1,590 @@
+---
+title: "更有效的最优空间三阶段最小二乘"
+subtitle: "Zhang、Zhu, Annals of Economics and Finance (2010)"
+description: "在空间两阶段最小二乘上再迭代一步，用随样本量缓慢增加的矩函数逼近误差密度的得分。正态下最优三阶段估计与最优两阶段估计渐近等价，非正态下渐近方差缩小为后者的 1/E(φ²)；只有二次型矩渐近可忽略时，它才进一步与拟最大似然及 Lee（2007a）的广义矩估计看齐。"
+date: 2010-05-01
+categories: [AEF2010, 空间自回归, 渐近效率]
+paper-id: zhang-2010-a-more-efficient-best-spatial-three-stage-least
+lang: zh-CN
+---
+
+## 导览
+
+| 项目 | 内容 |
+|---|---|
+| 作者 | Zhengyu Zhang 与 Pingfang Zhu，标题页印出的就是这两人。标题后有星号。两人都在 Research Center of Econometrics, Shanghai Academy of Social Sciences, Shanghai, 200020, China。Zhang 的电邮是 `zyzhang@sass.org.cn`。Zhu 的首页没有电邮。本文的 Zhengyu Zhang 不是讨论实际利率波动的 Yongli Zhang，两篇笔记不要合并 |
+| 资助 | 星号脚注：国家自然科学基金「Spatial econometrics: theory and application to the spatial deployment efficiency of modern urban service industry」（编号 70871083）。并感谢密歇根大学 China Data Center 的 Shuming Bao 教授，其资助来自另一项国家自然科学基金「A study of the applications of remote sensing, GIS and spatial-temporal modeling methods in the analysis of recurrent diseases」（编号 40671146）。同时感谢本中心 Guolin Jiang、Qing Han 与一位匿名审稿人 |
+| 出处 | *Annals of Economics and Finance*，第 11 卷第 1 期，期刊页 155–184。首页刊头印 `ANNALS OF ECONOMICS AND FINANCE 11-1, 155–184 (2010)`。刊头的 `11-1` 与官方第 11 卷第 1 期一致，没有卷期冲突。页 155 下方的 `1529-7373/2010` 是刊号片段，不是 DOI |
+| 书目题名 | 印出的英文标题是 *A More Efficient Best Spatial Three-stage Least Squares Estimator for Spatial Autoregressive Models*。与目录字符串一致。paper-id 停在 `least`，不改文件名 |
+| DOI | 官方记录未见 DOI。原文 URL：<http://aeconf.com/Articles/May2010/aef110106.pdf> |
+| 日期 | 2010 年 5 月（YAML 记该月 1 日；日未知。URL 路径为 `May2010`。PDF 元数据 CreationDate 是 2010-04-18，是排版日期，不是发行日） |
+| 页数 | 30（`pdfinfo`；与期刊页 155–184 的页数一致） |
+| 分类号 | 关键词：Spatial autoregressive model; 3SLSE; GMME; Relative asymptotic efficiency。JEL：C13; C14; C21（分号，按首页） |
+
+摘要有一句要和编号命题核对，这里只标定位置，比较放在第 3 节。Lee（2003）的最优空间两阶段最小二乘估计量（best spatial two-stage least squares estimator, BS2SLSE）再做一步迭代，得到方程组个数为 \(J\) 的三阶段对应物，称为最优空间三阶段最小二乘估计量（best spatial three-stage least squares estimator, BS3SLSE）。摘要说它在正态下与 BS2SLSE 等价，在非正态下更有效。正文没有另起一条叫这个名字的定理。命题 1 给出任意合格工具下空间三阶段最小二乘估计量（spatial three-stage least squares estimator, S3SLSE）的渐近方差 \(\sigma_0^2(\mathcal{I}\Omega)^{-1}\)，紧接着的式 (15) 是同一工具下两阶段估计的方差 \(\sigma_0^2\Omega^{-1}\)，柯西不等式给出 \(\mathcal{I}=\mathbb{E}(\phi^2)\ge 1\)，等号当且仅当新息为正态。命题 2 把工具换成 Lee（2003）的最优工具及其可行形式，方差里的 \(\Omega\) 换成 \(\Omega_b\)，标量 \(\mathcal{I}\) 不动。因此摘要的那一句成立，而且比值是 \(1/\mathcal{I}\)，不依赖工具是否最优。摘要没有说「在一切空间权重下都与最大似然等价」。与拟最大似然、与带二次型矩的广义矩估计看齐，还要式 (21)，充分条件是 \(h_n\to\infty\)。这一点第 3 节和第 6 节写清楚了，引言第 (b) 点把 Liu 等（2006）也放进等价类的括号里，比第 6 节宽，读的时候以第 3 节和第 6 节为准。
+
+## 问题与模型
+
+### 第 1 节：模型与本文要补的一步
+
+截面或面板上的结果往往不独立。一种依赖是每个截面单位的因变量部分地取决于邻近单位因变量的加权平均，文献称为因变量的空间滞后（spatial lag）。由此得到空间自回归模型（spatial autoregressive model, SAR；Anselin 1988），式 (1)：
+
+\[
+y_n=\lambda_0 W_n y_n+X_n\beta_0+u_n,\qquad u_n=\alpha_0 l_n+\sigma_0\epsilon_n.
+\]
+
+\(y_n\) 是 \(n\times 1\)。\(W_n\) 是已知常数的空间权重矩阵（spatial weights matrix），空间相关的强度由单个参数 \(\lambda_0\) 缩放。\(X_n\) 是 \(n\times k\)，各列随空间单位变化，\(\beta_0\) 是 \(k\times 1\)。\(\epsilon_n\) 的分量独立同分布，与 \(X_n\) 独立，均值零、方差一。\(l_n\) 是全一向量。\(\alpha_0\) 与 \(\sigma_0\) 是 \(u_n\) 的位置与尺度。脚注 1：凡带下标 0 的参数都是生成数据的真值。后文凡带波浪号的量都是某个一致的初值估计，脚注 2。
+
+已有估计量在引言里排成一条效率阶梯，角色留到文献谱系，这里只定对象。Kelejian and Prucha（1998）的空间两阶段最小二乘估计量（spatial two-stage least squares estimator, S2SLSE），由 Lee（2003）用渐近最优工具改进为 BS2SLSE。Lee（2004）给出拟最大似然估计量（quasi-maximum likelihood estimator, QMLE）的渐近分布。Lee（2007a）与 Liu 等（2006）用一组仔细挑选的矩做计算上简单的广义矩估计量（generalized method of moments estimator, GMME）：不依赖分布的最优广义矩在正态下可以和 QMLE 一样有效，非正态下相对 QMLE 更有效。
+
+本文不走似然，而在 BS2SLSE 上再迭代一步。(a) 这一步称为 S3SLSE，是 \(J\) 个方程的三阶段最小二乘在空间模型上的对应物；也可看成广义矩，矩的个数 \(J\) 等于方程个数，并且随 \(n\) 非常慢地增加。(b) 给出空间权重应有的一般特征，使得最优工具下的 BS3SLSE 与 Lee（2004）的最大似然、以及 Lee（2007a）和 Liu 等（2006）的广义矩渐近等价，在该特征之外则更有效。第 6 节把「之外」收紧为：在每个单位会受到截面上显著一部分单位的合计影响时，正态下与 Lee（2004）、Lee（2007a）等价，非正态下更有效。引言把这两句压在一起，条件以第 3 节的式 (21) 为准。
+
+组织：第 2 节构造估计量，第 3 节大样本性质及与最大似然、广义矩的渐近效率，第 4 节蒙特卡洛，第 5 节用中国市级政府争夺外商直接投资（foreign direct investment, FDI）重估环境「竞次」（race-to-the-bottom）。第 6 节收束，证明在附录。
+
+### 第 2 节：从线性矩到三阶段闭式
+
+Lee（2007a）把 Kelejian and Prucha（1998）的 S2SLSE 写成广义矩。线性矩是式 (2)：
+
+\[
+g_n(\theta,\alpha)=n^{-1}Q_n'(u_n(\theta)-\alpha l_n),
+\]
+
+\(\theta=(\lambda,\beta')'\)，\(u_n(\theta)=y_n-Z_n\theta\)，\(Z_n=(W_n y_n,X_n)\)。\(Q_n\) 是 \(n\times k_x\) 的工具变量（instrumental variables）矩阵，含一列全一，由 \(W_n\) 与 \(X_n\) 构造。真值处 \(\mathbb{E}(g_n(\theta_0,\alpha_0))=0\)。S2SLSE 解式 (3)：
+
+\[
+\min_{(\theta,\alpha)\in\Theta\times A} g_n(\theta,\alpha)'a_n'a_n g_n(\theta,\alpha).
+\]
+
+\(\Theta\subset\mathbb{R}^{k+1}\)、\(A\subset\mathbb{R}\) 紧，真值在内部。\(a_n\) 行满秩，秩至少 \(k+2\)，并收敛到满秩常数阵 \(a_0\)。这是 Hansen（1982）的最优加权问题。对给定的 \(Q_n\)，取 \(a_n'a_n=(Q_n'Q_n)^{-1}\)，闭式为式 (4)：
+
+\[
+\begin{aligned}
+\hat\theta_{s2sls,n}
+&=\Bigl(Z_n'Q_n(Q_n'Q_n)^{-1}Q_n'\Gamma_n Q_n(Q_n'Q_n)^{-1}Q_n'Z_n\Bigr)^{-1}\\
+&\quad\times Z_n'Q_n(Q_n'Q_n)^{-1}Q_n'\Gamma_n Q_n(Q_n'Q_n)^{-1}Q_n'y_n,
+\end{aligned}
+\]
+
+\(\Gamma_n=I_n-l_nl_n'/n\)，即对全一列的去均值投影。
+
+读法，不是把式 (4) 改写成别的权重。若矩是 \(Q_n'(u-\alpha l)\) 且新息同方差，把 \(\alpha\) 集中掉之后，矩的方差与 \(Q_n'\Gamma_n Q_n\) 成正比，汉森最优权重应是 \((Q_n'\Gamma_n Q_n)^{-1}\)，估计量里出现的是 \(Q_n(Q_n'\Gamma_n Q_n)^{-1}Q_n'\)，不是两个 \((Q_n'Q_n)^{-1}\) 把 \(\Gamma_n\) 夹在中间。正文明确说权重取 \((Q_n'Q_n)^{-1}\)，式 (4) 与后文式 (14) 的 \(\Omega\) 用的是同一种夹心，命题内部自洽。它一般不等于以 \((Q'\Gamma Q)^{-1}\) 为权重的估计量。等号在最优工具上恢复：命题 2 的证明第 (i) 步说明，一旦 \(Q_{o,n}\) 的列空间正好是 \((l_n,\,G_n(X_n\beta_0+\alpha_0 l_n),\,X_n)\)，这个夹心作用在 \((G_n(X_n\beta_0+\alpha_0 l_n),X_n)\) 上就等于直接左乘 \(\Gamma_n\)。所以「权重不是完全的汉森权重」只影响非最优工具下的式 (14)，不影响 BS3SLSE 的式 (18)。
+
+误差与回归元独立时，误差的任意函数都与由回归元和权重造出的工具不相关。\(m(\cdot)\) 可微，\(\mu=\mathbb{E}(m(u_{n1}))\)，则有式 (5)：\(n^{-1}\mathbb{E}[Q_n'(m(u_n)-\mu l_n)]=0\)。直接用这种矩，估计量不是位置与尺度同变的。Newey（1988）的办法是先用位置与尺度的初值做调整，\(\widetilde m(u)=m((u-\tilde\alpha)/\tilde\sigma)\)。\(\tilde\theta\) 可以是 S2SLSE。\(\tilde\alpha\)、\(\tilde\sigma\) 可以是 \(u_{ni}(\tilde\theta)\) 的样本均值和样本标准差。下一节证明：用 \(\widetilde m\) 与用已知 \((\alpha_0,\sigma_0)\) 标准化的 \(m\)，渐近性质相同。
+
+取 \(J\) 个可微函数 \(m_{J1},\ldots,m_{JJ}\)，矩写成式 (6) 的 \(J\) 块：
+
+\[
+\tilde g_{J,n}(\delta_J)
+=\frac1n
+\begin{bmatrix}
+Q_n'\bigl(\widetilde m_{J1}(u_n(\theta))-\mu_{J1}l_n\bigr)\\
+\vdots\\
+Q_n'\bigl(\widetilde m_{JJ}(u_n(\theta))-\mu_{JJ}l_n\bigr)
+\end{bmatrix},
+\]
+
+\(\delta_J=(\theta',\mu_J')'\)，\(\mu_{Jj}=\mathbb{E}(m_{Jj}(u_{n1}))\)，\(Q_n=(l_n,q_n)\) 仍含全一列。\(J=J(n)\) 随 \(n\) 缓慢增加。这一段把估计量明确说成 Newey（1988）自适应广义矩的空间推广。广义矩问题是式 (7)：\(\min_{\delta_J}\tilde g_{J,n}'a_n'a_n\tilde g_{J,n}\)。
+
+\(\widetilde m_{Jj}(u_n(\theta))\) 对 \(\theta\) 高度非线性。在初值 \(\tilde\theta\) 处一阶展开，式 (8)：
+
+\[
+\widetilde m_{Jj}(u_n(\theta))
+=\widetilde m_{Jj}(u_n(\tilde\theta))
+-\widehat{\mathcal{M}}_{Jj}(u_n(\bar\theta))Z_n(\theta-\tilde\theta),
+\quad j=1,\ldots,J,
+\]
+
+\(\bar\theta\) 在 \(\theta_0\) 与 \(\tilde\theta\) 之间。\(\widehat{\mathcal{M}}_{Jj}\) 是对角阵，对角元为导数 \(\dot{\widetilde m}_{Jj}(u_{ni}(\theta))\)，而 \(\dot{\widetilde m}_{Jj}(u)=\tilde\sigma^{-1}\dot m_{Jj}((u-\tilde\alpha)/\tilde\sigma)\)。再把这个对角阵近似成纯量矩阵 \(\widetilde{\mathbb{M}}_{Jj}I_n\)，\(\widetilde{\mathbb{M}}_{Jj}=n^{-1}\sum_{i=1}^n\dot{\widetilde m}_{Jj}(u_{ni}(\tilde\theta))\)。记 \(\widetilde{\mathbb{M}}_J=(\widetilde{\mathbb{M}}_{J1},\ldots,\widetilde{\mathbb{M}}_{JJ})'\)。构造式 (9)、式 (10)：
+
+\[
+\tilde Y_{J,n}
+=
+\begin{bmatrix}
+\widetilde m_{J1}(u_n(\tilde\theta))+\widetilde{\mathbb{M}}_{J1}Z_n\tilde\theta\\
+\vdots\\
+\widetilde m_{JJ}(u_n(\tilde\theta))+\widetilde{\mathbb{M}}_{JJ}Z_n\tilde\theta
+\end{bmatrix},
+\qquad
+\tilde Z_{J,n}
+=
+\bigl[\widetilde{\mathbb{M}}_J\otimes Z_n,\; I_J\otimes l_n\bigr].
+\]
+
+右端对 \(\theta\) 已是线性的。把式 (8) 代回式 (7)，像从式 (3) 解 \((\theta,\alpha)\) 那样解 \(\delta_J\)，得到式 (11)：
+
+\[
+\begin{aligned}
+\hat\delta_{s3sls,J,n}
+&=
+\Bigl[
+\tilde Z_{J,n}'
+\bigl(\widetilde\Sigma_J^{-1}\otimes Q_n(Q_n'Q_n)^{-1}Q_n'\bigr)
+\tilde Z_{J,n}
+\Bigr]^{-1}\\
+&\quad\times
+\tilde Z_{J,n}'
+\bigl(\widetilde\Sigma_J^{-1}\otimes Q_n(Q_n'Q_n)^{-1}Q_n'\bigr)
+\tilde Y_{J,n}.
+\end{aligned}
+\]
+
+\(\widetilde\Sigma_J\) 是 \((\widetilde m_{J1}(u)-\mu_{J1}l_n,\ldots,\widetilde m_{JJ}(u)-\mu_{JJ}l_n)\) 的协方差估计，元素
+
+\[
+\widetilde\Sigma_{J,ij}
+=n^{-1}\sum_{k=1}^n
+\bigl(\widetilde m_{Ji}(u_{nk}(\tilde\theta))-\tilde\mu_{Ji}\bigr)
+\bigl(\widetilde m_{Jj}(u_{nk}(\tilde\theta))-\tilde\mu_{Jj}\bigr).
+\]
+
+式 (11) 就是 \(J\) 个方程的三阶段最小二乘：各方程共享回归元 \(Z_n\)，各有自己的截距，方程间协方差是 \(\widetilde\Sigma_J\)，工具仍是 \(Q_n\)。纯量近似 \(\widetilde{\mathbb{M}}_{Jj}I_n\) 是把非线性广义矩收成线性三阶段的那一步；命题 1 的证明要说明它不改变极限分布。
+
+## 识别或主要命题
+
+全文没有定理编号。核心是命题 1、命题 2，加上它们和式 (15)、式 (20)、式 (21) 的比较。附录引理 A.1 至 A.10 是证明用的技术引理，不单独构成效率结论。对象始终是式 (1) 的 \(\theta_0=(\lambda_0,\beta_0')'\)，不是 \(\alpha_0\) 本身；\(\alpha_0\) 在矩里被 \(\Gamma_n\) 集中掉。
+
+记 \(S_n(\lambda)=I_n-\lambda W_n\)，\(S_n=S_n(\lambda_0)\)，\(G_n=W_n S_n^{-1}\)。矩阵范数 \(\|A_n\|=\max_{i,j}|a_{n,ij}|\) 是元素最大绝对值，脚注 3 另用行和、列和范数 \(\|\cdot\|_\infty\)、\(\|\cdot\|_1\) 定义一致有界。
+
+### 假设 1–7
+
+假设 1。\(\epsilon_{n1},\ldots,\epsilon_{nn}\) 独立同分布，密度 \(f(\epsilon)\)，均值零、方差一，四阶矩有限。\(f\) 绝对连续，拉东–尼科迪姆导数 \(\dot f\) 满足 \(\int(\dot f^2/f)\,d\epsilon<\infty\)。正文说这是 Hájek and Šidák（1967）意义下的正则密度。四阶矩用来启用较简单的中心极限定理。积分条件就是得分（score）\(\phi(\epsilon)=-\dot f(\epsilon)/f(\epsilon)\) 的二阶矩有限，后面的 \(\mathcal{I}=\mathbb{E}(\phi^2)\) 因此有限。
+
+假设 2。\(X_n\) 是 \(n\times k\) 非随机、列满秩，元素一致有界，\(\lim_{n\to\infty}n^{-1}X_n'X_n\) 存在且非奇异。非随机与一致有界是为了分析上好处理。
+
+假设 3。\(W_n\) 对角线为零。\(S_n=I_n-\lambda_0 W_n\) 非奇异。\(S_n^{-1}\) 与 \(W_n\) 的行和、列和绝对一致有界。这把截面依赖限制在可允许的程度，来自 Kelejian and Prucha（1999）。
+
+假设 3 下面用 Lee（2004）把两种空间环境分开，后面式 (21) 直接用到这段。Lee（2004）设 \(W_n\) 的元素为一致的 \(O(h_n^{-1})\)，\(\{h_n\}\) 可以有界也可以发散。\(h_n\) 有界：每个单位只有少数邻居，权重通常按地理邻近定义（Kelejian and Prucha 1999）。\(h_n\) 发散：每个单位有大量邻居，常见于社会互动或整群抽样（Case 1991, 1992；Lee 2007b）。Case（1992）里「邻居」是印度尼西亚农村爪哇同一区内的农户，\(W_n\) 为块对角。\(R\) 个区，第 \(r\) 区 \(m_r\) 户，区内等权 \(W_r=(m_r-1)^{-1}(l_{m_r}l_{m_r}'-I_{m_r})\)，\(W_n=\mathrm{diag}\{W_1,\ldots,W_R\}\)。此时 \(h_n=O(\bar m)\)，\(\bar m=n/R\) 是平均组规模，随 \(n\) 增加。
+
+假设 4。\(Q_n\) 是由 \(X_n\) 与 \(W_n\) 构成的 \(n\times k_x\) 非随机阵，第一列全一，列满秩，元素一致有界，\(\lim n^{-1}Q_n'Q_n\) 存在且非奇异，并且 \(\lim n^{-1}Q_n'Z_n\) 存在。条件写得很宽，是为了先搭一个一般的广义矩框架；后文的渐近最优 \(Q_n\) 会自动满足。
+
+假设 5。\(\sqrt n(\tilde\theta-\theta_0)\)、\(\sqrt n(\tilde\alpha-\alpha_0)\)、\(\sqrt n(\tilde\sigma^2-\sigma_0^2)\) 都依概率有界。初值要 \(\sqrt n\) 一致。摘要说迭代基于 BS2SLSE；式 (16) 的例子也是 BS2SLSE。第 4 节和第 5.3 节实际用的初值是 QMLE 或最大似然。只要该初值满足假设 5，命题 2 的极限分布不变。
+
+假设 6。\(J(n)\to\infty\)，且 \(J\cdot\ln J/\ln n\to 0\)。正文说这个增长速度很慢，慢于样本量的自然对数。由 \(J\ln J=o(\ln n)\) 确实推出 \(J=o(\ln n)\)。
+
+假设 7。\(m_{Jj}(\epsilon)=m_{J1}(\epsilon)^j\)，\(j=1,\ldots,J\)。\(m_{J1}\) 连续可微。对任意 \(\sigma_0>0\) 与 \(\alpha_0\)，存在 \((\alpha_0,\sigma_0)\) 的邻域 \(N\)、可测函数 \(B_1(u)\)、\(B_2(u)\) 和 \(\tau>0\)，使得 \(\mathbb{E}[\exp(\tau B_1(u))]\) 与 \(\mathbb{E}[B_2^4(u)(1+u^4)]\) 存在，并且在 \(N\) 上
+
+\[
+\sup_N\bigl|m_{J1}((u-\alpha)/\sigma)\bigr|\le B_1(u),
+\quad
+\sup_N\bigl|\dot m_{J1}((u-\alpha)/\sigma)\bigr|\le B_2(u),
+\]
+
+以及式 (12)：导数对 \((\alpha,\sigma)\) 的差由 \(B_2(u)\|(\alpha,\sigma)-(\alpha_0,\sigma_0)\|\) 控制。
+
+假设 7 会反过来限制 \(\epsilon\) 的分布。若 \(m_{J1}(\epsilon)=\epsilon\)，则上面的指数矩条件要求 \(\epsilon\) 的矩母函数存在，一般不合适。可以选对一切分布都成立的有界函数，只要一阶导数足够规矩。例子：\(m_{J1}(\epsilon)=\epsilon/(1+\epsilon^2)^{1/2}\) 对 \(\epsilon\) 的任何分布都满足假设 7。第 4 节、第 5.3 节用的就是这个函数的幂。
+
+### 命题 1：S3SLSE 的极限分布
+
+命题 1。设假设 1–7 成立。则
+
+\[
+\sqrt n\bigl(\hat\theta_{s3sls,J,n}-\theta_0\bigr)
+\to_d
+\mathcal N\bigl(0,\,\sigma_0^2(\mathcal{I}\Omega)^{-1}\bigr),
+\tag{13}
+\]
+
+其中 \(\mathcal{I}=\mathbb{E}(\phi^2(\epsilon))\)，\(\phi(\epsilon)=-\dot f(\epsilon)/f(\epsilon)\)，
+
+\[
+\begin{aligned}
+\Omega
+&=\lim_{n\to\infty}
+\frac1n
+\bigl(G_n(X_n\beta_0+\alpha_0 l_n),\,X_n\bigr)'
+Q_n(Q_n'Q_n)^{-1}Q_n'\Gamma_n Q_n(Q_n'Q_n)^{-1}Q_n'\\
+&\qquad\times
+\bigl(G_n(X_n\beta_0+\alpha_0 l_n),\,X_n\bigr),
+\end{aligned}
+\tag{14}
+\]
+
+\(G_n=W_n S_n^{-1}\)。并且 \(\|(\widetilde{\mathcal{I}}\widetilde\Omega)^{-1}-(\mathcal{I}\Omega)^{-1}\|\to_p 0\)。这里 \(\widetilde{\mathcal{I}}=\tilde\sigma^2\widetilde{\mathbb{M}}_J'\widetilde\Sigma_J^{-1}\widetilde{\mathbb{M}}_J\)，\(\widetilde{\mathbb{M}}_J\) 与 \(\widetilde\Sigma_J\) 分别在式 (8)、式 (11) 之下定义，
+
+\[
+\begin{aligned}
+\widetilde\Omega
+&=\frac1n
+\bigl(\tilde G_n(X_n\tilde\beta+\tilde\alpha l_n),\,X_n\bigr)'
+Q_n(Q_n'Q_n)^{-1}Q_n'\Gamma_n Q_n(Q_n'Q_n)^{-1}Q_n'\\
+&\qquad\times
+\bigl(\tilde G_n(X_n\tilde\beta+\tilde\alpha l_n),\,X_n\bigr),
+\end{aligned}
+\]
+
+\(\tilde G_n=W_n(I_n-\tilde\lambda W_n)^{-1}\)。
+
+\(\Omega\) 里出现的不是内生的 \(W_n y_n\)，而是 \(G_n(X_n\beta_0+\alpha_0 l_n)\)。因为 \(W_n y_n=G_n(X_n\beta_0+u_n)\)，条件期望落到 \(G_n(X_n\beta_0+\alpha_0 l_n)\) 上；工具 \(Q_n\) 再对这个条件期望和 \(X_n\) 做式 (4) 那种夹心。\(\Gamma_n\) 去掉与全一列共线的方向，所以极限方差是 \(\theta\) 的，位置参数已经集中掉。
+
+同一工具下的两阶段基准是紧接着的一段，不是另一个命题。Lee（2007）在一些正则条件下给出式 (4) 的极限分布
+
+\[
+\sqrt n\bigl(\hat\theta_{s2sls,n}-\theta_0\bigr)
+\to_d
+\mathcal N\bigl(0,\,\sigma_0^2\Omega^{-1}\bigr).
+\tag{15}
+\]
+
+勘注：这一段引用写成 Lee（2007），参考文献里 2007 年有两篇，正文别处用 2007a 指广义矩与两阶段最小二乘（*Journal of Econometrics* 137），用 2007b 指群体互动（同刊 140）。式 (15) 讨论的是 S2SLSE 的极限分布，对应的是 2007a 那一篇。
+
+### 正态下等价、非正态下更有效
+
+效率差由柯西–施瓦茨读出。正文印的是 Cauchy-Schwartz：
+
+\[
+\mathbb{E}(\phi^2)\ge \mathbb{E}^2(\phi\epsilon)/\mathbb{E}(\epsilon^2)=1,
+\]
+
+等号当且仅当 \(\phi=c\epsilon\)，也就是 \(\epsilon\) 为正态。方差一且均值零时，分部积分在边界项消失的条件下给出 \(\mathbb{E}(\phi\epsilon)=1\)，所以下界是 1；标准正态的得分就是 \(\phi(\epsilon)=\epsilon\)，从而 \(\mathcal{I}=1\)。微分方程 \(-\dot f/f=c\epsilon\) 的解是正态密度，在方差已标准化时 \(c=1\)。
+
+因此式 (13) 的渐近协方差是式 (15) 的 \(1/\mathcal{I}\) 倍：\(\mathcal{I}\) 是标量，\((\mathcal{I}\Omega)^{-1}=\Omega^{-1}/\mathcal{I}\)。正态时 \(\mathcal{I}=1\)，S3SLSE 与 S2SLSE 渐近等价，多出来的幂次矩不带来一阶信息，因为正态得分对 \(\epsilon\) 是线性的，线性矩已经用尽分布里的信息。非正态时 \(\mathcal{I}>1\)，S3SLSE 的渐近方差按正定序更小。这一比较不需要 \(h_n\to\infty\)，也不需要工具是最优的：两边用同一个 \(Q_n\)，\(\Omega\) 相同，只差标量 \(\mathcal{I}\)。
+
+摘要写的是 BS3SLSE 而不是任意工具的 S3SLSE。把工具换成下面的最优工具之后，\(\Omega\) 换成两边共同的 \(\Omega_b\)，标量仍然是 \(\mathcal{I}\)。所以摘要那一句是命题 1、式 (15) 的柯西比较、再加命题 2，而不是一条独立的命题。它成立。
+
+### 最优工具与命题 2
+
+Lee（2003）指出 Kelejian and Prucha（1998）对模型 (1) 的广义两阶段程序不是渐近最优的，因而用渐近最优工具矩阵定义 BS2SLSE。对式 (14)，把同一选择延到 S3SLSE：\(Q_{o,n}=(l_n,\,G_n(X_n\beta_0+\alpha_0 l_n),\,X_n)\)。实践中真值未知，用初值 \(\tilde\beta\)、\(\tilde\lambda\)、\(\tilde\alpha\)（例如它们的 BS2SLSE）代入，\(\tilde Q_{o,n}=(l_n,\,\tilde G_n(X_n\tilde\beta_0+\tilde\alpha_0 l_n),\,X_n)\)。可行 BS3SLSE 是式 (16)，即把式 (11) 的 \(Q_n\) 换成 \(\tilde Q_{o,n}\)。
+
+命题 2。设假设 1–7 成立。则可行估计与使用真值工具的 BS3SLSE 有同一极限分布：
+
+\[
+\sqrt n\bigl(\hat\theta_{fbs3sls,J,n}-\theta_0\bigr)
+\to_d
+\mathcal N\bigl(0,\,\sigma_0^2(\mathcal{I}\Omega_b)^{-1}\bigr),
+\tag{17}
+\]
+
+\[
+\Omega_b
+=\lim_{n\to\infty}
+\frac1n
+\bigl(G_n(X_n\beta_0+\alpha_0 l_n),\,X_n\bigr)'
+\Gamma_n
+\bigl(G_n(X_n\beta_0+\alpha_0 l_n),\,X_n\bigr).
+\tag{18}
+\]
+
+式 (18) 不再含 \(Q(Q'Q)^{-1}Q'\)。最优工具的列空间已经张成 \((l_n,R_n)\)，\(R_n=(G_n(X_n\beta_0+\alpha_0 l_n),X_n)\)，夹心在这个列空间上等于 \(\Gamma_n\)，证明第 (i) 步把这件事写成等式。于是 BS2SLSE 在同一最优工具下的渐近方差是 \(\sigma_0^2\Omega_b^{-1}\)，BS3SLSE 是它的 \(1/\mathcal{I}\) 倍。正态等价、非正态更有效，对摘要里的那个估计量成立。
+
+### 与 QMLE、与带二次型矩的 GMME：式 (20) 与式 (21)
+
+和 QMLE、GMME 比，不能只看 \(\mathcal{I}\)。Lee（2007a）说明模型 (1) 的 QMLE 渐近等价于使用式 (19) 的广义矩估计。矩是最优线性矩再加上一条二次型矩：
+
+\[
+\begin{aligned}
+g_n(\theta,\alpha)
+=\frac1n
+\Biggl[
+&(u_n(\theta)-\alpha l_n)'Q_{o,n},\\
+&(u_n(\theta)-\alpha l_n)'
+\Bigl(G_n-\frac{\mathrm{tr}(G_n)}{n}I_n\Bigr)
+(u_n(\theta)-\alpha l_n)
+\Biggr],
+\end{aligned}
+\tag{19}
+\]
+
+\(Q_{o,n}\) 即上面的最优工具。把由此得到的 \((\theta_0',\alpha_0)'\) 的估计记为 \((\hat\theta_{gmm,n}',\hat\alpha_{gmm,n})'\)。要比较的是 BS3SLSE \(\hat\theta_{bs3sls,J,n}\) 相对于这个 \(\hat\theta_{gmm,n}\)。Lee（2007a）算出的渐近方差是式 (20)。参数顺序是 \((\lambda,\beta',\alpha)'\)，共 \(k+2\) 维。矩阵在取逆之前分成 \(\lambda\) 的一维块和 \((\beta',\alpha)\) 对应的 \((X_n,l_n)\) 块：
+
+\[
+\begin{aligned}
+&\mathrm{AsyVar}
+\begin{pmatrix}\sqrt n\,\hat\theta_{gmm,n}'\\ \sqrt n\,\hat\alpha_{gmm,n}\end{pmatrix}
+\\
+&\quad=
+\begin{pmatrix}
+\dfrac1n\mathrm{tr}\Bigl(\bigl(G_n-\dfrac{\mathrm{tr}(G_n)}{n}I_n\bigr)^s G_n\Bigr)
++\dfrac1{\sigma_0^2 n}R_{g,n}'R_{g,n}
+&
+\dfrac1{\sigma_0^2 n}R_{g,n}'(X_n,l_n)
+\\[1em]
+\dfrac1{\sigma_0^2 n}(X_n,l_n)'R_{g,n}
+&
+\dfrac1{\sigma_0^2 n}(X_n,l_n)'(X_n,l_n)
+\end{pmatrix}^{-1},
+\end{aligned}
+\tag{20}
+\]
+
+其中 \(R_{g,n}=G_n(X_n\beta_0+\alpha_0 l_n)\)，\(A_n^s=A_n+A_n'\)。二次型矩的贡献是左上角的迹项，它只进入 \(\lambda\) 的信息；线性矩的贡献是 \(1/(\sigma_0^2 n)\) 乘上 \(R_{g,n}\) 与 \((X_n,l_n)\) 的格拉姆块。
+
+一般而言，不能保证 BS3SLSE 比这个 GMME 更有效，因为后者用了二次型矩，而式 (11) 的矩全是误差的函数对工具的线性投影，没有 \((u-\alpha l)'G(u-\alpha l)\) 那一项。效率改进有保证，当且仅当二次型矩被线性矩渐近支配，正文写成「或简单地」式 (21)：
+
+\[
+\frac1n\mathrm{tr}
+\Biggl(
+\Bigl(G_n-\frac{\mathrm{tr}(G_n)}{n}I_n\Bigr)^s G_n
+\Biggr)
+=o(1).
+\tag{21}
+\]
+
+理由用分块逆，不需要再引入新的估计量。式 (21) 成立时，式 (20) 里的迹项消失，剩下的信息矩阵就是线性矩的信息。把位置参数 \(\alpha\) 按分块逆集中掉之后，\(\hat\theta_{gmm,n}\) 的渐近方差与式 (15) 的 BS2SLSE 相同，也就是 \(\sigma_0^2\Omega_b^{-1}\)（最优工具下 \(\Omega=\Omega_b\)）。再与式 (17) 比：正态时 \(\mathcal{I}=1\)，BS3SLSE、BS2SLSE、这个 GMME、从而 QMLE，四者的 \(\theta\) 渐近方差相同；非正态时 \(\mathcal{I}>1\)，BS3SLSE 的方差是该共同方差的 \(1/\mathcal{I}\)，因而比 QMLE 和式 (19) 的 GMME 更有效。
+
+式 (21) 的一个充分条件是 \(h_n\to\infty\)。按假设 3 下的评注，这表示每个单位会受到截面上显著一部分单位的合计影响，也就是组规模或邻居数随 \(n\) 增大的那种环境，而不是地理上只有少数邻接单位、\(h_n\) 有界的环境。\(h_n\) 有界时二次型矩的迹项可以是常数阶，式 (20) 左上角比纯线性矩多一块关于 \(\lambda\) 的信息。这时即使 \(\mathcal{I}>1\)，BS3SLSE 也不保证优于 GMME 或 QMLE：三阶段估计在分布的高阶矩上赚到的，可能补不回它丢掉的二次型矩，尤其是对 \(\lambda\)。第 4 节在正态、小样本下观察到的正是这件事。
+
+两层比较不要并成一句「BS3SLSE 更有效」。
+
+| 比较对象 | 渐近方差 | 何时 BS3SLSE 不更差 | 何时严格更有效 |
+|---|---|---|---|
+| 同一工具的 S2SLSE，式 (15) | \(\sigma_0^2\Omega^{-1}\) | 总是（命题 1，\(\mathcal{I}\ge 1\)） | \(\mathcal{I}>1\)，即非正态 |
+| 最优工具的 BS2SLSE | \(\sigma_0^2\Omega_b^{-1}\) | 总是（命题 2） | 非正态 |
+| 式 (19) 的 GMME / Lee（2004）QMLE | 式 (20) | 式 (21) 成立时，正态下相等 | 式 (21) 成立且非正态 |
+| \(h_n\) 有界时的 QMLE、GMME | 式 (20) 的迹项不消失 | 正文不保证 | 正文不保证 |
+
+Liu 等（2006）的不依赖分布的最优广义矩，第 4 节有一句渐近评注，但没有写进式 (20)。正态下它与 QMLE、与 Lee（2007a）的 GMME 渐近等价；非正态下它比 QMLE 和该 GMME 更有效。第 6 节的等价与效率陈述点名的是 Lee（2004）和 Lee（2007a），没有把「非正态下优于 Liu 等」写成命题。引言第 (b) 点的括号把 Liu 等和 Lee（2007a）写在一起，范围比第 6 节宽。对 Liu 等的比较，本文给出的是第 4 节的蒙特卡洛和脚注 4 的矩阶直觉，不是编号命题。
+
+### 命题 1 的证明在做什么
+
+附录先声明：引理 A.1–A.3、A.5、A.7–A.9 见 Newey（1988），引理 A.6 与 A.10 见 Lee（2007a）。引理 A.4 在附录里给了证明。证明命题 1 时，先用分块逆把 \(\delta\) 里无限维的多余参数 \(\mu_J\) 从式 (11) 里分离出去，\(\theta\) 的块用到 \(\Gamma_n\)，因为截距方向被集中掉。这给出与式 (11) 等价的式 (A.1)：\(\hat\theta\) 等于初值加上一项，该项是 \(\widetilde{\mathbb{M}}_J'\widetilde\Sigma_J^{-1}\widetilde{\mathbb{M}}_J\) 的逆、工具夹心、以及堆叠的 \(\widetilde m_{Jj}(u_n(\tilde\theta))-\tilde\mu_{Jj}l_n\)。再在 \(\theta_0\) 处泰勒展开。后面五步只验证极限，不改变命题的陈述。
+
+(i) 记 \(M_J=\sigma_0^{-1}\mathbb{E}(\dot m_{J1}(\epsilon),\ldots,\dot m_{JJ}(\epsilon))'\)，\(\rho_J\) 为这些导数去掉均值后的向量，\(\Sigma_J=\mathbb{E}(\rho_J\rho_J')\)。分部积分给出 \(\sigma_0 M_J=-\mathbb{E}(\rho_J(\epsilon)\phi(\epsilon))\)。于是 \(d_J=\Sigma_J^{-1}\mathbb{E}(\rho_J\phi)=-\sigma_0\Sigma_J^{-1}M_J\)，\(d_J'\rho_J(\epsilon)\) 是 \(\phi\) 在 \(\rho_J\) 上的最小二乘投影。Freud（1971）：随机变量 \(v=m_{J1}(\epsilon)\) 的原始矩刻画其分布，当且仅当 \(v\) 的非负幂构成「\(v\) 的平方可积函数」这个希尔伯特空间的基。假设 1 使 \(\mathbb{E}(\phi^2)<\infty\)，而 \(\mathbb{E}[\phi(m_{J1}^{-1}(v))^2]=\mathbb{E}(\phi^2)\)，所以存在系数 \(\tilde c_{Jj}\) 使 \(\phi(\epsilon)\) 与 \(\sum_{j=0}^J\tilde c_{Jj}m_{J1}(\epsilon)^j\) 的 \(L^2\) 距离趋于 0。又 \(\mathbb{E}\phi=0\)，对 \(\rho_J\) 的投影与对 \((1,m_{J1},\ldots,m_{J1}^J)\) 的投影相同。因此式 (A.2)：\(\mathbb{E}[\phi-d_J'\rho_J]^2\to 0\)，从而
+
+\[
+\sigma_0^2 M_J'\Sigma_J^{-1}M_J=\mathbb{E}[(d_J'\rho_J)^2]\to\mathbb{E}(\phi^2)=\mathcal{I}.
+\]
+
+这一步是 \(\mathcal{I}\) 的来源。幂级数在变慢，是为了用完得分；正态时得分已在线性矩张成的空间里，投影的增益是零。论证写了 \(m_{J1}^{-1}\)，所以基函数要在值域上可逆。第 4 节选用的 \(m_{J1}(\epsilon)=\epsilon/(1+\epsilon^2)^{1/2}\) 是从 \((-1,1)\) 到自身的严格增奇函数，满足这一点。
+
+(ii) 把 \((\theta,\alpha,\sigma)\) 换成 \(\sqrt n\) 一致的初值后，\(\tilde\sigma^2\widetilde{\mathbb{M}}'\widetilde\Sigma^{-1}\widetilde{\mathbb{M}}\) 与总体的 \(\sigma_0^2 M'\Sigma^{-1}M\) 之差依概率趋于 0。导数的差用假设 7 的利普希茨控制，再套引理 A.2、A.4；平均则用引理 A.1。速率里出现 \(n^{-1/2}J^{CJ}\)，假设 6 加引理 A.5 使它趋于 0。\(\Sigma_J\) 的最小特征值用引理 A.7、A.8 从下方控制，使 \(J\) 增长时逆矩阵仍可用引理 A.9 的扰动界。
+
+(iii) 雅可比那一块，即导数对角阵与 \(Z_n\)、工具夹心相乘之后，概率极限是 \(\sigma_0^{-2}\mathcal{I}\) 乘上 \((G_n(X_n\beta_0+\alpha_0 l_n),X_n)\) 的工具夹心格拉姆矩阵，也就是 \(\mathcal{I}\) 与式 (14) 里那个 \(\Omega\) 的样本对应物。\(Z_n\) 相对 \(G_n(X_n\beta_0+\alpha_0 l_n)\) 多出来的 \(G_n\epsilon_n\) 项，在与去心后的导数相乘时是 \(O_p(n^{-1/2}J^{CJ})\)。
+
+(iv) 用 \(\widetilde{\mathbb{M}}'\widetilde\Sigma^{-1}\) 把 \(J\) 块矩组合成一个标量序列 \(\tilde\phi_J(u)\)。要证 \(n^{-1/2}Q_n'\Gamma_n(\tilde\phi_J(u_n)-\phi(\epsilon_n))=o_p(1)\)。先由式 (A.2) 得到总体投影 \(\phi_J\) 与真得分之差在同一线性型里是 \(o_p(1)\)，再证明初值代入和系数估计的差也是 \(o_p(1)\)。组合后的矩在一阶上就是工具乘得分。
+
+(v) 引理 A.6 给出 \(n^{-1/2}Q_n'\Gamma_n\phi(\epsilon_n)\to_d\mathcal N(0,\,\mathcal{I}\cdot\mathrm{plim}\,n^{-1}Q_n'\Gamma_n Q_n)\)。雅可比里的 \(\mathcal{I}\) 与这项方差里的 \(\mathcal{I}\) 合成三明治之后，留下的就是 \(\sigma_0^2(\mathcal{I}\Omega)^{-1}\)。
+
+命题 2 的证明说本质上沿用命题 1，分六步。(i) 直接计算：\(Q_n=Q_{o,n}\) 时夹心等于 \(\Gamma_n\)，所以式 (13) 里换上 \(Q_{o,n}\) 就得到 \(\Omega_b\)。(ii) 同命题 1 的 (i)(ii)，\(\tilde\sigma^2\widetilde{\mathbb{M}}'\widetilde\Sigma^{-1}\widetilde{\mathbb{M}}\to_p\mathbb{E}(\phi^2)\)。(iii) 可行的 \(\tilde G_n(X_n\tilde\beta+\tilde\alpha l_n)\) 与真值 \(G_n(X_n\beta_0+\alpha_0 l_n)\) 之差是 \((\tilde\lambda-\lambda_0)\)、\((\tilde\beta-\beta_0)\)、\((\tilde\alpha-\alpha_0)\) 的线性组合，式 (A.8)；\(n^{-1}\tilde Q_{o,n}'\tilde Q_{o,n}\) 与 \(n^{-1}\tilde Z_n'\tilde Q_{o,n}\) 的概率极限引用 Lee（2003）。(iv) 导数与可行工具相乘的差仍是 \(O_p(n^{-1/2}J^{CJ})\)，其中可行空间滞后的元素一致有界用引理 A.10。(v) \(n^{-1/2}\tilde Q_{o,n}'\Gamma_n(\tilde\phi_J-\phi)=o_p(1)\)。(vi) \(n^{-1/2}\tilde Q_{o,n}'\Gamma_n\phi(\epsilon_n)\) 的极限正态仍由引理 A.6 给出，方差里的 \(Q_n\) 换成 \(Q_{o,n}\)。可行工具因此不改变式 (17)。
+
+### 引理 A.1–A.10
+
+这些引理的对象是证明里的平均与矩阵，不是 \(\theta_0\) 本身。陈述按附录，出处按附录第一句。
+
+引理 A.1（Newey 1988）。\(\{\eta_i(v)\}\) 可测，\(\{v_i\}\) 独立。\(\eta_{J,j}=(\eta_1(v_j),\ldots,\eta_J(v_j))'\)。对某个 \(\omega\) 和 \(B(J)\)，若 \(n^{-1}\sum_{i=1}^J\sup_n\sum_{j=1}^n\mathbb{E}|\eta_i(v_j)|^{1+\omega}=O(B(J))\)，则均值向量与样本平均分别为 \(O(B(J)^{1/(1+\omega)})\) 与 \(O_p(B(J)^{1/(1+\omega)})\)。另外，对任意 \(a_n\to\infty\)，去心和有速率 \(O_p(a_n n^{-\omega/(1+\omega)}B(J)^{1/(1+\omega)})\)。
+
+勘注：引理先写 \(1<\omega\le 2\)，速率那一句又写「for \(\omega<1\)」。两处不能同时成立。证明在式 (A.4) 附近取的是 \(\omega=1\)，刚好落在 \(1<\omega\) 的边界之外。使用时是拿这个速率去乘 \(J^{CJ}\) 再让 \(n\) 把它吃掉，数量级结论依赖假设 6，不依赖 \(\omega\) 印成小于 1 还是大于 1 的那一个端点；端点本身是排印缝。
+
+引理 A.2（Newey 1988）。\(\eta_i(v,\gamma)\) 对欧氏参数 \(\gamma\) 在 \(\gamma_0\) 的邻域上以 \(\zeta_i(v)|\gamma-\gamma_0|\) 为利普希茨常数，概率为 1。三角阵 \(\tilde\gamma_{nj}\) 满足 \(\sup_{j\le n}|\tilde\gamma-\gamma_0|=O_p(n^{-\delta})\)。若 \(n^{-1}\sum_i\sup_n\sum_j\mathbb{E}(\zeta_i(v_j))=O(B(J))\)，则 \(n^{-1}\sum_j(\eta_{J,j}(\tilde\gamma)-\eta_{J,j}(\gamma_0))=O_p(n^{-\delta}B(J))\)。这是初值代入不改变矩平均的工具。
+
+引理 A.3（Newey 1988）。对任意 \(\tau>0\) 和正整数 \(j\)，存在 \(C>0\) 使 \(|s|^j\le C(j!)^2\exp(\tau|s|)\)。用来把幂次 \(m_{J1}^j\) 的矩收进假设 7 的指数矩，从而 \(B(J)\) 可以取成 \(J^{CJ}\) 这种仍被假设 6 吃掉的增长速度。
+
+引理 A.4（本附录给出证明）。若 \(\sqrt n(\tilde\theta-\theta_0)=O_p(1)\)，\(\theta_0=(\lambda_0,\beta_0')'\)，则 \(z_{ni}'(\tilde\theta-\theta_0)=O_p(n^{-1/2})\) 对 \(i=1,\ldots,n\) 一致成立，\(z_{ni}'=(\sum_j w_{n,ij}y_{nj},\,x_{ni}')\)。证明把 \(Z_n(\tilde\theta-\theta_0)\) 写成 \((\tilde\lambda-\lambda_0)G_n u_n+X_n(\tilde\beta-\beta_0)+(\tilde\lambda-\lambda_0)G_n X_n\beta_0\)。\(X_n\) 元素一致有界，\(G_n\) 行和、列和一致有界，于是只须 \([G_n u_n]_i=O_p(1)\) 一致于 \(i\)。柯西–施瓦茨给出 \(\mathbb{E}|[G_n u_n]_i|\le c\,\mathbb{E}^{1/2}(u_{ni}^2)\)，再用马尔可夫不等式。
+
+引理 A.5（Newey 1988，陈述在本附录）。任意正常数 \(C\) 和充分小的 \(\delta>0\)，在假设 6 下 \(J^{CJ}n^{-\delta}\to 0\)。这是 (ii)–(iv) 步里所有 \(n^{-1/2}J^{CJ}\) 趋于 0 的共同理由。
+
+引理 A.6（Lee 2007a）。\(A_n\) 的列和绝对一致有界，\(C_n\) 元素一致有界，\(u_{ni}\) 独立同分布、均值零、方差 \(\sigma_0^2\) 有限。则 \(n^{-1/2}C_n'A_n u_n=O_p(1)\)，\(n^{-1}C_n'A_n u_n=o_p(1)\)；若 \(n^{-1}C_n'A_n A_n'C_n\) 的极限存在且正定，则 \(n^{-1/2}C_n'A_n u_n\to_d\mathcal N(0,\sigma_0^2\lim n^{-1}C_n'A_n A_n'C_n)\)。命题里得分项的正态极限用它。
+
+引理 A.7（Newey 1988）。\(A\) 正定，\(S\) 符合乘法，则最小特征值 \(\rho(S'AS)\ge\rho(S'S)\rho(A)\)。
+
+引理 A.8（Newey 1988）。\(f\) 连续，因而有一段区间上有界地离开 0。\(m\) 连续可微，\(q(\epsilon)=(1,m(\epsilon),\ldots,m^v(\epsilon))'\)，则 \(\rho(\mathbb{E}[q(\epsilon)q(\epsilon)'])\) 有 \(v\) 的负幂次下界。印出的公式把转置放在 \(\mathbb{E}[q'q]\) 上，那会变成标量；证明里实际使用的是 \(\Sigma_J=(-\mu_J,I)\mathbb{E}(qq')(-\mu_J,I)'\) 以及 \(\rho(\Sigma_J)\ge C^{-J}\) 这一量级。按证明的用法读：幂级数矩矩阵的最小特征值可以随 \(J\) 指数变小，但只要 \(J\) 足够慢，引理 A.9 的条件 \(r_n\delta_n/\rho_n=o(1)\) 仍然成立。
+
+勘注：引理 A.9 的英文是 “Suppose that and that”，and 前缺一个条件从句，从后文看缺的是与 \(|A_n|=O(\Delta_n)\) 并列的那句前提，不影响后面三行数学条件的使用。
+
+引理 A.9（Newey 1988）。\(A\)、\(B\) 分别为 \(r\times r\) 对称和 \(r\times k\)，\(r=r_n\) 可随 \(n\) 变。\(|A_n|=O(\Delta_n)\)，估计与非随机阵之差为 \(O_p(\delta_n)\)，\(\rho(A_n)=\rho_n>0\)。若 \(r_n\delta_n/\rho_n=o(1)\)，则 \(\tilde A_n^{-1}\tilde B_n-A_n^{-1}B_n=O_p(r_n^3\rho_n^{-2}\Delta_n\delta_n)\)，且 \(A_n^{-1}B_n=O(r_n\Delta_n/\rho_n)\)。
+
+引理 A.10（Lee 2007a）。\(S_n(\lambda)=I_n-\lambda W_n\)。若 \(\{\|S_n^{-1}\|\}\) 与 \(\{\|W_n\|\}\) 在某一矩阵范数下有界，则 \(\{\|S_n(\lambda)\|\}\) 在 \(\lambda_0\) 的一个邻域内一致有界。可行的 \(\tilde G_n=W_n(I-\tilde\lambda W_n)^{-1}\) 因此继承行和、列和有界，命题 2 第 (iv) 步用它。
+
+## 估计与经验
+
+理论部分没有单独的数值例子。数值结果是第 4 节的蒙特卡洛和第 5 节的市级 FDI。表 1–3 汇总模拟的偏差、经验标准差和均方根误差，表 4 是变量的描述统计，表 5 是 \(\lambda\) 与 \(\beta_{SUL}\) 的估计和 \(t\) 统计量。这五张表在正文中被引用，但本 PDF 三十页里没有印出表体，\(pdftotext\) 与逐页文本都抽不到格子。下面只写实验设计和作者对表的文字概括，不补格子里的数。
+
+### 第 4 节：三种分布下的有限样本
+
+数据由式 (1) 生成。\(\theta_0=(0.3,1,-1)'\)，所以 \(\lambda_0=0.3\)，两个斜率是 \(1\) 与 \(-1\)。\(\alpha_0=0\)，\(\sigma_0=1\)。两个回归元 \(x_{in}\)（\(i=1,2\)）由标准正态分布生成。权重用 Case（1991）的组结构：\(R\) 个区，每区 \(m\) 个成员，区内等权，\(W_n=I_R\otimes B_m\)，\(B_m=(m-1)^{-1}(l_ml_m'-I_m)\)。四组 \((R,m)\)：\((10,5)\)、\((15,7)\)、\((20,10)\)、\((30,15)\)。按这个克罗内克结构，样本量是 \(n=Rm\)，即 50、105、200、450。每区邻居数是 \(m-1\)，权重元素的阶是 \(1/(m-1)\)，所以这里的 \(h_n\) 随 \(m\) 从 5 增到 15，方向上属于 \(h_n\) 发散，但组仍然不大，式 (21) 的迹项在最小的设计里不必已经接近 0。
+
+新息三种，都缩放到方差一，以满足假设 1。(a) 标准正态。(b) 双峰混合正态：\(\epsilon_{ni}=v/\sqrt{10}\)，\(v\sim 0.5N(-3,1)+0.5N(3,1)\)。混合分布均值零、方差为 \(0.5(9+1)+0.5(9+1)=10\)，除以 \(\sqrt{10}\) 后方差为一。(c) 学生 \(t\)：\(\epsilon_{ni}\sim\sqrt{3/5}\cdot t(5)\)。\(t(5)\) 的方差是 \(5/3\)，乘 \(3/5\) 后方差为一。各设计重复 1000 次，报告经验偏差、经验标准差和均方根误差（root mean square error, RMSE）。
+
+每个设计用 \(m_{Jj}(\epsilon)=\bigl(\epsilon/(1+\epsilon^2)^{1/2}\bigr)^j\)，\(J\) 取四档：\(J_1=[\ln n]-2\)，\(J_2=[\ln n]-1\)，\(J_3=[\ln n]\)，\(J_4=[\ln n]+1\)，\([\,\cdot\,]\) 是向下取整。按 \(\ln n\) 计算，四组样本量对应的 \(J\) 整数组大约是 \(\{1,2,3,4\}\)、\(\{2,3,4,5\}\)、\(\{3,4,5,6\}\)、\(\{4,5,6,7\}\)。矩的个数始终是个位数。对照的参数型估计量，正文点名 S2SLSE、BS2SLSE、GMME、QMLE 和分布无关的 BGMME；实际算出并与 BS3SLSE 比效率的是 BS2SLSE、QMLE 和分布无关的 BGMME。三者以及 BS3SLSE 都以 QMLE 为初值。第 4 节把分布无关 BGMME 的渐近位置说成：正态下与 QMLE、GMME 等价，非正态下比后两者更有效。S2SLSE 和 BS2SLSE 一般不如 GMME 和 QMLE。
+
+作者对表 1–3 的阅读有五条，百分比是这段文字里的，不是从缺失的表里重算的。
+
+(a) 各种分布、各档 \(J\) 下，BS3SLSE 在有限样本里略有偏，\(n\) 变大时偏倚变小；经验标准差和 RMSE 下降，下降的幅度大体符合 \(\sqrt n\) 渐近。偏倚和标准差对 \(J\) 的四档选择不敏感。
+
+(b) 正态、中等样本下，斜率的 BS3SLSE 可以和 QMLE 或 BGMME 一样好。空间参数 \(\lambda\) 上，QMLE 的经验标准误仍有明显优势。直觉与式 (20) 一致：正态由前两阶矩唯一决定，误差的二次型矩携带大量信息；S3SLSE 不用二次型矩，小样本和中等样本里会在 \(\lambda\) 上吃亏。
+
+(c) 对称混合正态下，所有情形都有压倒性的效率改进。混合正态族不能由二阶及以下的矩决定。脚注 4：一般的 \(w_1 N(\mu_1,\sigma_1^2)+(1-w_1)N(\mu_2,\sigma_2^2)\) 要靠直到五阶的矩来定。S3SLSE 用到的高阶矩，BGMME 和 QMLE 都还没有计入。对空间参数，相对 QMLE 或 BGMME 的 RMSE 增益最多到 40%；斜率的效率增益是 60%。这是作者对表的概括。它说明在这个设计里，幂级数甚至可以胜过第 4 节所说的、非正态下已经优于 QMLE 的那个分布无关 BGMME。这不是命题 2 的推论。
+
+(d) \(t\) 分布介于正态与混合正态之间。斜率大约精确 10%，空间参数看不到改进。
+
+(e) 几乎每种情形 BS3SLSE 都不差于 BS2SLSE，正文写成 B2SLSE。这与 \(\mathcal{I}\ge 1\) 一致；正态下不应有一阶增益，有限样本里「不差于」包括打平。
+
+作者的总结：相对 QMLE 和 GMME，BS3SLSE 的价值在于非正态时把斜率估得更准；底层分布的信息若主要在高阶矩里，它尤其有用。这句话没有声称 \(\lambda\) 在正态小样本里也更准；(b) 已经指出那里 QMLE 仍占优。
+
+\(J\) 的选择。用命题 1 的估计渐近方差去最小化选不出 \(J\)：因子 \(\widetilde{\mathbb{M}}_J'\widetilde\Sigma_J^{-1}\widetilde{\mathbb{M}}_J\) 是 \(J^2\) 项之和构成的正定二次型，\(J\) 变大时这个估计一般也变大，不会在某个有限 \(J\) 上出现可用来最小化的谷。建议改为最小化自助法标准误。自助再抽样里，把 \(x_{ni}\) 的样本分布当总体，把 \(\theta\)、\(\alpha\)、\(\sigma\) 的初值当真值，把估计残差的样本分布当 \(\epsilon\) 的总体。只搜索一个整数值 \(J\)。正文说小样本如何选 \(J\) 超出本文范围，没有给这一搜索的定理，也没有在表 1–3 里报告自助法选出的 \(J\)。模拟用的是固定的 \([\ln n]\) 邻域四档。
+
+### 第 5 节：市级政府、环境规制与 FDI
+
+问题是：赶超压力会不会使发展中经济放松环境规制以吸引外资。较强的规制会要求设备、压缩可用于填埋的空间、禁止某些投入或产出，从而抬高成本。正文「waste proposal capacity」按语境是处置能力，印本用了 proposal。另一端是 Wheeler（2001）：成本效应小到可忽略，增加的环境成本会被工资补偿。Antweiler、Copeland and Taylor（2001）用 44 国数据，观察到更松的规制使排放密集产业从富国迁往穷国，但全球净效应难以判断正负。
+
+中国改革以后 FDI 被看成增长的基本动力，同时生态恶化引起对外资的担心。既有中国证据大多支持「污染避难所」（pollution haven），但没有从中国的政治与财政条件解释它如何形成。Ljungwall and Linde-Rahr（2005）用 1987–1998 年省级面板，认为较穷地区更可能以环境为代价吸引 FDI。勘注：正文写成 Ljungwang，参考文献是 Ljungwall。Dean、Lovely and Wang（2005）用 2886 家外资制造业企业，发现宽松规制足以吸引搬迁的是港澳台资本，不是例如来自 OECD 的全部外资，并用来源地的生产技术差异解释。Cole、Elliott and Zhang（2007）有类似证据。
+
+本文补的机制是：中国政治集中、经济分权，上级按地方经济增长的相对表现任免下级（Zhou 2004, 2007）。户籍限制人口流动，金融监管又限制国内资本流动，地方就有激励放松环境规制，并互相竞次，以争夺可流动的外资。污染控制是中央立法、省或市执行，地方仍有相当灵活性，国家环保机构的纵向约束弱。因此要在分权经济里、把地方政府之间的策略互动算进去，再检验竞次。
+
+#### 5.1 不可观测的规制与策略互动
+
+\(n\) 个辖区。FDI 流入式 (22)：
+
+\[
+d_{ni}=\alpha_0 e_{ni}+x_{1ni}'\gamma_{10}+u_{ni}.
+\]
+
+\(e_{ni}\) 是环境规制严格程度（environmental stringency）。\(x_{1ni}\) 是除此之外的因素，正文举例市场规模、公司所得税率、经济开放度。\(u_{ni}\) 是还没写进 \(x_{1ni}\) 的其他决定因素。传统做法是 \(\alpha_0\) 显著为负就认为存在竞次。本文指出两条做不到或没做到的事：\(e_{ni}\) 不可直接观测，式 (22) 不能直接估计；辖区之间的策略竞争也没有被式 (22) 写进去。公共支出溢出的文献见 Brueckner（2003）的综述；地方环境政策互相牵制的经验证据见 Murdoch、Sandler and Sargent（1997）与 Fredriksson and Millimet（2002）。
+
+规制本身写成空间自回归，式 (23)：
+
+\[
+e_{ni}=\lambda_0\bar e_{ni}+x_{2ni}'\gamma_{20}+v_{2ni},
+\qquad
+\bar e_{ni}=\sum_{j=1}^n w_{n,ij}e_{nj}.
+\]
+
+\(x_{2ni}\) 可观测，且与辖区 \(i\) 的规制严格程度密切相关。检验改成同时看式 (22)–(23) 里的 \(\alpha_0<0\) 与 \(\lambda_0>0\)。\(\lambda_0>0\) 表示邻居收紧或放松规制时，本地也同向调整，这样「竞次」里的「竞」才进入检验，而不是只看 \(\alpha_0<0\)。
+
+把式 (23) 代进式 (22) 得到估计方程，这一步不是逐项代入就能出现 \(W_n d_n\)。结构是 \(e=\lambda_0 W_n e+X_{2n}\gamma_{20}+v_{2n}\)，因而 \((I-\lambda_0 W_n)e=X_{2n}\gamma_{20}+v_{2n}\)。再由 \(d=\alpha_0 e+X_{1n}\gamma_{10}+v_{1n}\) 左乘 \((I-\lambda_0 W_n)\)：
+
+\[
+(I-\lambda_0 W_n)d
+=\alpha_0(X_{2n}\gamma_{20}+v_{2n})
++(I-\lambda_0 W_n)X_{1n}\gamma_{10}
++(I-\lambda_0 W_n)v_{1n}.
+\]
+
+整理即式 (24)：
+
+\[
+d_n=\lambda_0 W_n d_n+X_{2n}\alpha_0\gamma_{20}+X_{1n}\gamma_{10}+W_n X_{1n}(-\lambda_0\gamma_{10})+v_n,
+\]
+
+\(v_n=(I_n-\lambda_0 W_n)v_{1n}+\alpha_0 v_{2n}\)。简写成式 (25)：
+
+\[
+d_n=\lambda_0 W_n d_n+X_{1n}\beta_{10}+W_n X_{1n}\beta_{20}+X_{2n}\beta_{30}+v_n,
+\]
+
+\(\beta_{30}=\alpha_0\gamma_{20}\)，\(\beta_{20}=-\lambda_0\gamma_{10}\)，\(\beta_{10}=\gamma_{10}\)。式 (24)–(25) 里能够识别的只有 \(\lambda_0\)。\(\alpha_0\) 不能单独识别，因为它只以乘积 \(\beta_{30}=\alpha_0\gamma_{20}\) 出现。若 \(X_{2n}\) 的斜率符号能事前确定，就可以由 \(\beta_{30}\) 的符号反推 \(\alpha_0\) 的符号。污染物排放进入 \(X_{2n}\) 时，预期 \(\gamma_{20}<0\)（排放越高，规制越松），于是 \(\beta_{30}\) 显著为正就是 \(\alpha_0\) 显著为负的间接检验。
+
+勘注：同页后文写成「检验式 (22)–(23) 的 \(\lambda_0>0\) 与 \(\alpha_0>0\)，等价于检验式 (25) 的 \(\lambda_0>0\) 与 \(\beta_{30}>0\)」。\(\alpha_0>0\) 与前面的假设 \(\alpha_0<0\)、也与 \(\gamma_{20}<0\) 下 \(\beta_{30}=\alpha_0\gamma_{20}>0\) 的乘法矛盾。第 5.3 节把排放斜率显著为正读成「宽松规制仍然吸引外资」，用的是 \(\alpha_0<0\) 这一读法。后一处 \(\alpha_0>0\) 按排印错误处理，不改变检验方向。
+
+样本是 2007 年 263 个城市，《中国城市统计年鉴》（China City Statistical Yearbook）。因变量是实际利用 FDI 总额的对数。\(X_{1n}\) 收四列，理论来源见 Agarwal（1980）与 Caves 的综述。勘注：正文写 Caves（1983），参考文献是 Caves（1982）。四个代理：公司所得税与利润总额之比，税率 TR；人均 GDP，市场规模 MS；2006 年企业利润总额，内部现金流是否充裕 IC；进出口总额与 GDP 之比，开放度 OP。\(X_{2n}\) 用全市二氧化硫排放 SUL。SO2 是主要大气污染物，也是环境质量的常用代理（OECD 1993）。描述统计在表 4，表体未印在本 PDF。估计式 (26)：
+
+\[
+\begin{aligned}
+FDI_n
+&=\lambda W_n FDI_n+\beta_{con}l_n
++\beta_{MS}MS_n+\beta_{WMS}W_n MS_n
++\beta_{TR}TR_n+\beta_{WTR}W_n TR_n\\
+&\quad+\beta_{OP}OP_n+\beta_{WOP}W_n OP_n
++\beta_{IC}IC_n+\beta_{WIC}W_n IC_n
++\beta_{SUL}SUL_n+u_n.
+\end{aligned}
+\]
+
+\(X_{1n}\) 的四列都带着自己的空间滞后，对应式 (25) 的 \(\beta_{10}\) 与 \(\beta_{20}\)；\(SUL\) 只有当期项，对应 \(\beta_{30}\)，没有 \(W_n SUL_n\)。感兴趣的是 \(\lambda\) 与 \(\beta_{SUL}\)。
+
+#### 5.2 两套权重与凸组合
+
+地理邻近是显然的候选：同一省或共边界的城市常被当成环境政策的策略对手。但地理不是唯一的邻里。两个相距远、经济结构相近的城市，可能比两个相邻但收入差很大的城市更互相看齐。
+
+\(W_n^G\)：(i) 共边界则 \(w_{n,ij}^G=1\)，否则为 0；(ii) 把这个 0–1 矩阵的每一行和标准化为 1。
+
+\(W_n^I\)：(i) 不同省的城市视为不相关；(ii) 同省之内，接近程度与人均 GDP 之差成反比，
+
+\[
+w_{n,ij}^I
+=\frac{1/|\overline{PGDP}_{ni}-\overline{PGDP}_{nj}|}{S_{ni}^I},
+\]
+
+\(S_{ni}^I\) 是对同省、除 \(i\) 以外所有城市的 \(1/|\overline{PGDP}_{ni}-\overline{PGDP}_{nj}|\) 求和。这样行和自动为 1，对角线为零，与假设 3 的零对角线相容。行标准化的两个好处：空间滞后是邻居的加权平均；不同设定下的空间自回归参数可以比较。
+
+没有理由只采用其中一套。把两种邻里嵌套，式 (27)：
+
+\[
+W_n(\psi)=\psi W_n^G+(1-\psi)W_n^I.
+\]
+
+\(\psi\) 在 0 与 1 之间变动，用来看结论对邻里定义是否稳，并比较两种候选。正文没有把 \(\psi\) 当成待估参数，也没有写网格步长。两个行随机矩阵的凸组合仍是行随机的。
+
+#### 5.3 作者对表 5 的阅读
+
+对式 (26) 计算四种估计：(i) 最大似然；(ii) BS2SLSE；(iii) 分布无关的 GMME；(iv) BS3SLSE，\(J=5,\ldots,8\)。与蒙特卡洛相同，后三类都以最大似然为初值，基函数仍是 \(\bigl(\epsilon/(1+\epsilon^2)^{1/2}\bigr)^j\)。\(n=263\) 时 \(\ln n\approx 5.57\)，\([\ln n]+1=6\)。模拟用的最高档是 \([\ln n]+1\)，这里 \(J\) 到 8，比假设 6 所描述的「慢于 \(\ln n\)」在这个样本量上更宽。\(J=8\) 时 \(J\ln J/\ln n\) 大约是 3，不是接近 0 的序列的一项。这是有限样本的实施选择，不是命题 2 的额外条件已经成立。
+
+表 5 给出不同 \(\psi\in[0,1]\) 下 \(\lambda\) 与 \(\beta_{SUL}\) 的估计和 \(t\) 统计量。格子未印。作者的三条阅读：
+
+(a) 除少数例外，几乎所有 \(\psi\) 下的 \(\lambda\) 都在 95% 水平上显著为正，因而地方环境政策的策略互动在经验上显著。BS2SLSE 有少量符号不规则，作者归因于它相对其他估计量效率差得多。这与第 3 节「BS2SLSE 一般不如用到二次型矩或得分近似的估计量」同向，但是城市截面、\(h_n\) 未必发散，不能把这一不规则直接当成 \(\mathcal{I}>1\) 的估计。
+
+(b) 排放的斜率在所有估计量、所有试过的 \(\psi\) 下都显著为正。按 5.1 节 \(\gamma_{20}<0\) 的事前符号，这被读成 \(\alpha_0<0\)：宽松的环境规制仍然吸引外资。
+
+(c) 两条合在一起，作者认为稳健地确认了地方政府在争夺 FDI 时的环境竞次。确认依赖的是分开的 \(t\) 统计量都显著，正文没有报告 \(\lambda\) 与 \(\beta_{SUL}\) 的联合检验。
+
+第 6 节把理论收成三句，与上面的表一致，不增加新的命题。计算上简单的三阶段估计量，是方程个数随样本量缓慢增长的联立方程 3SLS 的空间对应物。最优工具下，正态时与 BS2SLSE 渐近等价，否则更有效。在每个单位受到截面上显著一部分单位合计影响的那种空间环境里，正态下与 Lee（2004）的最大似然、Lee（2007a）的 GMME 渐近等价，非正态下更有效。蒙特卡洛说它在小样本和中等样本表现不错，并且当分布的信息在高阶矩里时，相对 QMLE 和 GMME 特别有助于斜率的精度。应用就是上面的竞次检验。今后可以把 S3SLSE 推广到高阶空间自回归和空间面板；小样本里 \(J\) 的最优选择仍是未解决的实际问题。
+
+## 文献谱系
+
+空间两阶段这一支。Kelejian and Prucha（1998）提供式 (2)–式 (4) 的 S2SLSE，本文的迭代以它为起点。Lee（2003）说明这套广义两阶段不是渐近最优的，并给出 \(Q_{o,n}\)；命题 2 的可行工具和式 (18) 的 \(\Omega_b\) 就是把这个选择原样搬到三阶段。Lee（2007a）在本文有三处角色：把 S2SLSE 解释成线性矩的广义矩，从而引出式 (2)；给出式 (15) 的极限分布（正文印成 Lee 2007）；构造式 (19) 的线性矩加二次型矩，并算出式 (20)，使 QMLE 与该 GMME 的比较可以不重新推导似然。Kelejian and Prucha（1999）只提供假设 3 的行和、列和条件。
+
+似然与分布无关的广义矩。Lee（2004）是 QMLE 的渐近分布，也是 \(W_n\) 元素 \(O(h_n^{-1})\) 这一区分少数邻居与大量邻居的来源；式 (21) 的充分条件 \(h_n\to\infty\) 就接在这段评注上。Liu、Lee and Bollinger（2006）是工作论文，角色是不依赖分布的最优广义矩：第 4 节说它在正态下与 QMLE 等价、非正态下更有效，蒙特卡洛里把它当作 BS3SLSE 的对照。本文没有证明自己在非正态下支配这篇工作论文；混合正态下至多 40% 与 60% 的 RMSE 增益是表 1–3 的文字概括。
+
+自适应矩。Newey（1988）提供位置与尺度调整、幂级数逼近得分，以及引理 A.1–A.3、A.5、A.7–A.9。式 (11) 被明确说成这篇自适应广义矩的空间推广。Hansen（1982）只说明式 (3) 的最优加权属于标准广义矩，不提供空间结构。Freud（1971）只在证明第 (i) 步使用：\(m_{J1}(\epsilon)\) 的幂在 \(L^2\) 里完备，从而 \(\sigma_0^2 M'\Sigma^{-1}M\to\mathcal{I}\)。Hájek and Šidák（1967）只为假设 1 的正则密度命名。
+
+权重的经验形态。Anselin（1988）是式 (1) 的模型名称。Case（1991）是第 4 节组内等权的蒙特卡洛设计。Case（1992）是假设 3 之下「邻居等于同区农户」的例子，用来说明 \(h_n=O(\bar m)\)。Lee（2007b）与这两篇一起，标出社会互动、整群抽样这一类 \(h_n\) 发散的环境，以区别地理邻接。
+
+竞次与 FDI，只为第 5 节的经验方程提供动机或变量，不提供估计量。Wheeler（2001）是「成本效应可忽略」的对立观点。Antweiler、Copeland and Taylor（2001）是 44 国贸易与排放的跨国事实，说明全球净效应不清楚，因此本文改到中国市级。Ljungwall and Linde-Rahr（2005）、Dean、Lovely and Wang（2005）、Cole、Elliott and Zhang（2007）是既有的中国污染避难所证据；本文说它们没有解释政治激励，也没有同时检验策略反应和外资对宽松规制的反应。Zhou（2004, 2007）提供晋升激励、任期考核这一机制，不进入估计式。Brueckner（2003）是地方政府策略互动的综述。Murdoch、Sandler and Sargent（1997）与 Fredriksson and Millimet（2002）是环境政策存在策略互动的既有证据，用来支持式 (23) 里的 \(\lambda_0\)，不是中国样本。Agarwal（1980）与 Caves（1982）用来列出 FDI 的决定因素，从而选定 TR、MS、IC、OP 四列。OECD（1993）只支持用二氧化硫当环境质量代理。
+
+## 明确不覆盖
+
+不覆盖高阶空间自回归和空间面板。第 6 节把这两类写成容易推广的后续工作，本文没有写对应的矩或极限方差。
+
+不覆盖误差本身带空间自回归的模型。Kelejian and Prucha（1998）的原估计量允许自回归扰动；式 (1) 的 \(\epsilon_n\) 是独立同分布的。式 (24) 的复合误差 \(v_n=(I-\lambda_0 W_n)v_{1n}+\alpha_0 v_{2n}\) 一般继承空间滤波，除非 \(\lambda_0=0\) 或某一个结构误差退化。第 5 节把式 (26) 直接交给为式 (1) 设计的 BS3SLSE、最大似然和 GMME，没有给出 \(v_n\) 满足假设 1 的条件。这是应用与理论之间未接上的一段。
+
+不覆盖 \(h_n\) 有界时如何把二次型矩和幂级数矩合在一个估计量里。式 (21) 失败时，正文只说效率改进没有保证。
+
+不覆盖小样本最优 \(J\) 的正式结果。自助法只是第 4 节末的建议。表 1–3 没有报告由该自助法选出的 \(J\)。命题 1 的估计方差不能用来选 \(J\)，正文自己说明了原因。
+
+不报告表 1–5 的格子。偏差、标准差、RMSE、描述统计、\(\lambda\) 与 \(\beta_{SUL}\) 的点估计和 \(t\) 值，都不能从本 PDF 读出。40%、60%、10% 以及「95% 显著」是第 4 节、第 5.3 节的散文概括。\(\psi\) 的网格步长也没有给出。
+
+不估计 \(\psi\)，不检验两套权重谁更「真」。式 (27) 是稳健性装置。不处理内生的 \(W_n\)、未知的邻居、或行标准化以外的标准化。
+
+不给出 \(\alpha_0\) 的数值，只在 \(\gamma_{20}<0\) 的事前符号下由 \(\beta_{SUL}\) 的符号间接判断。没有 \(\gamma_{20}\) 的单独方程估计。没有 \(\lambda\) 与 \(\beta_{SUL}\) 的联合检验统计量。
+
+蒙特卡洛的回归元是标准正态抽的，不是第 5 节的城市变量；\((R,m)\) 也不是 263 个城市的行政区划。两种设计不能互相校准。
+
+## 阅读路径
+
+先读摘要的等价性句子，再只读三处：命题 1 的式 (13)、式 (15) 下面的柯西不等式、命题 2 的式 (17)–(18)。确认比值是标量 \(1/\mathcal{I}\)，且不需要 \(h_n\to\infty\)。然后读式 (19)–(21) 和假设 3 下面 \(h_n\) 的两段，把「与最大似然等价」限定在二次型矩渐近可忽略的环境。第 6 节的三句是这一比较的压缩，引言第 (b) 点的括号不要单独当成命题。
+
+估计量的形状读第 2 节式 (8)–(11) 即可。式 (4) 的夹心与 \((Q'\Gamma Q)^{-1}\) 不是同一个权重；这个差别在命题 2 证明第 (i) 步对最优工具消失。
+
+证明若只想知道 \(\mathcal{I}\) 从哪里来，读附录命题 1 的第 (i) 步和式 (A.2)，Freud（1971）那一段。其余四步是初值、雅可比和正态极限，引理 A.5 是它们共同的速率。
+
+蒙特卡洛读第 4 节的设计和 (a)–(e)，不要期待表 1–3 的格子。混合正态下相对于分布无关 BGMME 的增益，停在作者的 prose，不要升格成命题。
+
+应用读第 5.1 节的符号约定：同时要 \(\lambda_0>0\) 与 \(\alpha_0<0\)，后者因 \(\beta_{30}=\alpha_0\gamma_{20}\) 且 \(\gamma_{20}<0\) 而变成 \(\beta_{SUL}>0\)。同页「\(\alpha_0>0\)」那一句按勘注跳过。式 (26) 里只有 SUL 不带空间滞后。第 5.3 节三条是对缺失的表 5 的全部可用结论。
+
+## 术语对照
+
+| 中文 | English |
+|---|---|
+| 空间自回归模型 | spatial autoregressive model, SAR |
+| 空间滞后 | spatial lag |
+| 空间权重矩阵 | spatial weights matrix |
+| 空间两阶段最小二乘估计量 | spatial two-stage least squares estimator, S2SLSE |
+| 最优空间两阶段最小二乘估计量 | best spatial two-stage least squares estimator, BS2SLSE |
+| 空间三阶段最小二乘估计量 | spatial three-stage least squares estimator, S3SLSE |
+| 最优空间三阶段最小二乘估计量 | best spatial three-stage least squares estimator, BS3SLSE |
+| 广义矩 / 广义矩估计量 | generalized method of moments / GMM estimator, GMME |
+| 拟最大似然估计量 | quasi-maximum likelihood estimator, QMLE |
+| 工具变量 | instrumental variables |
+| 得分 | score，\(\phi=-\dot f/f\) |
+| 竞次 | race-to-the-bottom |
+| 污染避难所 | pollution haven |
+| 外商直接投资 | foreign direct investment, FDI |
+| 环境规制严格程度 | environmental stringency |
+| 均方根误差 | root mean square error, RMSE |
+
+术语表里还没有这些词。BS2SLSE 与 BS3SLSE 保留「最优」以区别未使用 \(Q_{o,n}\) 的 S2SLSE、S3SLSE。第 4 节的 BGMME 是 Liu 等（2006）的分布无关最优广义矩，与 Lee（2007a）带二次型矩、且在正态下对齐 QMLE 的 GMME 不是同一个估计量。
+
+## 来源定位
+
+本地 PDF：`papers/zhang-2010-a-more-efficient-best-spatial-three-stage-least.pdf`。印出标题与目录字符串一致。刊头卷期与官方第 11 卷第 1 期一致。
+
+模型是式 (1)。线性矩与 S2SLSE 闭式是式 (2)–(4)，额外矩是式 (5)–(6)，三阶段闭式是式 (8)–(11)。假设 1–7 在第 3 节。命题 1 是式 (13)–(14)，两阶段基准是式 (15)。可行 BS3SLSE 是式 (16)，命题 2 是式 (17)–(18)。与 QMLE 对齐的广义矩是式 (19)，其渐近方差是式 (20)，二次型矩可忽略的条件是式 (21)。蒙特卡洛设计在第 4 节，概括指向表 1–3，表体不在本 PDF。市级模型是式 (22)–(26)，嵌套权重是式 (27)，结果概括指向表 4 与表 5，表体同样不在本 PDF。证明是附录式 (A.1)、式 (A.2) 与命题 1 的 (i)–(v)、命题 2 的 (i)–(vi)。引理 A.1–A.10 在附录开头。

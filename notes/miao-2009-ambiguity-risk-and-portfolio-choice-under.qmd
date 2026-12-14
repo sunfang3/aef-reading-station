@@ -1,0 +1,644 @@
+---
+title: "不完全信息下的模糊性、风险与组合"
+subtitle: "Miao, Annals of Economics and Finance (2009)"
+description: "Miao 把 Chen–Epstein 递归多重先验接到价格滤子上的 Merton 问题。用任一先验改写预算只保证可行集相同；能把最优解写成期望效用的是内生的模糊调整信念。对冲项只在不完全信息下出现，并且同时依赖估计风险和模糊性。"
+date: 2009-11-01
+categories: [AEF2009, 模糊厌恶, 不完全信息, 投资组合]
+paper-id: miao-2009-ambiguity-risk-and-portfolio-choice-under
+lang: zh-CN
+---
+
+## 导览
+
+| 项目 | 内容 |
+|---|---|
+| 作者 | 一位，与目录一致。Jianjun Miao。星号在姓名之后，不在标题上。星号脚注感谢 Jerome Detemple、Larry Epstein 和 Ali Lazrak，并写明论文原写于 2001 年，除更新参考文献外没有实质性修改。脚注没有「通讯作者」字样。单位是波士顿大学经济系（Department of Economics, Boston University），地址 270 Bay State Road, Boston, MA 02215，以及中南财经政法大学的英文校名 Zhongnan University of Economics and Law。波士顿地址在 MA 后换行，02215 在下一行。电邮 `miaoj@bu.edu`。首页没有汉字姓名 |
+| 出处 | *Annals of Economics and Finance*，第 10 卷第 2 期，期刊页 257–279。首页刊头印 `ANNALS OF ECONOMICS AND FINANCE 10-2, 257–279 (2009)`。刊头的 `10-2` 与官方第 10 卷第 2 期一致，没有卷期冲突。运行页眉是 *AMBIGUITY, RISK AND PORTFOLIO CHOICE* 与 *JIANJUN MIAO* |
+| 书目题名 | 印出的英文标题是 *Ambiguity, Risk and Portfolio Choice under Incomplete Information*，*Incomplete* 后换行。目录字符串与印出标题一致。文件名在 *under* 处截断，笔记不改文件名。关键词行印 *Incomplete informa-tion*，这个连字符是换行，不是词内连字符 |
+| DOI | 官方记录未见 DOI。页 257 下方的 `1529-7373/2009` 是刊号片段，不是 DOI。原文 URL：<http://aeconf.com/Articles/Nov2009/aef100202.pdf> |
+| 日期 | 2009 年 11 月（YAML 记该月 1 日；日未知。URL 路径为 `Nov2009`。`pdfinfo` 的 CreationDate 是 2009-11-10，是排版日期，不是发行日） |
+| 页数 | 23（`pdfinfo`；与期刊页 257–279 一致） |
+| 分类号 | JEL：D81, G11。关键词：Ambiguity; Recursive multiple-priors utility; Incomplete information; Portfolio choice; Hedging; Estimation risk |
+
+本文是单一行为人、价格外生的有限期限 Merton 问题。股票的波动率已知且为常数，均值收益是期初就实现、但行为人看不见的随机向量。偏好是 Chen and Epstein（2002）的递归多重先验效用（recursive multiple-priors utility），先验集取他们的 \(\kappa\)-无知（\(\kappa\)-ignorance），但是生成元写在价格滤子的新息上，而不是写在完全信息的布朗运动上。摘要有两句不能并成一句。第一句说，先用先验集里的任一先验做贝叶斯估计，再按该先验在估计之上最大化期望效用，是最优的。正文把「任一先验」放在第 3.2 节未编号的分离论证里：任一先验只是把同一条预算约束改写成完全信息形式，目标函数仍然是整个先验集上的最小值。能把一阶条件写成单一先验期望效用的，是第 3.4 节里由最优密度生成元内生决定的那一个测度，不是任意一个先验。第二句说出现对冲需求，并且同时受模糊性和估计风险影响。这不是定理 2 的结论。第 3.4 节只把感知均值相对真实均值的偏差拆成估计误差和模糊性扭曲，并说二者随时间变化所以有两个对冲动机；显式的第三项在幂效用的定理 3 式 (43)，「即便生成元是常数，模糊性仍然进入对冲」的依据是推论 2。完全信息的推论 1 在 \(\kappa\)-无知下没有对冲项。
+
+这位 Jianjun Miao 就是本篇作者。同站 Liu（2013）的笔记在文献里点过 Miao（2009）的不完全信息组合，指的是这一篇；本笔记不与那篇、也不与其他模糊性或组合笔记合并。Epstein and Miao（2003）是同一位 Miao 的另一篇完全信息论文，只作为本文引用出现。
+
+下面几处会改变印出的一行能不能按字面使用。导览只作索引，论证放在对应小节。
+
+1. 摘要的「任一先验，然后按该先验最大化期望效用」跨过了第 3.2 节和第 3.4 节。第 3.3 节实际让读者执行的算法是：滤波只用参考测度 \(P\)，密度生成元留到不动点 (31)。
+2. 导言把动态一致性写成对先验集里每一个测度使用贝叶斯法则。第 2 节没有这条更新公式。先验直接定义在观测 \(\sigma\)-域上，动态一致性写的是递归关系和倒向方程 (5)。
+3. 式 (36) 把最优生成元写成 \(\kappa\) 与一个向量的 \(\otimes\)，没有式 (6)、式 (29)、式 (31) 里的符号函数。推论 1 的证明验证的是符号，却写「满足 (36)」。
+4. 式 (41)、式 (44) 和附录里与 \(\sigma^c\) 相乘的系数印成 \(\alpha\)。\(\alpha\) 从未定义。由 \(V=(c^\gamma/\gamma)H\) 的伊藤公式，这个系数是 \(\gamma\)。附录把财富恒等式的左侧写成 \(\alpha V_t\)，右侧写成 \(\gamma(c_t^*)^{1-\gamma}V_t\)。
+5. 定理 2 (iii) 把组合印成 \(\varphi_t X_t^*\) 相乘。定理 1 的式 (23) 是 \(\varphi_t/X_t\)。附录把 \(\psi_t\) 印成 \((\sigma^R)^{-1}(\sigma^c_t+\sigma^H_t)\)，式 (43) 是 \(((\sigma^R)^\prime)^{-1}(\sigma^c_t+\sigma^H_t)\)。
+6. 推论 2 把式 (43) 的 \(\hat\mu^R_t\) 印成 \(\hat\mu^S_t\)。式 (45) 在期望项上单独乘了 \(((\sigma^R)^\prime)^{-1}\)，与附录里 \(\sigma^H\) 的表达式对不上。
+7. 年份和拼写：第 2 节开头写 Chen and Epstein（2001），文献表只有 2002。第 1.1 节写 Epstein and Miao（2000），后文和文献表是 2003。脚注 2 写 Epstein and Schneider（2001），脚注 1 和文献表是 2003。正文写 Hansen et al.（2006），文献表把同题、*Journal of Economic Theory* 128 卷 45–90 页的条目印成 2001。Fleming and Rishel 印成 Flemming。脚注 8 把 square 印成 sequare。脚注 11 把 wealth 印成 weath。推论 2 的引导句是 *condition hold*。
+
+## 问题与模型
+
+### 第 1 节：两问，以及期望效用里已经有的分离
+
+第 1 节没有优化问题。它先用 Knight（1921）和 Ellsberg（1961）把信念拆成两维：风险（risk）是有概率可以指引选择的那一维，模糊性（ambiguity）是事件的似然粗到不能用一个概率概括的那一维。标准模型或者丢掉模糊性，或者假定决策者对它无所谓。这一段只提供动机，不给出公理。
+
+第二段动机来自不完全信息（incomplete information）下的组合文献。投资者看见的是报纸、报表和价格，看不见驱动价格的布朗运动和均值参数，这些对象要随新信息更新。标准贝叶斯分析给不可观测过程一个先验，用贝叶斯法则更新，估计风险（estimation risk）因此进入行为。本文的问题是：决策者既厌恶模糊性、信息又不完整时，怎样选择。
+
+效用这一步把 Chen and Epstein（2002）从完全信息改到不完全信息。他们在完全信息下把 Gilboa and Schmeidler（1989）的静态最大最小期望效用写成动态的递归多重先验效用。本文沿用这个偏好，去解一个行为人的连续时间 Merton 消费与投资。两问在这里收束成：（i）信息到达时，如何估计资产价格背后看不见的不确定性过程；（ii）模糊性和信息不完整如何改变行为。
+
+若把计划问题看成控制问题，期望效用已有分离原理（separation principle）：不完全信息下的控制可以拆成滤波（估计）和完全信息下的控制，二者独立。正文点 Fleming and Rishel（1975），作者姓名印成 Flemming。因为期望效用和 Duffie and Epstein（1992）的随机微分效用都只有一个先验，估计就是普通的贝叶斯问题。多重先验下，事先不清楚能不能拿集合里的某一个测度做贝叶斯估计，也不清楚哪一些测度合格。导言宣布的答案是分离仍然成立，并且用集合里任一测度做贝叶斯估计与最优一致。支撑这个答案的两条理由也写在导言，还没有符号：（i）先验集的更新是对每一个先验使用贝叶斯法则，由此得到动态一致性；（ii）先验集里的测度以及它们在观测滤子上的限制互相绝对连续。于是，若「真实」测度是先验之一，就可以用集合里的任一测度得到不可观测过程的贝叶斯估计，并把预算按这个估计改写；计划问题变成完全信息问题，上述估计程序是最优的。消费与组合的刻画则是普通滤波加上普通鞅方法。导言把这两步说成与分离原理一致。
+
+导言最后预告对数和幂即时效用的闭式，并先说出第 4 节的比较：完全信息下即使有模糊性也没有对冲需求，行为人短视地持有均值—方差有效组合，只是资产收益的均值被扭曲；不完全信息下有对冲需求，这一需求同时受模糊性和估计风险影响。这是预告，不是定理。
+
+第 1.1 节把本文不走的两条文献说清楚。Chen and Epstein（2002）自己的资产定价应用，以及 Epstein and Miao 关于异质代理人和消费、股权本国偏误的模型，都假定完全信息。第 1.1 节把后一篇印成 Epstein and Miao（2000）；文献表和后文脚注、第 3.4 节印的是 2003。期望效用下的不完全信息消费与组合被列成一长串，角色留到文献谱系；紧接着的一句是，Cvitanić、Lazrak、Quenez and Zapatero（2000）做的是随机微分效用的对应问题，本文换成递归多重先验。Hansen、Sargent 及其合作者的稳健控制被写成相关而不是同一模型，动机同样部分来自 Ellsberg。第 1.2 节只排章节：第 2 节定义不完全信息下的递归多重先验，第 3 节做组合，第 4 节给显式解，证明在附录。
+
+### 第 2.1–2.2 节：完全信息滤子、观测滤子、消费空间
+
+时间是有限区间 \([0,T]\)。完全信息是带滤子的概率空间 \((\Omega,\mathcal F_T,\{\mathcal F_t\}_{t=0}^T,P)\) 上的 \(d^0\) 维标准布朗运动 \(W\)。\(P\) 是参考测度（reference measure）。决策者的信息是子滤子 \(\{\mathcal G_t\}\)，\(\mathcal G_t\subset\mathcal F_t\)，由某个 \(\mathbb R^d\) 值的可观测扩散 \((y_t)\) 生成。
+
+假设 1（第 2.1 节）。存在定义在 \((\Omega,\mathcal G_T,\{\mathcal G_t\},P)\) 上的 \(d\) 维标准布朗运动 \(W^c\)，使 \(W^c\) 生成的增广自然滤子就是 \(\{\mathcal G_t\}\)。
+
+\(W\) 看不见，所以后面的效用用看得见的 \(W^c\) 来写。\(W^c\) 称为新息过程（innovation process），原则上可以由 \((y_t)\) 用滤波抽出。正文给了一个不是后文市场的例子：\(d^0=2\)，\(d=1\)，决策者看见 \(y\)，看不见 \((W^1,W^2)\) 和 \(x\)，
+
+\[
+dx_t=x_t\,dt+dW^1_t,\qquad dy_t=x_t\,dt+\sigma^y\,dW^2_t.
+\]
+
+句子里把这个常数写成 \(\sigma^Y\)，随机微分方程里写成 \(\sigma^y\)，并假定它非零。新息是
+
+\[
+dW^c_t=(\sigma^y)^{-1}\bigl(dy_t-E[x_t\mid\mathcal G_t]\,dt\bigr).
+\]
+
+\(d^0\) 可以不等于 \(d\)，因为观测过程的维数可以任取。后文的市场应用另假定 \(d=d^0\)。这个例子不进入定理。
+
+只有一种易腐消费品。消费过程 \(c\) 非负、实值、对 \(\{\mathcal G_t\}\) 循序可测，并且平方可积，\(E\int_0^T c_t^2\,dt<\infty\)。全体这样的过程记为 \(\mathcal C\)。
+
+### 第 2.3 节：\(\kappa\)-无知、效用过程、倒向方程
+
+每个 \(c\in\mathcal C\) 的递归多重先验效用过程 \((V_t(c))\) 由五样东西定义：信息结构 \((\Omega,\mathcal G_T,\{\mathcal G_t\},P)\)、布朗运动 \(W^c\)、\((\Omega,\mathcal G_T)\) 上的先验集 \(\mathcal P\)、贴现率 \(\beta>0\)、即时效用（felicity function）\(u:\mathbb R_+\to\mathbb R\)。
+
+先验集是关键。集合里的测度都与 \(P\) 等价，密度用密度生成元（density generator）和 Girsanov 定理写出。密度生成元 \(\theta=(\theta_t)\) 是 \(\mathbb R^d\) 值、\(\{\mathcal G_t\}\) 适应的过程，满足 \(\sup_t|\theta^i(t)|\le\kappa_i\)，\(i=1,\ldots,d\)，其中 \(\kappa=(\kappa_1,\ldots,\kappa_d)^\prime\ge 0\)。全体这样的 \(\theta\) 记为 \(\Theta\)。正文说明，这就是 Chen and Epstein（2002）的 \(\kappa\)-无知；更一般的 \(\Theta\) 不在本文使用。脚注 5 提醒：表示定理里先验集来自行为，应用中必须把集合规定得和行为一致。脚注 6 把更一般的 \(\Theta\) 推回 Chen and Epstein（2002）。第 2 节开头写「改写 Chen and Epstein（2001）」；同节后文和文献表的条目是 2002。
+
+每个 \(\theta\) 生成 \((P,\{\mathcal G_t\})\)-鞅
+
+\[
+z^\theta_t=\exp\Bigl(-\frac12\int_0^t|\theta_s|^2\,ds-\int_0^t\theta_s\cdot dW^c_s\Bigr),\qquad 0\le t\le T, \tag{1}
+\]
+
+并由
+
+\[
+\frac{dQ^\theta}{dP}=z^\theta_T,\qquad \frac{dQ^\theta}{dP}\Big|_{\mathcal G_t}=z^\theta_t \tag{2}
+\]
+
+决定 \((\Omega,\mathcal G_T)\) 上的概率 \(Q^\theta\)。先验集是
+
+\[
+\mathcal P=\{Q^\theta:\theta\in\Theta,\ Q^\theta\text{ 由 (2) 给出}\}. \tag{3}
+\]
+
+\(\kappa\) 变大时 \(\mathcal P\) 变大，所以 \(\kappa\) 被解释成模糊厌恶（ambiguity aversion）参数。它是一个向量，不是标量；各分量分别卡住对应新息的生成元。
+
+效用过程是这个集合上的最小条件期望：
+
+\[
+V_t(c)=\min_{Q\in\mathcal P}E^Q\Bigl[\int_t^T e^{-\beta(s-t)}u(c_s)\,ds\Bigm|\mathcal G_t\Bigr],\qquad 0\le t\le T. \tag{4}
+\]
+
+\(V_0\) 简写成 \(V\)，称为递归多重先验效用。Chen and Epstein（2002）的完全信息模型是 \(\{\mathcal G_t\}=\{\mathcal F_t\}\) 且 \(W^c=W\) 的特例。\(\kappa=0\) 时 \(\mathcal P=\{P\}\)，退回标准期望效用。
+
+动态一致性不是导言里那条「对每个先验做贝叶斯更新」的公式，而是下面这个递归关系：对 \(0\le t<\tau\le T\)，
+
+\[
+V_t=\min_{Q\in\mathcal P}E^Q\Bigl[\int_t^\tau e^{-\beta(s-t)}u(c_s)\,ds+e^{-\beta(\tau-t)}V_\tau\Bigm|\mathcal G_t\Bigr].
+\]
+
+正文说它成立，是因为 \((V_t(c))\) 是倒向随机微分方程（backward stochastic differential equation）
+
+\[
+dV_t=\bigl[-u(c_t)+\beta V_t+\max_{\theta\in\Theta}\theta_t\cdot\sigma^V_t\bigr]dt+\sigma^V_t\cdot dW^c_t,\qquad V_T=0 \tag{5}
+\]
+
+的唯一解。充分条件是 \(u\) Borel 可测，并且对一切 \(c\in\mathcal C\) 有 \(E\int_0^T u(c_t)^2\,dt<\infty\)。唯一性的依据是 El Karoui、Peng and Quenez（1997），本文不重证。波动率 \((\sigma^V_t)\) 是解的一部分，后文记成 \(\sigma^V_t(c)\)。脚注 8 要求 \((V_t)\) 和 \((\sigma^V_t)\) 对 \(\{\mathcal G_t\}\) 循序可测且平方可积，square 印成 sequare。
+
+因为 \(\Theta\) 是分量界为 \(\kappa\) 的矩形，
+
+\[
+\max_{\theta\in\Theta}\theta_t\cdot\sigma^V_t=\theta^*_t\cdot\sigma^V_t,\qquad \theta^*_t=\kappa\otimes\operatorname{sgn}(\sigma^V_t(c)). \tag{6}
+\]
+
+脚注 9：\(x_i\neq 0\) 时 \(\operatorname{sgn}(x_i)=|x_i|/x_i\)，否则为 0；\(y\otimes\operatorname{sgn}(x)\) 的第 \(i\) 个分量是 \(y_i\operatorname{sgn}(x_i)\)。于是 (5) 写成
+
+\[
+dV_t=\bigl[-u(c_t)+\beta V_t+\theta^*_t\cdot\sigma^V_t\bigr]dt+\sigma^V_t\cdot dW^c_t,\qquad V_T=0. \tag{7}
+\]
+
+达到 (4) 中最小值的，是 \(\theta^*\) 生成的那个测度。最后假定 \(u'>0\)、\(u''<0\)。Chen and Epstein（2002）的结论被直接调用：每个 \(V_t(\cdot)\) 连续、递增、严格凹。稻田条件是 \(\lim_{x\to 0^+}u'(x)=\infty\)，\(\lim_{x\to\infty}u'(x)=0\)。
+
+这里和第 3.2 节之间有一层不能提前并掉。第 2 节的 \(\mathcal P\) 已经是观测 \(\sigma\)-域 \((\Omega,\mathcal G_T)\) 上的集合，密度是 \(W^c\) 的 Girsanov 核。(1)–(3) 没有先在 \(\mathcal F_T\) 上放一组先验、再逐个用贝叶斯法则投影到 \(\mathcal G_t\)。导言的理由 (i) 因此没有对应的显示公式。互相绝对连续是构造的结果：每个 \(Q^\theta\) 与 \(P\) 等价。后文市场里的「估计」会把条件期望算在参考测度 \(P\) 下，再用 \(\theta\) 去平移，而不是对每个 \(Q^\theta\) 重做一次非线性滤波。
+
+### 第 3.1 节：外生价格、看不见的均值、预算和偏好
+
+不确定性现在是 \((\Omega,\mathcal F_T,\{\mathcal F_t\},P)\) 上的 \(d\) 维标准布朗运动 \(W=(W^1,\ldots,W^d)^\prime\)。证券有一种无风险债券和 \(d\) 种不分红股票。债券价格 \(S^0_t=e^{rt}\)，\(r>0\) 为常数。第 \(i\) 种股票的收益是 \(R^i_t=dS^i_t/S^i_t\)，初值 \(S^i_0>0\) 给定。收益向量满足
+
+\[
+dR_t=\mu^R\,dt+\sigma^R\,dW_t. \tag{8}
+\]
+
+波动率 \(\sigma^R\) 是 \(d\times d\) 常数矩阵。均值 \(\mu^R=(\mu^R_1,\ldots,\mu^R_d)^\prime:\Omega\to\mathbb R^d\) 是 \(\mathcal F_0\) 可测的随机向量，分布 \(\nu(A)=P(\mu^R\in A)\)，并且 \(\int_{\mathbb R^d}|b|\,\nu(db)<\infty\)。因此 \(\mu^R\) 与 \(W\) 独立。在普通贝叶斯分析里，\(\nu\) 就是 \(\mu^R\) 的先验。它在时刻 0 实现之后不再作为随机过程演化；随机性是截面上的，不是时变系数。
+
+假设 2（第 3.1 节）。\(\sigma^R\) 可逆。正文据此说金融市场完全，依据是 Duffie（1996）。
+
+市场不确定性价格（market price of uncertainty）定义为
+
+\[
+\eta_t=(\sigma^R)^{-1}(\mu^R-r\mathbf 1),\qquad 0\le t\le T. \tag{9}
+\]
+
+\(\mathbf 1\) 是分量全为 1 的向量。脚注 10 说明不用「风险的市场价格」这个词，是因为模型里的不确定性同时包含风险和模糊性。在第 3.1 节这一步，\(\eta\) 仍然只由看不见的 \(\mu^R\) 构成，模糊性还没有进入 \(\eta\)。
+
+引理 1（第 3.1 节；证明不在附录，正文写见 Lakner（1995））。由
+
+\[
+Z_t=\exp\Bigl(-\int_0^t\eta_s\cdot dW_s-\frac12\int_0^t|\eta_s|^2\,ds\Bigr)
+\]
+
+定义的过程 \(Z\) 是 \((P,\{\mathcal F_t\})\)-鞅。
+
+信息结构把第 2.1 节落到价格上。债券价格和股票价格外生。\(\{\mathcal F^S_t\}\) 是价格过程生成的增广滤子。完全信息 \(\{\mathcal F_t\}\) 由 \(\mu^R\) 和 \(W\) 生成。行为人看不见 \(W\) 和 \(\mu^R\)，他的信息是 \(\{\mathcal F^S_t\}\)，\(\mathcal F^S_t\subset\mathcal F_t\)。于是第 2.1 节的 \(\{\mathcal G_t\}\) 就是 \(\{\mathcal F^S_t\}\)。
+
+消费品是计价单位。消费过程属于第 2.2 节的 \(\mathcal C\)。财富过程记为 \((X_t)\)。组合 \(\psi\) 是 \(\mathbb R^d\) 值、对 \(\{\mathcal F^S_t\}\) 适应的循序可测过程，\(\int_0^T|\psi_s|^2\,ds<\infty\)。\(\psi_i(t)\) 是时刻 \(t\) 财富投在第 \(i\) 种股票上的比例，\(1-\psi_t\cdot\mathbf 1\) 是债券比例。全体组合记为 \(\Psi\)。初始财富 \(X_0>0\)。预算是
+
+\[
+dX_t=\Bigl\{\bigl[r+(\psi_t)^\prime(\mu^R-r\mathbf 1)\bigr]X_t-c_t\Bigr\}dt+X_t(\psi_t)^\prime\sigma^R\,dW_t. \tag{10}
+\]
+
+到这里环境仍是标准的。偏离标准模型的只有偏好：\(V\) 是 (3) 所定义的那组先验上的递归多重先验效用。
+
+为使 \(V\) 有定义，引入
+
+\[
+W^c_t=\int_0^t(\sigma^R)^{-1}\bigl[dR_\tau-\hat\mu^R_\tau\,d\tau\bigr], \tag{11}
+\]
+
+其中 \(\hat\mu^R(t)\equiv E[\mu^R\mid\mathcal F^S_t]\) 是 \(\mu^R\) 对价格滤子的条件期望的一个可测版本。这个条件期望写在参考测度 \(P\) 下，不是写在 \(\mathcal P\) 的某个元素下。
+
+引理 2（第 3.1 节；证明称为标准的，指向 Liptser and Shiryayev（1977））。\(W^c\) 是 \((P,\{\mathcal F^S_t\})\)-布朗运动，并且它生成的增广滤子就是 \(\{\mathcal F^S_t\}\)。
+
+引理 2 的作用是让 (11) 满足假设 1，从而第 2 节的 \(V\) 在这个市场上有定义。它不给出 \(\hat\mu^R\) 的微分方程。
+
+## 识别或主要命题
+
+本文没有统计识别。主要命题是消费—组合问题的分离、最优计划的一阶条件，以及幂效用下组合的三项分解。分离本身没有编号。
+
+### 第 3.2 节：决策问题，以及未编号的分离
+
+行为人在时刻 0 为整个期限制定计划：
+
+\[
+\sup_{(c,\psi)\in\mathcal C\times\Psi}V(c) \tag{12}
+\]
+
+约束是 (10) 和
+
+\[
+X_t\ge 0,\quad t\in[0,T],\quad X_0>0\ \text{给定}. \tag{13}
+\]
+
+(13) 用来排除加倍策略，依据是 Dybvig and Huang（1988）。消费和组合都必须对价格滤子适应。效用过程动态一致，所以时刻 0 的最优计划会在以后执行；正文用这句话代替重新求解一系列条件问题。
+
+分离先在 \(\kappa=0\) 的期望效用上写一遍，此时唯一先验是 \(P\)。由 (8)、(9) 和 (11)，
+
+\[
+W^c_t=W_t+\int_0^t(\eta_s-\hat\eta_s)\,ds, \tag{14}
+\]
+
+\(\hat\eta_t\equiv E[\eta_t\mid\mathcal F^S_t]\)，并且
+
+\[
+\hat\eta_t=(\sigma^R)^{-1}(\hat\mu^R_t-r\mathbf 1). \tag{15}
+\]
+
+在先验 \(P\) 下，行为人看到的收益是
+
+\[
+dR_t=\hat\mu^R_t\,dt+\sigma^R\,dW^c_t, \tag{16}
+\]
+
+预算 (10) 变成
+
+\[
+dX_t=(rX_t-c_t)\,dt+X_t(\psi_t)^\prime\sigma^R\bigl[dW^c_t+\hat\eta_t\,dt\bigr]. \tag{17}
+\]
+
+\(W^c\) 和 \(\hat\eta\) 都对 \(\{\mathcal F^S_t\}\) 适应，所以 (17) 是价格滤子上的完全信息问题。贝叶斯估计 \(\hat\eta_t\)（也就是 \(\hat\mu^R_t\)）被当成「真实」的市场不确定性价格（均值收益）。条件分布由普通滤波决定之后，完全信息下的优化工具可以用。这一段是 \(\kappa=0\) 的基准，不是多重先验的定理。
+
+多重先验时，(16) 那种改写依赖选中的 \(Q\in\mathcal P\)。设 \(\theta\) 是对应的密度生成元。Girsanov 定理给出 \(Q\)-布朗运动 \(dW^{c,Q}_t=dW^c_t+\theta_t\,dt\)，它的自然滤子仍是 \(\{\mathcal F^S_t\}\)。预算写成
+
+\[
+dX_t=(rX_t-c_t)\,dt+X_t(\psi_t)^\prime\sigma^R\bigl[dW^{c,Q}_t+(\hat\eta_t-\theta_t)\,dt\bigr]. \tag{18}
+\]
+
+把 \((\hat\eta_t-\theta_t)\) 当作用测度 \(Q\) 得到的、可观测的市场不确定性价格的估计，问题就进了完全信息。通常的完全信息优化工具因此可以用。
+
+第 3.2 节的收束句是：先验集里的测度都等价，所以每一种改写后的预算都与原来的 (10) 等价；用集合里任一测度做估计，得到同一个最优。这就是摘要里「先用任一先验做贝叶斯估计」在正文中的位置。它没有编号，对象是 (12)–(13)，结论是最优值不依赖用哪一个 \(Q^\theta\) 来把 (10) 写成 (18)。
+
+这句不能读成下面三件正文没有写的事。第一，不同 \(\theta\) 放进 (18) 的点估计 \(\hat\eta-\theta\) 并不相同；相同的是可行集，因为测度等价把这些写法连回同一条 (10)。第二，目标函数在改写之后仍然是 (4) 的最小值，不是「拿刚才那个 \(Q\) 去最大化期望效用」。第三，\(\hat\mu^R_t=E[\mu^R\mid\mathcal F^S_t]\) 始终是 \(P\) 下的条件期望。(18) 里的估计是这个条件期望对应的 \(\hat\eta\) 再减去 \(\theta\)，不是在 \(Q\) 下重新计算 \(E^Q[\mu^R\mid\mathcal F^S_t]\)。导言说的「贝叶斯估计」在正式论证里是这一次平移。
+
+### 第 3.3 节：他们实际使用的两步，定理 1 和定理 2
+
+和第 3.2 节的「任一测度」并列、但不是同一句的，是计算程序：第一步固定用参考测度 \(P\) 做估计，把 (10) 写成 (17)；再把问题写成静态 Arrow–Debreu 问题；然后从静态问题读出消费和组合。后一步指向 Duffie and Skiadas（1994）。
+
+滤波这一步先用引理 1 和 Girsanov 定理定义与 \(P\) 等价的 \(\tilde P\)，\(d\tilde P/dP=Z_T\)，使
+
+\[
+\tilde W_t=W_t+\int_0^t\eta_s\,ds \tag{19}
+\]
+
+为 \((\tilde P,\{\mathcal F_t\})\)-布朗运动。于是 \(dR_t=r\,dt+\sigma^R\,d\tilde W_t\)，折现价格 \((e^{-rt}S_t)\) 是 \(\tilde P\)-鞅，\(\tilde P\) 是等价鞅测度（equivalent martingale measure）。
+
+Lakner（1998）被用来把 \(Z\) 降到价格滤子上。\((P,\{\mathcal F^S_t\})\)-鞅 \(\hat Z_t\equiv E[Z_t\mid\mathcal F^S_t]\) 与
+
+\[
+\exp\Bigl(-\int_0^t\hat\eta_s\cdot dW^c_s-\frac12\int_0^t|\hat\eta_s|^2\,ds\Bigr) \tag{20}
+\]
+
+不可区分。因此 (19) 的 \(\tilde W\) 也可以写成 \(\tilde W_t=W^c_t+\int_0^t\hat\eta_s\,ds\)，并且是 \((\tilde P,\{\mathcal F^S_t\})\)-布朗运动。\(\tilde W\) 的增广自然滤子等于价格滤子，依据是 Lakner（1995）命题 4.1。\(\tilde P\) 也可以看成 \((\Omega,\mathcal F^S_T)\) 上的测度，\(d\tilde P/dP=\hat Z_T\)。
+
+因为有等价鞅测度，再加上信用约束 (13)，没有套利，依据是 Duffie（1996）。市场完全且无套利，所以相对 \(P\) 的状态价格密度（state price density）唯一，就是 \(p_t=e^{-rt}\hat Z_t\)。注意 \(p\) 由参考测度下的 \(\hat Z\) 构成，不由 \(\theta^*\) 构成。模糊性还不在状态价格里。
+
+定理 1（第 3.3 节；正文称为标准结果，指向 Karatzas and Xue（1991）或 Lakner（1995）；证明不在附录）。（i）对任意 \(c\in\mathcal C\)，存在组合 \(\psi\) 和财富 \(X\) 使 \((c,\psi,X)\) 满足动态预算 (17) 和信用约束 (13)，当且仅当
+
+\[
+E\Bigl[\int_0^T p_t c_t\,dt\Bigr]\le X_0. \tag{22}
+\]
+
+（ii）若 (22) 等号成立，则组合在等价意义上唯一，
+
+\[
+\psi_t=e^{rt}\bigl((\sigma^R)^\prime\bigr)^{-1}\varphi_t/X_t, \tag{23}
+\]
+
+其中
+
+\[
+e^{-rt}X_t=E^{\tilde P}\Bigl[\int_0^T e^{-rt}c_t\,dt\Bigm|\mathcal F^S_t\Bigr]=X_0+\int_0^t\varphi_s\cdot d\tilde W_s,
+\]
+
+财富是
+
+\[
+X_t=\frac1{p_t}E\Bigl[\int_t^T p_s c_s\,ds\Bigm|\mathcal F^S_t\Bigr]. \tag{24}
+\]
+
+因此最优消费 \(c^*\) 由静态问题
+
+\[
+\sup_{c\in\mathcal C}V(c)\quad\text{subject to}\quad E\Bigl[\int_0^T p_t c_t\,dt\Bigr]\le X_0 \tag{25}
+\]
+
+解出，最优组合再由 (23) 读出。定理 1 的对象是已经用 \(P\) 改写成 (17) 的预算，不是 (18) 的一族预算。它不涉及 \(\kappa\)。
+
+为解 (25)，先要 \(V\) 的上梯度（supergradient）。\(c\) 处的上梯度 \((\pi_t)\) 满足：对一切 \(c'\in\mathcal C\)，
+
+\[
+V(c')-V(c)\le E\Bigl[\int_0^T\pi_t(c'_t-c_t)\,dt\Bigr].
+\]
+
+Chen and Epstein（2002）的结果被调用：每个满足 (6) 的 \(\theta^*\) 给出上梯度
+
+\[
+\pi_t(c)=e^{-\beta t}u'(c_t)z^{\theta^*}_t,\qquad 0\le t\le T. \tag{26}
+\]
+
+记 (25) 的值函数为 \(J\)，并假定 \(J(X_0)<\infty\)。正文说由此容易得到 (12) 的值也有限且等于 \(J(X_0)\)，这一步没有展开。
+
+定理 2（第 3.3 节；证明在附录）。假定 \(J(X_0)<\infty\)，并且下面出现的倒向方程有唯一解。（i）最优消费满足
+
+\[
+e^{-\beta t}z^{\theta^*}_t u'(c^*_t)=\lambda p_t, \tag{27}
+\]
+
+\(\lambda>0\) 使
+
+\[
+E\Bigl[\int_0^T p_t c^*_t\,dt\Bigr]=X_0, \tag{28}
+\]
+
+并且
+
+\[
+\theta^*_t=\kappa\otimes\operatorname{sgn}\bigl(\sigma^V_t(c^*)\bigr). \tag{29}
+\]
+
+\((V_t(c^*),\sigma^V_t(c^*))\) 是 \(c=c^*\) 时 (7) 的唯一解。（ii）最优财富是 (24) 在 \(c=c^*\) 处的值。（iii）最优组合是 \(\psi^*_t=e^{rt}((\sigma^R)^\prime)^{-1}\varphi_t X^*_t\) 这种印法，其中 \((\varphi_t)\) 由
+
+\[
+e^{-rt}X^*_t+\int_0^t e^{-rt}c^*_t\,ds=E^{\tilde P}\Bigl[\int_0^T e^{-rt}c^*_t\,dt\Bigm|\mathcal F^S_t\Bigr]=X_0+\int_0^t\varphi_s\cdot d\tilde W_s \tag{30}
+\]
+
+给出。印出的定理 2 (iii) 在 \(\varphi_t\) 和 \(X^*_t\) 之间没有除号。定理 1 的 (23) 有除号。\(\varphi\) 是折现财富鞅的被积函数，与 \(X\) 同阶的是财富的扩散项，比例 \(\psi\) 要对 \(X\) 去除。后文式 (43) 也只有在采用 (23) 的除法时才和预算 (10) 的扩散项一致。笔记以下用 \(\varphi_t/X^*_t\)。
+
+附录对定理 2 的证明很短。由 (26)，\(c^*\) 处的上梯度是 \(\pi_t=e^{-\beta t}z^{\theta^*}_t u'(c^*_t)\)，\(\theta^*\) 由 (29) 给出。\(\lambda\) 是 (22) 的乘子，所以 (27) 是 (25) 的一阶条件。\(V\) 凹，这个条件也充分，于是 \(c^*\) 是 (25) 的最优，因而也是 (12) 在 (17) 和 (13) 下的最优。组合则直接引用定理 1。严格凹推出：若最优存在，则消费过程唯一；再由 (27)，最优密度生成元也唯一。存在性没有一般证明。不动点可以没有解，定理 2 是刻画，不是存在定理。
+
+第 3.3 节末把上述内容收成两步，这两步才是摘要「先估计、后优化」在算法上的形态，并且估计那一步没有使用「任一先验」。
+
+第一步，普通滤波。用标准滤波，例子是 Karatzas and Zhao（1998），求出 \(\mu^R\) 的条件分布和 \(\hat\mu^R_t=E[\mu^R\mid\mathcal F^S_t]\)。再用 (15) 和 (20) 得到 \(\hat Z\)，令 \(p_t=e^{-rt}\hat Z_t\)。正文没有把条件方差的常微分方程写出来，也没有假定 \(\nu\) 是正态。这一步的输出是参考测度下的 \(\hat\mu^R\)、\(\hat\eta\) 和 \(p\)。
+
+第二步，普通鞅方法。任取 \(\theta\in\Theta\)，解
+
+\[
+e^{-\beta t}z^\theta_t u'(c_t)=\lambda p_t,\qquad E\Bigl[\int_0^T p_t c_t\,dt\Bigr]=X_0,
+\]
+
+得到 \(c=g(\theta)\)，\(g\) 把 \(\Theta\) 映到 \(\mathcal C\)。再对 \(c=g(\theta)\) 解 (7)，得到效用波动率 \(\sigma(g(\theta))\)。最优生成元是不动点
+
+\[
+\theta_t=\kappa\otimes\operatorname{sgn}\bigl(\sigma^V_t(g(\theta))\bigr),\qquad 0\le t\le T. \tag{31}
+\]
+
+若 (31) 有解 \(\theta^*\)，则 \(c^*\) 和 \(\psi^*\) 由定理 2 给出。这里的「任取 \(\theta\)」是在固定了 \(P\)-滤波之后扫描生成元，用来找最小值所对应的那一个 \(\theta^*\)。它不是第 3.2 节那种「用 \(Q^\theta\) 重写预算再解一个期望效用」。
+
+### 第 3.4 节：有限观测等价，以及两个对冲动机
+
+第 3.4 节先写有限观测等价（limited observational equivalence），依据是 Chen and Epstein（2002）和 Epstein and Miao（2003）。(27) 与下面这个期望效用最大化者的一阶条件相同：他只有一个先验 \(Q^*\)，密度生成元是已经选好的 \(\theta^*\)，
+
+\[
+\frac{dQ^*}{dP}=\exp\Bigl(-\frac12\int_0^T|\theta^*_s|^2\,ds-\int_0^T\theta^*_s\cdot dW^c_s\Bigr). \tag{32}
+\]
+
+因此定理 2 的最优可以在一个没有模糊性、但信念被扭曲成 \(Q^*\) 的标准模型里生成。\(Q^*\) 是模糊性内生送出来的。沿 Epstein and Miao（2003）的用语，\(Q^*\) 称为模糊调整后的概率信念（ambiguity adjusted probability beliefs）。
+
+这是摘要后半句「再按该先验最大化期望效用」所能对上的位置，但先验不是任意的。\(Q^*\) 必须是达到 (4) 的最小值、并且满足 (29) 或 (31) 的那一个测度。用一个达不到最小值的 \(\theta\) 做期望效用，解的是另一个问题，一阶条件里的 \(z^\theta\) 对不上 (27)。状态价格 \(p\) 仍然是第 3.3 节里由 \(P\) 和 \(\hat Z\) 构成的那条；等价性体现在边际效用乘上 \(dQ^*/dP\) 的密度之后等于 \(\lambda p\)，而不是另造一条与 \(\kappa\) 无关的状态价格。
+
+在 \(Q^*\) 下，由 (16) 和 Girsanov 定理，感知的收益是
+
+\[
+dR_t=\bigl(\hat\mu^R_t-\sigma^R\theta^*_t\bigr)dt+\sigma^R\,dW^{c*}_t, \tag{33}
+\]
+
+\[
+dW^{c*}_t=dW^c_t+\theta^*_t\,dt. \tag{34}
+\]
+
+感知均值相对真实均值的偏差被拆成两项：
+
+\[
+\mu^R-\bigl(\hat\mu^R_t-\sigma^R\theta^*_t\bigr)=\bigl(\mu^R-E[\mu^R\mid\mathcal F^S_t]\bigr)+\sigma^R\theta^*_t.
+\]
+
+第一项是估计风险，第二项是模糊性。正文接着说：这两项都随时间变化，投资机会因此变化，于是产生两个分开的对冲动机。
+
+这三句的对象是感知漂移，不是组合的公式。它们没有给出对冲头寸的符号或大小，也没有说这两项会作为组合里两个互不混合的加项出现。第二项 \(\sigma^R\theta^*_t\) 是否随时间变化，取决于 \(\theta^*_t\) 是否随时间变化；\(\theta^*\) 由 (29) 经 \(\sigma^V(c^*)\) 决定，一般不是常数。估计误差是否随时间变化，来自价格滤子对 \(\mu^R\) 的更新。完全信息下 \(\mathcal F^S_t=\mathcal F_t\)，估计误差是 0，而 \(\mu^R\) 又是 \(\mathcal F_0\) 可测的随机变量，不是时变过程；第 4 节的推论 1 将说明，此时 \(\kappa\)-无知不产生对冲。所以第 3.4 节的「两个对冲动机」依赖不完全信息把估计误差留在感知均值里。它还不是定理 3 的第三项。
+
+### 第 4 节：定理 3，幂效用下的三项组合
+
+即时效用取幂函数 \(u(x)=x^\gamma/\gamma\)，\(x>0\)，\(0\neq\gamma<1\)。\(1-\gamma\) 是相对风险厌恶系数。\(\gamma\) 可以大于 0 也可以小于 0，只是不能为 0；0 留给后面的极限。
+
+定理 3（第 4 节；证明在附录）。（i）最优消费是
+
+\[
+c^*_t=\Biggl(\frac{e^{-\beta t}z^{\theta^*}_t}{\lambda p_t}\Biggr)^{\frac1{1-\gamma}}, \tag{35}
+\]
+
+其中
+
+\[
+\theta^*_t=\kappa\otimes\Biggl(\frac{\sigma^H_t}{\gamma}+\frac1{1-\gamma}(\hat\eta_t-\theta^*_t)\Biggr), \tag{36}
+\]
+
+\[
+\lambda=\Biggl(E\Biggl[\int_0^T (p_t)^{-\gamma/(1-\gamma)}\bigl(e^{-\beta t}z^{\theta^*}_t\bigr)^{1/(1-\gamma)}\,dt\Biggr]/X_0\Biggr)^{1-\gamma},
+\]
+
+\((H_t,\sigma^H_t)\) 由下面的 (40)–(41) 给出。消费的动态是 \(dc^*_t/c^*_t=\mu^c_t\,dt+\sigma^c_t\cdot dW^c_t\)，
+
+\[
+\sigma^c_t=\frac1{1-\gamma}(\hat\eta_t-\theta^*_t), \tag{37}
+\]
+
+\[
+\mu^c_t=\frac1{1-\gamma}(r-\beta)+\frac12(2-\gamma)\sigma^c_t\cdot\sigma^c_t+\sigma^c_t\cdot\theta^*_t. \tag{38}
+\]
+
+（ii）在 \(c^*\) 处，
+
+\[
+V_t=\frac{(c^*_t)^\gamma}{\gamma}H_t, \tag{39}
+\]
+
+\((H_t,\sigma^H_t)\) 是
+
+\[
+dH_t/H_t=\mu^H_t\,dt+\sigma^H_t\cdot dW^c_t,\qquad H_T=0 \tag{40}
+\]
+
+的唯一解，漂移为
+
+\[
+\mu^H_t=\frac{\gamma}{1-\gamma}\Biggl[\beta/\gamma-r-\frac{(\hat\eta_t-\theta^*_t)\cdot(\hat\eta_t-\theta^*_t)}{2(1-\gamma)}\Biggr]-H_t^{-1}+(\theta^*_t-\alpha\sigma^c_t)\cdot\sigma^H_t. \tag{41}
+\]
+
+（iii）最优财富
+
+\[
+X^*_t=\frac1{p_t}E\Bigl[\int_t^T p_s c^*_s\,ds\Bigm|\mathcal F^S_t\Bigr]=c^*_t H_t. \tag{42}
+\]
+
+（iv）最优组合
+
+\[
+\begin{aligned}
+\psi^*_t={}&\frac1{1-\gamma}\bigl(\sigma^R(\sigma^R)^\prime\bigr)^{-1}(\hat\mu^R_t-r\mathbf 1)\\
+&-\frac1{1-\gamma}\bigl((\sigma^R)^\prime\bigr)^{-1}\theta^*_t+\bigl((\sigma^R)^\prime\bigr)^{-1}\sigma^H_t.
+\end{aligned} \tag{43}
+\]
+
+式 (40) 把终端写成 \(H_T=0\)。\(t=T\) 时用 \(H_t\) 去除没有定义。正文真正使用的是下面的积分形式，并且由它推出 \(t<T\) 时 \(H_t>0\)。式 (41) 里的 \(\alpha\) 没有定义；附录在同一条财富恒等式的左边印 \(\alpha\)、右边印 \(\gamma\)。把 \(V=(c^\gamma/\gamma)H\) 用伊藤公式展开，效用波动率是 \(V(\gamma\sigma^c+\sigma^H)\)，不是一个未定义的 \(\alpha\)。笔记在解释符号时把这个系数读成 \(\gamma\)，并在用到印出的 (41)、(44) 时保留 \(\alpha\) 这个字符。
+
+附录里 (35)、(37)、(38) 来自一阶条件 \(e^{-\beta t}z^{\theta^*}_t(c^*_t)^{\gamma-1}=\lambda p_t\) 和伊藤公式，\(\lambda\) 由 (28) 决定。(36) 被推迟。对 (39) 使用伊藤公式，使
+
+\[
+dV_t+\bigl((c^*_t)^\gamma/\gamma-\beta V_t-\theta^*_t\cdot\sigma^V_t\bigr)dt
+\]
+
+的有限变差部分为 0，从而 \((V_t)\) 解 (7)。这一步把效用波动率写成 \(\sigma^V_t(c^*)=V_t(\sigma^H_t+\alpha\sigma^c_t)\)，并说 (36) 由此和 (29) 得到。财富部分用 \(V_T=0\)、(A.1) 和 (24)，印出
+
+\[
+X^*_t=\alpha V_t e^{-\beta t}z^{\theta^*}_t(\lambda p_t)^{-1}=\gamma(c^*_t)^{1-\gamma}V_t,
+\]
+
+再和 (39) 一起得到 \(X^*=c^*H\)。最后对 (42) 用伊藤公式，把财富的扩散与 (10) 对照，印出 \(\psi_t=(\sigma^R)^{-1}(\sigma^c_t+\sigma^H_t)\)，代入 (37) 说即得 (43)。
+
+能使 (43) 从 (37) 和 (42) 推出来的链条是：\(X^*=c^*H\) 的收益率扩散是 \(\sigma^c+\sigma^H\)；预算 (10) 的收益率扩散是 \((\sigma^R)^\prime\psi\)；因此
+
+\[
+\psi_t=\bigl((\sigma^R)^\prime\bigr)^{-1}(\sigma^c_t+\sigma^H_t).
+\]
+
+再把 (37) 的 \(\sigma^c=(\hat\eta-\theta^*)/(1-\gamma)\) 和 (15) 的 \(\hat\eta=(\sigma^R)^{-1}(\hat\mu^R-r\mathbf 1)\) 代入，第一项就是 (43) 的均值—方差项，第二项是 \(-\,((\sigma^R)^\prime)^{-1}\theta^*/(1-\gamma)\)，剩下 \(((\sigma^R)^\prime)^{-1}\sigma^H\)。附录少印的是转置。式 (43) 本身与这条链条一致，笔记用 (43)，不用附录那一行。
+
+(43) 的三项不能和第 3.4 节的两项偏差混成一个分解。
+
+第一项是用贝叶斯估计 \(\hat\mu^R_t\) 做成的短视均值—方差需求，风险厌恶缩放 \(1/(1-\gamma)\)。估计风险通过 \(\hat\mu^R_t\) 进入这一项，也通过下面的 \(\sigma^H\) 进入第三项。
+
+第二项是模糊性的静态扭曲：在模糊调整信念 \(Q^*\) 下，时刻 \(t\) 的感知均值被 \(\sigma^R\theta^*_t\) 压低或抬高，组合里对应减去 \(((\sigma^R)^\prime)^{-1}\theta^*_t/(1-\gamma)\)。它不是对冲未来机会变化的头寸。
+
+第三项 \(((\sigma^R)^\prime)^{-1}\sigma^H_t\) 才是对冲需求（hedging demand）。\(\sigma^H\) 还要再被打开，才看得出模糊性和估计风险是不是都在里面。
+
+正文把线性方程 (40) 写成积分。印出的形式是
+
+\[
+H_t=E^{\bar Q}\Biggl[\int_t^T\exp\Biggl(\frac{\gamma}{1-\gamma}\int_t^s\bigl[r-\beta/\gamma+(1-\gamma)\sigma^c_\tau\cdot\sigma^c_\tau/2\bigr]d\tau\Biggr)ds\Biggm|\mathcal F^S_t\Biggr], \tag{44}
+\]
+
+其中 \(d\bar Q/dP=z^{\bar\theta}_T\)，密度生成元是 \(\bar\theta_t=\theta^*_t-\alpha\sigma^c_t\)。由此 \(H_t>0\)。\(H_t\sigma^H_t\) 是下面这个鞅的鞅表示的被积函数：把 (44) 的积分下限改成 0、条件改成 \(\mathcal F^S_t\)。把 (37) 代进去之后，正文的结论是：模糊性（由 \(\theta^*_t\) 代表）和估计风险（由 \(\hat\mu^R_t\) 代表）都影响 \(\sigma^H_t\)，而 \(\sigma^H_t\) 决定 (43) 的第三项。估计风险进入的通道是 \(\hat\eta\)，而 \(\hat\eta\) 由 \(\hat\mu^R\) 经 (15) 决定；\(\hat\mu^R\) 不是原始的 \(\nu\) 的闭式。模糊性进入的通道是 \(\theta^*\)，它既在 (37) 里改 \(\sigma^c\)，又出现在 (44) 的测度里。这一句是摘要「对冲需求同时受模糊性和估计风险影响」的公式位置。它依赖幂效用和 (43)，不是一般即时效用的定理 2。
+
+\(\gamma\to 0\) 时，一阶条件收敛到对数情形，消费和组合收敛到对数情形的最优计划。特别地，\(\gamma=0\) 时
+
+\[
+H_t=\beta^{-1}\bigl(1-e^{-\beta(T-t)}\bigr),\qquad \sigma^H_t=0.
+\]
+
+这是对数即时效用下的短视：不对未来投资机会的变化做对冲。正文接着说，最优组合规则与「完全信息、均值收益为 \((\hat\mu^R_t)\)」的模型相同。这句话没有另给 \(\theta^*\) 的不动点。从 (43) 只让第三项随 \(\sigma^H\to 0\) 消失，第二项 \(-\,((\sigma^R)^\prime)^{-1}\theta^*/(1-\gamma)\) 并不自动消失。若「完全信息模型」指的是下面推论 1 那种仍带 \(\kappa\) 的规则，只是把 \(\mu^R\) 换成 \(\hat\mu^R\)，则静态扭曲还在，消失的只是对冲。正文没有把对数情形的这个替换写成公式，也没有证明 \(\gamma=0\) 时 \(\theta^*=0\)。
+
+令 \(\kappa=0\)，定理 3 收回没有模糊性的期望效用解，例子是 Brennan（1998）。此时对冲只来自估计风险。脚注 12 说对冲的显式可以来自推论 2。Brennan 把这项需求解释成行为人在学习真实均值收益。脚注 11：Brennan 假定 \(\mu^R\) 正态，并且最大化的是终端财富的期望效用；wealth 印成 weath。本文的准则是消费流的递归效用，\(V_T=0\)，不是终端财富。
+
+完全信息是 \(\{\mathcal F^S_t\}=\{\mathcal F_t\}\)，行为人看见 \(\mu^R\) 和 \(W\)。期望效用下容易得到 \(\sigma^H_t=0\)，组合退回均值—方差需求
+
+\[
+\psi^*_t=\frac1{1-\gamma}\bigl(\sigma^R(\sigma^R)^\prime\bigr)^{-1}(\mu^R-r\mathbf 1).
+\]
+
+有模糊性时的完全信息解是推论 1，不是这条。
+
+推论 1（第 4 节；证明在附录，脚注写也可以由推论 2 推出）。完全信息下，若 \(0\le\kappa<\eta_t\)，则 \(\theta^*_t=\kappa\)，最优组合是
+
+\[
+\psi^*_t=\frac1{1-\gamma}\bigl(\sigma^R(\sigma^R)^\prime\bigr)^{-1}(\mu^R_t-r\mathbf 1)-\frac1{1-\gamma}\bigl((\sigma^R)^\prime\bigr)^{-1}\kappa.
+\]
+
+陈述里的不等式是向量写法。附录的证明写成：猜测 \(\theta^*_t=\kappa\)，得到 \(\sigma^c_t=(\eta_t-\kappa)/(1-\gamma)\)，以及 \(H_t\) 在另一个生成元 \(\kappa-\alpha\sigma^c_t\) 下的指数积分，从而 \(H_t>0\)。因为 \(\eta_t=(\sigma^R)^{-1}(\mu^R-r\mathbf 1)\)，而 \(\mu^R\) 是与 \(W\) 独立的随机变量，所以 \(\sigma^H_t=0\)。再对 (39) 使用伊藤公式，得到 \(\sigma^V_t(c^*)=(c^*_t)^\gamma H_t\sigma^c_t\)。\((c^*_t)^\gamma H_t>0\)，故 \(\operatorname{sgn}(\sigma^V_t(c^*))=\operatorname{sgn}(\sigma^c_t)\)。若对每个分量 \(0\le\kappa_i<\eta^i_t\)，则 \(\sigma^c_t>0\)，从而 \(\sigma^V_t(c^*)>0\)，\(\theta^*_t=\kappa\) 满足 (36)，推论中的组合就是最优组合。
+
+证明里实际用到的是：\(\sigma^V\) 与 \(\sigma^c\) 同号，所以 (29) 给出 \(\theta^*=\kappa\otimes\operatorname{sgn}(\sigma^c)=\kappa\)。它写的却是「满足 (36)」。在完全信息、\(\sigma^H=0\)、\(\theta^*=\kappa\) 时，(36) 括号里的向量等于 \(\sigma^c=(\eta-\kappa)/(1-\gamma)\)。\(\kappa\otimes\sigma^c=\kappa\) 要求这个向量的每个分量都是 1，而 \(0<\kappa_i<\eta^i_t\) 只保证它为正。与 (6)、(29)、(31) 一致、也与这段符号计算一致的读法，是 (36) 少印了 \(\operatorname{sgn}\)。\(\gamma<0\) 时这个遗漏更要紧：\(V=(c^\gamma/\gamma)H\) 的符号与 \(\gamma\) 相同，但推论 1 的证明先把 \(\gamma\) 消去，得到 \(\sigma^V=(c^*)^\gamma H\sigma^c\)，符号判断不再依赖 \(\gamma\) 的符号。字面的 (36) 把 \(\sigma^H/\gamma\) 放进 \(\otimes\) 而不取符号，\(\gamma<0\) 时连正负都会反。笔记把推论 1 的结论读成 (29) 下的 \(\theta^*=\kappa\)，不把 (36) 的字面乘积当成已核对的不动点。
+
+推论 1 之后的正文句子是：完全信息下，用 \(\kappa\)-无知刻画的模糊性不引起任何对冲需求，即便均值收益是随机的。这里的随机指 \(\mu^R\) 是 \(\mathcal F_0\) 可测的随机向量，不是一个还在动的过程。\(\sigma^H=0\)，(43) 的第三项消失。模糊性只留下第二项，也就是把均值—方差需求里的 \(\mu^R-r\mathbf 1\) 换成 \(\mu^R-r\mathbf 1-\sigma^R\kappa\)。这和摘要的前一半对比句一致：完全信息下行为人短视地持有均值—方差有效组合，只是均值被扭曲。它和第 3.4 节「模糊性造成对冲动机」不矛盾，因为完全信息下估计误差为零，而 \(\theta^*=\kappa\) 为常数时 \(\sigma^R\theta^*\) 也不随时间变化。
+
+不完全信息下，对冲是 (43) 的第三项。标准不完全信息模型里对冲来自估计风险；本文里模糊性还会改变这些对冲，即便 \((\theta^*_t)\) 是常数。正文把这句的证明推到后面的推论，并因此说模糊性有跨期对冲效应。一般情形下 \(\theta^*\) 和 \(\psi^*\) 难有显式，因为 \(\theta^*\) 由 (36) 的不动点内生决定，\(\sigma^H\) 也不能显式写出。推论 2 给出一个使 \(\theta^*=\kappa\) 成立的条件，并把组合写成 Malliavin 导数和随机积分。脚注 13：Malliavin 导数算子 \(D\) 定义在 \(W^c\) 的光滑泛函空间 \(\mathbb D^{1,1}\) 上，定义见 Ocone and Karatzas（1991）和 Nualart（1995）。
+
+推论 2（第 4 节；证明在附录）。若下面的条件成立：在 \(\theta^*=\kappa\)、(35) 的 \(c^*\)、(42) 的 \(X^*\) 以及 (32) 的 \(Q^*\) 下，
+
+\[
+\begin{aligned}
+&(\hat\eta_t-\kappa)+\frac{e^{rt}}{X^*_t}\bigl((\sigma^R)^\prime\bigr)^{-1}\\
+&\quad\times E^{\tilde P}\Biggl[\int_t^T e^{-rs}c^*_s\Bigl(\int_t^s D_t\hat\eta_\tau\,d\tilde W_\tau\Bigr)ds\Biggm|\mathcal F^S_t\Biggr]>0,
+\end{aligned} \tag{45}
+\]
+
+则 \(\theta^*_t=\kappa\) 是最优的，最优组合是
+
+\[
+\begin{aligned}
+\psi^*_t={}&\frac1{1-\gamma}\bigl(\sigma^R(\sigma^R)^\prime\bigr)^{-1}(\hat\mu^S_t-r\mathbf 1)-\frac1{1-\gamma}\bigl((\sigma^R)^\prime\bigr)^{-1}\kappa\\
+&+\frac{\gamma}{1-\gamma}\frac{e^{rt}}{X^*_t}\bigl((\sigma^R)^\prime\bigr)^{-1}\\
+&\quad\times E^{\tilde P}\Biggl[\int_t^T e^{-rs}c^*_s\Bigl(\int_t^s D_t\hat\eta_\tau\,d\tilde W_\tau\Bigr)ds\Biggm|\mathcal F^S_t\Biggr].
+\end{aligned} \tag{46}
+\]
+
+印出的第一项是 \(\hat\mu^S_t\)，不是 (43) 的 \(\hat\mu^R_t\)。全文没有定义 \(\hat\mu^S\)。与 (43)、(15) 一致的读法是 \(\hat\mu^R_t\)。笔记在引用这项时用 \(\hat\mu^R_t\)，并标明印本写成 \(\hat\mu^S_t\)。
+
+即便 \(\theta^*=\kappa\) 是常数，\(X^*\) 和 \(c^*\) 仍然依赖 \(\kappa\)。所以 (46) 的第三项依赖 \(\kappa\)，模糊性仍然影响对冲需求。这是「模糊性有跨期对冲效应」的落点。它和第 3.4 节不是同一条通道。第 3.4 节靠 \(\sigma^R\theta^*_t\) 和估计误差随时间变化。推论 2 把 \(\theta^*\) 固定成常数之后，均值上的模糊性扭曲 \(\sigma^R\kappa\) 不再随时间变化；\(\kappa\) 进入对冲，是因为它改变了 (35) 和 (42) 里被 Malliavin 导数作用的那条消费和财富路径。常数模糊性仍有跨期效应，靠的是这条间接通道，不是靠 \(\theta^*_t\) 本身在动。
+
+附录对推论 2 的计算分四步，核心是 Ocone and Karatzas（1991）定理 2.5。令 \(F=\int_0^T e^{-rs}c^*_s\,ds\)。由 (30)，鞅被积函数是
+
+\[
+\varphi_t=E^{\tilde P}[D_t F\mid\mathcal F^S_t]-E^{\tilde P}\Bigl[F\int_t^T D_t\hat\eta_\tau\,d\tilde W_\tau\Bigm|\mathcal F^S_t\Bigr]. \tag{A.3}
+\]
+
+第一项来自消费对 \(W^c\) 的 Malliavin 导数。在猜测 \(\theta^*=\kappa\) 下，(1)、(20)、(21) 和链式法则把 \(D(z^{\theta^*}/\hat Z)^{1/(1-\gamma)}\) 化成 \((\hat\eta-\kappa)\) 的示性部分加上 \(\int D\hat\eta\,d\tilde W\)。代回之后，这一项分成短视部分 \((\hat\eta_t-\theta^*_t)\) 乘剩余消费的条件期望，以及一条 Malliavin 积分。第二项是 \(F\) 本身对 \(\hat\eta\) 的导数，结构相同。两步相减之后，附录把 \(H\) 的波动率写成
+
+\[
+\sigma^H_t=\frac{\gamma}{1-\gamma}\frac{e^{rt}}{X^*_t}E^{\tilde P}\Biggl[\int_t^T e^{-rs}c^*_s\Bigl(\int_t^s D_t\hat\eta_\tau\,d\tilde W_\tau\Bigr)ds\Biggm|\mathcal F^S_t\Biggr].
+\]
+
+这一行没有 \(((\sigma^R)^\prime)^{-1}\)。使 (36) 的括号、也就是 \(\sigma^H/\gamma+(\hat\eta-\kappa)/(1-\gamma)\)，分量为正的条件，因此是
+
+\[
+\hat\eta_t-\kappa+\frac{e^{rt}}{X^*_t}E^{\tilde P}\Biggl[\int_t^T e^{-rs}c^*_s\Bigl(\int_t^s D_t\hat\eta_\tau\,d\tilde W_\tau\Bigr)ds\Biggm|\mathcal F^S_t\Biggr]>0,
+\]
+
+因为 \(1-\gamma>0\)，公因子可以去掉。印出的 (45) 只在第二项上乘了 \(((\sigma^R)^\prime)^{-1}\)，没有乘在 \((\hat\eta-\kappa)\) 上。这个逆矩阵出现在 (46) 的组合里是对的，因为它来自 \(((\sigma^R)^\prime)^{-1}\sigma^H\)；放进 (45) 的位置则和附录刚刚算出的 \(\sigma^H\) 不一致。笔记把「\(\theta^*=\kappa\) 使符号条件成立」读成上面这个不带逆矩阵的向量不等式。在这个条件下，附录说 \(\theta^*=\kappa\) 满足 (36)，因而是最优的；组合再由定理 2 写成 (46)。(46) 的第三项就是 \(((\sigma^R)^\prime)^{-1}\sigma^H\)，系数 \(\gamma/(1-\gamma)\) 已经吸收在 \(\sigma^H\) 的表达式里，再乘一次是把 \(\sigma^H\) 代进 (43) 的结果，不是另一个经济渠道。
+
+估计风险留在 \(D_t\hat\eta\) 里：若 \(\hat\eta\) 不对新息敏感，这条 Malliavin 积分是 0，第三项消失。这就是完全信息下推论 1 的 \(\sigma^H=0\)。模糊性留在两个地方：条件 (45) 和 (46) 里的 \(\kappa\) 本身，以及 \(c^*\)、\(X^*\) 对 \(\kappa\) 的依赖。推论 2 没有把第三项再拆成「只含 \(\kappa\)」和「只含估计风险」的两个加项。正文在定理 3 之后说二者都影响 \(\sigma^H\)，说的是这一项的内部，不是 (43) 已经分成了这样的两项。
+
+## 估计与经验
+
+本文没有估计表，没有样本，也没有校准数字。\(\nu\)、\(\kappa\)、\(\beta\)、\(\gamma\)、\(r\) 和 \(\sigma^R\) 都是未赋值的模型对象。第 4 节的「例子」是幂效用的闭式和 \(\gamma\to 0\) 的对数极限，不是数值例。\(\hat\mu^R\) 的滤波只被指向 Karatzas and Zhao（1998）和 Liptser and Shiryayev（1977），正文没有写出后验方差，也没有在某个先验族上算出一条 \(\hat\mu^R\) 的路径。推论 2 的组合是 Malliavin 导数的条件期望，仍然不是一个可以和持仓数据对照的数。
+
+Brennan（1998）只作为 \(\kappa=0\) 的文献特例出现。脚注 11 记录他假定正态均值和终端财富，本文没有沿用那组假定去做计算，也没有报告他的数值。
+
+## 文献谱系
+
+风险和模糊为什么要分开，只来自 Knight（1921）和 Ellsberg（1961）。二者提供第 1 节的行为动机，不进入 (1)–(46) 的任何一步。
+
+效用的静态起点是 Gilboa and Schmeidler（1989）的最大最小期望效用。连续时间形式、\(\kappa\)-无知和完全信息下的递归性质来自 Chen and Epstein（2002）。本文的第 2 节把生成元从完全信息布朗运动改到新息 \(W^c\) 上，第 3 节才把这个效用放进预算。Epstein and Schneider（2003）在脚注 1 里为离散时间、完全信息的递归多重先验提供公理基础；脚注 2 又把与稳健控制的比较印成 Epstein and Schneider（2001）。本文不重做公理，矩形性也没有单独证明，只是用 \(\kappa\)-无知的生成元直接写出 (5)。
+
+完全信息下的应用被第 1.1 节明确划在本文外面。Chen and Epstein（2002）还把同一效用放进 Lucas 代表行为人模型讨论资产定价。Epstein and Miao（2003）讨论异质行为人、消费本国偏误和股权本国偏误；第 1.1 节把年份印成 2000。这两篇都假定完全信息。它们在本文的正面用处是第 3.4 节：有限观测等价的提法来自这两篇，「模糊调整后的概率信念」这个称呼来自 Epstein and Miao（2003）。
+
+分离原理的期望效用出处是 Fleming and Rishel（1975），正文拼成 Flemming。本文要检查的是：目标换成 (4) 之后，滤波和控制还能不能分开。第 3.2 节的答案是预算可以分开改写，目标仍然是最小值，不是把 Fleming–Rishel 原样搬过来。
+
+期望效用加不完全信息的组合文献在第 1.1 节成串出现。它们的共同角色是：本文换成递归多重先验之前的那一组基准。后文真正被调用的只有其中几篇。Lakner（1995）支撑引理 1 的鞅性质、定理 1 的静态预算，以及 \(\tilde W\) 生成价格滤子（正文写他的命题 4.1）。Lakner（1998）支撑 \(\hat Z_t=E[Z_t\mid\mathcal F^S_t]\) 与 (20) 不可区分。Karatzas and Xue（1991）是定理 1 的另一处出处。Karatzas and Zhao（1998）是第 3.3 节第一步点名的滤波技术，正文没有复述他们的后验方程。Brennan（1998）是定理 3 在 \(\kappa=0\) 时的特例，并把估计风险引起的对冲解释成对真实均值的学习；脚注 11 同时标出他用正态先验和终端财富，与本文的消费准则不同。Bawa、Brown and Klein（1979）是估计风险这个词所依附的专书。Detemple（1986）、Gennotte（1986）、Feldman（1992）、Xia（2000）和 Barberis（2000）留在第 1.1 节的名单里，证明不引用他们的公式。Feldman（1992）的题目就是对数偏好、短视决策和不完全信息；第 4 节写 \(\gamma\to 0\) 时没有点他的名字。
+
+Duffie and Epstein（1992）的角色是反衬：随机微分效用只有一个先验，所以不产生「用哪一个先验做估计」的问题。附录 C 与 Skiadas 合作。Cvitanić、Lazrak、Quenez and Zapatero（2000）把不完全信息接到递归偏好上，但是那篇是随机微分效用，不是多重先验。本文的增量就在这个替换。
+
+稳健控制是相邻而不是被解的模型。Anderson、Hansen and Sargent（2003），Cagetti、Hansen、Sargent and Williams（2002），Hansen and Sargent（2001），以及 Hansen、Sargent、Turmuhambetova and Williams 关于模型误设的那篇，动机同样部分来自 Ellsberg。最后一篇在正文印成 2006，在文献表印成 2001，卷期是 *Journal of Economic Theory* 128 卷 45–90 页。脚注 2 把综述和与递归多重先验的比较推给 Hansen and Sargent（2001）以及 Epstein and Schneider 的那条年份不一致的引文。定理 2 和定理 3 没有相对熵惩罚，也没有把 \(\kappa\) 乘进价值函数来保持齐次。
+
+工具文献按被使用的位置分开。Liptser and Shiryayev（1977）是滤波的一般引用，也是引理 2 的证明出处。El Karoui、Peng and Quenez（1997）支撑 (5) 的存在唯一。Duffie（1996）支撑假设 2 之下的市场完全，以及等价鞅测度加 (13) 排除套利。Duffie and Skiadas（1994）出现在第 3.3 节把静态问题转回消费和组合的那一句。Dybvig and Huang（1988）只用于 (13) 排除加倍策略。Ocone and Karatzas（1991）定理 2.5 是 (A.3) 的 Clark 公式；Nualart（1995）是 Malliavin 导数的另一处入门。Girsanov 定理在 (2)、(18)、(19)、(33) 使用，没有单独的文献条目。
+
+文献表里有、正文没有调用的是 Epstein and Wang（1994）和 Karatzas and Shreve（1991）。二者不进入分离、定理或推论。
+
+## 明确不覆盖
+
+价格外生，没有市场出清，也没有代表性行为人的资产定价。Chen and Epstein（2002）的 Lucas 经济和 Epstein and Miao（2003）的本国偏误都不在本文求解。
+
+波动率 \(\sigma^R\) 已知、常数、可逆。模糊性只作用在新息的漂移型密度生成元上，每个分量有界 \(\kappa_i\)。本文不处理对波动率的模糊性，也不处理与 \(P\) 互不相等的先验。\(\kappa=0\) 退回单一先验，但 \(\kappa\) 的数值没有从 Ellsberg 实验或资产价格里定出来。
+
+\(\mu^R\) 是 \(\mathcal F_0\) 可测的随机向量，先验 \(\nu\) 只有一阶矩条件。没有随机利率，没有分红，没有劳动收入，没有中间产品。准则是消费流，终端条件 \(V_T=0\)，不是 Brennan 那种终端财富。对数情形只作为 \(\gamma\to 0\) 的极限写出 \(H_t\) 和 \(\sigma^H_t=0\)，没有单独的定理。
+
+分离依赖测度等价。若估计必须在每个 \(Q\) 下重新计算条件期望，正文没有给出那一族滤波器。第 3.3 节的算法只滤一次，测度为 \(P\)。不动点 (31) 的存在性是假定，不是证明。除推论 1 和推论 2 的充分条件外，没有一般的 \(\theta^*\) 闭式。
+
+没有离散时间公理化，没有稳健控制的乘子问题，也没有平滑模糊。\(d\neq d^0\) 的新息例子停在第 2.1 节，市场部分规定 \(d=d^0\)。没有数值，不能从本文读出模糊性把仓位改变了多少。
+
+## 阅读路径
+
+先读第 1 节的两问和第 1.1 节划出的完全信息边界，不要把摘要的两句当成已经证明的定理。再读第 2.3 节的 (1)–(7)，确认先验集定义在新息上，动态一致性是倒向方程而不是一条贝叶斯更新公式。
+
+第 3.2 节必须和第 3.4 节分开读。(18) 说明任一 \(\theta\) 都能把预算改写成完全信息，可行集不变；(32)–(34) 说明只有内生的 \(Q^*\) 才能把定理 2 的一阶条件读成期望效用。第 3.3 节的两步是计算顺序：滤波固定用 \(P\)，(31) 再选 \(\theta^*\)。定理 1 不含 \(\kappa\)，定理 2 给出一般即时效用下的消费和鞅表示，此时组合还没有拆成三项。
+
+对冲先读第 3.4 节的均值偏差分解，再读定理 3 的 (43)。第二项是静态扭曲，第三项才是对冲，而且 \(\sigma^H\) 内部同时吃进 \(\theta^*\) 和 \(\hat\mu^R\)。推论 1 用来挡住「只要有模糊性就有对冲」：完全信息、\(0\le\kappa_i<\eta^i_t\) 时第三项是 0。推论 2 用来挡住「生成元是常数就没有跨期效应」：\(\theta^*=\kappa\) 时第三项仍依赖 \(\kappa\)。读 (36)、(41)、(45) 和附录的 \(\psi_t\) 时对照导览里的勘注，不要按少印符号、未定义的 \(\alpha\) 或错位的逆矩阵计算。
+
+## 术语对照
+
+| 中文 | English | 备注 |
+|---|---|---|
+| 模糊性 | ambiguity | 似然不能用单一概率概括；与风险并列 |
+| 模糊厌恶 | ambiguity aversion | \(\kappa\) 变大时先验集变大 |
+| 递归多重先验效用 | recursive multiple-priors utility | 式 (4)；\(\kappa=0\) 时退回期望效用 |
+| \(\kappa\)-无知 | \(\kappa\)-ignorance | \(\sup_t\|\theta^i(t)\|\le\kappa_i\)；Chen and Epstein（2002）的矩形集合 |
+| 密度生成元 | density generator | \(\theta\in\Theta\)，式 (1)–(2) |
+| 参考测度 | reference measure | \(P\)；滤波和状态价格都先写在 \(P\) 上 |
+| 新息过程 | innovation process | \(W^c\)，式 (11)；假设 1 要求它生成观测滤子 |
+| 估计风险 | estimation risk | \(\mu^R-E[\mu^R\mid\mathcal F^S_t]\)；也通过 \(\hat\mu^R\) 进入 (43) 的第一项和第三项 |
+| 市场不确定性价格 | market price of uncertainty | \(\eta_t\)，式 (9)；不用「风险的市场价格」 |
+| 分离原理 | separation principle | 第 3.2 节，未编号；预算可改写，目标仍是最小值 |
+| 模糊调整后的概率信念 | ambiguity adjusted probability beliefs | \(Q^*\)，式 (32)；只对应最优的 \(\theta^*\) |
+| 有限观测等价 | limited observational equivalence | 第 3.4 节；(27) 与 \(Q^*\) 下的期望效用一阶条件相同 |
+| 状态价格密度 | state price density | \(p_t=e^{-rt}\hat Z_t\)，由 \(P\) 下的 \(\hat Z\) 构成 |
+| 上梯度 | supergradient | 式 (26) |
+| 即时效用 | felicity function | \(u\)；第 4 节取 \(x^\gamma/\gamma\) |
+| 短视需求 | myopic demand | (43) 的前两项；对数极限下 \(\sigma^H=0\) |
+| 对冲需求 | hedging demand | (43) 的第三项 \(((\sigma^R)^\prime)^{-1}\sigma^H_t\) |
+| 倒向随机微分方程 | backward stochastic differential equation | 式 (5)、(7)、(40) |
+
+## 来源定位
+
+PDF 为 `papers/miao-2009-ambiguity-risk-and-portfolio-choice-under.pdf`。刊头、作者、星号脚注和摘要在期刊页 257。假设 1、消费空间和式 (1)–(7) 在第 2 节，期刊页 260–263。市场、假设 2、引理 1、引理 2 和式 (8)–(11) 在第 3.1 节，期刊页 263–265。未编号的分离和式 (14)–(18) 在第 3.2 节，期刊页 265–267。定理 1、定理 2 和两步程序是式 (22)–(31)，第 3.3 节，期刊页 268–270。有限观测等价和两个对冲动机是式 (32)–(34)，第 3.4 节，期刊页 270–271。定理 3 是式 (35)–(44)，推论 1 和推论 2 是式 (45)–(46)，第 4 节，期刊页 271–274。附录在期刊页 275–278：定理 2 的证明只有上梯度与定理 1；定理 3 的证明含印成 \(\alpha\) 的系数和少转置的 \(\psi_t\)；推论 1 的符号计算和推论 2 的式 (A.3)、(A.4) 在期刊页 276–278。文献表在期刊页 278–279。

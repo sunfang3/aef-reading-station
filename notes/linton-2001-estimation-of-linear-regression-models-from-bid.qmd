@@ -1,0 +1,332 @@
+---
+title: "买卖报价数据的耐价差回归估计"
+subtitle: "Linton, Annals of Economics and Finance (2001)"
+description: "因变量只以买卖报价上下界出现时，把落在价差内的预测残差记为零，并用该平方损失的近似一阶条件估计线性回归。对称误差下估计量渐近正态，但一致性条件强于中点最小二乘；正态误差、均匀价差的渐近效率比较非单调。"
+date: 2001-05-01
+categories: [AEF2001, 买卖价差, 线性回归]
+paper-id: linton-2001-estimation-of-linear-regression-models-from-bid
+lang: zh-CN
+---
+
+## 导览
+
+| 项目 | 内容 |
+|---|---|
+| 作者 | Oliver Linton（Department of Economics, London School of Economics, Houghton Street, London WC2A 2AE, United Kingdom；E-mail: lintono@lse.ac.uk） |
+| 出处 | *Annals of Economics and Finance*，第 2 卷，期刊页码 237–248。首页印 “2, 237–248 (2001)”，未印期号；书目作 2001 年 5 月（文件路径 `May2001`） |
+| DOI | 官方记录未见 DOI。正文链接 <http://aeconf.com/Articles/May2001/aef020111.pdf>。首页版权行印 1529-7373/2001，这是期刊编号，不是 DOI |
+| 日期 | 2001-05-01（发行月为 2001 年 5 月，日未知，取该月 1 日） |
+| 页数 | 12（`pdfinfo`） |
+
+因变量只观测到买价下界与卖价上界时，普通回归无法点识别斜率。本文在买卖价差两侧来自同一分布、回归误差关于零对称的附加结构下，定义耐价差估计量（spread-tolerant estimator）：预测落在报价区间内时残差为零，否则取到最近报价的偏差，再解该平方准则的近似一阶条件。Theorem 3.1 在假设 A1–A5 下给出 \(\sqrt{n}\) 渐近正态。第 4 节只在一个参数族上比较它与中点最小二乘的渐近方差，没有市场数据，也没有有限样本模拟。资助为 National Science Foundation；致谢 Hidehiko Ichimura。
+
+## 问题与模型
+
+### 只见到报价区间
+
+第 1 节设线性模型
+
+\[
+y_i=\beta'x_i+u_i,\qquad E(u_i\mid x_i)=0
+\]
+
+以概率一成立。观测到的是 \(x_i\) 以及上下界 \(y_i^L\le y_i\le y_i^U\)，样本为 \(\{x_i,y_i^L,y_i^U\}_{i=1}^n\)，从不观测 \(y_i\) 本身。这种买卖报价删失（bid-ask censoring）出现在只有买卖报价的金融数据里；作者指向自己与 Mammen、Nielsen、Tanggaard 关于收益率曲线的核平滑，以及 Campbell、Lo and MacKinlay 的市场计量教材，两处都只作抽样背景，不进入后文证明。没有进一步结构时 \(\beta\) 不能识别。
+
+附加结构是
+
+\[
+y_i^L=y_i-\eta_{1i},\qquad y_i^U=y_i+\eta_{2i},
+\]
+
+其中 \(\eta_{1i},\eta_{2i}\) 相互独立、来自 \([0,\infty)\) 上的同一分布。两侧实现可以差很多，价差 \(y_i^U-y_i^L=\eta_{1i}+\eta_{2i}\) 不必是常数。后文记买价为下界、卖价为上界；买卖价差（bid-ask spread）就是这个宽度。
+
+### 中点回归为何一致
+
+一个直接做法是取中点 \(y_i^*=(y_i^L+y_i^U)/2\)，把 \(y_i^*\) 对 \(x_i\) 做普通最小二乘。因为两侧价差扰动同分布，
+
+\[
+y_i^*=\beta'x_i+\varepsilon_i,\qquad \varepsilon_i=u_i+(\eta_{2i}-\eta_{1i})/2,
+\]
+
+而 \(E(\varepsilon_i\mid x_i)=0\)。即便 \(\eta\) 的分布依赖 \(x_i\)，两侧仍相互抵消。因此中点最小二乘（mid-point OLS）一致且渐近正态。它不要求 \(u_i\) 对称。这是后文效率比较的基准，也是第 5 节用来对照条件强弱的对象。
+
+### 价差内残差为零
+
+另一类残差把预测 \(\hat y_i\) 落在 \([y_i^L,y_i^U]\) 内的情形记为零，否则取到较近端点的偏差。式 (1) 写成
+
+\[
+\hat e_i=
+\begin{cases}
+y_i^L-\hat y_i & \text{若 }y_i^L\ge\hat y_i,\\
+y_i^U-\hat y_i & \text{若 }y_i^U\le\hat y_i,\\
+0 & \text{其他。}
+\end{cases}
+\]
+
+理由是真值 \(y_i\) 可以落在区间内的任何一点，区间内的预测都算说得通。Bliss（1997）用 \(\sum_i\hat e_i^2\) 给息票债买卖报价上的期限结构拟合打分，并不估计回归系数。本文把同一误差定义拿来估计 \(\beta\)。中点残差则是 \(\hat e_i=y_i^*-\hat y_i\)，两者只在预测越出报价区间时才可能相同。
+
+记号：\(\|A\|=\sqrt{\operatorname{tr}(A'A)}\)，\(\lambda_{\min}(A)\)、\(\lambda_{\max}(A)\) 为实对称阵的最小、最大特征值，\(1(B)\) 为事件 \(B\) 的示性函数。
+
+### 准则与估计量
+
+第 2 节把拟合写成样本平均
+
+\begin{align*}
+Q_n(\beta)
+&=\frac1n\sum_{i=1}^n\hat e_i(\beta)^2\\
+&=\frac1n\sum_{i=1}^n(y_i^L-\hat y_i(\beta))^2\,1(y_i^L\ge\hat y_i(\beta))\\
+&\quad+\frac1n\sum_{i=1}^n(y_i^U-\hat y_i(\beta))^2\,1(y_i^U\le\hat y_i(\beta)),
+\end{align*}
+
+其中 \(\hat y_i(\beta)=\beta'x_i\)。\(Q_n\) 不是处处可微。作者定义其几乎必然导数（almost sure derivative）
+
+\begin{align*}
+G_n(\beta)
+&=-\frac1n\sum_{i=1}^n x_i(y_i^L-\hat y_i(\beta))\,1(y_i^L\ge\hat y_i(\beta))\\
+&\quad-\frac1n\sum_{i=1}^n x_i(y_i^U-\hat y_i(\beta))\,1(y_i^U\le\hat y_i(\beta)).
+\end{align*}
+
+负号来自 \((y-\beta'x)^2\) 对 \(\beta\) 求导时链式法则带出的 \(-x\)。摘要说估计量最小化这类平方误差；操作定义不是 \(\arg\min Q_n\)，而是式 (2) 的近似根：\(\hat\beta\) 为满足
+
+\[
+G_n(\hat\beta)=\inf_{\beta\in B}\|G_n(\beta)\|+o_p(n^{-1/2})
+\]
+
+的任一序列，\(B\) 为给定紧集。\(G_n\) 并非处处连续，解集可以不唯一，与最小绝对偏差（least absolute deviations, LAD）类似；作者建议取解集的平均以保证唯一，并称不连续点随样本量迅速变稀。维数高时用 Nelder–Mead 一类迭代去解 (2)，初值用 \(y_i^*\) 对 \(x_i\) 的最小二乘。全文假定这样的序列存在。
+
+## 识别或主要命题
+
+全文只有一条编号定理。识别与一致性写在附录对 Theorem 3.1 的证明里，没有单独的命题编号。极限分布的对象是式 (2) 的 \(\hat\beta\)。
+
+### 假设
+
+- **A1.** \((x_i,u_i,\eta_{1i},\eta_{2i})\) 独立同分布，四个分量相互独立，联合分布对勒贝格测度绝对连续。边际密度记 \(f_X,f_u,f_\eta\)，分布函数记 \(F_X,F_u,F_\eta\)。
+- **A2.** \(u_i\) 关于零对称，支撑含于 \(\mathbb R\)；\(\eta_{ji}\) 的支撑含于 \([0,\infty)\)。\(u_i\) 与 \(\eta_{ji}\) 的支撑之交具有正的勒贝格测度。
+- **A3.** \(f_u\) 连续可微。印刷把定义域排成 “(blackboardbold) \(>\) R”（见勘注）；证明里把它当作实直线上的连续可微密度使用。
+- **A4.** \(\sigma_u^2=E(u_i^2)<\infty\)，\(E(\eta_{1i}^2)<\infty\)，且 \(0<\lambda_{\min}(E(x_ix_i'))\le\lambda_{\max}(E(x_ix_i'))<\infty\)。记 \(\mu_\eta=E(\eta_{ji})\)，\(\sigma_\eta^2=\operatorname{var}(\eta_{ji})\)。
+- **A5.** 真值 \(\beta_0\) 在紧参数集 \(B\) 的内部。
+
+Remark 3.1 说明这些条件比中点最小二乘更强，也指出可放宽的方向，但放宽后的极限方差没有写出来。
+
+1. A2 排除「报价区间以概率一盖住 \(\beta_0'x_i\)」。例：\(\eta\) 的支撑为 \([1,2]\)、\(u\) 的支撑为 \([-1,1]\)，则 \(u_i-\eta_{1i}<0\) 以概率一成立，从而 \(y_i^L<\beta_0'x_i\) 永远成立；\(\beta_0\) 附近会有别的 \(\beta\) 同样使预测永远落在区间内，与真值不可区分。作者认为实际中价差不至于总是远大于定价误差，所以这条限制不算重。
+2. 误差分布可以依赖 \(x_i\)，只要 \(u_i\mid x_i\) 关于零对称，代价是极限方差更复杂。\(x_i\) 的部分但非全部分量可以是离散的。跨期独立也可以放宽。三条都只是说明，正文定理不在这些较弱条件下陈述。
+3. \(u_i\) 关于零对称相当强，中点最小二乘不需要它。
+
+### Theorem 3.1
+
+**假设** A1–A5。**对象** 式 (2) 定义的 \(\hat\beta\)。**结论**
+
+\[
+\sqrt{n}(\hat\beta-\beta_0)\Rightarrow N(0,\Omega),
+\]
+
+\[
+\Omega
+=[E(x_ix_i')]^{-1}
+\frac{\displaystyle\int_0^\infty\int_0^\infty v^2 f_u(v+\eta)f_\eta(\eta)\,d\eta\,dv}
+{2\left(\displaystyle\int_0^\infty\int_0^\infty f_u(v+\eta)f_\eta(\eta)\,d\eta\,dv\right)^2}.
+\]
+
+Remark 3.2.1 把它改写成
+
+\[
+\Omega
+=[E(x_ix_i')]^{-1}
+\frac{E[v_i^2\,1(v_i\ge 0)]}{2\bigl(\Pr(v_i\ge 0)\bigr)^2},
+\qquad v_i=u_i-\eta_{1i}.
+\]
+
+A2 保证存在一组正概率的取值使 \(u_i\ge\eta_{1i}\) 可能发生，故 \(\Pr(v_i\ge 0)>0\)，\(\Omega\) 有限。两条写法一致：分子是 \(v\) 在正半轴上的二阶矩，分母里的双重积分等于 \(\Pr(v_i\ge 0)\)。
+
+### 附录里的识别：\(G(\beta_0)=0\) 且离得开
+
+证明核对 Pakes and Pollard（1989）定理 3.1–3.3 的条件，不另给编号。人口矩用
+
+\[
+v_i(\beta)=u_i-\eta_{1i}+x_i'(\beta_0-\beta),
+\qquad
+w_i(\beta)=u_i+\eta_{2i}+x_i'(\beta_0-\beta)
+\]
+
+写成
+
+\[
+G(\beta)=E[G_n(\beta)]
+=-E\bigl[x_i\,v_i(\beta)\,1(v_i(\beta)\ge 0)\bigr]
+-E\bigl[x_i\,w_i(\beta)\,1(w_i(\beta)\le 0)\bigr].
+\]
+
+在 \(\beta=\beta_0\)，\(v_i=u_i-\eta_{1i}\)，\(w_i=u_i+\eta_{2i}\)。A1 的相互独立使这个期望分解成 \(E(x_i)\) 乘两个纯误差矩。密度为
+
+\[
+f_v(v)=\int_0^\infty f_u(v+\eta)f_\eta(\eta)\,d\eta,
+\qquad
+f_w(w)=\int_0^\infty f_u(w-\eta)f_\eta(\eta)\,d\eta.
+\]
+
+A2 使 \(f_v\) 在 \([0,\infty)\) 的某非平凡子集上为正，\(f_w\) 在 \((-\infty,0]\) 的某非平凡子集上为正。再利用 \(f_u\) 关于零对称，作 \(w\mapsto -w\) 与富比尼交换：
+
+\[
+E[v_i\,1(v_i\ge 0)]+E[w_i\,1(w_i\le 0)]=0.
+\]
+
+因此 \(G(\beta_0)=0\)。对称性在这里不可省：没有它，区间外两侧的加权偏差不会对消，人口一阶条件在真值处不为零，近似根不会收到 \(\beta_0\)。中点回归只要求 \((\eta_2-\eta_1)/2\) 均值为零，不走这一步。
+
+对 \(\beta\neq\beta_0\)，把条件密度里的位置平移 \(x'(\beta_0-\beta)\) 代进去，再用同一定换元与对称性，得到
+
+\begin{align*}
+G(\beta)
+&=\int x\,v\Bigl[f_u\bigl(v+\eta+x'(\beta_0-\beta)\bigr)\\
+&\qquad-f_u\bigl(v+\eta-x'(\beta_0-\beta)\bigr)\Bigr]
+f_\eta(\eta)f_X(x)\,d\eta\,dv\,dx.
+\end{align*}
+
+分部积分后，方括号对 \(v\) 的积分变成 \(v\) 的分布函数之差；边界项 \(v[F_v(v+\cdot)-F_v(v-\cdot)]\) 在 \(0\) 与 \(\infty\) 消失，用到 A4 隐含的 \(v f_v(v)\to 0\)。再对这个差用中值定理：
+
+\[
+G(\beta)
+=-\int xx'(\beta_0-\beta)\,f_X(x)\,f_v\bigl(v+\delta(x'(\beta_0-\beta))\bigr)\,dv\,dx,
+\]
+
+其中 \(\delta\) 夹在 \(\pm x'(\beta_0-\beta)\) 之间。A2 使 \(f_v(v+\delta)\) 在一个非平凡集合上远离零，于是存在 \(C>0\) 使 \(\|G(\beta)\|\ge C\|\beta_0-\beta\|\)。这就是分离条件：对每个 \(\varepsilon>0\) 存在 \(\delta>0\)，使 \(\inf_{\|\beta-\beta_0\|>\varepsilon}\|G(\beta)\|>\delta\)。真值是 \(G\) 的唯一零点，而且线性地离开邻域。
+
+### 一致性
+
+把一阶条件写成 \(G_n(\beta)=n^{-1}\sum_i x_i\rho(z_i,\beta)\)，
+
+\[
+\rho(z_i,\beta)=-\bigl\{v_i(\beta)\,1(v_i(\beta)\ge 0)+w_i(\beta)\,1(w_i(\beta)\le 0)\bigr\},
+\]
+
+\(z_i=(x_i,y_i^L,y_i^U)\)。A1 与 A4 给出逐点弱大数定律。带线性指标的示性函数可以在紧集上做成一致收敛，作者引用 Pakes and Pollard（1989）与 Sherman（1993），得到
+
+\[
+\sup_{\beta\in B}\|G_n(\beta)-G(\beta)\|\xrightarrow{p}0.\tag{A.1}
+\]
+
+(A.1) 加上上面的分离，即得 \(\hat\beta\xrightarrow{p}\beta_0\)。一致性是 Theorem 3.1 证明的前半，定理陈述本身只写极限正态分布。
+
+### 渐近正态：三项条件
+
+附录要求三件事。(i) \(\sqrt{n}G_n(\beta_0)\) 渐近正态；(ii) \(\partial G(\beta)/\partial\beta\) 在 \(\beta_0\) 非奇异；(iii) 下面的随机等度连续（stochastic equicontinuity）。
+
+(i) \(\rho(z_i,\beta_0)\) 与 \(x_i\) 独立且均值为零，故
+
+\[
+\sqrt{n}G_n(\beta_0)=n^{-1/2}\sum_{i=1}^n x_i\rho(z_i,\beta_0)
+\]
+
+渐近正态，协方差为 \(E(x_ix_i')\,E[\rho(z_i,\beta_0)^2]\)。交叉项为零：给定 \(u_i\) 后 \(v_i\) 与 \(w_i\) 独立，而 \(E[v_i\,1(v_i\ge 0)\mid u_i=u]\) 只在 \(u>0\) 时非零，\(E[w_i\,1(w_i\le 0)\mid u_i=u]\) 只在 \(u<0\) 时非零，乘积的期望是零。两侧平方项同分布，因为 \(u\) 对称且 \(\eta_1,\eta_2\) 同分布，\(-(u-\eta_1)\) 与 \(u+\eta_2\) 同分布。因此 \(E[\rho^2]=2E[v_i^2\,1(v_i\ge 0)]\)。印刷的积分式漏了 \(v^2\)，见勘注；与 Remark 3.2.1 和定理分子一致的是带 \(v^2\) 的版本。
+
+(ii) 在 A2、A3 下对 \(G\) 求导，再分部积分，\(v f_u'(v+\eta)\) 的积分变成 \(-\int f_u(v+\eta)\,dv\)，两侧贡献相加：
+
+\[
+\frac{\partial G}{\partial\beta}(\beta_0)
+=2E(x_ix_i')\int_0^\infty\int_0^\infty f_u(v+\eta)f_\eta(\eta)\,d\eta\,dv.
+\]
+
+印刷在最后一步漏写 \(d\eta\)（勘注）。积分就是 \(\Pr(v_i\ge 0)>0\)，又 \(E(x_ix_i')\) 由 A4 正定，故雅可比非奇异。记 \(M=E(x_ix_i')\)，\(c=\Pr(v_i\ge 0)\)，\(m_2=E[v_i^2\,1(v_i\ge 0)]\)，则 \(\partial G/\partial\beta=2c\,M\)，得分协方差为 \(2m_2\,M\)。
+
+(iii) 对一切 \(\delta_n\to 0\)，
+
+\[
+\sup_{\|\beta-\beta_0\|\le\delta_n}
+\Bigl\|\sqrt{n}\bigl[G_n(\beta)-G(\beta)\bigr]
+-\sqrt{n}\bigl[G_n(\beta_0)-G(\beta_0)\bigr]\Bigr\|
+=o_p(1).\tag{A.2}
+\]
+
+作者说 \(G_n\) 的结构使 (A.2) 成立，细节推给 Pakes and Pollard（1989）与 Sherman（1993），附录没有逐项验证熵或括号过程。
+
+A5 使 Pakes and Pollard 的展开可以用在内点上：
+
+\[
+\sqrt{n}(\hat\beta-\beta_0)
+=-\Bigl(\frac{\partial G}{\partial\beta}(\beta_0)+o_p(1)\Bigr)^{-1}\sqrt{n}G_n(\beta_0)+o_p(1).
+\]
+
+夹心公式给出 \(\Omega=M^{-1}m_2/(2c^2)\)，与定理中的分式相同。负号在方差里消失。
+
+### 标准误与若干未展开的推广
+
+Remark 3.2.2 建议用 \(\hat\Omega=\hat A^{-1}\hat B\hat A^{-1}\)，
+
+\begin{align*}
+\hat B&=\frac2n\sum_{i=1}^n x_ix_i'\,\hat e_i(\hat\beta)^2,\\
+\hat A&=\frac2n\sum_{i=1}^n x_ix_i'\bigl[1(y_i^L\ge\hat y_i(\hat\beta))+1(y_i^U\le\hat y_i(\hat\beta))\bigr].
+\end{align*}
+
+按附录的雅可比与得分方差，\(\hat A\)、\(\hat B\) 的概率极限分别是 \(4c\,M\) 与 \(4m_2\,M\)，夹心的概率极限是 \(\Omega/2\) 而不是 \(\Omega\)。若把两处领头的 \(2\) 都去掉，则 \(\hat A\to 2c\,M=\partial G/\partial\beta\)、\(\hat B\to 2m_2\,M\)，夹心才收到定理里的 \(\Omega\)。见勘注。Remark 3.2.3 说残差平方和可以衡量拟合，也可以用来检验关于 \(\beta\) 的假设，但没有给出检验统计量的极限分布。Remark 3.2.4 称推广到非线性回归、工具变量和 LAD 准则是直接的，正文没有写相应的矩或方差。
+
+## 估计与经验
+
+本文没有估计表，也没有有限样本模拟。唯一的数值结果是第 4 节的渐近相对效率，设计完全由作者指定，不是市场样本。
+
+中点最小二乘的渐近方差是
+
+\[
+\Sigma=[E(x_ix_i')]^{-1}\Bigl(\sigma_u^2+\frac12\sigma_\eta^2\Bigr).
+\]
+
+比较 \(\Omega\) 与 \(\Sigma\) 等价于比较标量
+
+\[
+\frac{E[v_i^2\,1(v_i\ge 0)]}{\bigl(\Pr(v_i\ge 0)\bigr)^2}
+\quad?\quad
+2\sigma_u^2+\sigma_\eta^2.
+\]
+
+此处 \(v_i\) 的均值为 \(-\mu_\eta<0\)，方差为 \(\sigma_v^2=\sigma_u^2+\sigma_\eta^2\)。特例取 \(u_i\) 为标准正态，\(\eta_{ji}\) 为 \([0,a]\) 上的均匀分布。\(a=0\) 时价差消失，两个估计量相同，方差相同。图 1 画相对效率对价差支撑上端的关系：横轴印刷为 “Support of Spread (\(=2*a\))”，即两侧均匀支撑长度之和的上界；纵轴为 “Relative Efficiency”。正文用 \(a\) 而不是 \(2a\) 叙述形状，且是非单调的：\(a\) 先增大时中点最小二乘更有效，大约在 \(a=6\) 达到峰值，此时中点最小二乘的方差略小于耐价差估计量方差的一半；其后差距缩小，\(a>20\) 时中点最小二乘方差反而更大，并随 \(a\) 继续变差。作者把后一段归为 \(y^*\) 回归的复合误差越来越偏离正态，最小二乘不再有效率并不意外。图 1 在期刊页上横卧印刷，图中有 GAUSS 时间戳，没有数值表；除 \(a=0\)、约 \(a=6\) 与 \(a>20\) 这三句外，正文不给出曲线上的其他读数，这里也不从图形另读数量。
+
+## 文献谱系
+
+文献很少，按它在论证里的位置分，而不是按年份。
+
+**抽样从哪里来。** Campbell, Lo and MacKinlay（1997）说明金融市场常常只记录买卖报价，用来指出第 1 节的观测方案不是人为构造。Linton, Mammen, Nielsen and Tanggaard（2000，当时 Forthcoming in *Journal of Econometrics*）用核平滑从报价估计收益率曲线；本文只借它作为「\(y\) 被上下界代替」的实例，不沿用核估计，也不比较两者的收敛速度。
+
+**残差定义从哪里来。** Bliss（1997）在息票债买卖报价上比较多种期限结构拟合，把预测落在买卖价之间的残差记为零、否则取到较近报价的距离，并用平方和衡量拟合。式 (1) 直接沿用这个残差。Bliss 不估计回归参数，也不给一致性；本文的贡献是把同一损失变成 \(\beta\) 的估计量并证明极限分布。
+
+**极限理论从哪里借。** Pakes and Pollard（1989）给出优化型与模拟估计量的一致性、渐近正态和随机等度连续条件（他们的定理 3.1–3.3）。附录的全部策略是核对这些条件：一致大数定律 (A.1)、得分的中心极限、雅可比非奇异、以及 (A.2)。Sherman（1993）原是最大秩相关估计量的极限分布；本文只借用其中关于线性指标示性函数的一致收敛技术，不去估计秩相关。
+
+中点最小二乘不是某篇被引用论文的估计量，而是第 1 节当场定义的对照。它在两侧价差同分布时一致，且不需要 \(u\) 对称；Theorem 3.1 的估计量在对称性下才有 \(G(\beta_0)=0\)。第 4 节的效率比较因此是同一 \(M^{-1}\) 下两个标量方差的比较，不是对某一已有买卖价估计量的复现。
+
+## 明确不覆盖
+
+- 没有给出中点最小二乘不一致、而耐价差估计量仍一致的抽样方案。第 5 节把这件事列为以后的问题，并猜测也许要看 LAD 型准则；Remark 3.2.4 只说 LAD 推广直接，没有写出目标函数或极限方差。
+- 定理要求 \(u_i\) 无条件对称、各分量相互独立、\(x\) 绝对连续。条件异方差、误差不对称、价差依赖协变量、部分离散回归元和时间相依，Remark 3.1.2 承认经验上都会出现，但只说「可以放宽」或「任何像样的估计量都应该处理」，没有相应定理。
+- 非线性回归与工具变量同样只在 Remark 3.2.4 被点名。
+- 没有假设检验的极限分布。残差平方和被建议用于拟合与检验，临界值或原假设下的渐近律都没有。
+- 没有市场数据，没有样本量，没有蒙特卡洛。图 1 是标准正态对均匀价差这一族上的渐近方差比，不能当成有限样本效率。
+- 不处理报价离散、买卖价不对称的库存或信息不对称模型，也不估计价差过程本身。\(\eta\) 的分布在定理里是冗余参数，没有被单独估计。
+
+## 阅读路径
+
+先读第 1 节的中点回归与式 (1)，确认两种残差在价差内部差在哪里。第 2 节的 \(Q_n\) 与式 (2) 是估计量的定义；摘要里的「最小化」要落到近似根，而不是处处可微的argmin。第 3 节的 A1–A5 与 Theorem 3.1 是主结论；Remark 3.1.3 和 Remark 3.2.1 分别说明对称性为何不可省、以及 \(\Omega\) 为何有限。若只关心和最小二乘谁更有效，第 4 节加上图 1 的文字说明就够，不必从横卧的图上另读刻度。附录需要看的是：对称性如何推出 \(G(\beta_0)=0\)，A2 如何推出线性分离，以及雅可比如何收成 \(2c\,M\)。标准误公式以勘注里的因子为准，不要直接把 Remark 3.2.2 的领头 \(2\) 拿去用。第 5 节是未做事项的清单，不是另一条定理。
+
+## 术语对照
+
+| 中文 | English | 备注 |
+|---|---|---|
+| 耐价差估计量 | spread-tolerant estimator | 式 (2)；摘要用语 |
+| 买卖报价删失 | bid-ask censoring | 只观测 \([y^L,y^U]\)，不是单侧删失 |
+| 买卖价差 | bid-ask spread | \(y^U-y^L=\eta_1+\eta_2\) |
+| 中点最小二乘 | mid-point OLS | 用 \(y^*=(y^L+y^U)/2\) |
+| 几乎必然导数 | almost sure derivative | \(G_n\)，在 kink 处不必存在 |
+| 随机等度连续 | stochastic equicontinuity | 条件 (A.2)，未在附录内展开 |
+
+## 来源定位
+
+- PDF：`papers/linton-2001-estimation-of-linear-regression-models-from-bid.pdf`（12 页；`pdfinfo`）。首页刊头页码 237，末页 248。
+- 模型与中点回归：第 1 节，期刊页 237–238。残差定义式 (1) 在页 238。
+- 准则 \(Q_n\)、导数 \(G_n\)、估计量 (2)：第 2 节，页 239。
+- 假设 A1–A5、Remark 3.1、Theorem 3.1、Remark 3.2：第 3 节，页 239–241。\(\Omega\) 的积分式与 \(E[v^2 1(v\ge 0)]\) 写法均在页 240。标准误 \(\hat A,\hat B\) 在页 241。
+- 与中点最小二乘的标量比较及 \(a=0,6,20\)：第 4 节，页 241、243。图 1 在页 242，横轴 “Support of Spread (\(=2*a\))”，纵轴 “Relative Efficiency”。
+- 未完成事项：第 5 节，页 243。
+- 一致性、\(G(\beta_0)=0\)、分离、式 (A.1)：附录，页 243–245。渐近正态、(A.2)、雅可比与 Pakes–Pollard 展开：页 246–247。
+
+勘注：
+
+1. A3 的定义域在页 240 排成 “(blackboardbold) \(>\) R”，不是数学表达式。证明把 \(f_u\) 当作 \(\mathbb R\) 上连续可微的密度，分部积分用到这一点。
+2. 页 246 把 \(E[\rho(z_i,\beta_0)^2]\) 印成 \(2\int_0^\infty\int_0^\infty f_u(v+\eta)f_\eta(\eta)\,d\eta\,dv\)，积分核没有 \(v^2\)。同页写明两项平方相同且交叉项为零，故该期望应是 \(2E[v_i^2 1(v_i\ge 0)]\)。Theorem 3.1 的分子和 Remark 3.2.1 都带 \(v^2\)。笔记的方差按带 \(v^2\) 的版本。
+3. 页 247 雅可比最后一行只印 \(f_u(v+\eta)f_\eta(\eta)\,dv\)，漏了 \(d\eta\)。由上一行分部积分 \(\int_0^\infty v f_u'(v+\eta)\,dv=-\int_0^\infty f_u(v+\eta)\,dv\) 对 \(\eta\) 再积分，被积对象是 \(f_u f_\eta\,dv\,d\eta\)。
+4. Remark 3.2.2 的 \(\hat A\) 与 \(\hat B\) 都带领头因子 \(2\)。在勘注 2、3 校正后的总体矩下，\(\partial G/\partial\beta=2c\,M\)，\(\operatorname{Var}(x\rho)=2m_2 M\)，而印刷的 \(\hat A\)、\(\hat B\) 分别收到 \(4c\,M\) 与 \(4m_2 M\)，夹心收到 \(\Omega/2\)。去掉两处领头的 \(2\) 后，夹心与 Theorem 3.1 一致。原文仍称该公式给出一致的标准误。

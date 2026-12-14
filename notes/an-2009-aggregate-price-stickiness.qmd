@@ -1,0 +1,273 @@
+---
+title: "总量价格粘性"
+subtitle: "An, Annals of Economics and Finance (2009)"
+description: "在阿克洛夫与耶伦的近似理性模型中加入调价障碍的分布，把货币冲击后不调价的厂商比例内生为总量价格粘性的指标。货币供给的比例变动趋于零时该比例趋于一、该处导数为零，且不能排除多重均衡。"
+date: 2009-05-01
+categories: [AEF2009, 价格粘性, 货币非中性]
+paper-id: an-2009-aggregate-price-stickiness
+lang: zh-CN
+---
+
+## 导览
+
+| 项目 | 内容 |
+|---|---|
+| 作者 | Zhiyong An（China Economics and Management Academy, Central University of Finance and Economics；地址 39 South College Road, Beijing, China 100081；邮箱 anzy2008@gmail.com） |
+| 出处 | *Annals of Economics and Finance*，第 10 卷第 1 期，期刊页 15–28。刊头印 “ANNALS OF ECONOMICS AND FINANCE 10-1, 15–28 (2009)”，与卷 10 期 1 一致 |
+| DOI | 官方记录未见 DOI。首页版权行印 1529-7373/2009，这是刊号而不是 DOI。原文：<http://aeconf.com/Articles/May2009/aef100102.pdf> |
+| 日期 | 2009-05-01（期次为 2009 年 5 月，日未知，取该月 1 日）。PDF 元数据的 CreationDate 为 2009-06-02，不是发行日 |
+| 页数 | 14（`pdfinfo`；与期刊页 15–28 一致） |
+| 分类 | 关键词：Small menu costs; Near-rationality; Aggregate price stickiness; Strategic complementarity; Coordination failure。JEL：E32 |
+
+PDF 标题是 *Aggregate Price Stickiness*，作者仅 Zhiyong An，与指定篇名一致；不是同一作者 2022 年或 2025 年另两篇以总量价格粘性为题的文章。全文是静态局部均衡的理论短文。第 1 节说明既有文献把不调价厂商比例当作外生参数。第 2 节保留阿克洛夫与耶伦的环境，用调价障碍的分布把该比例内生化，再给出它的三条性质，即命题 1–3。第 3 节用改编自曼昆的线性需求算例复述这三条，没有赋值。第 4 节重述结论。附录 A 推导算例里的损失。没有估计表，也没有图。
+
+## 问题与模型
+
+### 第 1 节：外生的不调价比例
+
+价格粘性（price stickiness）在多数凯恩斯模型里缺少微观基础。新凯恩斯文献用两条平行的路补这个基础。小菜单成本（small menu costs）指改变价格的成本，名称来自重印菜单；曼昆列举的项目还包括印新目录、通知销售人员以及其他与调价有关的成本（Mankiw，1985）。在小菜单成本模型里，若调价带来的个别利润增量小于菜单成本，厂商在货币供给变动后不调价。近似理性（near-rationality）指一种非最大化行为：相对于最大化，不最大化的收益在明确定义的意义上很小（Akerlof and Yellen，1985）。在近似理性模型里，垄断竞争使个别厂商在货币供给变动后保持原价的利润损失只是货币供给比例变动 \(\varepsilon\) 的二阶量，因而次优但仍近似理性。Blanchard and Kiyotaki（1987）与 Ball and Romer（1991）沿阿克洛夫与耶伦推进；差别是他们从基本优化假设推出结果，从而可以做显式福利计算。综述是 Rotemberg（1987）与 Blanchard（1987）。
+
+这一支文献有两个共同特征。第一，个别厂商面对二阶的、从而“小”的调价障碍时，货币供给变动可以对实际变量产生一阶的、从而“大”的效应：曼昆看社会福利，阿克洛夫与耶伦看就业。第二，参数 \(\beta\) 是外生的。\(\beta\) 是货币供给冲击之后保持价格不变的厂商比例，其余 \(1-\beta\) 把价格改到新的利润最大化水平。初始均衡里每家厂商都已按利润最大化定价。冲击之后，阿克洛夫与耶伦取 \((0,1)\) 之间的一般 \(\beta\)，曼昆、Blanchard and Kiyotaki 以及 Ball and Romer 则取 \(\beta=1\)。脚注 2 补了一句限定：Ball and Romer（1991）在与本文相同的静态局部均衡里以有限的方式内生过 \(\beta\)，但没有研究 \(\beta\) 的性质；后文把这三条性质当作本文的贡献。状态依赖定价（state-dependent pricing）文献在动态一般均衡里内生过类似参数（Dotsey, King and Wolman，1999；Bakhshi, Khan and Rudolf，2004），着眼点也不是刻画总量价格粘性的行为。
+
+作者认为 \(\beta\) 按其定义就是总量价格粘性（aggregate price stickiness）的指标，因而应当内生，再通过它的性质刻画总量价格粘性。做法有两步。第一步，在近似理性模型里引入厂商之间调价障碍的分布，从而内生 \(\beta\)。调价障碍（price-adjustment barrier）是作者给小菜单成本与近似理性起的统称：脚注 1 认为二者按定义是通向同一处的等价路径。第二步，研究这个内生 \(\beta\) 的三条性质：\(\lim_{\varepsilon\to 0}\beta(\varepsilon)=1\)；\(\varepsilon=0\) 处 \(\mathrm{d}\beta/\mathrm{d}\varepsilon=0\)，从而很小的冲击下 \(\beta(\varepsilon)-1\) 是 \(\varepsilon\) 的二阶量；以及不能排除 \(\beta\) 的多重均衡。第三条的理由是，不调价的利润损失随 \(\beta\) 上升而下降，不调价的厂商越多，个别厂商越没有调价激励。这就是战略互补（strategic complementarity）：决策者的最优策略正向依赖于其他决策者的策略（Cooper and John，1988）。多重均衡进一步意味着厂商之间可能出现协调失灵（coordination failure）。因此，用价格粘性解释波动的模型与用协调失灵解释波动的模型不是完全竞争的范式，可以相容。引言把这一判断与 Blanchard and Kiyotaki（1987）、Ball and Romer（1991）对齐，证明放在第 2.5 节。
+
+后文三节的分工，引言写的是：模型、算例、结论，对应印出的第 2、3、4 节。
+
+### 第 2.1 节：保留下来的近似理性环境
+
+第 2.1 节复述被扩展的模型，不重新推导。阿克洛夫与耶伦要回应的是卢卡斯提出的标准：货币非中性的模型必须满足“人行道上没有躺着 500 美元钞票”。正文只称 Lucas's challenge，参考文献没有单独的卢卡斯条目。他们的环境是：厂商数目固定、彼此相同，处于垄断竞争（monopolistically competitive economy）。每家厂商的销量取决于实际总需求，以及自身价格相对总价格的位置。劳动生产率取决于工人得到的实际工资，即效率工资假说（efficiency wage hypothesis）；效率工资使厂商把工资定在市场出清水平之上。初始均衡里，每家厂商在自身价格不影响对手价格、也不影响总价格的假设下，选择价格和工资以最大化利润。正文把这种厂商称为伯特兰最大化者（Bertrand maximizer）。
+
+然后货币供给按比例变动 \(\varepsilon\)。冲击后假定比例 \(\beta\) 的厂商不改价格，其余 \(1-\beta\) 改到新的最优价格。不改价的利润损失记为 \(L(\varepsilon,\beta)\)。它同时依赖 \(\varepsilon\) 和 \(\beta\)，因为销量依赖总需求（从而依赖 \(\varepsilon\)）和总价格（从而依赖 \(\beta\)）。垄断竞争加上效率工资意味着该损失对 \(\varepsilon\) 只是二阶的：
+
+\[
+\left.\frac{\partial L(\varepsilon,\beta)}{\partial\varepsilon}\right|_{\varepsilon=0}=0.
+\]
+
+因此不改价虽次优，从个别厂商看仍近似理性。同一模型里，总就业对 \(\varepsilon\) 的弹性在 \(\varepsilon=0\) 处为正：\(\left.\mathrm{d}(N/N_0)/\mathrm{d}\varepsilon\right|_{\varepsilon=0}>0\)，其中 \(N\) 为总就业，\(N_0\) 为初始就业。货币冲击对就业这个实际变量有一阶效应。第 2.1 节的对象是这组已有结论，不是本文新证的命题。本文后面不重写就业弹性，只使用损失的阶数。
+
+### 第 2.2–2.4 节：用分布内生 \(\beta\)
+
+除外生的 \(\beta\) 以外，阿克洛夫与耶伦的假设全部保留。新假设是：厂商 \(i\) 有调价障碍 \(c_i>0\)，全体 \(\{c_i\}\) 服从某个分布，该分布是全体厂商的共同知识。累积分布函数（cumulative distribution function）\(F\) 一阶可微且严格递增，因而 \(F(0)=0\)，\(F'>0\)，\(F'(0_+)>0\)，并且反函数导数 \((F^{-1})'(0_+)>0\)。\(F'\) 是 \(F\) 的一阶导数，\(F^{-1}\) 是 \(F\) 的反函数。因为 \(c_i>0\)，分布在 0 处没有质量。
+
+第 2.3 节写冲击后的个别定价。厂商 \(i\) 的管理者对他人定价行为的分布持有理性预期：比例 \(\beta\) 保持原最优价格，比例 \(1-\beta\) 改收新最优价格。与这个预期一致的规则是阈值比较。若损失 \(L>c_i\)，厂商 \(i\) 改收新最优价格；否则保持原最优价格。分布是共同知识，所以全体都按这一规则行动时，与预期一致的结果就是：不改价的比例为 \(\beta\)，改价的比例为 \(1-\beta\)。这里没有另写一个博弈的支付矩阵；均衡是预期与阈值规则互相一致。
+
+第 2.4 节把这一致性写成均衡方程。给定损失 \(L\)，障碍低于 \(L\) 的厂商比例是 \(F(L)\)，这些厂商改价。按 \(\beta\) 的定义，改价比例也是 \(1-\beta\)。于是
+
+\[
+1-\beta=F(L). \tag{1}
+\]
+
+损失是两个自变量的函数，
+
+\[
+L=L(\varepsilon,\beta). \tag{2}
+\]
+
+损失的四条性质来自垄断竞争本身，不是由新分布推出来的。(3) 与 (4) 已由阿克洛夫与耶伦给出；(4) 即个别损失对 \(\varepsilon\) 只是二阶。(5) 与 (6) 由 Ball and Romer（1991）导出。(6) 说：在 \(\varepsilon>0\) 时，不改价的损失随不改价比例上升而下降，因而调价激励下降。这就是上面的战略互补。
+
+\begin{align}
+\lim_{\varepsilon\to 0} L(\varepsilon,\beta)&=0, \tag{3}\\
+\left.\frac{\partial L(\varepsilon,\beta)}{\partial\varepsilon}\right|_{\varepsilon=0}&=0, \tag{4}\\
+\left.\frac{\partial L(\varepsilon,\beta)}{\partial\beta}\right|_{\varepsilon=0}&=0, \tag{5}\\
+\left.\frac{\partial L(\varepsilon,\beta)}{\partial\beta}\right|_{\varepsilon>0}&<0. \tag{6}
+\end{align}
+
+(1) 与 (2) 描写 \(L\) 和 \(\beta\) 的互相决定；(3)–(6) 规定 \(L\) 的形状。把 (2) 代入 (1) 得均衡条件
+
+\[
+1-\beta=F\bigl(L(\varepsilon,\beta)\bigr),
+\quad\text{或}\quad
+F^{-1}(1-\beta)=L(\varepsilon,\beta). \tag{7}
+\]
+
+(7) 给出的 \(\beta\) 就是被分布内生之后的均衡值。正文说明，Ball and Romer（1991）在给定菜单成本分布时用过同一个均衡概念；本文重新使用它，但用途不同：通过 \(\beta\) 的性质刻画总量价格粘性，而不是停在“\(\beta\) 可以内生”。一般模型没有把 (7) 解成 \(\beta\) 的闭式。
+
+## 识别或主要命题
+
+第 2.5 节在 (7) 上给出三条编号命题。对象都是均衡不调价比例 \(\beta(\varepsilon)\)，不是就业或福利。假设是第 2.2 节的 \(F\)（一阶可微、严格递增、\(F(0)=0\)、\(F'(0_+)>0\)、\((F^{-1})'(0_+)>0\)），以及从既有文献借入的 (3)–(6)。本文没有重新证明 (3)–(6)。
+
+### 命题 1
+
+命题 1：\(\lim_{\varepsilon\to 0}\beta(\varepsilon)=1\)。
+
+证明按正文的顺序。由 (3)，\(\lim_{\varepsilon\to 0}L(\varepsilon,\beta)=0\)。\(F\) 一阶可微因而连续，且 \(F(0)=0\)，所以 \(\lim_{x\to 0}F(x)=0\)，从而 \(\lim_{\varepsilon\to 0}F\bigl(L(\varepsilon,\beta)\bigr)=0\)。再由 (1)，\(\lim_{\varepsilon\to 0}\bigl(1-\beta(\varepsilon)\bigr)=0\)，即 \(\lim_{\varepsilon\to 0}\beta(\varepsilon)=1\)。
+
+读法是：货币供给冲击若最终很小，不调价的厂商比例接近 1。证明把 (3) 直接用到路径 \(L(\varepsilon,\beta(\varepsilon))\) 上。(3) 的印刷形式没有把 \(\beta\) 写成 \(\beta(\varepsilon)\)；若 (3) 只对每个固定的 \(\beta\) 成立，还需要 \(L\) 的连续性以及 \(\beta(\varepsilon)\) 不先跑出使极限成立的范围。正文没有单列这一步。
+
+### 命题 2
+
+命题 2：\(\left.\mathrm{d}\beta/\mathrm{d}\varepsilon\right|_{\varepsilon=0}=0\)。
+
+证明从 (7) 的反函数形式两边对 \(\varepsilon\) 求导。记 \(L_1=\partial L/\partial\varepsilon\)，\(L_2=\partial L/\partial\beta\)，\((F^{-1})'(1-\beta)\) 为反函数对 \(1-\beta\) 的导数，得到
+
+\[
+\frac{\mathrm{d}\beta}{\mathrm{d}\varepsilon}
+=
+-\frac{L_1}{L_2+(F^{-1})'(1-\beta)}. \tag{8}
+\]
+
+两边取 \(\varepsilon\to 0\) 的极限，
+
+\[
+\lim_{\varepsilon\to 0}\frac{\mathrm{d}\beta}{\mathrm{d}\varepsilon}
+=
+\lim_{\varepsilon\to 0}
+\left(
+-\frac{L_1}{L_2+(F^{-1})'(1-\beta(\varepsilon))}
+\right). \tag{9}
+\]
+
+由 (4) 与 \(L_1\) 的连续性，以及命题 1 的 \(\beta(\varepsilon)\to 1\)，
+
+\[
+\lim_{\varepsilon\to 0}L_1\bigl(\varepsilon,\beta(\varepsilon)\bigr)
+=
+\left.\frac{\partial L}{\partial\varepsilon}\right|_{\varepsilon=0,\,\beta=1}
+=0.
+\]
+
+由 (5) 与 \(L_2\) 的连续性，\(\lim_{\varepsilon\to 0}L_2=0\)。分母里的反函数导数：假设 \((F^{-1})'(0_+)>0\)，又 \(\beta(\varepsilon)\to 1\)，故 \(\lim_{\varepsilon\to 0}(F^{-1})'(1-\beta(\varepsilon))>0\)。于是 (9) 的右端为 0，从而 \(\left.\mathrm{d}\beta/\mathrm{d}\varepsilon\right|_{\varepsilon=0}=0\)。正文把导数在 \(\varepsilon=0\) 的值等同于导数的极限，没有另证 \(\beta\) 在 0 处可微。
+
+解释使用泰勒展开。因为该导数为 0，且由命题 1 把 \(\beta(0)\) 写成 1，很小的 \(\varepsilon\) 满足 \(\beta(\varepsilon)-\beta(0)=\beta(\varepsilon)-1\) 与 \(\varepsilon^2\) 同阶；正文的写法是 \(\beta(\varepsilon)-1\propto\varepsilon^2\)。含义是：冲击很小时，几乎全部厂商保持原最优价格，改价的比例只是冲击的二阶量；价格不只是粘的，对小的正向货币冲击粘性很显著。直觉是，障碍小到值得为小冲击调价的厂商只占很小一部分。二阶导数没有算出来。若二阶项也为零，领先项可以更高阶；“成比例”是阶数陈述，不是一个算出的系数。
+
+### 命题 3
+
+命题 3：不能排除 \(\beta\) 的多重均衡值。原文标题就是 *The possibility of multiple equilibrium values of \(\beta\)*，不是“存在至少两个均衡”的存在性定理。
+
+证明：由 (6)，\(\varepsilon>0\) 时 \(\partial L/\partial\beta<0\)；由假设 \(F'>0\)。于是 \(F\bigl(L(\varepsilon,\beta)\bigr)\) 对 \(\beta\) 递减。\(1-\beta\) 也对 \(\beta\) 递减。均衡是这两条都递减的曲线相交，即 (7)。两条递减曲线的交点不必只有一个，所以不能排除多个 \(\beta\)。正文接着写：唯一还是多重，取决于 \(\varepsilon\) 的大小和 \(F\) 的形状。没有构造一对具体的 \(\varepsilon\) 与 \(F\) 使 (7) 有两个根，也没有给均衡的帕累托排序。
+
+解释把多重性归于 (6) 的战略互补，并与 Blanchard and Kiyotaki（1987）、Ball and Romer（1991）的分析对齐。多重均衡意味着厂商之间可能协调失灵，所以价格粘性模型与协调失灵模型可以相容。命题 3 到此为止：它排除的是“均衡必定唯一”，它没有选出哪一个均衡会被观察到。
+
+## 估计与经验
+
+本文没有数据、估计量和估计表。第 3 节是一个符号算例，用来核对命题 1–3，不给 \(m\)、\(\varepsilon\)、\(A\) 赋值。
+
+算例改编自曼昆的垄断竞争加调价障碍（Mankiw，1985）。正文先称一个垄断者，常值成本为 0，线性需求 \(q=m-p+\bar p\)。其中 \(m\) 是货币供给，\(p\) 是该厂商自己的价格，\(\bar p\) 是总价格水平。初始时每家厂商把总价格当作给定来最大化自己的利润，自己的价格对总价格的影响可忽略。冲击之后需求变为 \(q=m(1+\varepsilon)-p+\bar p\)。调价障碍服从均匀分布 \(u[0,A]\)，且为共同知识。成本为 0，利润就是价格乘以销量；效率工资和工资选择没有进入这个算例。
+
+若比例 \(\beta\) 的厂商不改价，而所考察的厂商也不改到新最优价，损失为
+
+\[
+L=m^2(1-x)^2,
+\]
+
+其中 \(x=p_m/m\)，\(p_m\) 是新最优价格，\(x\) 满足
+
+\[
+(1+\varepsilon)-2x+x^{(1-\beta)}=0. \tag{10}
+\]
+
+损失的推导说是沿用阿克洛夫与耶伦的步骤，细节在附录。正文称 Appendix 1，印出的标题是 APPENDIX A。勘注：二者是同一附录。
+
+附录从初始问题写起。厂商求解 \(\max_p\, p(m-p+\bar p)\)，一阶条件
+
+\[
+m-2p+\bar p=0. \tag{A.1}
+\]
+
+对称性要求每家厂商要同样的价格，
+
+\[
+\bar p=p. \tag{A.2}
+\]
+
+因而 \(p=\bar p=m\)。货币供给从 \(m\) 增到 \(m(1+\varepsilon)\) 后，比例 \(\beta\) 的厂商仍要价 \(m\)，比例 \(1-\beta\) 改收 \(p_m\)。改价者把新的总价格当作给定，求解 \(\max_{p_m}\, p_m\bigl(m(1+\varepsilon)-p_m+\bar p_{\mathrm{new}}\bigr)\)，一阶条件
+
+\[
+m(1+\varepsilon)-2p_m+\bar p_{\mathrm{new}}=0. \tag{A.3}
+\]
+
+总价格被写成加权几何平均，正文说这是总价格的定义：
+
+\[
+\bar p_{\mathrm{new}}=m^{\beta}p_m^{1-\beta}. \tag{A.4}
+\]
+
+这个几何平均没有从线性需求 \(q=m(1+\varepsilon)-p+\bar p\) 推导出来。代入 (A.3) 得
+
+\[
+m(1+\varepsilon)-2p_m+m^{\beta}p_m^{1-\beta}=0. \tag{A.5}
+\]
+
+用 \(x=p_m/m\) 即得 (A.6)，与正文 (10) 相同。损失定义为改收新最优价的利润减去保持原价 \(m\) 的利润：
+
+\[
+L(\varepsilon,\beta)
+=
+p_m\bigl[m(1+\varepsilon)-p_m+\bar p_{\mathrm{new}}\bigr]
+-
+m\bigl[m(1+\varepsilon)-m+\bar p_{\mathrm{new}}\bigr]. \tag{A.7}
+\]
+
+用 (A.4) 与 (A.5)，附录把它收成
+
+\[
+L(\varepsilon,\beta)=p_m\cdot p_m-m(2p_m-m)=(m-p_m)^2, \tag{A.8}
+\]
+
+也就是 \(L=m^2(1-x)^2\)。这一步可以核对：由 (A.3)，\(m(1+\varepsilon)+\bar p_{\mathrm{new}}=2p_m\)，故新最优价下的利润（成本为零）为 \(p_m^2\)；保持原价的利润为 \(m(2p_m-m)\)。差额正是 \((m-p_m)^2\)。
+
+回到第 3 节。\(\beta=1\) 时 (10) 给出 \(x=1+\varepsilon/2\)，最小损失 \(L_{\min}=0.25\,m^2\varepsilon^2\)。\(\beta=0\) 时 \(x=1+\varepsilon\)，最大损失 \(L_{\max}=m^2\varepsilon^2\)。因此对 \(\beta\in[0,1]\) 可写 \(x=1+k(\beta)\varepsilon\)，
+
+\[
+L(\varepsilon,\beta)=m^2(1-x)^2=m^2 k(\beta)^2\varepsilon^2, \tag{11}
+\]
+
+其中 \(k(\beta)\in[0.5,1]\)，且 \(\mathrm{d}k/\mathrm{d}\beta<0\)：\(k\) 对 \(\beta\) 严格递减，每个 \(\beta\in[0,1]\) 有唯一的 \(x\) 满足 (10)。唯一性也可以看成 \(f(x)=2x-(1+\varepsilon)\) 与 \(g(x)=x^{(1-\beta)}\) 的交点。\(\mathrm{d}k/\mathrm{d}\beta<0\) 使 \(L\) 对 \(\beta\) 递减，算例把这称为战略互补。
+
+均匀分布下 \(F(y)=y/A\) 对一切 \(y\in[0,A]\) 成立，均衡条件 (1) 变成
+
+\[
+\beta=1-m^2 k(\beta)^2\varepsilon^2/A. \tag{12}
+\]
+
+这条式子写在 \(L\) 落在 \([0,A]\) 之内的情形；若 \(L>A\)，均匀分布的分布函数不再是 \(y/A\)，正文没有讨论 \(\beta\) 被截到 0 的情形。
+
+三条性质在算例里的对应如下。\(\varepsilon\to 0\) 时，由 (11) 和 (12)，\(L\to 0\) 且 \(\beta\to 1\)，这是命题 1。由 (11)，\(\partial L/\partial\varepsilon=2m^2 k(\beta)^2\varepsilon\)，故 \(\varepsilon=0\) 时该偏导为 0；正文说随后与命题 2 同一证明，得到 \(\left.\mathrm{d}\beta/\mathrm{d}\varepsilon\right|_{\varepsilon=0}=0\)。因为 \(\mathrm{d}k/\mathrm{d}\beta<0\)，\(F\bigl(L(\varepsilon,\beta)\bigr)=m^2 k(\beta)^2\varepsilon^2/A\) 对 \(\beta\) 递减，\(1-\beta\) 也对 \(\beta\) 递减，所以由 (12) 不能排除多个 \(\beta\)，这是命题 3。算例同样没有解出两个数值根。
+
+第 4 节只重复两步任务和三条性质，并说上述算例说明了这些结果。它没有新的命题，也没有把二阶调价障碍对实际变量的一阶效应再证一遍；那句话是在概括既有文献，对象是社会福利、就业和产出。
+
+## 文献谱系
+
+文献按它在本文中的用途分四簇，不按年份排列。
+
+**被扩展的模型，以及被借入的损失性质。** Akerlof and Yellen（1985）提供第 2.1 节的全部环境：固定数目的同质厂商、垄断竞争、效率工资、伯特兰定价，以及外生 \(\beta\)。本文保留这些假设，只把 \(\beta\) 换成由 \(F\) 决定的均衡对象。(3) 和 (4) 直接引自他们：不调价的个别损失是 \(\varepsilon\) 的二阶量，而就业对 \(\varepsilon\) 仍可以有一阶弹性。就业弹性在本文中只作为背景，不被重证。勘注：正文各处都写 1985，参考文献把年份印成 1954，卷期页是 *Quarterly Journal of Economics* Suppl. 100, 823–838；这条书目的年份应按正文的 1985 年读，1954 与该卷页不符。Mankiw（1985）是另一条平行思路：个别菜单成本二阶小时，货币变动可以有一阶的福利效应，其模型取 \(\beta=1\)。第 3 节的线性需求、零成本和调价障碍算例改编自他，但总价格的几何平均 (A.4) 是本文附录写下的定义。
+
+**同一均衡概念的前件，以及战略互补的用语。** Ball and Romer（1991）在正文里出现三次。第一，与 Blanchard and Kiyotaki（1987）一样，他们从优化假设出发，从而可以算福利，并在主模型里取 \(\beta=1\)。第二，损失对 \(\beta\) 的性质 (5) 和 (6) 由他们导出；(6) 是命题 3 的直接前提。第三，脚注 2 与第 2.4 节承认，他们已在同一静态局部均衡里、在给定菜单成本分布时内生过 \(\beta\)。本文的差别被写成：他们没有研究 \(\lim\beta=1\)、零导数和多重均衡这三条。Blanchard and Kiyotaki（1987）的角色是福利可计算的扩展，以及与命题 3 相容的多重均衡分析；本文没有引用他们的具体公式。Cooper and John（1988）只提供战略互补的定义：最优策略正向依赖他人的策略。本文把这个定义对上 (6)，没有使用他们的一般均衡协调模型。
+
+**综述，用来标明文献位置。** Rotemberg（1987）与 Blanchard（1987，NBER Working Paper No. 2285）在第 1 节作为新凯恩斯微观基础的综述出现。本文不从这两篇取假设或公式。
+
+**被明确划出去的动态内生化。** Dotsey, King and Wolman（1999）与 Bakhshi, Khan and Rudolf（2004，Bank of England Working Paper No. 227）在脚注 2 代表状态依赖定价：他们在动态一般均衡里内生一个类似的调价比例，但不刻画总量价格粘性随小冲击变化的那三条性质。他们不是 (7) 的证明来源，也不是本文的模型。
+
+## 明确不覆盖
+
+一般模型不给出 \(\beta(\varepsilon)\) 的闭式，也不重证货币冲击对就业或福利的一阶效应；那一效应留在阿克洛夫与耶伦、曼昆的结果里。命题 1 的极限没有先证明均衡路径上的 \(\beta(\varepsilon)\) 收敛，再把 (3) 用到该路径上。命题 2 把导数的极限写成导数在 \(\varepsilon=0\) 的值，并且没有计算二阶导数，所以 \(\propto\varepsilon^2\) 是阶数说法。命题 3 只说不能排除多重均衡，不构造使 (7) 有多根的 \(F\) 和 \(\varepsilon\)，也不在多个均衡之间做选择或福利比较。
+
+算例把常值成本设为 0，去掉了第 2.1 节保留的效率工资和工资选择，因此不能用来核对效率工资对损失阶数的作用。总价格 (A.4) 是几何平均定义，不是从线性需求解出的价格指数。均匀分布的均衡式 (12) 限于损失落在 \([0,A]\) 内。\(m\)、\(\varepsilon\)、\(A\) 都没有数值。负向冲击没有单独分析；命题 2 的文字解释写的是小的正向冲击。
+
+厂商除 \(c_i\) 外完全相同，数目固定，没有进入、退出和需求或成本上的其他异质。分布 \(F\) 是假设，不是从印菜单或信息成本里推出来的。模型是静态局部均衡：没有跨期定价、没有卡尔沃式的时间依赖规则，也没有作者自己的状态依赖动态一般均衡。协调失灵只作为多重均衡的可能性被提到，没有策略互补的政策实验。
+
+## 阅读路径
+
+先读第 1 节最后两段和脚注 1、脚注 2，确认 \(\beta\) 的定义、三条要证的性质，以及作者怎样把 Ball and Romer 的有限内生化和状态依赖定价划到贡献之外。第 2.1 节只核对被保留的环境和被借入的二阶损失，不必在这里寻找新定理。第 2.2–2.4 节按 (1)–(7) 读：阈值规则、\(F(0)=0\) 与 \((F^{-1})'(0_+)>0\) 是后文分母不为零的来源。命题证明全在第 2.5 节，命题 2 要顺着 (8) 和 (9) 看分子趋于 0、反函数导数趋于正数。第 3 节与附录 A 一起读；(10) 与 (A.6) 是同一式，Appendix 1 就是 APPENDIX A。\(L_{\min}=0.25\,m^2\varepsilon^2\) 与 \(L_{\max}=m^2\varepsilon^2\) 是 \(\beta=1\) 和 \(\beta=0\) 的符号结果，不是样本数字。第 4 节不增加命题。
+
+## 术语对照
+
+| 中文 | English |
+|---|---|
+| 总量价格粘性 | aggregate price stickiness |
+| 价格粘性 | price stickiness |
+| 小菜单成本 | small menu costs |
+| 近似理性 | near-rationality |
+| 调价障碍 | price-adjustment barrier |
+| 战略互补 | strategic complementarity |
+| 协调失灵 | coordination failure |
+| 垄断竞争 | monopolistic competition |
+| 效率工资假说 | efficiency wage hypothesis |
+| 伯特兰最大化者 | Bertrand maximizer |
+| 状态依赖定价 | state-dependent pricing |
+| 累积分布函数 | cumulative distribution function |
+| 货币供给冲击 | money supply shock |
+
+## 来源定位
+
+笔记依据 `papers/an-2009-aggregate-price-stickiness.pdf`（14 页，期刊页 15–28）。均衡关系是 (1)–(7)，损失性质是 (3)–(6)。命题 1–3 在第 2.5 节，导数公式是 (8) 与 (9)。算例的一阶条件是 (10)，损失是 (11)，均匀分布下的均衡是 (12)。附录公式是 (A.1)–(A.8)；总价格定义是 (A.4)。参考文献中 Akerlof and Yellen 的年份印为 1954，正文作 1985。

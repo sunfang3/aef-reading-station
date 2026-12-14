@@ -1,0 +1,829 @@
+---
+title: "信息不对称下的最优所得税：拉格朗日乘子"
+subtitle: "Zhao, Annals of Economics and Finance (2015)"
+description: "带激励相容约束的有限维动态规划被写成拉格朗日泛函的鞍点，再在三类效用下把计划者配置实现为劳动税与资本税。劳动税只在可分情形留下乘子，非可分情形为零；资本税在税率为当期信息可测时由边际效用的逆欧拉缺口给出。数值节没有解出乘子，只在能力均匀分布于 [2,22] 上画出税率并报告三张税负份额表。"
+date: 2015-05-01
+categories: [AEF2015, 最优税收, 信息不对称]
+paper-id: zhao-2015-optimal-income-taxations-with-information
+lang: zh-CN
+---
+
+## 导览
+
+| 项目 | 内容 |
+|---|---|
+| 作者 | Xiaojun Zhao（School of Economics, Peking University, Beijing, 100871, China；电邮 Zhaoxiaojun@pku.edu.cn）。首页只印这一位作者，没有合著者，也没有中文姓名，笔记不另造汉字名。Xiaojun Zhao 不是 Jianmei Zhao；不把两篇文章合并 |
+| 出处 | *Annals of Economics and Finance*，第 16 卷第 1 期，期刊页 199–229。首页刊头印 “ANNALS OF ECONOMICS AND FINANCE 16-1, 199–229 (2015)”。此处 16-1 是该刊卷–期写法，与官方卷 16、期 1 一致。后页页眉在作者全名与篇名 *OPTIMAL INCOME TAXATIONS WITH INFORMATION ASYMMETRY* 之间交替 |
+| DOI | 官方记录未见 DOI。版权行印 1529-7373/2015，这是刊号而不是 DOI。原文：<http://aeconf.com/Articles/May2015/aef160110.pdf> |
+| 日期 | 2015-05-01（期次为 2015 年 5 月，日未知，取该月 1 日）。PDF 元数据 CreationDate 为 2015-04-10，不是发行日 |
+| 页数 | 31（`pdfinfo`；与期刊页 199–229 一致） |
+| 分类 | 关键词：Incentive compatible constraint; Asymmetric information; Lagrange functional。JEL：C61, D90, H00 |
+
+PDF 标题是 *Optimal Income Taxations with Information Asymmetry: The Lagrange Multiplier Approach*。Taxation 用复数 Taxations，与目录字符串一致。全文有编号的结果是命题 1 至命题 4，以及第 4 节的注 4.1 至注 4.6。没有引理，也没有另立定理。第 2 节是弗雷歇微分（Fréchet differentiation；正文拼作 Frechet）和没有私人信息的动态规划。第 3 节把激励相容（incentive compatible）约束放进拉格朗日泛函（Lagrange functional）。第 4 节把这套一阶条件用到静态米尔利斯经济（Mirrlees）和动态米尔利斯经济，分三种效用，比较社会计划者（social planner）与分权经济（decentralized economy）的边际条件，解出劳动所得税（labor income tax）和资本所得税（capital income tax）。第 5 节用 Schmitt-Grohé and Uribe（2004）的二阶近似（second-order approximation）做数值，给出图 1 至图 7 和表 1 至表 3。第 6 节是结论。引言末句写结论在第 5 节，与目录不符。
+
+摘要说：对一类带激励相容约束的动态最优问题用拉格朗日乘子（Lagrange multiplier）写出一阶条件；再用该方法重做 Mirrlees（1971）和 Golosov et al.（2003），效用比原文更一般，并给出最优所得税的显式解和数值解。正文里的「显式」并不是把税率写成能力 \(\theta\) 的初等函数。情形 2 和情形 3 的劳动税仍含激励相容乘子 \(\lambda(\theta',\theta)\)；情形 1 的劳动税为零；资本税在附加可测性之后写成消费边际效用的期望之比。数值节没有报告这些乘子。
+
+## 问题与模型
+
+### 第 1 节：对偶方法为什么停在可分效用
+
+第 1 节把问题放在多个决策者加上信息不对称（information asymmetry；正文也写 asymmetric information）上。Mirrlees（1971）在计划者经济里把劳动能力当作私人信息，并声称最优劳动税与能力之间有一种 logistical 关系。这个词后文改成 logistic。图 1 和图 3 的文字说明是中等能力边际税最高、高能力一侧下降，不是 S 形的逻辑斯蒂函数。Rogerson（1985a，1985b）用对偶方法写静态委托–代理问题的一阶条件；正文有一处把姓印成 Rogenson。对偶方法要构造一个最小化问题：它给每类行为人与候选最优相同的效用，并且每一期满足资源可行。Golosov et al.（2003）以及 Golosov and Tsyvinski（2006）把这套对偶用到动态环境，技能是私人信息，可以服从任意随机过程，从而把 Mirrlees（1971）推到动态，并得到正的资本税是帕累托最优的。
+
+作者认为对偶不能直接进动态框架。为了能用对偶，Golosov et al.（2003）和 Golosov and Tsyvinski（2006）把效用写成闲暇与消费可分（separable）。Farhi and Werning（2010）讨论生命周期下动态米尔利斯经济的最优保险。若效用不可分，扰动消费会同时改变消费效用和劳动供给，劳动供给再改变产出，对偶就做不下去。可分在这里是求解条件，不是偏好本身的结论。
+
+另一条限制写在资本税和劳动税能否放进同一个问题。Golosov et al.（2003）只做资本所得税。Golosov et al.（2010）在同一框架里做劳动税，用的是米尔利斯包络定理（Mirrlees envelope theorem）。他们指定
+
+\[
+U(c,l)=\frac{1}{\psi}\exp\Bigl[-\psi\Bigl(c-\frac{1}{\gamma}l^{\gamma}\Bigr)\Bigr],
+\]
+
+\(\psi\) 与 \(\gamma\) 为正的常数。引言这一个式子没有前导负号。注 4.3 和注 4.6 写成 \(-\frac{1}{\psi}\exp[\cdots]\)。按引言的正号，消费上升会降低效用，与后文把该函数当作效用、并改写成 \(u(c)v(l)\) 不一致。勘注：以后文两个注里的负号为准，引言这一行少了负号。Golosov et al.（2010）被说成不能把税率写成私人信息的函数，只能给出税率与收入的关系，而且不能同时处理资本税和劳动税，原因仍是消费扰动会牵动劳动、对偶失效。
+
+Pavan et al.（2009）用同一条包络定理概括更一般的动态机制设计一阶条件。参考文献把第三位作者印成 J. Tokka。Garrett and Pavan（2009）把该做法用到经理薪酬：委托人与代理人都风险中性，能力随时间随机变化，冲击进入薪酬，并有闭式解。本文不做经理合同，数值节的效用也不是风险中性。
+
+第 1 节把本文的目标收成两句。一是在同一个框架里同时有资本所得税和劳动所得税。二是效用不必可分。工具是带私人信息的动态优化的拉格朗日乘子法，再放到 Golosov et al.（2003）的税收问题里。结构句：第 2 节是泛函空间上的数学准备，第 3 节是私人信息与诚实申报（truth-telling），第 4 节是静态与动态税收，第 5 节是数值。结论实际在第 6 节。
+
+### 第 2 节：弗雷歇微分、凹性，以及没有私人信息的问题 P1
+
+设 \((X,\lVert\cdot\rVert_X)\) 与 \((Y,\lVert\cdot\rVert_Y)\) 是两个函数空间，\(N\) 是从 \(X\) 到 \(Y\) 的全体线性映射。连续映射 \(\Lambda\in N\) 在 \(x\in X\) 处可微，若存在 \(A\in N\) 使对任意 \(x'\in X\)，
+
+\[
+\Lambda(x')-\Lambda(x)=A(x'-x)+o(\lVert x'-x\rVert_X). \tag{1}
+\]
+
+\(A\) 称为 \(\Lambda\) 在 \(x\) 处的弗雷歇微分，记成 \(\delta_{x^{*}}\Lambda\)。星号写在定义之后，定义本身的点是 \(x\)，不是 \(x^{*}\)。\(Y=\mathbb R\) 时 \(\Lambda\) 称为泛函。
+
+命题 1。设 \(\Lambda:X\to\mathbb R\) 在 \(X\) 上可微，且存在 \(x^{*}\in U\subset X\)，使对一切 \(x\in U\) 有 \(\Lambda(x)\le\Lambda(x^{*})\)。则
+
+\[
+\delta_{x^{*}}\Lambda=0. \tag{2}
+\]
+
+证明被略去。对象是泛函在邻域 \(U\) 上的最大点。结论是该点的弗雷歇微分是零泛函。这是 \(\mathbb R^n\) 上一阶必要条件往函数空间的平移，没有约束规格。
+
+例 2.1。\(X=C[0,1]\)，\(\Lambda(x)=f(x(1/2))\)。则对一切 \(\eta\in X\)，\(\delta_x\Lambda(\eta)=f'(x(1/2))\eta(1/2)\)。命题 1 的 \(\delta_x\Lambda=0\) 要对一切连续 \(\eta\) 成立，所以 \(f'(x(1/2))=0\)。例 2.2。\(X\) 是概率空间 \((\Omega,\mathcal F,\mu)\) 上的可积函数，\(\Lambda(x)=\int f(x)\,d\mu\)。则 \(\delta_x\Lambda(\eta)=\int f'(x)\eta\,d\mu\)，从而 \(\delta_x\Lambda=0\) 意味着 \(f'(x)=0\)。两个例子都是后文从内积形式的一阶条件回到逐点条件的模板：测试函数任意，所以被测试的那个函数本身为零。
+
+定义 2.1。对任意 \(x,y\in X\) 和 \(\lambda\in[0,1]\)，若
+
+\[
+\Lambda(\lambda x+(1-\lambda)y)\le \lambda\Lambda(x)+(1-\lambda)\Lambda(y), \tag{3}
+\]
+
+则称 \(\Lambda\) 在 \(X\) 上凹。严格凹把不等号改成严格，并要求 \(x\neq y\)、\(\lambda\in(0,1)\)，即式（4）。
+
+勘注：式（3）是数学上凸函数的不等式。数学上的凹函数是反方向，\(\Lambda(\lambda x+(1-\lambda)y)\ge\lambda\Lambda(x)+(1-\lambda)\Lambda(y)\)。命题 2 和附录用的是凹函数的支撑不等式，与式（3）的印刷方向相反。
+
+命题 2。若 \(\Lambda\) 在 \(X\) 上可微且凹，则对任意 \(x,y\in X\)，
+
+\[
+\Lambda(x)-\Lambda(y)\ge \delta_x\Lambda(x-y). \tag{5}
+\]
+
+证明略去，并说与 \(X=\mathbb R^n\) 类似。对象是可微且满足命题所称凹性的泛函。结论是函数值不低于一阶近似，这是凹函数（数学方向）的超梯度不等式。若按式（3）的印刷方向把 \(\Lambda\) 理解成凸，式（5）一般不成立。附录证明命题 3 时引用的是式（5），不是式（3）。
+
+第 2.2 节进入离散时间。基本空间是 \(N_T\times\Omega\)，\(N_T=\{1,\ldots,T\}\)。\((\Omega,\mathcal F,\mu)\) 是概率空间，滤子（filtration）\(\mathcal F=\{\mathcal F_t:t\in N_T\}\) 递增，\(\mathcal F\) 是全体 \(\mathcal F_t\) 的并。正文把 \(\mu\) 称为 measurement，按概率测度阅读。函数空间
+
+\[
+M_t=\{x:\Omega\to\mathbb R,\ x\text{ 有界且 }x\in\mathcal F_t\},\qquad t\in N_T, \tag{6}
+\]
+
+范数 \(\lVert x\rVert=\max_{\omega\in\Omega}|x(\omega)|\)。作者称由 Stokey et al.（1989）和 Stokey（2009）可知 \((M_t,\lVert\cdot\rVert)\) 是巴拿赫空间（Banach space）。两本书都没有在正文里被引到具体定理号。
+
+没有私人信息的问题记为 P1：
+
+\[
+\max_{x_t,u_t\in M_t} E\Bigl[\sum_{t=1}^{T}\beta^{t-1}f(x_t,u_t)\Bigr], \tag{7}
+\]
+
+约束
+
+\[
+x_{t+1}=g(x_t,u_t,\varepsilon_{t+1}),\qquad t=1,\ldots,T-1, \tag{8}
+\]
+
+\(x_1\) 给定。\(x_t\) 是状态，\(u_t\) 是控制，都在 \(M_t\) 里。\(\beta\in(0,1)\)。\(\varepsilon_t\in M_t\) 是随机扰动。\(f\) 与 \(g\) 连续可微，并且对 \((x,u)\) 凹。这里的「凹」若按附录的用法，应是数学上的凹，这样目标的上境图才朝向最大化；定义 2.1 的印刷方向与这句话也不一致。
+
+拉格朗日泛函是
+
+\[
+L(x,u,z)=E\Bigl[\sum_{t=1}^{T}\beta^{t-1}f(x_t,u_t)\Bigr]
++\sum_{t=1}^{T-1}\langle z_{t+1},\, g(x_t,u_t,\varepsilon_{t+1})-x_{t+1}\rangle, \tag{9}
+\]
+
+\(z_t\in M_t\)，\(t=2,\ldots,T\)，内积 \(\langle x,y\rangle=E(xy)=\int xy\,d\mu\)。
+
+命题 3。若 \((x_t^{*},u_t^{*})\)，\(t=1,\ldots,T\)，是 P1 的解，则存在 \(z_t^{*}\in M_t\)，\(t=2,\ldots,T\)，使 \((x^{*},u^{*},z^{*})\) 是 \(L\) 的局部鞍点（saddle point）：存在 \(\varepsilon>0\)，使
+
+\[
+L(x^{*},u^{*},z)\ge L(x^{*},u^{*},z^{*})\ge L(x,u,z^{*}) \tag{10}
+\]
+
+对任意 \(x\in B(x^{*},\varepsilon)\)、\(u\in B(u^{*},\varepsilon)\) 和 \(z\in B(x^{*},\varepsilon)\) 成立。证明在附录。对象是 P1 的解。结论是存在乘子，使拉格朗日泛函在该点附近对乘子取最小方向、对 \((x,u)\) 取最大方向。印刷上 \(z\) 的邻域写成 \(B(x^{*},\varepsilon)\)，与 \(z^{*}\) 不是同一个点。勘注按 \(B(z^{*},\varepsilon)\) 理解；若字面阅读，测试的是状态的邻域而不是乘子的邻域。正文紧接着说，P1 的最优条件是 \(\delta_{(x^{*},u^{*})}L=0\)，证明略去。
+
+### 第 3 节：带激励相容的问题 P2
+
+第 3 节标题写成 DOPS，四个字母没有定义。首句说的是带激励相容约束的广义动态最优问题。两个决策者记为 A 与 B。例子仍是 Golosov et al.（2003）的计划者与行为人，以及 Rogerson（1985a，1985b）的委托人与代理人。后文把 A 叫社会计划者，把 B 叫行为人。计划者配置资源。行为人的私人信息对计划者隐藏。计划者希望行为人报告私人信息。诚实申报策略的提法跟随 Mirrlees（1971，1976）和 Diamond and Mirrlees（1986）。
+
+行为人构成区间 \([0,1]\) 上的连续统，以 \(j\) 标记，存活 \(T\) 期。第 \(t\) 期私人信息为 \(\theta_t\)。\(\theta_t\) 在行为人之间独立同分布。过程 \(\{\theta_t\}_{t=1}^{T}\) 定义在 \((\Omega,\mathcal F,\mu)\) 上，适应于递增滤子。正文没有说 \(\theta_t\) 在时间上独立，只说跨人独立同分布。能力为 \(\theta\) 的行为人经由配置 \((x,u)\) 得到报酬 \(f(x,u,\theta)\)。\(x\) 是状态，被说成资源；\(u\) 是控制。
+
+计划者最大化报酬之和。引用 Uhlig（1996）的大经济体大数定律之后，连续统上的加总被直接写成期望，式（11）：
+
+\[
+\max_{x_t,u_t} E_{\theta}\Bigl[\sum_{t=1}^{T}\beta^{t-1}f(x_t,u_t,\theta_t)\Bigr].
+\]
+
+左端原是对 \(j\in[0,1]\) 求和再对 \(t\) 求和。正文把等号写成恒等，没有写收敛模式。
+
+两类约束。资源约束（resource constraint）
+
+\[
+x_{t+1}=g\bigl(x_t,\Lambda(u_t,\theta_t)\bigr),\qquad t=1,\ldots,T-1, \tag{12}
+\]
+
+其中 \(\Lambda(u_t,\theta_t)=(\Lambda_1(u_t,\theta_t),\ldots,\Lambda_m(u_t,\theta_t))\) 是 \(u_t\) 与 \(\theta_t\) 的泛函，表示私人信息和配置对资源积累的总效应。\(x_1\) 给定。为简化，下文设 \(x_t\in\mathbb R\)，\(u_t\in\mathbb R^n\)。
+
+另一类是激励相容约束。报告策略是映射 \(\sigma:\Theta^{T}\to\Theta^{T}\)，全体记为 \(\Sigma\)。在策略 \(\sigma\) 下，私人信息为 \(\theta\in\Theta^{T}\) 的行为人的贴现收益是
+
+\[
+W(\sigma,\theta)=\sum_{t=1}^{T}\beta^{t-1}f\bigl(x_t(\sigma(\theta)),u_t(\sigma(\theta)),\theta_t\bigr). \tag{13}
+\]
+
+\(\sigma^{*}\) 是诚实申报策略，若对一切 \(\theta\) 有 \(\sigma^{*}(\theta)=\theta\)。配置激励相容，若
+
+\[
+W(\sigma^{*},\theta)\ge W(\sigma,\theta)\qquad\text{对任意 }\theta\in\Theta^{T},\ \sigma\in\Sigma. \tag{14}
+\]
+
+问题 P2 就是在式（12）和式（14）下最大化式（11）的期望目标。式（14）被改写成：对任意 \(\theta,\theta'\in\Theta^{T}\)，
+
+\[
+\sum_{t=1}^{T}\beta^{t-1}f\bigl(x_t(\theta'),u_t(\theta'),\theta_t\bigr)
+\le
+\sum_{t=1}^{T}\beta^{t-1}f\bigl(x_t(\theta),u_t(\theta),\theta_t\bigr). \tag{15}
+\]
+
+左端是真实类型 \(\theta\) 使用假报告 \(\theta'\) 的配置，效用的第三个自变量仍是真实的 \(\theta_t\)。
+
+拉格朗日泛函式（16）有三项：目标的期望、资源约束的加权和，以及激励相容的加权和。资源项是
+
+\[
+\sum_{t=1}^{T}\beta^{t-1}\lambda_t\bigl(g(x_t,\Lambda(u_t,\theta_t))-x_{t+1}\bigr).
+\]
+
+求和到 \(T\)，而式（12）只约束到 \(T-1\)。\(t=T\) 时出现 \(x_{T+1}\)，不在 P2 已声明的状态里。激励相容乘子是 \(\lambda(\theta',\theta):\Theta^{T}\times\Theta^{T}\to\mathbb R\)。脚注：\(\lambda(\theta',\theta)\) 表示行为人的私人信息是 \(\theta\)、报告为 \(\theta'\)。\(\lambda(\theta',\theta)\) 对 \(\mathcal F\times\mathcal F\) 可测。资源乘子 \(\lambda_t\) 被声明为非随机的数。
+
+后文要反复用到的改写，是把式（16）收成：真实类型上的报酬乘以 \((1+E_{\theta'}[\lambda(\theta',\theta)])\)，减去假报告项 \(E_{\theta'}[\lambda(\theta,\theta')f(x_t(\theta),u_t(\theta),\theta'_t)]\)，再加上资源项。命题 4 的一阶条件是对这个改写取弗雷歇微分，见下一节。
+
+三种效用分类还不在第 3 节，它们属于第 4 节，但符号在进入命题之前需要固定。静态模型里，能力 \(\theta\) 是可测空间 \((\Omega,\mathcal F,\mu)\) 上的随机变量，取值于 \(\Theta\)。有效劳动（effective labor）是劳动时间 \(l\) 乘以能力 \(\theta\)，记为 \(y\)。效用写成 \(U(c,y/\theta)\)，也就是 \(U(c,l)\)。生产函数 \(H(Y)\)，\(Y=\int y(\theta)\,d\mu\) 是总有效劳动。计划者问题是式（23）至式（25）：最大化 \(\int U(c(\theta),y(\theta)/\theta)\,d\mu\)，资源约束 \(\int c\,d\mu=H(\int y\,d\mu)\)，激励相容是 \(U(c(\theta),y(\theta)/\theta)\ge U(c(\theta'),y(\theta')/\theta)\)。动态模型把同一效用写成跨期和，生产函数改为新古典的 \(f(k_t,\int y_t\,d\mu)\)，折旧率 \(\delta\)。两套经济的分权预算放在第 4 节的命题之后一起对照，因为税率是从计划者条件减分权条件得到的，不是模型的原始参数。
+
+## 识别或主要命题
+
+本节没有「能力 \(\theta\) 被某个统计量识别」的充分必要条件。对象是配置 \((x,u)\) 或 \((c,y)\)，以及把该配置实现成分权均衡的税率。命题 1 和命题 2 已在上一节按编号写过，这里只保留它们在税收式子里的用法：命题 1 把泛函极值收成弗雷歇微分为零，命题 2 被附录用来证明命题 3 的鞍点不等式。下面从命题 3 的证明结构开始，再进入命题 4 和税率。
+
+### 附录：命题 3 的证明在做什么
+
+因为 \((x^{*},u^{*})\) 解 P1，约束在最优点成立。附录把转移写成 \(x^{*}_{t+1}=g(x^{*}_t,u^{*}_t,\varepsilon_{t+1},t)\)，比式（8）多了一个时间自变量 \(t\)。于是对任意乘子，约束内积为零，
+
+\[
+L(x^{*},u^{*},z)=L(x^{*},u^{*},z^{*})=E\Bigl[\sum_{t=1}^{T}\beta^{t-1}f(x^{*}_t,u^{*}_t)\Bigr]. \tag{A.1}
+\]
+
+式（10）的左半边因此是等式，不只是不等式，而且不需要局部邻域。
+
+记 \(M=\prod_{t=1}^{T}M_t\times\prod_{t=1}^{T}M_t\)，\(N=\prod_{t=2}^{T}M_t\)。\(\Lambda_1(x,u)\) 是目标，式（A.2）。\(\Lambda_2(x,u)_{t+1}=g(x_t,u_t,\varepsilon_{t+1},t)-x_{t+1}\)，式（A.3）。\(L=\Lambda_1+\langle z,\Lambda_2\rangle\)，式（A.4）。\(f\)、\(g\) 凹被用来推出 \(\Lambda_1\)、\(\Lambda_2\) 对 \((x,u)\) 凹。
+
+\(\delta_{(x^{*},u^{*})}\Lambda_1\) 是从 \(M\) 到 \(\mathbb R\) 的线性泛函。里斯表示（Riesz representation；正文拼作 Rieze）给出 \(\eta^{*}\in M\)，使 \(\delta\Lambda_1(\xi)=\langle\eta^{*},\xi\rangle\)，式（A.5）。\(\delta\Lambda_2\) 是从 \(M\) 到 \(N\) 的线性映射。伴随 \(A:N\to M\) 由 \(\langle\zeta,\delta\Lambda_2(\xi)\rangle=\langle A(\zeta),\xi\rangle\) 定义，式（A.6）。然后「可以选择」\(z^{*}\) 使 \(A(-z^{*})=\eta^{*}\)。这一步假设 \(\eta^{*}\) 落在 \(A\) 的值域里。命题 3 的陈述没有约束规格，附录也没有证明这样的 \(z^{*}\) 存在。
+
+把 \((x,u)\) 简写成 \(m\)。由命题 2，
+
+\[
+\Lambda_1(m^{*})-\Lambda_1(m)\ge\delta_{m^{*}}\Lambda_1(m^{*}-m)=\langle\eta^{*},m^{*}-m\rangle. \tag{A.8}
+\]
+
+代入伴随关系得到式（A.9）。再对内积泛函用一次命题 2，并利用 \(\Lambda_2(m^{*})=0\)，得到 \(\langle z^{*},\Lambda_2(m)\rangle\le\langle -z^{*},\delta\Lambda_2(m^{*}-m)\rangle\)，从而
+
+\[
+L(x^{*},u^{*},z^{*})\ge L(x,u,z^{*}). \tag{A.13}
+\]
+
+在所假设的凹性下，右半边对全体 \(m\) 成立，不是只在 \(\varepsilon\)-邻域里成立。命题 3 写的是局部鞍点。证明没有用到邻域半径。
+
+### 命题 4：P2 的一阶条件
+
+命题 4。P2 的最优条件是
+
+\begin{align}
+\lambda_t
+&=\beta\lambda_{t+1}g_x\bigl(x_{t+1}(\theta),\Lambda(u_{t+1}(\theta),\theta_{t+1})\bigr) \nonumber\\
+&\quad+\beta E\bigl[(1+E_{\theta'}\lambda(\theta',\theta))f_x(x_{t+1}(\theta),u_{t+1}(\theta),\theta_{t+1})\bigr] \nonumber\\
+&\quad-\beta E\bigl[\lambda(\theta,\theta')f_x(x_{t+1}(\theta),u_{t+1}(\theta),\theta'_{t+1})\bigr], \tag{17}
+\end{align}
+
+以及
+
+\begin{align}
+&\lambda_t\sum_{j=1}^{m}g_{\Lambda_j}(x_t,\Lambda(u_t,\theta_t))\,\delta_{u_i}\Lambda_j(u_t,\theta_t) \nonumber\\
+&\quad=-(1+E_t[E_{\theta'}\lambda(\theta',\theta)])f_{u_i}(x_t(\theta),u_t(\theta),\theta_t) \nonumber\\
+&\qquad+E_t\bigl[E_{\theta'}[\lambda(\theta,\theta')f_{u_i}(x_t(\theta),u_t(\theta),\theta'_t)]\bigr]. \tag{18}
+\end{align}
+
+\(\delta_{u_i}\Lambda_j\) 是 \(\Lambda_j\) 对 \(u_i\) 的弗雷歇微分的里斯代表。对象是 P2 的配置和两类乘子：非随机的 \(\lambda_t\)，以及类型对上的 \(\lambda(\theta',\theta)\)。假设是第 3 节的可微结构；命题 4 自身没有再列一组编号假设，也没有把命题 3 的凹性搬到带激励相容的 \(L\) 上。式（17）对状态 \(x\)，式（18）对控制的第 \(i\) 个分量。
+
+证明只做两步。先把 \(L\) 收成上面的三项。再对 \(x_t\) 和 \(u_{it}\) 取弗雷歇微分，写成内积。式（19）是状态方向：左端为 \(\langle\lambda_t-\beta\lambda_{t+1}g_x,\eta\rangle\)，右端是两条报酬边际对同一个 \(\eta\in\mathbb R\) 的内积。式（20）是控制方向，对一切 \(\xi\in\mathcal F_t\) 内积为零。作者说由此即得式（17）和式（18）。中间用的就是例 2.1、例 2.2 的逻辑：测试函数任意，所以被测试的函数为零。式（17）的外层期望没有写成 \(E_t\)，式（18）写了 \(E_t\)。信息集差了一处，正文没有解释。
+
+为了看成逆欧拉方程（inverse Euler equation），定义
+
+\[
+\tilde\lambda(\theta,\theta_t)
+=1+E_{\theta'}\Bigl[\lambda(\theta',\theta)-\lambda(\theta,\theta')\frac{f_x(x_t(\theta),u_t(\theta),\theta'_t)}{f_x(x_t(\theta),u_t(\theta),\theta_t)}\Bigr],
+\]
+
+\[
+\mu_i(\theta,\theta_t)
+=1+E_{\theta'}\Bigl[\lambda(\theta',\theta)-\lambda(\theta,\theta')\frac{f_{u_i}(\cdots,\theta'_t)}{f_{u_i}(\cdots,\theta_t)}\Bigr].
+\]
+
+式（17）、式（18）被改写成 \(\lambda_t=\beta[\lambda_{t+1}g_x]+\beta E[\tilde\lambda(\theta,\theta_{t+1})f_x]\)，以及 \(\lambda_t\sum_j g_{\Lambda_j}\delta_{u_i}\Lambda_j=-E_t[\mu_i]f_{u_i}\)。再定义
+
+\[
+\varphi_i(t)
+=\frac{f_{u_i}(x_t(\theta),u_t(\theta),\theta_t)}{\sum_{j=1}^{m}g_{\Lambda_j}(x_t(\theta),\Lambda(u_t(\theta),\theta_t))\,\delta_{u_i}\Lambda_j(u_t(\theta),\theta_t)},
+\]
+
+以及 \(\psi_i(t)\)：它等于 \(g_x\) 减去 \(\sum_j g_{\Lambda_j}\delta_{u_i}\Lambda_j\) 乘以 \((f_x E_t[\tilde\lambda])/(f_{u_i}E_t[\mu_i])\)。页面上 \(\psi_i\) 的分式被拆到两页，按这个比值阅读。于是
+
+\[
+\lambda_t=\beta\bigl[\lambda_{t+1}E\psi_i(t+1)\bigr], \tag{21}
+\]
+
+\[
+\lambda_t=-E_t[\mu_i(\theta,\theta_t)]\,\varphi_i(t). \tag{22}
+\]
+
+作者称由式（21）和式（22）可以得到与 Golosov et al.（2003）、Golosov and Tsyvinski（2006）类似的广义逆欧拉方程，但第 3 节没有把该方程单独印出来。若没有激励相容，\(\tilde\lambda=\mu_i=1\)，\(\psi_i\) 就是资源约束沿控制方向的全导数，式（21）退回普通欧拉方程。有激励相容时，\(\tilde\lambda\) 与 \(\mu_i\) 用假报告的边际报酬对真报告的边际报酬做缩放，缩放进 \(\psi_i\)。第 4 节的逆欧拉方程是这一步在税收符号下的特例，不是式（21）本身。
+
+式子编号从第 4 节起多次错位。静态情形 1 和情形 2 的计划者条件都被印成式（28）。正文随后把情形 2 叫式（29）、把情形 3 叫式（30），但情形 3 的印刷编号是式（29），式（30）已经是分权预算。动态部分把计划者的劳动边际条件叫成逆欧拉方程，又把劳动税为零的那一行说成资本税公式。下面按印刷编号引用，并在编号与内容不一致时写明页面上实际的式子。
+
+### 第 4.1 节：静态计划者的三种效用
+
+由式（17）、式（18）落到静态问题，作者给出
+
+\begin{align}
+\lambda
+&=(1+E_{\theta'}\lambda(\theta',\theta))U_c(c(\theta),y(\theta)/\theta) \nonumber\\
+&\quad-E_{\theta'}\bigl[\lambda(\theta,\theta')U_c(c(\theta),y(\theta)/\theta')\bigr], \tag{26}
+\end{align}
+
+\begin{align}
+-\lambda H'(Y)
+&=(1+E_{\theta'}\lambda(\theta',\theta))U_l(c(\theta),y(\theta)/\theta)/\theta \nonumber\\
+&\quad-E_{\theta'}\bigl[\lambda(\theta,\theta')U_l(c(\theta),y(\theta)/\theta')/\theta'\bigr]. \tag{27}
+\end{align}
+
+\(\lambda\) 是资源约束式（24）的乘子，\(\lambda(\theta',\theta)\) 是激励相容式（25）的乘子。\(U_c\)、\(U_l\) 是对消费和劳动时间的偏导。式（27）右端除以 \(\theta\) 或 \(\theta'\)，是因为边际是对有效劳动 \(y\) 而不是对 \(l\)。
+
+情形 1。\(U(c(\theta),y(\theta)/\theta')=u(c(\theta),y(\theta)/\theta)\,v(\theta,\theta')\)，且 \(v(\theta,\theta)=1\)。令
+
+\[
+\lambda(\theta)=1+E_{\theta'}\bigl[\lambda(\theta',\theta)(1-v(\theta,\theta'))\bigr].
+\]
+
+则 \(\lambda=\lambda(\theta)\,u_c\)，并且 \(-\lambda H'(Y)=\lambda(\theta)\,u_l/\theta\)。两式相除得到
+
+\[
+-u_l(c(\theta),y(\theta)/\theta)/\theta=u_c(c(\theta),y(\theta)/\theta)\,H'(Y). \tag{28}
+\]
+
+假报告只把整个 \(u\) 乘上 \(v(\theta,\theta')\)，消费边际和劳动边际被同一个因子缩放，相除之后激励相容乘子消失。式（28）是没有税楔的边际替代率等于边际产出。
+
+情形 2。\(U(c(\theta),y(\theta)/\theta')=u(c(\theta))-v(y(\theta)/\theta)\,w(\theta,\theta')\)，\(w(\theta,\theta)=1\)。消费部分在假报告下不变，劳动部分被 \(w\) 缩放。印刷出的消费一阶条件括号不配对：
+
+\[
+\lambda=(1+E_{\theta'}(\lambda(\theta',\theta)-E_{\theta'}\lambda(\theta,\theta'))u'(c(\theta)).
+\]
+
+按下一行劳动条件的因式分解来读，应是 \((1+E_{\theta'}\lambda(\theta',\theta)-E_{\theta'}\lambda(\theta,\theta'))u'(c(\theta))\)。劳动条件印刷为
+
+\[
+\lambda H'(Y)=\bigl(1+E_{\theta'}\lambda(\theta',\theta)-E_{\theta'}[\lambda(\theta,\theta')w(\theta,\theta')]\bigr)v'(y(\theta)/\theta)/\theta.
+\]
+
+两式相除，页面上再次编号为式（28），正文下一句改称式（29）：
+
+\[
+\frac{v'(y(\theta)/\theta)}{\theta}
+=
+\frac{1+E_{\theta'}[\lambda(\theta',\theta)-\lambda(\theta,\theta')]}{1+E_{\theta'}[\lambda(\theta',\theta)-\lambda(\theta,\theta')w(\theta,\theta')]}\,u'(c(\theta))H'(Y).
+\]
+
+作者说这个条件与 Mirrlees（1971）在可分效用下的最优条件相同。正文没有摘录 Mirrlees 的原式，相同指的是边际劳动痛苦与 \(u'(c)H'(Y)\) 之间差一个由激励相容乘子构成的比例。
+
+情形 3。\(U(c(\theta),y(\theta)/\theta')=u(c(\theta))\,v(y(\theta)/\theta')\)。定义
+
+\[
+\lambda(\theta,y)=1+E_{\theta'}\Bigl[\lambda(\theta',\theta)-\lambda(\theta,\theta')\frac{v(y/\theta')}{v(y/\theta)}\Bigr],
+\]
+
+\[
+\mu(\theta,y)=1+E_{\theta'}\Bigl[\lambda(\theta',\theta)-\lambda(\theta,\theta')\frac{v'(y/\theta')\,\theta}{v'(y/\theta)\,\theta'}\Bigr].
+\]
+
+最优条件收成印刷编号式（29），正文后来把它叫式（30）：
+
+\[
+\frac{v'(y(\theta)/\theta)/\theta}{v(y(\theta)/\theta)}
+=
+\frac{\lambda(\theta,y)}{\mu(\theta,y)}\frac{u'(c(\theta))}{u(c(\theta))}H'(Y).
+\]
+
+左端是劳动边际与劳动水平效用之比，右端的 \(u'/u\) 来自消费边际 \(u'v\) 与效用水平 \(uv\) 相除。\(\lambda(\theta,y)/\mu(\theta,y)\) 是税楔所在。
+
+作者写「式（28）、式（29）和式（30）决定三种效用下的最优条件」。按页面，这三式是：情形 1 的式（28）、情形 2 那个也印成式（28）的比例式、情形 3 的式（29）。式（30）已经是下面的家庭预算。
+
+### 第 4.1.2–4.1.3 节：静态分权与劳动税
+
+分权经济有一个代表性厂商，政府在预算里征收劳动所得税。能力为 \(\theta\) 的行为人最大化 \(U(c(\theta),y(\theta)/\theta)\)，预算
+
+\[
+c(\theta)=(1-\tau^{w})\omega y(\theta)+\chi(\theta). \tag{30}
+\]
+
+\(\omega\) 是工资，\(\tau^{w}\) 是劳动所得税率（正文拼成 labor incoem tax rate），\(\chi(\theta)\) 是政府转移支付。一阶条件
+
+\[
+-U_l(c(\theta),y(\theta)/\theta)/\theta=(1-\tau^{w})\omega U_c(c(\theta),y(\theta)/\theta). \tag{31}
+\]
+
+厂商利润 \(\pi=\max_Y H(Y)-\omega Y\) 给出 \(\omega=H'(Y)\)，式（32）。预算平衡把转移写成税收加利润，
+
+\[
+\int\chi(\theta)\,d\mu=\tau^{w}\omega\int y(\theta)\,d\mu+\pi. \tag{33}
+\]
+
+把式（31）至式（33）合起来，家庭加总预算回到资源约束：\(\int c=\omega Y+\pi=H(Y)\)。这一步在静态模型里是配平的。正文写「合并式（31）、式（32）、式（33）和式（34）」时，式（34）还没有出现。合并之后印出的均衡条件是
+
+\[
+-U_l/\theta=(1-\tau^{w})H'(Y)U_c, \tag{34}
+\]
+
+\[
+\int c(\theta)\,d\mu=H\Bigl(\int y(\theta)\,d\mu\Bigr). \tag{35}
+\]
+
+下一句又说用式（35）和式（36）推导劳动税。式（36）是情形 2 的税率本身。实施时实际比较的是分权劳动条件式（34）和计划者的相应比例式。
+
+情形 1。作者写把式（35）与式（28）比较，得到最优劳动所得税率为零。式（35）是资源约束，不含 \(\tau^{w}\)。能推出零税率的是式（34）对上式（28）：两边都是 \(-U_l/\theta=H'(Y)U_c\)，所以 \(1-\tau^{w}=1\)。
+
+情形 2。作者写把式（35）与式（29）比较。印刷出的税率是
+
+\[
+\tau^{w}(\theta)
+=
+\frac{E_{\theta'}[\lambda(\theta,\theta')(1-w(\theta,\theta'))]}{1+E_{\theta'}[\lambda(\theta',\theta)(1-w(\theta,\theta'))]}. \tag{36}
+\]
+
+它依赖能力 \(\theta\)。勘注：若用情形 2 那个印成式（28）的计划者比例，分权条件 \(v'/\theta=(1-\tau^{w})u'H'\) 推出的分母应是 \(1+E[\lambda(\theta',\theta)-\lambda(\theta,\theta')w]\)，也就是 \(1+E\lambda(\theta',\theta)-E[\lambda(\theta,\theta')w]\)。式（36）的分母是 \(1+E[\lambda(\theta',\theta)(1-w)]\)，与 \(w\) 相乘的乘子是 \(\lambda(\theta',\theta)\) 而不是 \(\lambda(\theta,\theta')\)。分子 \(E[\lambda(\theta,\theta')(1-w)]\) 与计划者比例一致。后文动态情形 2 的式（63）使用的是与计划者比例一致的那种分母。
+
+情形 3。把式（34）按 \(U=u(c)v(y/\theta)\) 改写，
+
+\[
+\frac{v'(y(\theta)/\theta)/\theta}{v(y(\theta)/\theta)}
+=(1-\tau^{w})\frac{u'(c(\theta))}{u(c(\theta))}H'(Y).
+\]
+
+与情形 3 的计划者条件比较，印刷的税率是式（37）。分子分母在页面上挤在一行里，读成
+
+\[
+\tau^{w}
+=
+\frac{E_{\theta'}\Bigl[\lambda(\theta,\theta')\Bigl(\dfrac{v(y/\theta')}{v(y/\theta)}-\dfrac{v'(y/\theta')\,\theta}{v'(y/\theta)\,\theta'}\Bigr)\Bigr]}{1+E_{\theta'}\Bigl[\lambda(\theta',\theta)-\lambda(\theta,\theta')\dfrac{v'(y/\theta')\,\theta}{v'(y/\theta)\,\theta'}\Bigr]}.
+\]
+
+这个代数与 \(\lambda(\theta,y)\)、\(\mu(\theta,y)\) 的定义一致：\(1-\tau^{w}=\lambda(\theta,y)/\mu(\theta,y)\)，\(\tau^{w}=(\mu-\lambda(\theta,y))/\mu\)。正文说拿来比较的是式（30）。式（30）是预算 \(c=(1-\tau^{w})\omega y+\chi\)，不是计划者条件。
+
+注 4.1。情形 1 的劳动所得税率为零。作者说这与 Chamley（1986）、Judd（1985）等相同。例子是
+
+\[
+U(c,l)=\frac{(c^{\omega}l^{-\varepsilon})^{1-\sigma}}{1-\sigma},
+\]
+
+\(\omega,\varepsilon,\sigma>0\)。则
+
+\[
+U(c,y(\theta)/\theta')
+=
+\frac{(c^{\omega}(y(\theta)/\theta)^{-\varepsilon})^{1-\sigma}}{1-\sigma}\,(\theta/\theta')^{-\varepsilon(1-\sigma)},
+\]
+
+所以 \(v(\theta,\theta')=(\theta/\theta')^{-\varepsilon(1-\sigma)}\)，落在情形 1，劳动税为零。勘注：Chamley（1986）和 Judd（1985）的零税率是代表性行为人拉姆齐问题里的资本所得税，不是这个效用族下的劳动所得税。注 4.1 把税基和信息结构都换了，只保留「税率为零」这半句。
+
+注 4.2。情形 2 下，作者把劳动税说成由式（38）给出，与 Mirrlees（1971）类似。式（38）在后文是动态行为人的目标，静态劳动税的印刷编号是式（36）。例子 \(U(c,l)=u(c)-l^{\alpha}\)，\(0<\alpha<1\)。则 \(w(\theta,\theta')=(\theta/\theta')^{\alpha}\)。作者称：能力最高的行为人满足 \(\theta\ge\theta'\) 时 \(\tau^{w}(\theta)\le 0\)，能力最低的行为人 \(\tau^{w}(\theta)\ge 0\)。这个符号要把 \(\lambda(\theta,\theta')\ge 0\) 和式（36）的分子一起用。正文没有证明乘子非负。最高类型面对的报告是 \(\theta'\le\theta\)，从而 \(w\ge 1\)、\(1-w\le 0\)；最低类型相反。经典的有界支撑米尔利斯结论是顶端边际税率为零，不是最高类型为负、最低类型为正。注 4.2 还说可以用数值看税率与能力的关系，但为简化略去，转而做动态模型。第 5 节实际上补做了静态图，见下节；图的文字没有报告负税率。勘注另有一处偏好曲率：\(0<\alpha<1\) 时 \(-l^{\alpha}\) 对 \(l\) 的二阶导为正，劳动的负效用在这段参数上是凸的，不是通常要求的凹效用。第 5 节作为共同参数的 \(\gamma=2\) 才会使 \(-l^{\gamma}\) 对 \(l\) 为凹。
+
+注 4.3。情形 3 被用来覆盖更一般的效用，例子与 Golosov et al.（2010）类似，
+
+\[
+U(c,l)=-\frac{1}{\psi}\exp\Bigl[-\psi\Bigl(c-\frac{1}{\gamma}l^{\gamma}\Bigr)\Bigr],
+\]
+
+\(\gamma,\psi>0\)。这里有前导负号。它可以被写成 \(u(c)\) 乘以只依赖劳动的函数，因此落入情形 3，而不是情形 1。注 4.3 没有把对应的 \(v\) 写出来；改写放在注 4.6。
+
+### 第 4.2 节：动态米尔利斯模型
+
+这一节重做 Golosov et al.（2003），并写成显式税率。技能是私人信息。效用是 \(U(c_t,l_t)\)。\(\theta_t\) 被称为第 \(t\) 期的技能向量（skill vector），\(\theta_t\) 和 \(l_t\) 都是私人信息。后面的公式一律用 \(y_t/\theta_t\)，把 \(\theta_t\) 当作标量；数值节把 \(\theta_t\) 取在区间 \([2,22]\) 上。向量这一说法没有进入任何一个式子。细节被指回 Golosov et al.（2003）。本文的规划是无限期总和，第 3 节的命题是有限期 \(T\)。从有限期拉格朗日到无限期的极限没有再证。
+
+#### 分权经济
+
+实施沿用 Chamley（1986）的框架。政府征收资本所得税 \(\tau^{k}_{t}\) 和劳动所得税 \(\tau^{w}_{t}\)。行为人在 \(t\) 期只知道自己的 \(\theta_t\)，不知道 \(s>t\) 的 \(\theta_s\)。问题是
+
+\[
+\max_{c_t,y_t}E\Bigl[\sum_{t=1}^{\infty}\beta^{t-1}U(c_t,y_t/\theta_t)\Bigr], \tag{38}
+\]
+
+预算
+
+\[
+A_{t+1}=(1-\tau^{k}_{t})r_t A_t+(1-\tau^{w}_{t})w_t y_t-c_t+\chi_t, \tag{39}
+\]
+
+初值写成 \(A_0\)。\(A_t\) 是资产，\(r_t\) 是市场利率，\(w_t\) 是工资，\(\chi_t\) 是转移。一阶条件
+
+\[
+U_c(c_t,y_t/\theta_t)
+=\beta E_t\bigl\{(1-\tau^{k}_{t+1})r_{t+1}U_c(c_{t+1},y_{t+1}/\theta_{t+1})\bigr\}, \tag{40}
+\]
+
+\[
+(1-\tau^{w}_{t})w_t U_c(c_t,y_t/\theta_t)=-U_l(c_t,y_t/\theta_t)/\theta_t. \tag{41}
+\]
+
+厂商用资本和有效劳动生产，生产函数新古典。利润最大化
+
+\[
+\max_{k_t,y_t}f\Bigl(k_t,\int y_t\,d\mu\Bigr)-r_t k_t-w_t\int y_t\,d\mu+(1-\delta)k_t.
+\]
+
+一阶条件
+
+\[
+r_t=f_k\Bigl(k_t,\int y_t\,d\mu\Bigr)+1-\delta,
+\qquad
+w_t=f_y\Bigl(k_t,\int y_t\,d\mu\Bigr). \tag{42}
+\]
+
+\(r_t\) 是含未折旧本金的毛回报，不是净资本租金 \(f_k-\delta\)。式（39）里 \(\tau^{k}_{t}\) 乘在整个 \(r_t\) 上，税基因此包括本金。这与只对净资本所得征税的写法不同。
+
+均衡写为 \(k_t=\int A_t\,d\mu\) 且 \(\int\chi_t\,d\mu=0\)，从而
+
+\[
+k_{t+1}=(1-\tau^{k}_{t})r_t k_t+(1-\tau^{w}_{t})w_t\int y_t\,d\mu-\int c_t\,d\mu. \tag{43}
+\]
+
+作者称式（43）就是经济的资源约束。勘注：在规模报酬不变下，\(f=f_k k+f_y\int y\)，真实资源约束是 \(k_{t+1}=f+(1-\delta)k-\int c\)。式（43）等于该式减去资本税和劳动税。\(\int\chi=0\) 表示税收没有lump-sum退回。静态模型的式（33）把税收和利润都退回了，所以能回到 \(\int c=H(Y)\)。动态模型这一句与静态处理不一致，也与后面计划者的资源约束式（47）不一致。式（40）、式（41）换成价格之后成为
+
+\begin{align}
+U_c(c_t,y_t/\theta_t)
+&=\beta E_t\Bigl\{(1-\tau^{k}_{t+1})\Bigl[f_k\Bigl(k_{t+1},\int y_{t+1}\,d\mu\Bigr)+1-\delta\Bigr] \nonumber\\
+&\qquad\times U_c(c_{t+1},y_{t+1}/\theta_{t+1})\Bigr\}, \tag{44}
+\end{align}
+
+\[
+(1-\tau^{w}_{t})f_y\Bigl(k_t,\int y_t\,d\mu\Bigr)U_c
+=-U_l(c_t,y_t/\theta_t)/\theta_t. \tag{45}
+\]
+
+正文说竞争经济的动态由式（44）、式（45）和式（46）描述。式（46）是下一小节计划者的目标函数。竞争经济缺的那一条应是资源积累；页面上能对应的是式（43），而式（43）如前所述多减了税收。
+
+#### 计划者
+
+计划者观察到有效劳动 \(y_t=l_t\theta_t\)，用诚实申报取得私人信息。问题
+
+\[
+\max_{c_t,y_t}E_{\theta}\Bigl[\sum_{t=1}^{\infty}\beta^{t-1}U(c_t,y_t/\theta_t)\Bigr], \tag{46}
+\]
+
+资源约束
+
+\[
+k_{t+1}=f\Bigl(k_t,\int y_t\,d\mu\Bigr)-\int c_t\,d\mu+(1-\delta)k_t, \tag{47}
+\]
+
+激励相容 \(W(\sigma^{*},\theta)\ge W(\sigma,\theta)\)，式（48），初值 \(k_1\)。这里的 \(W\) 写成
+
+\[
+W(\sigma,\theta)=E_{\theta}\Bigl[\sum_{t=1}^{\infty}\beta^{t-1}U\bigl(c_t(\sigma(\theta_t)),y_t(\sigma(\theta_t))/\theta_t\bigr)\Bigr].
+\]
+
+报告策略的自变量印成当期 \(\theta_t\)，不是第 3 节的整条历史 \(\theta\in\Theta^{T}\)。初值下标是 \(k_1\)，家庭资产的初值是 \(A_0\)。
+
+作者说最优条件与式（17）、式（18）类似：
+
+\[
+\lambda_t=\beta\lambda_{t+1}R_{t+1}, \tag{49}
+\]
+
+\begin{align}
+\lambda_t
+&=E_t\bigl[(1+E_{\theta'}\lambda(\theta',\theta))\bigr]U_c(c_t(\theta),y_t(\theta)/\theta_t) \nonumber\\
+&\quad-E_t\bigl[E_{\theta'}[\lambda(\theta,\theta')U_c(c_t(\theta),y_t(\theta)/\theta'_t)]\bigr], \tag{50}
+\end{align}
+
+\begin{align}
+-\lambda_t f_y\Bigl(k_t,\int y_t\,d\mu\Bigr)
+&=E_t[1+E_{\theta'}\lambda(\theta',\theta)]\,U_l(c_t(\theta),y_t(\theta)/\theta_t)/\theta_t \nonumber\\
+&\quad-E_t\bigl[E_{\theta'}[\lambda(\theta,\theta')U_l(c_t(\theta),y_t(\theta)/\theta'_t)/\theta'_t]\bigr], \tag{51}
+\end{align}
+
+其中 \(R_t=f_k(k_t,\int y_t\,d\mu)+1-\delta\)。式（49）是资源乘子的欧拉方程，没有类型。这与第 3 节「\(\lambda_t\) 是非随机数」一致，前提是总量冲击不存在：能力冲击是特异性的，连续统加大数定律把总量变成确定路径。第 4 节没有把这句话再写一遍。正文称式（50）、式（51）和式（52）决定竞争均衡。式（52）是下面情形 1 里对式（49）的重印。计划者条件是式（49）至式（51）。
+
+情形 1。效用仍是 \(u(c(\theta),y(\theta)/\theta)\,v(\theta,\theta')\)，\(v(\theta,\theta)=1\)。定义 \(\lambda(\theta)=E_{\theta'}[\lambda(\theta',\theta)-\lambda(\theta,\theta')]\)，以及
+
+\[
+\tilde\lambda(\theta_t,\theta'_t)=1+E_{\theta'}\bigl[\lambda(\theta',\theta)-\lambda(\theta,\theta')v(\theta_t,\theta'_t)\bigr].
+\]
+
+然后说式（50）至式（52）变成
+
+\[
+\lambda_t=\beta\lambda_{t+1}R_{t+1}, \tag{52}
+\]
+
+\[
+\lambda_t=E_t[\lambda(\theta)]\,u_c(c_t(\theta),y_t(\theta)/\theta_t), \tag{53}
+\]
+
+\[
+-\lambda_t f_y=E_t[\lambda(\theta)]\,u_l/\theta_t. \tag{54}
+\]
+
+勘注：按式（50）和情形 1 的链式法则，\(U_c\) 在假报告下要乘 \(v\)，消费一阶条件的权重应是刚刚定义的 \(\tilde\lambda\)，不是不含 1、也不含 \(v\) 的 \(\lambda(\theta)\)。式（53）和式（54）却使用同一个 \(E_t[\lambda(\theta)]\)。若字面成立，两式相除仍能消去权重，得到无劳动楔的式（56）；式（55）那种逆欧拉则要额外用到权重如何进入 \(1/u_c\)。正文只写「注意 \(\lambda_t\in\mathbb R\)，于是得到」
+
+\[
+u_c(c_t(\theta),y_t(\theta)/\theta_t)
+=\beta R_{t+1}\frac{1}{E_t[1/u_c(c_{t+1}(\theta),y_{t+1}(\theta)/\theta_{t+1})]}, \tag{55}
+\]
+
+\[
+-u_l(c_t(\theta),y_t(\theta)/\theta_t)/\theta_t
+=f_y\Bigl(k_t,\int y_t\,d\mu\Bigr)u_c(c_t(\theta),y_t(\theta)/\theta_t). \tag{56}
+\]
+
+式（55）把当期消费边际效用写成贴现毛回报除以未来边际效用倒数的条件期望。这是逆欧拉方程的形式：期望在边际效用的倒数之外。式（56）是劳动边际替代率等于边际产出，没有楔子。正文称「式（56）是与 Golosov et al.（2003）相同的逆欧拉方程」。名称安到了劳动条件上。Golosov et al.（2003）被本文引言引用的那条动态结论是正的资本税，对应的是消费侧的逆欧拉缺口，也就是这里的式（55），不是式（56）。
+
+作者写比较式（45）、式（46）与式（56）、式（57）。式（46）是计划者目标，式（57）是比较之后才得到的劳动税。内容上，式（45）对上式（56）得到
+
+\[
+\tau^{w}_{t}=0. \tag{57}
+\]
+
+消费侧，式（44）对上式（55），要求
+
+\[
+E_t\bigl[(1-\tau^{k}_{t+1})R_{t+1}u_c(c_{t+1})\bigr]
+=R_{t+1}\frac{1}{E_t[1/u_c(c_{t+1})]}.
+\]
+
+由此
+
+\[
+\tau^{k}_{t+1}
+=1-\frac{1}{u_c(c_{t+1})\,E_t[1/u_c(c_{t+1})]}
++\frac{\varepsilon}{u_c(c_{t+1})}, \tag{58}
+\]
+
+其中 \(E_t[\varepsilon]=0\)。把式（58）代回条件期望，\(\varepsilon\) 的条件期望为零，所以整条欧拉方程只在期望里配平，不要求每个状态上的税率都一样。若限制 \(\tau^{k}_{t+1}\in\mathcal F_t\)，税率在 \(t\) 期信息下可测，从而可以拿出期望，得到唯一解
+
+\[
+\tau^{k}_{t+1}
+=1-\frac{1}{E_t[u_c(c_{t+1})]\,E_t[1/u_c(c_{t+1})]}. \tag{59}
+\]
+
+由期望的不等式，\(E[u_c]E[1/u_c]\ge 1\)，所以式（59）的减项不大于 1。正文把差印成严格大于 0，并结论 \(\tau^{k}_{t+1}>0\)。严格不等要求 \(u_c(c_{t+1})\) 在条件分布下不是常数。效用在这一情形被作者称为不可分。
+
+注 4.4。作者说式（58）表明情形 1 的最优劳动所得税率为零，与静态情形相同。印刷上劳动税为零是式（57），式（58）是带 \(\varepsilon\) 的资本税。式（59）被用来说明有一大类政策都能实施社会最优，并与 Zhu（1992）比较。Zhu（1992）讨论的是带生产冲击的最优财政政策。这里的不唯一来自 \(\varepsilon\) 只受 \(E_t[\varepsilon]=0\) 约束，不是来自生产冲击；本文的总量在连续统下可以没有总冲击。注 4.4 后半又说，若 \(\tau^{k}_{t+1}\in\mathcal F_t\)，则得到与 Golosov et al.（2003）相同的资本所得税，并且该税为正。正号用的是式（59）下面的那个严格不等式。
+
+情形 2。\(U=u(c(\theta))-v(y(\theta)/\theta)w(\theta,\theta')\)，\(w(\theta,\theta)=1\)。作者说这一情形与 Golosov et al.（2003）类似，除了效用可分。Golosov et al.（2003）本身使用可分效用，所以「除了」把基准说反了。令
+
+\[
+\tilde\lambda(\theta,\theta')=1+E_{\theta'}[\lambda(\theta',\theta)-\lambda(\theta,\theta')w(\theta_t,\theta'_t)],
+\]
+
+\(\lambda(\theta)\) 沿用情形 1 的定义。最优条件印成
+
+\[
+u'(c_t(\theta))=\beta R_{t+1}\frac{1}{E_t[1/u'(c_{t+1}(\theta))]}, \tag{60}
+\]
+
+\[
+\frac{v'(y(\theta_t)/\theta_t)}{\theta_t}
+=\frac{E_t[\lambda(\theta)]}{E_t[\tilde\lambda(\theta,\theta_t)]}
+f_y\Bigl(k_t,\int y_t\,d\mu\Bigr)u'(c_t(\theta)). \tag{61}
+\]
+
+式（60）是可分效用下的消费逆欧拉方程：\(u'\) 不再依赖劳动。式（61）的比例 \(E[\lambda(\theta)]/E[\tilde\lambda]\) 仍在，劳动有楔子。与式（44）、式（45）比较后，
+
+\[
+\tau^{k}_{t+1}
+=1-\frac{1}{E_t[u'(c_{t+1}(\theta))]\,E_t[1/u'(c_{t+1}(\theta))]}, \tag{62}
+\]
+
+\[
+\tau^{w}_{t}
+=
+\frac{E_t\{E_{\theta'}[\lambda(\theta,\theta')(1-w(\theta_t,\theta'_t))]\}}{1+E_t\{E_{\theta'}[\lambda(\theta',\theta)]-E_{\theta'}[\lambda(\theta,\theta')w(\theta_t,\theta'_t)]\}}. \tag{63}
+\]
+
+情形 2 没有再印式（58）那种 \(\varepsilon\)。式（62）直接是式（59）的可分版本，分母是 \(E[u']E[1/u']\)。式（63）的分母与静态计划者比例一致，与静态式（36）的分母不一致。资本税的印刷形式在情形 1 和情形 2 相同，都是边际消费效用的期望缺口；劳动税不同。作者在两情形之后补了一句：不可分效用下，消费和劳动的扰动不但进入资源约束，也进入激励相容约束。这句解释的是情形 1 的劳动税为什么还能是零：\(v(\theta,\theta')\) 同时缩放两个边际。
+
+注 4.5。作者说，用与 Golosov et al.（2003）相同的函数时，式（63）给出相同的资本所得税，式（64）给出与 Mirrlees（1971）相同的劳动所得税。编号再次错位。式（62）才是资本税，式（63）是劳动税。式（64）是情形 3 的分权消费欧拉方程。
+
+情形 3。\(U(c(\theta),y(\theta)/\theta')=u(c(\theta))v(y(\theta)/\theta')\)。分权条件被化成
+
+\begin{align}
+&u'(c(\theta_t))v(y(\theta_t)/\theta_t) \nonumber\\
+&\quad=\beta(1-\tau^{k}_{t+1})R_{t+1}E_t[u'(c(\theta_{t+1}))v(y(\theta_{t+1})/\theta_{t+1})], \tag{64}
+\end{align}
+
+\[
+(1-\tau^{w}_{t})F_y u'(c)v(y/\theta)
+=-\frac{u(c)v'(y/\theta)}{\theta_t}. \tag{65}
+\]
+
+生产函数的偏导在这里从 \(f_y\) 改印成 \(F_y\)，没有新的定义。计划者一侧令
+
+\[
+\tilde\lambda(\theta,y_t,\theta'_t)
+=1+E_{\theta'}\Bigl[\lambda(\theta',\theta)-\lambda(\theta,\theta')\frac{v(y_t/\theta'_t)}{v(y_t/\theta_t)}\Bigr],
+\]
+
+\[
+\mu(\theta,y_t,\theta'_t)
+=1+E_{\theta'}\Bigl[\lambda(\theta',\theta)-\lambda(\theta,\theta')\frac{v'(y_t/\theta'_t)\,\theta_t}{v'(y_t/\theta_t)\,\theta'_t}\Bigr].
+\]
+
+则 \(\lambda_t=\beta\lambda_{t+1}R_{t+1}\)，\(\lambda_t=E_t[\tilde\lambda]u'(c)v(y/\theta)\)，并且 \(-\lambda_t F_y=E_t[\mu]\,u(c)v'(y/\theta)/\theta_t\)。消去乘子的资源影子价格之后，
+
+\[
+u'(c(\theta_t))v(y(\theta_t)/\theta_t)
+=\beta R_{t+1}\frac{1}{E_t\bigl[1/(u'(c(\theta_{t+1}))v(y(\theta_{t+1})/\theta_{t+1}))\bigr]}, \tag{66}
+\]
+
+以及
+
+\[
+\frac{E_t[\tilde\lambda]}{E_t[\mu]}
+F_y\,u'(c)v(y/\theta)
+=-\frac{u(c)v'(y/\theta)}{\theta_t}. \tag{67}
+\]
+
+式（66）才是逆欧拉方程，左端是消费边际效用 \(u'v\)。式（67）是带楔子的劳动条件。正文称「式（67）重述了逆欧拉方程」。名称又安到劳动条件上。
+
+在 \(\tau^{k}_{t+1}\in\mathcal F_t\) 下，与式（65）比较得到
+
+\[
+\tau^{k}_{t+1}
+=1-\frac{1}{E_t[u_c(c_{t+1},y_{t+1}/\theta_{t+1})]\,E_t[1/u_c(c_{t+1},y_{t+1}/\theta_{t+1})]}. \tag{68}
+\]
+
+这里的 \(u_c\) 是两个自变量的消费偏导。情形 3 里它等于 \(u'(c)v(y/\theta)\)，所以式（68）与式（66）是同一条缺口，只是符号从 \(u'v\) 换回 \(u_c\)。劳动税由作者所说的「比较式（68）和式（66）」得到，印成式（69）。这两式都是消费侧条件，比不出 \(\tau^{w}\)。能比出劳动税的是式（67）和式（65）。式（69）的版式拆行，与静态式（37）同一结构，读成
+
+\begin{align}
+\tau^{w}_{t}
+&=
+\frac{E_t\Bigl\{E_{\theta'}\Bigl[\lambda(\theta,\theta')\Bigl(\dfrac{v(y_t/\theta'_t)}{v(y_t/\theta_t)}-\dfrac{v'(y_t/\theta'_t)\,\theta_t}{v'(y_t/\theta_t)\,\theta'_t}\Bigr)\Bigr]\Bigr\}}{1+E_t\Bigl\{E_{\theta'}[\lambda(\theta',\theta)]-E_{\theta'}\Bigl[\lambda(\theta,\theta')\dfrac{v'(y_t/\theta'_t)\,\theta_t}{v'(y_t/\theta_t)\,\theta'_t}\Bigr]\Bigr\}}. \tag{69}
+\end{align}
+
+注 4.6。作者把式（70）说成与 Golosov et al.（2010）类似的劳动税。式（70）是第 5 节的数值效用，劳动税的印刷编号是式（69）。注中的效用是
+
+\[
+U(c,l)=-\frac{1}{\psi}\exp\Bigl[-\psi\Bigl(c-\frac{1}{\gamma}l^{\gamma}\Bigr)\Bigr]
+=-\frac{1}{\psi}\exp(-\psi c)\exp(\psi l^{\gamma}/\gamma).
+\]
+
+这是情形 3 的乘积形式：\(u(c)\) 只含消费，\(v(l)\) 只含劳动。注 4.6 的正面结论是：拉格朗日乘子法同时给出劳动税和资本税，Rogerson（1985）的对偶做不到；情形 3 因此盖住 Golosov et al.（2010）只写劳动税的那一种效用。资本税仍是式（68），不依赖 \(\psi\) 和 \(\gamma\) 的进一步特化。劳动税仍含 \(\lambda(\theta,\theta')\)。
+
+### 第 6 节相对第 4 节多说了什么
+
+结论把结果收成三句。第一，资本税与 Golosov et al.（2003）相同，静态和动态的劳动税彼此相似。相似指的是情形 2、情形 3 的劳动税都写成激励相容乘子的期望比，不是数值相等。第二，不可分效用下静态和动态的劳动税率都是零。这只覆盖情形 1。情形 3 也不可分，劳动税是式（37）和式（69），不是零。结论没有把情形 3 放进「劳动税为零」这一句。第三，最优所得税率可以不唯一，有一大类政策能实施社会最优，与 Zhu（1992）在生产冲击下的结论相似。不唯一在正文里只有情形 1 的式（58）：\(\tau^{k}\) 可以加一项条件期望为零的 \(\varepsilon/u_c\)。情形 2 的式（62）和情形 3 的式（68）都印成单一表达式。
+
+## 估计与经验
+
+本文没有估计量，没有微观数据，也没有样本期。第 5 节是校准式的数值图。方法被声明为 Schmitt-Grohé and Uribe（2004）的政策函数二阶近似。稳态、一阶项、二阶项、近似余项和求解算法都没有印出。静态米尔利斯模型不是动态一般均衡，正文也没有说明二阶近似怎样用到只有一个时期的计划问题上。能力分布、网格、激励相容约束如何离散、乘子 \(\lambda(\theta',\theta)\) 如何解出，都没有报告。因此图不能用来核对式（36）、式（63）或式（69）里的乘子，只能核对作者对曲线形状的文字说明，以及表 1 至表 3 里印出的税负份额。
+
+效用指定为式（70），
+
+\[
+u(c,l)=\frac{c^{1-\sigma}-1}{1-\sigma}-l^{\gamma},
+\]
+
+\(\sigma>0\)，\(\gamma>0\)。这是情形 2 的可加可分形式，不是情形 1，也不是注 4.6 的指数乘积。按第 4 节，劳动税应走式（36）或式（63），资本税应走式（62）。静态生产函数 \(H(y)=y^{\alpha}\)，\(0<\alpha<1\)。动态生产函数 \(f(k,l)=k^{\alpha}l^{1-\alpha}\)。数值节的 \(l\) 没有再定义。前文 \(l\) 是劳动时间，进入生产的总量是有效劳动 \(\int y\,d\mu\)。这里只能按生产函数的位置把它读成总量劳动投入。
+
+\(\{\theta_t\}\) 在区间 \([2,22]\) 上均匀分布。没有转移核，所以看不出动态模型里能力是独立同分布还是持久的。共同参数写成：经济持续 \(T=30\) 期，贴现因子 \(\beta=0.9\)，\(\gamma=2\)。用于比较的参数是 \(\sigma=2\) 与 \(\sigma=3\)，以及 \(\alpha=0.3\) 与 \(\alpha=0.6\)。正文还说取 \(t=5,10,15,20\) 来看政策随时间的趋势。后文图和表都没有按这四个时点分别报告。比较静态和税负表明确写出的时点只有 \(t=10\)。
+
+图 1 是静态模型的劳动所得税，纵轴记号 \(T^{y}_{t}\)，横轴 \(\theta_t\) 从 2 到 22。正文给出的参数是 \(\sigma=2\)、\(\gamma=0.5\)、\(\alpha=0.7\)。这与上一段的共同参数 \(\gamma=2\)、以及 \(\alpha=0.3\) 或 \(0.6\) 不是同一组。勘注：图 1 的 \(\gamma=0.5\) 落在注 4.2 的 \((0,1)\) 里，\(-l^{\gamma}\) 对劳动为凸。文字说明：能力 \(\theta\ge 16\) 的人，边际税随能力上升而下降，用来激励其提供更多有效劳动；其余人的边际税随能力上升而上升；中等能力的人边际税最高。正文把这条形状叫 logistic curve。没有给出峰值的税率，也没有给出 \(\theta=16\) 处的税率。纵轴名称是税收而不是正文所说的边际税率，\(T^{y}_{t}\) 与 \(\tau^{w}\) 之间没有公式。
+
+动态模型里，转移支付被设定为使社会中每个人相等。没有等式。资本税水平写成 \(T^{k}_{t}=\tau^{k}_{t} r_t k\)，并说它确实是 \(\tau^{k}_{t}\) 的函数。图 2 的纵轴是 \(\tau^{k}_{t}\)，所以画的是税率，不是 \(T^{k}_{t}\)。图 3 的纵轴又是 \(T^{y}_{t}\)。图 2 和图 3 都对 \(\theta_t\in[2,22]\)。文字结论：劳动所得税和资本所得税都为正。图 2 上资本税率是能力的减函数。图 3 与图 1 一样，是作者所说的 logistic 关系。减函数的理由是：要给高能力者积累更多资本的激励。劳动税驼峰的理由被说成与 Mirrlees（1971）一致：高能力者的边际劳动税随能力下降，从而激励其多工作。这句只覆盖 \(\theta\) 较高的那一段下降，没有解释低能力一段为什么上升。图 2 的资本税率随 \(\theta\) 变化。式（62）和式（59）在 \(\tau^{k}\in\mathcal F_t\) 时是一个不随个人 \(\theta\) 变化的数，因为期望把特异性冲击积掉了。随 \(\theta\) 下降的曲线只可能来自式（58）那种状态依存税率，再加一个具体的 \(\varepsilon\)。正文没有说图 2 选的是哪一个 \(\varepsilon\)。
+
+第 5.1 节做比较静态，参数只取相对风险厌恶（relative risk aversion）\(\sigma\) 和 \(\alpha\)。正文把 \(\alpha\) 叫资本产出比（capital/output ratio）。生产函数里 \(\alpha\) 是 \(k^{\alpha}l^{1-\alpha}\) 的资本弹性。表 3 的文字改称为资本收入份额（capital income share）。三处不是同一个词。实验点仍写 \(\sigma=2,3\) 和 \(\alpha=0.3,0.6\)。
+
+图 4 是 \(\sigma\) 对资本所得税的影响，两个面板为 \(\sigma=2\) 和 \(\sigma=3\)，时点 \(t=10\)，曲线都随 \(\theta\) 下降。文字说：\(\sigma\) 上升时，能力–资本税曲线变得更凸向原点，并且 \(\sigma=3\) 的曲线位于 \(\sigma=2\) 之上，税负上升。图 5 被说成 \(\alpha\) 的效应与 \(\sigma\) 类似。图 5 的面板标题是 \(\alpha=0.3\) 和 \(\alpha=0.5\)，不是正文的 \(0.6\)。
+
+图 6 是 \(\sigma\) 对劳动所得税的影响，纵轴仍记 \(T^{y}_{t}\)，面板为 \(\sigma=2\) 和 \(\sigma=3\)。文字说：\(\sigma\) 上升时 logistic 曲线变平，同时税收上升。解释是行为人更在意消费，所以中等能力者下降的边际劳动税会提高其对消费的信心，曲线因此更平。图 7 是 \(\alpha\)，面板标题为 \(\alpha=0.3\) 和 \(\alpha=0.5\)。文字说：\(\alpha\) 上升时劳动收入相对下降，中等能力者的边际劳动税下降，曲线再次变平。图 6 相对图 3 的纵轴尺度不同，正文没有说明 \(T^{y}_{t}\) 在两组图里是不是同一个对象。
+
+第 5.2 节把税负在人群上的份额做成表。令 \(t=10\)，\(\pi_t\) 是能力落在 \([12-\gamma,12+\gamma]\) 里的行为人承担的税负比例。这里的 \(\gamma\) 是区间半宽，不是效用里的劳动指数，也不是式（70）的 \(\gamma\)。表 1 给出 \(\gamma\) 与 \(\pi_t\) 的关系。
+
+| \(\gamma\) | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
+|---|---|---|---|---|---|---|---|
+| \(\pi_t\) | 21.9% | 40.2% | 62.3% | 86.4% | 90.2% | 93.1% | 94.3% |
+
+表 1：\(t=10\)，能力区间 \([12-\gamma,12+\gamma]\) 的税负份额。能力的无条件分布是 \([2,22]\) 上的均匀分布。正文没有写明份额的分母是劳动税、资本税还是两者之和，只称 tax burden。
+
+\(\gamma=1\) 对应 \([11,13]\)，份额 21.9%。\(\gamma=4\) 对应 \([8,16]\)，份额 86.4%，正文说超过 85%。从 \([11,13]\) 到 \([8,16]\)，份额从 21.9% 升到 86.4%。\(\gamma=7\) 对应 \([5,19]\)，份额 94.3%。正文把后一段说成从 \([8,16]\) 到 \([5,19]\)、份额只从 86% 升到 94%，并认为这与劳动税的驼峰一致：区间再向外扩，新增的是低税率的两端。\([5,19]\) 仍不是整个支撑 \([2,22]\)，两端余下约 5.7% 的税负。表 1 没有给出每个 \(\theta\) 的税率，不能倒推出图 1 或图 3 的高度。
+
+令区间半宽 \(\gamma=5\)，即能力属于 \([7,17]\)。表 2 对 \(\sigma\) 报告这一组的份额。
+
+| \(\sigma\) | 1.5 | 2 | 2.5 | 3 | 4 | 5 | 6 | 7 |
+|---|---|---|---|---|---|---|---|---|
+| \(\pi_t\) | 94.3% | 90.2% | 89.3% | 87.3% | 86.9% | 86.0% | 85.4% | 83.0% |
+
+表 2：\(t=10\)，\(\theta_t\in[7,17]\) 的税负份额，随 \(\sigma\) 变化。\(\sigma=2\) 的 90.2% 与表 1 在 \(\gamma=5\) 的格子相同。
+
+表 3 对 \(\alpha\) 报告同一能力组。
+
+| \(\alpha\) | 0.3 | 0.35 | 0.4 | 0.45 | 0.5 | 0.55 | 0.6 |
+|---|---|---|---|---|---|---|---|
+| \(\pi_t\) | 90.2% | 90.4% | 91.3% | 91.8% | 93% | 93.8% | 96.0% |
+
+表 3：\(t=10\)，\(\theta_t\in[7,17]\) 的税负份额，随 \(\alpha\) 变化。\(\alpha=0.5\) 一格印成 93%，没有小数位。\(\alpha=0.3\) 的 90.2% 再次与表 1 的 \(\gamma=5\) 重合，所以表 1 的基准可以读成 \(\sigma=2\)、\(\alpha=0.3\)，尽管正文没有把这组基准写进表注。表 3 的 \(\alpha\) 一直取到 0.6，与第 5 节开头的比较点一致；图 5 和图 7 的面板却停在 0.5。
+
+正文对表 2 的解读是：\(\sigma\) 上升，该组税负份额下降，并说这与比较静态一致，因为资本税和劳动税都随 \(\sigma\) 下降。后半句与第 5.1 节相反。图 4 的文字是 \(\sigma=3\) 的资本税曲线位于 \(\sigma=2\) 之上，税负上升；图 6 的文字是劳动税随 \(\sigma\) 上升。表 2 下降的是 \([7,17]\) 这一组的份额，不是税率水平。份额下降可以和整体税负上升同时发生，只要税负更分散到区间外。正文把份额下降说成税率下降，与图 4、图 6 的文字不能并成一句。表 3 的解读是：资本收入份额 \(\alpha\) 上升时，\([7,17]\) 这一组的税负份额上升，从 90.2% 到 96.0%。这与「图 7 里中等能力的边际劳动税随 \(\alpha\) 下降」也不是同一个对象。
+
+第 5 节因此不能被读成对命题 4 或式（59）的数值检验。可与第 4 节对照的只有两点。效用式（70）属于情形 2，图上的劳动税为正且中间高，不支持把情形 1 的零劳动税说成数值结果。资本税率在图 2 上为正，方向与式（59）的符号结论相同，但图 2 的税率随 \(\theta\) 下降，式（59）在 \(\tau^{k}\in\mathcal F_t\) 下不随 \(\theta\) 变化。
+
+## 文献谱系
+
+被重做的税收基准。Mirrlees（1971）提供静态劳动所得税、私人能力和作者所说的税率–能力关系。第 4.1 节情形 2 声称自己的计划者条件与该文可分效用下的条件相同，但没有对照原式。Mirrlees（1976）只在第 3 节作为诚实申报的出处，没有使用其综合结果。Golosov、Kocherlakota and Tsyvinski（2003）是动态框架本身：私人技能、资本税为正、消费与闲暇可分。本文的式（55）、式（60）、式（66）是在这一框架里重写逆欧拉方程，式（59）、式（62）、式（68）是可测资本税。该文不做劳动税，这是第 4.2 节情形 2 的式（63）要补的部分。Golosov and Tsyvinski（2006）在引言里与 2003 年一文并列，角色是把 Rogerson 的对偶用到动态残疾保险；结论里的 “Golosov et al.（2006）” 在参考文献中没有对应的三位作者条目，2006 年条目只有这两位作者。Golosov、Troshkin and Tsyvinski（2010）是工作论文，角色是注 4.3 和注 4.6 的指数效用，以及「对偶不能同时做两种税」这一反面动机。本文没有使用他们把税率写成收入函数的那一套实施。
+
+被放弃的对偶，以及包络定理那一支。Rogerson（1985a）是重复道德风险，Rogerson（1985b）是委托–代理的一阶方法。本文用它们定义对偶：构造一个给各类型同样效用、且各期资源可行的最小化问题。第 1 节和第 6 节的论点是，效用不可分或两种税同时存在时，这条对偶失效。Pavan、Segal and Tokka（2009）用米尔利斯包络定理写动态机制设计的一阶条件。参考文献的拼写是 Tokka。Garrett and Pavan（2009）把同一方法用到风险中性的经理薪酬和能力演化。这两篇在本文中是平行路线，不是证明里的引理。本文的一阶条件来自拉格朗日泛函的弗雷歇微分，不来自包络定理。结论另写 “Pavan（2009）” 的实施机制可以留作以后采用，参考文献里没有单作者的 Pavan（2009）。
+
+零税率、不唯一和政策实施。Chamley（1986）有两个角色：注 4.1 把它和零劳动税放在一起，第 4.2.1 节又说分权实施跟随他的框架。Judd（1985）只出现在注 4.1，和 Chamley 并列。两篇的模型都不是带激励相容的劳动税。Zhu（1992）只用来类比式（58）的政策不唯一；本文没有生产冲击。Kocherlakota（2005）出现在结论：政府可以发布最优税，但仍然可能有虚假行为；该文的实施过程被说成太复杂，不能直接用。作者建议沿该文做只依赖当期可观察消费和收入的能力识别方案，正文没有把这个方案写出来。Farhi and Werning（2010）只在引言里说明不可分效用会使消费扰动进入劳动和产出。Diamond and Mirrlees（1986）只为诚实申报这句话提供出处，养老金和退休决策都没有进入模型。
+
+计算和概率工具。Uhlig（1996）只支持式（11）把连续统加总换成对 \(\theta\) 的期望。Stokey、Lucas and Prescott（1989）与 Stokey（2009）只支持 \((M_t,\lVert\cdot\rVert)\) 是巴拿赫空间，没有定理号。Schmitt-Grohé and Uribe（2004）是第 5 节唯一的数值方法引用。本文没有报告他们的政策函数近似式，也没有报告稳态。
+
+结论里点名、但没有被重做的文章。Da Costa and Werning（2001）在正文写成 Costa and Werning（2001），参考文献是芝加哥大学手稿，题目是异质行为人、非线性所得税下弗里德曼规则的最优性。本文只说：把同质行为人改成异质行为人他们已经做过，用本文的方法去做会很难。没有陈述弗里德曼规则。
+
+参考文献有、正文没有引用，因而不进入上述任何一步推导或任何一张表的文章：Atkinson and Stiglitz（1976，1980），Billingsley（1995），Kocherlakota（1998），Laffont and Tirole（1994），Luenberger（1969），Phelan and Townsend（1991），Prescott and Townsend（1984），Roberts（1984），Thomas and Worrall（1990），Werning（2001）。Luenberger（1969）是向量空间上的最优化，与第 2 节的题材最近，但证明没有引用它。
+
+## 明确不覆盖
+
+本文不给出命题 4 的充分条件。没有证明激励相容乘子存在，没有符号，也没有说明连续统类型下式（15）那种不可数约束的乘子是函数、测度还是本文所写的 \(\lambda(\theta',\theta)\)。附录只证明没有私人信息的命题 3，而且把伴随方程 \(A(-z^{*})=\eta^{*}\) 的可解性当作可以选取。定义 2.1 的不等式方向与命题 2 不一致，正文没有改正。
+
+从有限期到无限期没有论证。第 4.2 节的和是 \(t=1\) 到 \(\infty\)，命题 4 的和是 \(1\) 到 \(T\)。资源项在式（16）里加到 \(t=T\)，约束式（12）只到 \(T-1\)。报告策略在第 3 节是整条历史的映射，在计划者问题里印成当期 \(\theta_t\) 的函数。\(\theta_t\) 被称为向量之后一直按标量使用。
+
+情形 1 的式（53）用的权重与两行之前定义的 \(\tilde\lambda\) 不是同一个对象。式（55）被说成由 \(\lambda_t\in\mathbb R\) 直接得到，中间没有把类型权重消掉的步骤。静态式（36）的分母与同页计划者条件不一致。第 6 节把「劳动税为零」说成不可分效用的一般结论，情形 3 是反例。第 6 节把税率不唯一说成一般结论，印刷上的 \(\varepsilon\) 只出现在情形 1 的式（58）。
+
+动态分权的式（43）在 \(\int\chi_t\,d\mu=0\) 且税率非零时不是资源约束。资本税的税基是 \(r_t=f_k+1-\delta\)，包含未折旧本金。没有政府债务、没有公共品、没有间接税。结论提到的多级政府、三类私人信息和三类激励相容约束，以及随时间演化的私人信息、异质行为人，都明确留作以后，本文没有模型。
+
+实施机制没有构造。结论引用 Kocherlakota（2005）只依赖当期消费和收入的识别方案，以及 Pavan 的委托–代理实施，都停在建议。没有证明分权均衡与计划者配置是同一分配，只比较了一阶条件。式（58）说明这种比较甚至可以只在期望里成立。
+
+数值不覆盖第 4 节的闭式。没有乘子、没有 \(\varepsilon\) 的选取、没有能力转移概率、没有模拟人数或复制次数。\(T=30\) 和 \(t=5,15,20\) 没有对应的表。图 1 的 \((\sigma,\gamma,\alpha)=(2,0.5,0.7)\) 与共同参数 \(\gamma=2\) 冲突。图 5、图 7 的 \(\alpha=0.5\) 与正文的 \(\alpha=0.6\) 冲突。表 2 的文字把份额下降解释成税率下降，与图 4、图 6 的文字相反。式（70）只覆盖情形 2，所以图不能为情形 1 的零劳动税或情形 3 的式（69）提供数值。Schmitt-Grohé and Uribe（2004）的二阶系统没有写出来。
+
+## 阅读路径
+
+先读第 1 节对 Rogerson 对偶的限制：不可分效用，以及资本税和劳动税同时存在。再读第 2 节的式（1）、命题 1、命题 2 和问题 P1 的式（7）至式（10），读的时候以命题 2 和附录的不等式方向为准，不要用定义 2.1 的印刷方向。附录只需看式（A.1）为何使鞍点左半边成为等式，以及 \(A(-z^{*})=\eta^{*}\) 是被假定可解的。
+
+第 3 节读式（12）至式（16）和命题 4 的式（17）、式（18）。式（21）、式（22）是一阶条件的压缩，广义逆欧拉方程要到第 4 节才写成消费边际效用。
+
+第 4 节按三种效用各读一遍，先静态再动态。情形 1 的劳动税是式（28）对上式（34），结论是零，印刷编号上的「比较式（35）」是资源约束。情形 2 的劳动税看式（36）和动态的式（63），两者分母不一样。情形 3 看式（37）和式（69）。动态资本税看式（55）对上式（44）得到的式（58）、式（59）；可分和乘积效用分别是式（62）和式（68）。读到正文把式（56）或式（67）叫作逆欧拉方程时，改看消费侧的式（55）、式（60）、式（66）。
+
+第 5 节先确认式（70）是情形 2，再看图 1 至图 3 的形状文字，最后只把表 1 至表 3 的百分数当作 \([12-\gamma,12+\gamma]\) 或 \([7,17]\) 的税负份额。不要把图 2 的随 \(\theta\) 下降读成式（59）。第 6 节的三句结论分别对应：资本税公式与 Golosov et al.（2003）同形、情形 1 的劳动税为零、式（58）的 \(\varepsilon\) 不唯一。情形 3 和数值表不在这三句的字面范围内。
+
+## 术语对照
+
+| 中文 | English | 备注 |
+|---|---|---|
+| 信息不对称 | information asymmetry; asymmetric information | 标题用前一个，正文两个都用 |
+| 激励相容 | incentive compatible | 约束记 IC；关键词用 incentive compatible constraint |
+| 诚实申报 | truth-telling | 沿用术语表；\(\sigma^{*}(\theta)=\theta\) |
+| 拉格朗日乘子 | Lagrange multiplier | \(\lambda_t\) 与 \(\lambda(\theta',\theta)\) 是两类 |
+| 拉格朗日泛函 | Lagrange functional | 式（9）、式（16）；关键词用这一词 |
+| 弗雷歇微分 | Fréchet differentiation | 正文拼作 Frechet，记号 \(\delta_x\Lambda\) |
+| 逆欧拉方程 | inverse Euler equation | 内容是式（55）、式（60）、式（66）；正文有时把劳动条件叫成这个名字 |
+| 社会计划者 | social planner | 第 3 节起把决策者 A 固定成这个称呼 |
+| 分权经济 | decentralized economy | 第 4.1.2 节、第 4.2.1 节 |
+| 有效劳动 | effective labor | \(y=l\theta\)；正文写 effective labor supply |
+| 劳动所得税 | labor income tax | 税率 \(\tau^{w}\) 或 \(\tau^{w}_{t}\) |
+| 资本所得税 | capital income tax | 税率 \(\tau^{k}_{t}\)；税基按式（42）是毛回报 \(r_t\) |
+| 资源约束 | resource constraint | 静态式（24），动态计划者式（47） |
+| 报告策略 | report strategy | \(\sigma:\Theta^{T}\to\Theta^{T}\) |
+| 滤子 | filtration | \(\{\mathcal F_t\}\) |
+| 巴拿赫空间 | Banach space | \((M_t,\lVert\cdot\rVert)\)，式（6） |
+| 鞍点 | saddle point | 命题 3 的式（10） |
+| 里斯表示 | Riesz representation | 正文拼作 Rize reprentative；附录式（A.5） |
+| 可分效用 | separable utility | 情形 2；情形 1 和情形 3 不是这一种可分 |
+| 相对风险厌恶 | relative risk aversion | 第 5 节的 \(\sigma\)；也是式（70）的曲率 |
+| 二阶近似 | second-order approximation | 只引用 Schmitt-Grohé and Uribe（2004），展开式未印 |
+| 毛回报 | gross return | 本文的 \(r_t=R_t=f_k+1-\delta\)，不是净租金 |
+
+## 来源定位
+
+笔记依据 `papers/zhao-2015-optimal-income-taxations-with-information.pdf`。标题、单位和电邮在首页。刊头 16-1 与期刊页 199–229 在同一行。命题 1、命题 2、定义 2.1 在第 2.1 节，式（1）至式（5）。问题 P1、拉格朗日泛函和命题 3 是式（7）至式（10），证明是附录式（A.1）至式（A.13）。问题 P2 和命题 4 是第 3 节式（11）至式（22）。静态税收是第 4.1 节式（23）至式（37）和注 4.1 至注 4.3。动态税收是第 4.2 节式（38）至式（69）和注 4.4 至注 4.6。数值效用是式（70），图 1 至图 7，表 1 至表 3 在第 5 节。表 1 的百分数在能力区间半宽 \(\gamma=1,\ldots,7\)；表 2 的横标是 \(\sigma\)，表 3 的横标是 \(\alpha\)，两组的能力区间都是 \([7,17]\)，时点 \(t=10\)。结论在第 6 节，不是引言所说的第 5 节。

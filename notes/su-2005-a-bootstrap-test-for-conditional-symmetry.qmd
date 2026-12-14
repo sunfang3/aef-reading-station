@@ -1,0 +1,346 @@
+---
+title: "条件对称的自助检验"
+subtitle: "Su, Jin, Annals of Economics and Finance (2005)"
+description: "用条件特征函数差的加权平方构造关于零的条件对称检验：原假设下学生化统计量渐近标准正态，备择下趋于正无穷。正态近似受带宽限制，故把样本关于因变量取相反数后再抽样，并用八组设计比较自助法的水平与功效。"
+date: 2005-11-01
+categories: [AEF2005, 条件对称, 非参数检验, 自助法]
+paper-id: su-2005-a-bootstrap-test-for-conditional-symmetry
+lang: zh-CN
+---
+
+## 导览
+
+| 项目 | 内容 |
+|---|---|
+| 作者 | Liangjun Su（北京大学光华管理学院，lsu@gsm.pku.edu.cn）；Sainan Jin（北京大学光华管理学院，sainan.jin@gsm.pku.edu.cn） |
+| 出处 | *Annals of Economics and Finance*，第 6 卷，期刊页码 251–261。首页印 “6, 251–261 (2005)”，未印期号。官方文件路径为 2005 年 11 月 |
+| DOI | 官方记录未见 DOI。正文链接 <http://aeconf.com/Articles/Nov2005/aef060203.pdf>。首页版权行印 1529-7373/2005，这是期刊编号，不是 DOI |
+| 日期 | 2005-11-01（发行月为 2005 年 11 月，日未知，取该月 1 日） |
+| 页数 | 11（`pdfinfo`） |
+
+首页标题为 *A Bootstrap Test for Conditional Symmetry*，与指定篇目一致，不是站内较早的 Su 或 Jin 论文。文章给出条件对称（conditional symmetry）的非参数检验。检验对象是因变量关于零的条件分布是否对称；条件变量与因变量都允许是多元的。统计量来自条件特征函数（conditional characteristic function）之差的加权平方，写成核加权的 U 统计量（U-statistic）。原假设下学生化后渐近标准正态，对任意条件不对称分布一致，并能区分慢于参数速率 \(n^{-1/2}\) 的局部备择（local alternative）。因为向正态收敛的阶只有带宽矩阵行列式的平方根，第 3.2 节改用把 \((X,-Y)\) 并进样本的自助法（bootstrap）。第 4 节只有蒙特卡罗，没有实际数据。关键词为自助法、条件对称、特征函数、检验与 U 统计量；JEL 分类号为 C12、C14。
+
+## 问题与模型
+
+### 条件对称在估计里被使用，却很少被检验
+
+第 1 节把识别里常见的三类限制并列为条件矩约束（conditional moment restriction）、独立（independence）与条件对称，并请读者到 Newey（1990）看三者的关系。条件对称说的是：一个随机变量（通常是不可观测的误差）在另一个随机向量（通常是可观测的自变量）条件下的分布是对称的。它限制了分布形状，但仍允许异方差（heteroskedasticity）。已被用来做估计的例子包括：Manski（1984）与 Newey（1988）的回归，Powell（1986a）与 Newey（1991）的 Tobit，以及 Newey（1991）、Chen（1995，2000）在对称限制下讨论的半参数效率界（semiparametric efficiency bound）。Hyndman and Yao（2002）则指出，条件密度的对称性还出现在商业与金融时间序列，以及非线性序列的预测区域里；前者引 Brännäs and De Gooijer（1992），后者引 Hyndman（1995）、De Gooijer and Grannoun（2000）与 Polonik and Yao（2000）。
+
+相对这些用途，条件对称的检验较少。Powell（1986b）用删失回归分位数，Newey and Powell（1987）用非对称最小二乘（asymmetric least squares）分别给出早期检验。Zheng（1998）指出，这两类检验不太可能对任意的条件不对称分布保持一致。Zheng 自己用核方法构造了一致检验，但统计量含积分，不易计算。Bai and Ng（2001）用经验分布函数（empirical distribution function）检验时间序列模型的条件对称，却要求条件均值和条件方差都设定正确，并采用乘性误差，因此实质上是在检验对称性本身。Hyndman and Yao（2002）则在其条件密度估计之上做自助检验。
+
+本文的原则是：两个条件分布几乎处处相等，当且仅当它们的条件特征函数几乎处处相等。检验因而化成无穷多条条件矩回归。与上列检验不同，因变量和条件变量都可以是多元的。后文安排为：第 2 节假设与统计量，第 3 节原假设、备择与局部备择下的渐近分布以及自助法的有效性，第 4 节蒙特卡罗，证明全部放在附录。矩阵范数取 \(\lVert A\rVert=\{\operatorname{tr}(A'A)\}^{1/2}\)。\(\sum_{i\neq j}\) 表示 \(\sum_{i=1}^n\sum_{j=1,\,j\neq i}^n\)，\(\sum_{1\le i<j\le n}\) 表示 \(\sum_{i=1}^n\sum_{j=2,\,j>i}^n\)。
+
+脚注 1 把无条件对称的检验排除在本文之外，并列举 Fan and Gencay（1995）、Ahmad and Li（1997）、Dicks and Tong（1999）与 Osmoukhina（2001）。最后一篇只出现在脚注，参考文献中没有对应条目。
+
+### 原假设、特征函数距离与 U 统计量
+
+第 2 节设 \((X,Y),(X_1,Y_1),\ldots,(X_n,Y_n)\) 独立同分布，联合密度为 \(f_{XY}\)。\(X\in\mathbb{R}^{d_1}\)，\(Y\in\mathbb{R}^{d_2}\)。\(f_{Y\mid X}(\cdot\mid x)\) 与 \(F_{Y\mid X}(\cdot\mid x)\) 是给定 \(X=x\) 时 \(Y\) 的条件密度和条件分布，\(f_X\) 与 \(F_X\) 是 \(X\) 的边际密度和边际分布。要检验的是 \(Y\) 在给定 \(X\) 时关于零对称：
+
+\[
+H_0:\Pr\bigl[f_{Y\mid X}(y\mid X)=f_{Y\mid X}(-y\mid X)\bigr]=1
+\quad\text{对所有 }y\in\mathbb{R}^{d_2}.\tag{1}
+\]
+
+印刷的备择把同一陈述的否定仍标成 \(H_0\)：
+
+\[
+H_0:\Pr\bigl[f_{Y\mid X}(y\mid X)=f_{Y\mid X}(-y\mid X)\bigr]<1
+\quad\text{对某个 }y\in\mathbb{R}^{d_2}.\tag{2}
+\]
+
+勘注：式 (2) 的内容是式 (1) 的否定，但标签印成 \(H_0\)。第 3 节起作者改称备择为 \(H_1\)。下文按后一用法，把式 (2) 称为 \(H_1\)。
+
+记 \(i=\sqrt{-1}\)，\(u\in\mathbb{R}^{d_2}\)，条件特征函数为 \(\phi_{Y\mid X}(u;x)=E[\exp(iu'Y)\mid X=x]\)。令 \(\psi(u;x)\equiv\phi_{Y\mid X}(u;x)-\phi_{Y\mid X}(-u;x)\)。条件密度关于零对称，当且仅当对每个 \(u\)，\(\psi(u;x)\) 对几乎所有 \(x\) 为零。正文把这句话排成 “a.e. \(-x\)”，按几乎处处的 \(x\) 理解。由此考虑光滑泛函
+
+\[
+\Gamma\equiv\frac12\iint\bigl\lvert\phi_{Y\mid X}(u;x)-\phi_{Y\mid X}(-u;x)\bigr\rvert^2\,dG(u)\,dF_X(x),\tag{3}
+\]
+
+其中 \(dG(u)=g(u)\,du\)，\(g\) 是 \(\mathbb{R}^{d_2}\) 上支撑为全空间的密度。支撑取全空间，是为了特征函数在任一频率上的偏离都能进入 \(\Gamma\)；若 \(g\) 的支撑有洞，某些不对称方向会使 \(\Gamma=0\)。
+
+在允许交换积分次序的正则条件下，把特征函数写成对条件分布的积分，得到
+
+\[
+\begin{aligned}
+\Gamma&=\frac12\iiint\bigl[\exp(iu'y)-\exp(-iu'y)\bigr]
+\bigl[\exp(-iu'\tilde y)-\exp(iu'\tilde y)\bigr]\,dG(u)\\
+&\qquad\times dF_{Y\mid X}(y\mid x)\,dF_{Y\mid X}(\tilde y\mid x)\,dF_X(x)\\
+&=\frac12\iiint\bigl[h(y-\tilde y)+h(-y+\tilde y)-h(y+\tilde y)-h(-y-\tilde y)\bigr]\\
+&\qquad\times dF_{Y\mid X}(y\mid x)\,dF_{Y\mid X}(\tilde y\mid x)\,dF_X(x).
+\end{aligned}
+\]
+
+这里 \(h(y)\equiv\int e^{iu'y}\,dG(u)\)，即概率测度 \(dG\) 的特征函数。第一行方括号在 \(\exp(-iu'y)\) 后多印了一个右括号，不影响被积函数。作者假设 \(h\) 对称，从而 \(h(-y+\tilde y)=h(y-\tilde y)\)、\(h(-y-\tilde y)=h(y+\tilde y)\)，四项并成两项，系数 \(1/2\) 被吸收：
+
+\[
+\Gamma=\iiint\bigl[h(y-\tilde y)-h(y+\tilde y)\bigr]
+\,dF_{Y\mid X}(y\mid x)\,dF_{Y\mid X}(\tilde y\mid x)\,dF_X(x).\tag{4}
+\]
+
+式 (4) 是 U 统计量核 \(h(Y_i-Y_j)-h(Y_i+Y_j)\) 的总体形式。对称性使这个核在固定一个自变量时的条件期望为零，所以下面的样本统计量在 \(H_0\) 下没有非零的有限样本偏误项。这是相对需要积分、并带核平滑偏误的 Zheng（1998）统计量而言的计算上的好处。
+
+设 \(K\) 是 \(\mathbb{R}^{d_1}\) 上的核函数（kernel function），\(B=B(n)\) 是 \(d_1\times d_1\) 的带宽（bandwidth）矩阵，\(\lvert B\rvert\) 为其行列式。缩放核为 \(K_B(u)\equiv\lvert B\rvert^{-1}K(B^{-1}u)\)。检验统计量是
+
+\[
+\Gamma_n=\frac{2}{n(n-1)\lvert B\rvert^{1/2}}\sum_{1\le i<j\le n}H_n(Z_i,Z_j),\tag{5}
+\]
+
+其中 \(Z_i=(X_i,Y_i)\)，
+
+\[
+H_n(Z_i,Z_j)=\lvert B\rvert^{1/2}\bigl[h(Y_i-Y_j)-h(Y_i+Y_j)\bigr]K_B(X_i-X_j).
+\]
+
+把 \(H_n\) 代回式 (5)，\(\lvert B\rvert^{1/2}\) 与分母相消，\(\Gamma_n\) 就是成对平均 \(\frac{2}{n(n-1)}\sum_{i<j}[h(Y_i-Y_j)-h(Y_i+Y_j)]K_B(X_i-X_j)\)。把 \(\lvert B\rvert^{1/2}\) 留在 \(H_n\) 里，是为了让 \(H_n\) 的二阶矩在 \(B\to 0\) 时趋于常数，从而可以直接套退化 U 统计量的中心极限定理；外面再乘 \(n\lvert B\rvert^{1/2}\) 才得到第 3 节的 \(T_n\)。
+
+勘注：式 (3)、(4) 对 \(x\) 的积分测度是 \(dF_X\)。核 \(K_B(X_i-X_j)\) 不除以密度，其期望收敛到的是同一被积函数乘上 \(f_X(x)\)，也就是定理 2 里的 \(f_X^2(x)\,dx\)。两个泛函都在 \(H_0\) 下为零，并且在 \(\{f_X>0\}\) 上对 \(\psi\not=0\) 同时为正，所以检验的原假设没有换；但 \(\Gamma_n\) 不是式 (3) 那个 \(\Gamma\) 的直接样本对应。
+
+## 识别或主要命题
+
+本节没有识别定理。主要命题是 \(T_n\) 在 \(H_0\)、\(H_1\) 与局部备择下的极限，以及自助样本的条件极限。四条都在假设 A1–A4 下陈述。
+
+A1：\(f_{XY}(x,y)\) 连续，并且对 \(x\) 的二阶导数一致有界。作者注明可改成 Lipschitz 连续，证明要相应修改。
+
+A2：密度 \(g\) 一致有界，并使其特征函数 \(h\) 一致有界且对称。\(h\) 的一致有界是特征函数的通性，不需要由 \(g\) 有界单独推出；\(h\) 的对称性可以放宽，但常用的 \(g\)（正态密度或双指数密度）本来就对称。全支撑已在式 (3) 之前规定，A2 没有重述。
+
+A3：\(K\) 是 \(\mathbb{R}^{d_1}\) 上对称、有界、连续的密度，且 \(\int\lVert u\rVert^2 K(u)\,du<\infty\)。
+
+A4：\(n\to\infty\) 时 \(\lVert B\rVert\to 0\) 且 \(n\lvert B\rvert\to\infty\)。
+
+A3 与 A4 是核估计的常规条件。实用中常把 \(B\) 取成对角阵 \(\operatorname{diag}(b_1,\ldots,b_{d_1})\)。
+
+对象是学生化统计量 \(T_n\equiv n\lvert B\rvert^{1/2}\Gamma_n/\hat\sigma\)。方差估计为
+
+\[
+\hat\sigma^2=2\bigl(n(n-1)\bigr)^{-1}\sum_{i\neq j}H_n^2(Z_i,Z_j),
+\]
+
+其概率极限是
+
+\[
+\sigma^2=2\int K^2(u)\,du\int\bigl[h(y_1-y_2)-h(y_1+y_2)\bigr]^2
+f_{XY}(x,y_1)f_{XY}(x,y_2)\,dx\,dy_1\,dy_2.\tag{6}
+\]
+
+定理 1（Theorem 1）。在 A1–A4 与 \(H_0\) 下，\(T_n\xrightarrow{d}N(0,1)\)，且 \(\hat\sigma^2\) 是 \(\sigma^2\) 的一致估计。实施时取标准正态的单侧临界值 \(z_\alpha\)，当 \(T_n>z_\alpha\) 时拒绝。单侧是因为备择下的漂移为正，见定理 2；正态极限本身是双侧的。
+
+附录对定理 1 只给出概要，极限分布直接调用 Hall（1984）的定理 1。由 A2–A3，\(H_n(z_1,z_2)=H_n(z_2,z_1)\)。在 \(H_0\) 下
+
+\[
+E\bigl[H_n(z_1,Z_2)\bigr]
+=\lvert B\rvert^{1/2}\int\Bigl\{\int\bigl[h(y_1-y)-h(y_1+y)\bigr]\,dF_{Y\mid X}(y\mid x)\Bigr\}
+K_B(x_1-x)\,dF_X(x)=0.
+\]
+
+这一步的理由是：给定 \(X\)，\(Y\) 与 \(-Y\) 同分布，故 \(E[h(y_1-Y)-h(y_1+Y)\mid X]\) 等于自己的相反数，只能是零。它不使用 \(h\) 的对称性，而且是精确为零，不是 \(O(\lVert B\rVert^2)\) 的平滑偏误。这就是正文所说的 “没有有限样本偏误项”。接着
+
+\[
+E\bigl[H_n^2(Z_1,Z_2)\bigr]=\sigma^2/2+O(\lVert B\rVert^2).
+\]
+
+定义 \(G_n(z_1,z_2)=E[H_n(Z,z_1)H_n(Z,z_2)]\)。附录算出 \(E[G_n^2(Z_1,Z_2)]=O(\lvert B\rvert)\)，\(E[H_n^4(Z_1,Z_2)]=O(\lvert B\rvert^{-1})\)，于是
+
+\[
+\frac{E[G_n^2(Z_1,Z_2)]+n^{-1}E[H_n^4(Z_1,Z_2)]}
+{\{E[H_n^2(Z_1,Z_2)]\}^2}
+=\frac{O(\lvert B\rvert)+O(n^{-1}\lvert B\rvert^{-1})}
+{\{\sigma^2/2+O(\lVert B\rVert^2)\}^2}\to 0.
+\]
+
+Hall（1984）定理 1 的条件因此满足。退化来自一阶投影为零；上式保证二阶项的矩条件足够让 \(n\) 倍的成对平均趋于正态，而不是只停在一阶投影的极限。\(\sigma^2\) 里的因子 2 与 \(E[H_n^2]\to\sigma^2/2\) 相配：成对平均 \(U_n=\binom{n}{2}^{-1}\sum_{i<j}H_n(Z_i,Z_j)\) 满足 \(T_n=nU_n/\hat\sigma\)，其渐近方差是 \(2E[H_n^2]=\sigma^2\)。
+
+\(\hat\sigma^2\) 的一致性写在同一证明里。\(E[\hat\sigma^2]=2E[H_n^2]=\sigma^2+O(\lVert B\rVert^2)\)，并且
+
+\[
+E[(\hat\sigma^2)^2]=\sigma^4+O(n^{-1})+O(n^{-2}\lvert B\rvert^{-1})+O(\lVert B\rVert^2).
+\]
+
+在 A4 下 \(n^2\lvert B\rvert=n\cdot(n\lvert B\rvert)\to\infty\)，故 \(\operatorname{var}(\hat\sigma^2)=o(1)\)。再由 Cauchy–Schwarz，\(\hat\sigma^2\xrightarrow{p}\sigma^2\)。附录把 Cauchy–Schwarz 拼成 “Cauchy-schwartz”。
+
+勘注：\(E[H_n^2]\) 的第一行积分把第二个联合分布印成 \(dF_{XY}(x_2,y_1)\)，下一行以及式 (6) 都是 \(y_2\)。应按 \(y_2\) 读，否则被积函数里的 \(y_2\) 没有测度。
+
+定理 2（Theorem 2）。在 A1–A4 与 \(H_1\) 下，
+
+\[
+\frac{T_n}{n\lvert B\rvert^{1/2}}=\frac{\Gamma_n}{\hat\sigma}
+\xrightarrow{p}\frac{1}{2\sigma}\iint\lvert\psi(u;x)\rvert^2\,dG(u)\,f_X^2(x)\,dx>0.\tag{7}
+\]
+
+因此 \(T_n\to\infty\)，检验一致。
+
+附录先算期望。\(E(\Gamma_n)=E[\lvert B\rvert^{-1/2}H_n(Z_1,Z_2)]\)，带宽趋于零后
+
+\[
+E(\Gamma_n)\approx\int\bigl[h(y_1-y_2)-h(y_1+y_2)\bigr]
+\,dF_{Y\mid X}(y_1\mid x)\,dF_{Y\mid X}(y_2\mid x)\,f_X^2(x)\,dx.
+\]
+
+再用 \(h\) 的对称性把核还原成特征函数差的模方，得到 \(\frac12\iint\lvert\psi\rvert^2\,dG\,f_X^2\,dx\)。这里出现 \(f_X^2\) 而不是 \(dF_X\)，就是上面关于式 (4) 的勘注。作者称 \(\operatorname{var}(\Gamma_n)=o(1)\) 的计算简单但冗长，没有写出；于是切比雪夫不等式给出 \(\Gamma_n\) 的概率收敛。同一证明注明 \(\hat\sigma^2=\sigma^2+o_p(1)\) 在 \(H_1\) 下仍然成立，所以学生化不改变极限的符号。
+
+局部备择直接写在条件特征函数上，而不是写在密度上：
+
+\[
+H_1(\alpha_n):\phi_{Y\mid X}(u;x)=\phi_{Y\mid X}(-u;x)+\alpha_n\Delta(u,x),\tag{8}
+\]
+
+其中 \(\alpha_n\to 0\)，且
+
+\[
+\gamma\equiv\frac12\iint\lvert\Delta(u,x)\rvert^2\,dG(u)\,f_X^2(x)\,dx<\infty.
+\]
+
+因为 \(\Gamma_n\) 的总体对应是 \(\psi\) 的平方，\(\psi=\alpha_n\Delta\) 使漂移的阶为 \(\alpha_n^2\)。
+
+定理 3（Theorem 3）。取 \(\alpha_n=n^{-1/2}\lvert B\rvert^{-1/4}\)。在 A1–A4 下，局部功效满足
+
+\[
+\Pr\bigl(T_n\ge z_\alpha\mid H_1(\alpha_n)\bigr)\to 1-\Phi(z_\alpha-\gamma/\sigma).
+\]
+
+正文由此说：只要 \(B\) 选得合适，检验对一切以任意接近、但仍慢于参数速率 \(n^{-1/2}\) 的速度靠近原假设的局部备择都是一致的。非机械的一步是速率里的 \(\lvert B\rvert^{-1/4}\)。A4 只要求 \(\lvert B\rvert\to 0\) 且 \(n\lvert B\rvert\to\infty\)，\(\lvert B\rvert\) 可以慢于任何负幂趋于零，于是 \(\lvert B\rvert^{-1/4}\) 可以慢于任何正幂趋于无穷，\(\alpha_n\) 就可以比 \(n^{-1/2}\) 只慢一个任意慢的因子。它不能达到 \(n^{-1/2}\)，因为 \(\lvert B\rvert\to 0\) 使这个因子趋于无穷。附录对定理 3 只写均值：在该速率下 \(E[n\lvert B\rvert^{1/2}\Gamma_n]=n\lvert B\rvert^{1/2}\alpha_n^2\gamma=\gamma\)，并称其余与定理 2 类似。学生化之后，这个常数位移变成 \(\gamma/\sigma\)，功效极限就是正态尾概率 \(1-\Phi(z_\alpha-\gamma/\sigma)\)。附录没有单独验证局部备择下 \(\hat\sigma^2\) 仍收敛到 \(\sigma^2\)。
+
+### 自助法
+
+第 3.2 节承认 \(T_n\) 在 \(H_0\) 下渐近正态，但收敛速率只有 \(\lvert B\rvert^{1/2}\) 的阶，因而改用自助法近似原分布。在 \(H_0\) 下 \((X,-Y)\) 与 \((X,Y)\) 同分布，所以从扩大样本
+
+\[
+\mathcal D_n\equiv\bigl\{(X_1,Y_1),\ldots,(X_n,Y_n),(X_1,-Y_1),\ldots,(X_n,-Y_n)\bigr\}
+\]
+
+里有放回抽取。记 \(\mathcal Z_n=\{X_i,Y_i\}_{i=1}^n\)，自助样本为 \(\{Z_i^*\equiv(X_i^*,Y_i^*)\}_{i=1}^n\)。自助统计量是
+
+\[
+T_n^*=\frac{2}{n-1}\sum_{1\le i<j\le n}H_n(Z_i^*,Z_j^*)/\hat\sigma^*,\tag{9}
+\]
+
+\[
+\hat\sigma^{*2}=\frac{2}{n(n-1)}\sum_{i\neq j}H_n^2(Z_i^*,Z_j^*).\tag{10}
+\]
+
+式 (9) 与 \(T_n=nU_n/\hat\sigma\) 是同一学生化，只是核改在自助样本上计算。把 \((X_i,-Y_i)\) 放进抽样框，是为了让自助世界里的离散分布关于零对称，从而临界值按原假设生成；定理 4 只在 \(H_0\) 下证明这件事。
+
+定理 4（Theorem 4）。在 A1–A4 与 \(H_0\) 下，\(T_n^*\mid\mathcal Z_n\xrightarrow{d}N(0,1)\)。
+
+证明沿定理 1，并引用 Li（1999）的引理 2.2。条件于 \(Z_1^*\)，
+
+\[
+\begin{aligned}
+E^*\bigl[H_n(Z_1^*,Z_2^*)\mid Z_1^*\bigr]
+&=\frac{1}{2n}\sum_{i=1}^n\bigl[h(Y_1^*-Y_i)-h(Y_1^*+Y_i)\bigr]K_B(X_1^*-X_i)\\
+&\quad+\frac{1}{2n}\sum_{i=1}^n\bigl[h(Y_1^*+Y_i)-h(Y_1^*-Y_i)\bigr]K_B(X_1^*-X_i)=0.
+\end{aligned}
+\]
+
+两项分别对应扩大样本里的 \((X_i,Y_i)\) 与 \((X_i,-Y_i)\)，彼此抵消。因此给定 \(\mathcal Z_n\)，\(H_n(Z_i^*,Z_j^*)\) 是退化 U 统计量（degenerate U-statistic），\(E^*[T_n^*]=0\)。附录接着把条件方差写成核的自助二阶矩，并把四个符号组合
+
+\[
+\begin{aligned}
+&H_n^2((X_i,Y_i),(X_j,Y_j)),\quad
+H_n^2((X_i,Y_i),(X_j,-Y_j)),\\
+&H_n^2((X_i,-Y_i),(X_j,Y_j)),\quad
+H_n^2((X_i,-Y_i),(X_j,-Y_j))
+\end{aligned}
+\]
+
+对 \(i,j\) 平均，得到 \(\frac{n-1}{n}\hat\sigma^2+o_p(1)=\sigma^2+o_p(1)\)。然后称 Hall（1984）定理 1 的其余条件也成立。正文印有 “U-statisitc”。
+
+勘注：式 (9) 的 \(T_n^*\) 已经除以 \(\hat\sigma^*\)。若四个组合的平方和都与 \(\sum_{i\neq j}H_n^2(Z_i,Z_j)\) 同阶，则附录那个四项平均应是 \(\frac{n-1}{2n}\hat\sigma^2\)，极限是 \(\sigma^2/2\)，即核的二阶矩，与定理 1 证明中的 \(E[H_n^2]=\sigma^2/2\) 一致；\(nU_n^*\) 的渐近方差才是 \(\sigma^2\)，再除以 \(\hat\sigma^*\) 才得到方差 1。印刷的等式把二阶矩写成趋向 \(\sigma^2\)，又把它称作 \(\operatorname{var}^*(T_n^*)\)。定理 4 的结论仍然是条件收敛到 \(N(0,1)\)，但这条中间等式不能按字面当作学生化统计量的条件方差。
+
+作者明确说，定理 4 只说明自助法渐近有效。若要证明它比正态近似更好地逼近原分布，可以沿 Li and Wang（1998）的定理 3 或 Li（1999）的定理 2.3，但更繁，留作以后的研究。因此 “自助法优于正态临界值” 不是本文的定理。
+
+## 估计与经验
+
+全文没有实际数据，也没有参数估计表。唯一的数值结果是第 4 节的蒙特卡罗，设计与 Zheng（1998）相同。数据生成过程为
+
+\[
+W=1+X+X\varepsilon,
+\]
+
+\(X\) 与 \(\varepsilon\) 独立，\(X\) 取标准正态。令 \(Y=W-1-X\)，则真实的 \(Y=X\varepsilon\)。给定 \(X=x\neq 0\)，\(Y\) 是 \(\varepsilon\) 的非随机倍数，所以 \(Y\) 在给定 \(X\) 时关于零对称，当且仅当 \(\varepsilon\) 关于零对称。条件方差为 \(X^2\operatorname{Var}(\varepsilon)\)，原假设下仍然有异方差，与第 1 节 “条件对称允许异方差” 的说法一致。经验上只观测 \((W,X)\)，\(Y\) 用 \(W\) 对常数和 \(X\) 的最小二乘残差 \(\hat Y\) 代替。定理 1–4 的 \(Y\) 是可观测的；残差这一步没有渐近理论。
+
+\(\varepsilon\) 的八个分布沿 Zheng（1998）。DGP1 为标准正态，DGP2 为自由度 10 的 \(t\) 分布，二者对称。DGP3–DGP8 来自广义 \(\lambda\) 族（generalized lambda family），其中 DGP3、DGP4 对称，DGP5–DGP8 不对称。该族由分布函数的反函数定义：
+
+\[
+F^{-1}(u)=\lambda_1+\bigl[u^{\lambda_3}-(1-u)^{\lambda_4}\bigr]/\lambda_2,\qquad u\in(0,1).
+\]
+
+六组 \(\lambda\) 见 Zheng（1998）的表 1，本文没有重印，只把这些分布平移缩放到均值 0、方差 1。均值被调成 0 之后，\(E[W\mid X]=1+X\) 在不对称的设计下仍然成立，所以最小二乘的条件均值没有设错；不对称只留在残差的形状里。
+
+核 \(K\) 与权函数 \(g\) 都取标准正态密度，于是 \(h(u)=\exp(-u^2/2)\)。作者称自助法对带宽不敏感，但没有报告带宽网格。实施时用 Silverman 的经验法则，\(B=1.06\hat\sigma_X n^{-1/5}\)，\(\hat\sigma_X\) 是 \(X\) 的样本标准差。这里 \(d_1=1\)，\(B\) 是标量。样本量 \(n=100,200,400\)，每次实验 500 次重复，每次重复里自助再抽样 1000 次。表 1 报告的是自助检验的拒绝比例，不是用 \(z_\alpha\) 作临界值的拒绝比例。
+
+表 1 的对称设计（名义水平 1%、5%、10%）：
+
+| 设计 | \(n=100\) | \(n=200\) | \(n=400\) |
+|---|---|---|---|
+| DGP1 | 0.018，0.076，0.154 | 0.016，0.072，0.150 | 0.016，0.064，0.124 |
+| DGP2 | 0.020，0.072，0.130 | 0.016，0.066，0.130 | 0.014，0.064，0.126 |
+| DGP3 | 0.022，0.060，0.112 | 0.014，0.060，0.118 | 0.014，0.056，0.114 |
+| DGP4 | 0.024，0.084，0.160 | 0.014，0.076，0.152 | 0.012，0.072，0.146 |
+
+不对称设计：
+
+| 设计 | \(n=100\) | \(n=200\) | \(n=400\) |
+|---|---|---|---|
+| DGP5 | 0.112，0.348，0.526 | 0.322，0.740，0.872 | 0.848，0.992，1.000 |
+| DGP6 | 0.154，0.368，0.550 | 0.298，0.682，0.836 | 0.848，0.992，0.996 |
+| DGP7 | 0.102，0.340，0.582 | 0.290，0.700，0.866 | 0.804，0.980，1.000 |
+| DGP8 | 0.130，0.378，0.564 | 0.306，0.694，0.874 | 0.782，1.000，1.000 |
+
+正文对这张表只有两句判断：小样本时水平偏大，功效尚可；样本量增大后，水平较接近名义值，功效显著高于 Zheng（1998）。后一句没有转引 Zheng 的拒绝频率。表内 5% 名义水平在 \(n=100\) 时四个对称设计为 0.076、0.072、0.060、0.084，在 \(n=400\) 时为 0.064、0.064、0.056、0.072，仍整体高于 0.05，DGP4 在 \(n=400\) 仍为 0.072。1% 列在 \(n=400\) 为 0.016、0.014、0.014、0.012。功效方面，四个不对称设计在 5% 名义水平下由 \(n=100\) 的 0.340–0.378 升到 \(n=200\) 的 0.682–0.740，再升到 \(n=400\) 的 0.980–1.000。
+
+## 文献谱系
+
+识别动机，说明条件对称已被当作估计的维持假设，而不是本文要检验的对象。Newey（1990）把条件矩、独立与条件对称并列，并讨论它们的关系；本文只借这个分类，不用其效率界公式。Manski（1984）与 Newey（1988）给出条件对称下的回归估计。Powell（1986a）与 Newey（1991）把同一限制用于 Tobit。Newey（1991）以及 Chen（1995）的第三类 Tobit 效率界、Chen（2000）在对称下的二元选择有效估计，都是在假定对称成立之后讨论半参数效率，不提供检验。
+
+应用动机，说明条件密度的对称性为什么在时间序列里出现，本文并不处理相依样本。Hyndman and Yao（2002）同时承担两件事：指出商业金融建模和预测区域会用到条件密度对称，以及给出一个基于条件密度估计的自助检验，是本文在方法上的对照。Brännäs and De Gooijer（1992）是前一用途里的商业周期例子。Hyndman（1995）、De Gooijer and Grannoun（2000）与 Polonik and Yao（2000）是预测区域的例子。
+
+直接的前驱检验。Powell（1986b）的删失回归分位数检验，以及 Newey and Powell（1987）的非对称最小二乘检验，是第 1 节所说的最早一批条件对称检验；本文采纳 Zheng（1998）的判断，认为它们对任意条件不对称不一定一致。Zheng（1998）给出核方法的一致检验，但是统计量要做积分；本文的 U 统计量避免这一步，蒙特卡罗的八个分布也取自该文的表 1，功效比较的对象就是它。Bai and Ng（2001）用经验分布函数处理时间序列，角色是反例：它依赖条件均值、条件方差和乘性误差都设定正确。脚注 1 的 Fan and Gencay（1995）、Ahmad and Li（1997）、Dicks and Tong（1999）、Osmoukhina（2001）只用来划出无条件对称，不进入统计量。
+
+证明与自助法的技术来源。Hall（1984）的定理 1 是定理 1 与定理 4 所调用的退化 U 统计量中心极限定理；附录核验的是该定理的矩条件，不重证它。Li（1999）的引理 2.2 是定理 4 证明所仿的条件退化论证。Li and Wang（1998）的定理 3 与 Li（1999）的定理 2.3 只被点名为 “可以用来证明自助法比正态近似更好” 的现成路线，本文没有走完。Silverman 的经验法则只出现在第 4 节的带宽公式里，不是 A4 的一部分。
+
+勘注：正文把 Newey and Powell 引作 1987 年。参考文献条目印成 1990 年，*Econometrica* 第 55 卷、页码 819–947。题名 “Asymmetric least squares estimation and testing” 与第 55 卷对应的是 1987 年，通常著录的页码是 819–847。参考文献中 Powell 的两条都把作者印成 “Powell and L. James”，1986a 的标题 “Symmetrically” 印成 “Symmetricall”。脚注与参考文献中的 Dicks and Tong（1999），*Biometrika* 86, 605–614，通常著录的作者是 Diks and Tong。Hyndman（1995）的条目把姓名印成 “Hyndman and J. Rob”。这些都不改变第 1 节对前驱检验的分工。
+
+## 明确不覆盖
+
+定理只覆盖独立观测。第 1 节用时间序列和预测区域作动机，但没有混合、近 epoch 相依或序列相关下的极限分布；Bai and Ng（2001）所处理的相依情形不在定理 1–4 之内。
+
+对称中心固定为零。式 (1) 不是关于未知函数 \(m(X)\) 的对称，也不是关于条件中位数的对称。若实际检验的是回归残差，中心被估计掉了。第 4 节恰恰用最小二乘残差，而附录没有生成因变量的展开。
+
+自助检验的功效没有定理。定理 2 的一致性属于用正态临界值的 \(T_n\)。定理 4 只在 \(H_0\) 下给出 \(T_n^*\) 的条件极限。扩大样本在备择下仍被强制对称，因此自助临界值有可能保持紧，但本文没有证明 “\(T_n\) 超过自助分位数” 这一决策规则对 \(H_1\) 一致。表 1 的功效是模拟现象。
+
+自助法是否在高阶意义上优于正态近似，作者写明留作以后，不沿 Li and Wang（1998）或 Li（1999）做完。表 1 也没有并列报告 \(z_\alpha\) 临界值的拒绝比例，不能从这张表读出两种临界值谁更接近名义水平。
+
+带宽没有最优选择理论。A4 只是 \(\lVert B\rVert\to 0\) 与 \(n\lvert B\rvert\to\infty\)。定理 3 的局部速率依赖 \(\lvert B\rvert\)，但没有给出使 \(\gamma/\sigma\) 最大的带宽。 “自助法对带宽不敏感” 没有网格支持。多元的 \(X,Y\) 在式 (1)–(5) 里允许，模拟只有 \(d_1=d_2=1\)。
+
+\(g\) 必须全支撑，这一点写在式 (3) 之前，但没有讨论支撑不全时漏掉哪些备择，也没有比较正态 \(g\) 与双指数 \(g\)。广义 \(\lambda\) 族的参数和第 4 节声称的相对 Zheng 的功效优势，都不在本 PDF 的数字之内。没有经验应用，也没有把检验接到 Tobit 或删失样本上；那些文献只说明对称假设被用在估计里。
+
+## 阅读路径
+
+先读第 1 节最后一段和式 (1)–(5)，确认检验的是关于零的条件对称，以及 \(\Gamma_n\) 在消掉 \(\lvert B\rvert^{1/2}\) 之后就是 \(h(Y_i-Y_j)-h(Y_i+Y_j)\) 的核加权成对平均。再读 A1–A4 与定理 1、定理 2：原假设下的零均值来自 \(Y\) 与 \(-Y\) 的条件同分布，备择下的正漂移来自 \(\lvert\psi\rvert^2\)，积分测度是 \(f_X^2(x)\,dx\) 而不是式 (4) 的 \(dF_X\)。定理 3 只需核对 \(\alpha_n^2\) 如何被 \(n\lvert B\rvert^{1/2}\) 放大成常数 \(\gamma\)。自助法读式 (9)、(10) 和定理 4 的退化论证即可；Li and Wang、Li 的高阶比较可以跳过，因为本文没有证明。第 4 节对照表 1 看水平是否仍偏大，不要把 “显著优于 Zheng” 当成表内数字。附录在定理 1 的矩条件和定理 2 的期望之外，方差与局部备择的分布细节都没有展开。
+
+## 术语对照
+
+| 中文 | English | 备注 |
+|---|---|---|
+| 条件对称 | conditional symmetry | 本文指给定 \(X\) 后 \(Y\) 与 \(-Y\) 同分布 |
+| 条件特征函数 | conditional characteristic function | \(\phi_{Y\mid X}(u;x)=E[\exp(iu'Y)\mid X=x]\) |
+| 特征函数 | characteristic function | 亦指权测度 \(dG\) 的 \(h\) |
+| 自助法 | bootstrap | 抽样框为 \(\{(X_i,Y_i)\}\cup\{(X_i,-Y_i)\}\) |
+| U 统计量 | U-statistic | \(\Gamma_n\) 与 \(T_n\) 的成对平均 |
+| 退化 U 统计量 | degenerate U-statistic | \(H_0\) 下 \(E[H_n(z_1,Z_2)]=0\) |
+| 核函数 | kernel function | \(K\)，模拟中取标准正态密度 |
+| 带宽 | bandwidth | 矩阵 \(B\)；模拟中为标量 |
+| 局部备择 | local alternative | 式 (8)，偏离写在条件特征函数上 |
+| 非对称最小二乘 | asymmetric least squares | 只作为 Newey and Powell 的前驱检验 |
+| 经验分布函数 | empirical distribution function | Bai and Ng（2001）的途径，非本文统计量 |
+| 半参数效率界 | semiparametric efficiency bound | 第 1 节的估计文献，本文不计算 |
+| 广义 \(\lambda\) 族 | generalized lambda family | DGP3–DGP8；参数不在本文 |
+| 异方差 | heteroskedasticity | 条件对称仍允许；模拟中 \(\operatorname{Var}(Y\mid X)=X^2\operatorname{Var}(\varepsilon)\) |
+
+## 来源定位
+
+本地 PDF 为 `papers/su-2005-a-bootstrap-test-for-conditional-symmetry.pdf`，`pdfinfo` 为 11 页。刊头页码 251–261 与 PDF 第 1–11 页对齐（期刊页 \(=250+\) PDF 页码）。首页无 DOI。
+
+第 1 节在期刊页 251–253，脚注 1 在页 252。式 (1)–(3) 及特征函数展开在第 2 节、期刊页 253；式 (4)、(5) 与 \(H_n\) 在页 254。A1–A4 从页 254 跨到页 255。定理 1 与式 (6)、定理 2 与式 (7)、式 (8) 与定理 3 在页 255；定理 3 的速率解释在页 256。式 (9)、(10) 与定理 4 的式 (11) 在页 256。数据生成过程从页 256 末到页 257，\(h(u)=\exp(-u^2/2)\) 与 \(B=1.06\hat\sigma_X n^{-1/5}\) 在页 257。表 1 在期刊页 257。与 Zheng 比较的两句在页 257 末至页 258 首。
+
+附录在期刊页 258–260。\(E[H_n]=0\)、\(E[H_n^2]=\sigma^2/2+O(\lVert B\rVert^2)\)、\(E[G_n^2]=O(\lvert B\rvert)\) 与 \(E[H_n^4]=O(\lvert B\rvert^{-1})\) 在页 258，其中 \(E[H_n^2]\) 的第二测度印成 \(dF_{XY}(x_2,y_1)\)。Hall 条件的比值、\(\hat\sigma^2\) 的矩与定理 2、定理 3 的证明在页 259。定理 4 的条件退化与四项二阶矩在页 260。参考文献在页 260–261。Newey and Powell 的年份与页码、Powell 的姓名顺序、Dicks 的拼写，均以这些页的印刷为准，勘注已在正文标出。

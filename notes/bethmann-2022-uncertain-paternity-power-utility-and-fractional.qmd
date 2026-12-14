@@ -1,0 +1,339 @@
+---
+title: "不确定生父、幂效用与分数阶矩"
+subtitle: "Bethmann, Annals of Economics and Finance (2022)"
+description: "把代表者男性的亲生子女数写成生父概率为成功概率的二项分布，用牛顿二项式定理给出幂效用下分数阶矩对非整数试验次数的级数。生父概率不超过二分之一时级数只含幂次项；超过二分之一时要在分点两侧换展开并出现上不完全伽马函数。"
+date: 2022-05-01
+categories: [AEF2022, 不确定生父, 幂效用, 分数阶矩]
+paper-id: bethmann-2022-uncertain-paternity-power-utility-and-fractional
+lang: zh-CN
+---
+
+## 导览
+
+| 项目 | 内容 |
+|---|---|
+| 作者 | Dirk Bethmann（Department of Economics, Korea University, Anam-dong, Sungbuk-gu, Seoul 02841, Korea；电邮 dirk@korea.ac.kr）。首页只印这一位作者。星号脚注：Korea University Grant（K2010181）；文责自负 |
+| 出处 | *Annals of Economics and Finance*，2022 年 5 月，第 23 卷第 1 期，期刊页 11–22。刊头印 “ANNALS OF ECONOMICS AND FINANCE 23-1, 11–22 (2022)”，23-1 即第 23 卷第 1 期，与官方卷期一致 |
+| DOI | 官方记录未见 DOI。首页未印 DOI。页脚 1529-7373/2022 是刊号，不是 DOI。原文：<http://aeconf.com/Articles/May2022/aef230102.pdf> |
+| 日期 | 2022-05-01（期次为 2022 年 5 月，日未知，取该月 1 日）。PDF 元数据 CreationDate 为 2022-04-20 |
+| 页数 | 12（`pdfinfo`；与期刊页 11–22 一致） |
+| 分类 | 首页印 JEL D10、J11、J13。关键词：Uncertain Paternity；Binomial Distribution；Expected Power Utility；Fractional Moment；Newton’s Theorem |
+
+PDF 标题 *Uncertain Paternity, Power Utility, and Fractional Moments: The Case of Binomially Distributed Reproductive Success* 与书目题一致。全文没有给作者自己的结论编号。第 3 节在所引定理 1（牛顿二项式定理）之下，把二项分布的分数阶矩写成非整数试验次数上的无穷级数，并按生父概率是否超过二分之一分成 (19a)–(19c)；第 4 节汇总为 (19)。图 1 只说明这个级数可以算，不是估计。
+
+## 问题与模型
+
+第 1 节的问题不是再写一个生育决策，而是：代表者行为人（representative agent）把本来离散的量写成连续选择，可是随机变量若服从离散分布，期望就不能靠把试验次数直接换成实数来算。贝克尔式生育理论把家庭子女数写成连续变量（Becker, 1991）。不确定生父（uncertain paternity）使代表者男性的亲生子女数服从二项分布：试验次数是他的女性配偶人数，成功概率是生父概率。配偶人数在个体上是整数，代表者框架却要求连续选择。本文要给这个二项分布的分数阶矩一条能接受非整数试验次数、并且能直接数值求和的公式。
+
+第 2 节只摘出 Bethmann and Kvasnicka（2011）模型里与这条公式有关的成分。社会由大量只活一期、同性别内部同质的可生育男女组成，两性偏好相同。正文用 MarVoSym 的女性符号与男性符号作下标；该字体没有 Unicode 映射，文本层把两个符号分别抽成波浪号与竖线。下文女性写作下标 \(\mathrm{f}\)，男性写作下标 \(\mathrm{m}\)。
+
+女性的福利只来自生殖成功（reproductive success），即亲生子女人数 \(K_{\mathrm{f}}\)。幂效用（power utility）是
+
+\[
+W_{\mathrm{f}}=V(K_{\mathrm{f}})=K_{\mathrm{f}}^{\mu},\qquad 0<\mu<1. \tag{1}
+\]
+
+正文说 \(V(K)=K^{\mu}\) 各阶导数都存在，并且递增且增速下降，印刷成
+
+\[
+\frac{\partial^{2}V(K)}{\partial K^{2}}<V(0)=0<\frac{\partial V(K)}{\partial K}. \tag{2}
+\]
+
+勘注：(2) 把凹性、角点值与单调性连成一条不等式。在 \(K>0\) 且 \(0<\mu<1\) 时它成立，因为 \(V''(K)=\mu(\mu-1)K^{\mu-2}<0\)、\(V(0)=0\)、\(V'(K)=\mu K^{\mu-1}>0\)。它并不是在说 \(V'(0)=0\)。相反，\(\mu<1\) 时 \(V'(K)\) 在 \(K\downarrow 0\) 发散，各阶导数也只在 \(K>0\) 上有限。Arrow–Pratt 相对风险厌恶（relative risk aversion）为常数 \(1-\mu\)：\(-KV''(K)/V'(K)=1-\mu\)。
+
+女性生殖能力以 1 为上界（Willis, 1999）：
+
+\[
+K_{\mathrm{f}}\in\{0,1\}. \tag{3}
+\]
+
+至少要有一名男性配偶才能生育，
+
+\[
+K_{\mathrm{f}}=\min\{1,N_{\mathrm{f}}\}, \tag{4}
+\]
+
+其中 \(N_{\mathrm{f}}\in\mathbb{N}_{0}\) 是她选择的男性配偶人数。多名男性配偶不增加她的子女人数。原文里婚外配偶的作用是争取额外的子女质量投入；本文删掉子女质量，也删掉配对市场，把 \(N_{\mathrm{f}}\) 当作男性在市场上面对的既定数量。\(V\) 因此只计算亲生子女人数，比 Bethmann and Kvasnicka（2011）窄。
+
+男性同样从生殖成功取效用，但生殖能力只受能否接触到可生育异性的限制，可以有多名女性配偶，从而可以有不止一个孩子。男性不认识自己的子女，但能在均衡里推断每名女性配偶的交配总数 \(N_{\mathrm{f}}\)。对这名女性所生的孩子，生父概率（probability of fatherhood）是
+
+\[
+\delta=N_{\mathrm{f}}^{-1}\quad\Leftrightarrow\quad 1-\delta=1-N_{\mathrm{f}}^{-1}. \tag{5}
+\]
+
+\(1-\delta\) 是不确定生父的程度。女性一夫一妻时男性可以确定生父；女性有多名配偶时生父不确定。一名与 \(N_{\mathrm{m}}\in\mathbb{N}_{0}\) 名女性交配的男性，亲生子女数 \(K_{\mathrm{m}}\) 可以是 \(0\) 到 \(N_{\mathrm{m}}\) 的任一整数，
+
+\[
+K_{\mathrm{m}}\in\{0,\ldots,N_{\mathrm{m}}\}. \tag{6}
+\]
+
+在 \(N_{\mathrm{m}}\) 与 \(\delta\) 给定时，恰好有 \(K_{\mathrm{m}}\) 个亲生子女的概率是二项分布（binomial distribution）
+
+\[
+P(K_{\mathrm{m}};N_{\mathrm{m}},\delta)=\binom{N_{\mathrm{m}}}{K_{\mathrm{m}}}(1-\delta)^{N_{\mathrm{m}}-K_{\mathrm{m}}}\delta^{K_{\mathrm{m}}}. \tag{7}
+\]
+
+因而期望子女数为
+
+\[
+E[K_{\mathrm{m}}]=\delta N_{\mathrm{m}}. \tag{8}
+\]
+
+这里的 \(E\) 是 (7) 下的期望。\(\delta\) 由女性的 \(N_{\mathrm{f}}\) 决定，\(N_{\mathrm{m}}\) 是男性自己的女性配偶人数；二者不是同一个变量。后文把整数 \(N_{\mathrm{m}}\) 换成实数 \(\nu\) 时，仍把 \(\delta\) 与 \(\nu\) 分开。只有在性别比平衡、两性代表者配偶人数对齐时，才有 \(\delta=1/\nu\)。图 1 的竖线标的是这条轨迹，不是本节推导出来的市场出清。
+
+因为生父不确定，男性只能最大化期望生殖成功。在 (1) 下，其福利是参数 \(N_{\mathrm{m}}\) 与 \(\delta\) 的二项分布的 \(\mu\) 阶分数阶矩（fractional moment）：
+
+\[
+W_{\mathrm{m}}=E[V(K_{\mathrm{m}})]=E[K_{\mathrm{m}}^{\mu}]. \tag{9}
+\]
+
+Hoffmann-Jørgensen（1994, p. 303）对非负随机变量给出
+
+\[
+E[K_{\mathrm{m}}^{\mu}]=\frac{\mu}{\Gamma(1-\mu)}\int_{0}^{\infty}\frac{1-M(-z)}{z^{\mu+1}}\,dz, \tag{10}
+\]
+
+其中 \(\Gamma\) 是欧拉伽马函数（Gamma function），\(M(\tau)\) 是矩母函数（moment generating function），原点附近的 \(n\) 阶矩是 \(M\) 在 0 处的 \(n\) 阶导数。Wolfe（1975）用分数阶微积分（fractional calculus）对 \(M\) 取 \(\mu\) 阶导数得到 (10)。脚注 2 规定 \(\Gamma(\nu)=\int_{0}^{\infty}t^{\nu-1}e^{-t}\,dt\)，在非正整数上有奇点，并满足 \(\Gamma(n+1)=n!\)（\(n\in\mathbb{N}_{0}\)）以及 \(\Gamma(\nu+1)=\nu\Gamma(\nu)\)。上不完全伽马函数（upper incomplete gamma function）定义为 \(\Gamma(\nu,z)=\int_{z}^{\infty}t^{\nu-1}e^{-t}\,dt\)，\(z=0\) 时回到 \(\Gamma(\nu)\)。\(K_{\mathrm{m}}\) 非负，二项分布的矩母函数是
+
+\[
+M(\tau)=(1-\delta+\delta e^{\tau})^{N_{\mathrm{m}}}. \tag{11}
+\]
+
+把 (11) 代入 (10)，分部积分（integration by parts）并在边界用洛必达法则（L'Hôpital's rule）（脚注 3），得到
+
+\[
+E[K_{\mathrm{m}}^{\mu}]=\frac{\delta\nu}{\Gamma(1-\mu)}\int_{0}^{\infty}\frac{e^{-t}(1-\delta+\delta e^{-t})^{\nu-1}}{t^{\mu}}\,dt. \tag{12}
+\]
+
+从这里起用 \(\nu\ge 1\) 代替 \(N_{\mathrm{m}}\in\mathbb{N}_{0}\)，表示连续的女性配偶人数。脚注 4：\(N_{\mathrm{m}}=0\) 平凡。\(\nu=1\) 时右边积分等于 \(\Gamma(1-\mu)\)，因而 \(E[K_{\mathrm{m}}^{\mu}]=\delta\nu=\delta\)，与一次试验、成功则 \(K_{\mathrm{m}}=1\) 的直接计算一致；此后专注于 \(\nu>1\)。勘注：脚注 4 把 \(\nu=1\) 说成整个社会一夫一妻、生父确定，把 \(\nu>1\) 说成一夫多妻、生父不确定。按 (5)，生父是否确定取决于女性的 \(N_{\mathrm{f}}\) 从而取决于 \(\delta\)，不单独取决于男性的 \(\nu\)。只有性别比平衡且两性配偶人数相同，\(\nu=1\) 才同时意味着 \(\delta=1\)。
+
+若把 \(V\) 换成负指数效用（negative exponential utility）\(\tilde V(K)=(1-\exp(-\alpha K))/\alpha\)，\(\alpha>0\) 是常绝对风险厌恶（constant absolute risk aversion），则期望生殖成功是 \(M\) 在 \(-\alpha\) 处的单调变换
+
+\[
+E[\tilde V(K_{\mathrm{m}})]=\frac{1-M(-\alpha)}{\alpha}. \tag{13}
+\]
+
+这个情形不必展开分数阶矩。脚注 5 把它归到附录，并说明是审稿人建议考察的。
+
+## 识别或主要命题
+
+本文没有自编号的命题。第 3 节的对象是 (12) 的被积函数。先回忆自然数次的二项式定理：对 \(a\in\mathbb{N}_{0}\) 与 \(x,y\in\mathbb{R}\)，
+
+\[
+(x+y)^{a}=\sum_{k=0}^{a}\binom{a}{k}x^{k}y^{a-k}. \tag{14}
+\]
+
+通常的二项式系数 \(\binom{a}{k}=a!/(k!(a-k)!)\) 只在 \(a,k\in\mathbb{N}_{0}\)、\(0\le k\le a\) 上有定义。为了让上指标是任意实数，(15) 用伽马函数的极限定义广义二项式系数（generalized binomial coefficient）：对 \(\alpha,\kappa\in\mathbb{R}\)，
+
+\[
+\binom{\alpha}{\kappa}=\lim_{v\to\alpha}\lim_{w\to\kappa}\frac{\Gamma(v+1)}{\Gamma(w+1)\Gamma(v-w+1)}. \tag{15}
+\]
+
+极限用来绕开伽马函数在非正整数上的奇点。脚注 6：后文这些极限不再出现，直接写 \(\binom{\alpha}{\kappa}=\Gamma(\alpha+1)/(\Gamma(\kappa+1)\Gamma(\alpha-\kappa+1))\)。
+
+**定理 1（Newton）**，第 3 节，证明见 Protter（1998）一类实分析教材，不是本文证明的。假设 \(x,y\in\mathbb{R}\) 满足 \(0\le|x|<|y|\)，且 \(\alpha\in\mathbb{R}\)。对象是 \((x+y)^{\alpha}\)。结论是无穷级数收敛，并且
+
+\[
+(x+y)^{\alpha}=\sum_{k=0}^{\infty}\binom{\alpha}{k}x^{k}y^{\alpha-k}. \tag{16}
+\]
+
+与 (14) 的差别就是上指标改为实数，以及有限和改为无穷级数。
+
+把定理 1 用到 (12) 里的 \((1-\delta+\delta e^{-t})^{\nu-1}\)。需要指定 \(|x|<|y|\)。令 \(x=\delta e^{-t}\)、\(y=1-\delta\) 时两者都非负，但分界点
+
+\[
+t_{0}=\log\Bigl(\frac{\delta}{1-\delta}\Bigr)
+\]
+
+使 \(1-\delta=\delta e^{-t_{0}}\)。于是
+
+\begin{align}
+t_{0}<0 &\Leftrightarrow \delta\in\bigl(0,\tfrac12\bigr), \tag{17a}\\
+t_{0}=0 &\Leftrightarrow \delta=\tfrac12, \tag{17b}\\
+t_{0}>0 &\Leftrightarrow \delta\in\bigl(\tfrac12,1\bigr). \tag{17c}
+\end{align}
+
+参数范围在第 4 节汇总为 \(\mu\in(0,1)\)、\(\delta\in(0,1)\)、\(\nu\in[1,\infty)\)。\(\delta\in\{0,1\}\) 使 \(t_{0}\) 无定义，不在 (17) 里。
+
+**（19a）**，第 3 节，对应 (17a)。假设 \(\delta\in(0,1/2)\)、\(\nu>1\)、\(\mu\in(0,1)\)。对象是 \(E[K_{\mathrm{m}}^{\mu}]\)。此时对一切 \(t\in[0,\infty)\) 有 \(\delta e^{-t}<1/2<1-\delta\)，故取 \(x=\delta e^{-t}\)、\(y=1-\delta\)。代入 (12) 得
+
+\[
+E[K_{\mathrm{m}}^{\mu}]
+=\frac{\nu(1-\delta)^{\nu}}{\Gamma(1-\mu)}
+\int_{0}^{\infty}\sum_{k=0}^{\infty}\binom{\nu-1}{k}\Bigl(\frac{\delta}{1-\delta}\Bigr)^{k+1}\frac{e^{-(k+1)t}}{t^{\mu}}\,dt. \tag{18}
+\]
+
+正文定义 \(f_{k}(t)=\binom{\nu-1}{k}(\delta/(1-\delta))^{k}e^{-(k+1)t}/t^{\mu}\)，以该函数列收敛为由，引用富比尼–托内利定理（Fubini–Tonelli theorem）交换积分与求和。脚注 8 给出的控制是
+
+\[
+\sum_{k=0}^{\infty}f_{k}(t)\le\sum_{k=0}^{\infty}|f_{k}(t)|
+<\binom{\nu-1}{(\nu-1)/2}\frac{1-\delta}{1-2\delta}\frac{e^{-t}}{t^{\mu}}<\infty.
+\]
+
+中央二项式系数最大这一步用的是附录性质 2；\(\delta<1/2\) 时公比 \(\delta/(1-\delta)<1\)，几何级数和为 \((1-\delta)/(1-2\delta)\)。交换之后，变量替换 \(s=(k+1)t\) 给出
+
+\[
+\int_{0}^{\infty}e^{-(k+1)t}t^{-\mu}\,dt=(k+1)^{\mu-1}\Gamma(1-\mu)=\frac{\Gamma(1-\mu)}{(k+1)^{1-\mu}}.
+\]
+
+\(\Gamma(1-\mu)\) 与 (18) 的分母相消，所以
+
+\[
+E[K_{\mathrm{m}}^{\mu}]
+=\nu(1-\delta)^{\nu}\sum_{k=0}^{\infty}\binom{\nu-1}{k}\Bigl(\frac{\delta}{1-\delta}\Bigr)^{k+1}\frac{1}{(k+1)^{1-\mu}}. \tag{19a}
+\]
+
+**（19b）**，第 3 节，对应 (17b)。假设 \(\delta=1/2\)，其余同上。先提出 \((1/2)^{\nu-1}\)，再令 \(x=e^{-t}\)、\(y=1\)。对一切 \(t>0\) 有 \(|x|<|y|\)。脚注 9：\(t=0\) 时 \(|x|=|y|\)，定理 1 的严格不等式不成立，但由于指数 \(\nu-1>0\)，(16) 在这一点仍然收敛。积分形式是
+
+\[
+E[K_{\mathrm{m}}^{\mu}]
+=\frac{\nu}{\Gamma(1-\mu)}\Bigl(\frac12\Bigr)^{\nu}
+\int_{0}^{\infty}\sum_{k=0}^{\infty}\binom{\nu-1}{k}\frac{e^{-(k+1)t}}{t^{\mu}}\,dt. \tag{20}
+\]
+
+再次交换积分与求和后，
+
+\[
+E[K_{\mathrm{m}}^{\mu}]
+=\frac{\nu}{2^{\nu}}\sum_{k=0}^{\infty}\binom{\nu-1}{k}\frac{1}{(k+1)^{1-\mu}}. \tag{19b}
+\]
+
+（19a）在 \(\delta=1/2\) 时就是（19b），所以第 4 节的第一支把二者合成 \(\delta\in(0,1/2]\)。
+
+**（19c）**，第 3 节，对应 (17c)。假设 \(\delta\in(1/2,1)\)，从而 \(t_{0}>0\)。对象仍是 \(E[K_{\mathrm{m}}^{\mu}]\)。\(t\) 的大小决定 \(x\) 与 \(y\) 谁的绝对值更大，所以把 (12) 在 \(t_{0}\) 处切开：
+
+\[
+E[K_{\mathrm{m}}^{\mu}]
+=\frac{\delta\nu}{\Gamma(1-\mu)}
+\Biggl[
+\int_{0}^{t_{0}}\frac{e^{-t}(1-\delta+\delta e^{-t})^{\nu-1}}{t^{\mu}}\,dt
++\int_{t_{0}}^{\infty}\frac{e^{-t}(1-\delta+\delta e^{-t})^{\nu-1}}{t^{\mu}}\,dt
+\Biggr]. \tag{21}
+\]
+
+\(t\in[0,t_{0})\) 时 \(|\delta e^{-t}|>|1-\delta|\)，取 \(x=1-\delta\)、\(y=\delta e^{-t}\)；\(t\in(t_{0},\infty)\) 时相反，取 \(x=\delta e^{-t}\)、\(y=1-\delta\)。\(t=t_{0}\) 时两边绝对值相等，正文再次用脚注 9 的正指数保证收敛。于是
+
+\[
+(1-\delta+\delta e^{-t})^{\nu-1}
+=
+\begin{cases}
+\delta^{\nu-1}\displaystyle\sum_{k=0}^{\infty}\binom{\nu-1}{k}\Bigl(\dfrac{1-\delta}{\delta}\Bigr)^{k}e^{(k+1-\nu)t}, & t\in[0,t_{0}],\\[1.6em]
+(1-\delta)^{\nu-1}\displaystyle\sum_{k=0}^{\infty}\binom{\nu-1}{k}\Bigl(\dfrac{\delta}{1-\delta}\Bigr)^{k}e^{-kt}, & t\in[t_{0},\infty).
+\end{cases}
+\tag{22}
+\]
+
+代回 (21)，再交换求和与积分。第一段积分里，\(e^{-t}e^{(k+1-\nu)t}=e^{-(\nu-k)t}\)。在 \(\nu-k>0\) 时令 \(s=(\nu-k)t\)，上限 \(t_{0}\) 变成 \((\nu-k)t_{0}\)，积分成为 \((\nu-k)^{\mu-1}\) 乘以下不完全伽马，也就是 \(\Gamma(1-\mu)-\Gamma(1-\mu,(\nu-k)t_{0})\)。第二段令 \(s=(k+1)t\)，得到 \((k+1)^{\mu-1}\Gamma(1-\mu,(k+1)t_{0})\)。整理后
+
+\begin{align}
+E[K_{\mathrm{m}}^{\mu}]
+=\frac{\nu}{\Gamma(1-\mu)}\sum_{k=0}^{\infty}\binom{\nu-1}{k}
+\Biggl[&
+\delta^{\nu}\Bigl(\frac{1-\delta}{\delta}\Bigr)^{k}
+\frac{\Gamma(1-\mu)-\Gamma(1-\mu,(\nu-k)t_{0})}{(\nu-k)^{1-\mu}} \nonumber\\
+&+(1-\delta)^{\nu}\Bigl(\frac{\delta}{1-\delta}\Bigr)^{k+1}
+\frac{\Gamma(1-\mu,(k+1)t_{0})}{(k+1)^{1-\mu}}
+\Biggr]. \tag{19c}
+\end{align}
+
+勘注：印刷式对所有 \(k\in\mathbb{N}_{0}\) 使用同一个 \((\nu-k)^{1-\mu}\) 与 \(\Gamma(1-\mu,(\nu-k)t_{0})\)。上述换元要求 \(\nu-k>0\)。若 \(\nu\) 是整数且 \(k=\nu\)，第一段被积函数在乘上 \(e^{-t}\) 之后不再含指数衰减，积分是 \(\int_{0}^{t_{0}}t^{-\mu}\,dt=t_{0}^{1-\mu}/(1-\mu)\)，分母为零的写法不适用。若 \(k>\nu\)，则 \(\nu-k<0\)，\((\nu-k)^{1-\mu}\) 与上不完全伽马的第二自变量都离开通常的正实数定义。正文没有把 \(k\ge\nu\) 另写。
+
+**汇总式 (19)**，第 4 节。假设 \(\mu\in(0,1)\)、\(\delta\in(0,1)\)、\(\nu\in[1,\infty)\)，\(t_{0}=\log(\delta/(1-\delta))\)。对象是连续试验次数 \(\nu\)、成功概率 \(\delta\) 的二项分布的 \(\mu\) 阶矩，也就是男性的期望幂效用。结论是
+
+\begin{align}
+&E[K_{\mathrm{m}}^{\mu}]= \nonumber\\
+&\begin{cases}
+\nu(1-\delta)^{\nu}\displaystyle\sum_{k=0}^{\infty}\binom{\nu-1}{k}\Bigl(\dfrac{\delta}{1-\delta}\Bigr)^{k+1}\dfrac{1}{(k+1)^{1-\mu}},
+& \delta\in\bigl(0,\tfrac12\bigr],\\[1.8em]
+\nu(1-\delta)^{\nu}\displaystyle\sum_{k=0}^{\infty}\binom{\nu-1}{k}
+\Biggl[
+\Bigl(\dfrac{\delta}{1-\delta}\Bigr)^{\nu-k}
+\dfrac{\Gamma(1-\mu)-\Gamma(1-\mu,(\nu-k)t_{0})}{\Gamma(1-\mu)\,(\nu-k)^{1-\mu}}\\[1.2em]
+\qquad+\Bigl(\dfrac{\delta}{1-\delta}\Bigr)^{k+1}
+\dfrac{\Gamma(1-\mu,(k+1)t_{0})}{\Gamma(1-\mu)\,(k+1)^{1-\mu}}
+\Biggr],
+& \delta\in\bigl(\tfrac12,1\bigr).
+\end{cases}
+\tag{19}
+\end{align}
+
+第二支是把 (19c) 的公因子改写成 \(\nu(1-\delta)^{\nu}\)：因为 \(\delta^{\nu}((1-\delta)/\delta)^{k}=(1-\delta)^{\nu}(\delta/(1-\delta))^{\nu-k}\)。第一支就是 (19a)，并覆盖 (19b)。每一项由一个广义二项式系数和伽马函数（或它的上不完全形式）组成。正文没有给出截断项数或数值误差。
+
+**附录 A.1** 不是分数阶矩命题。负指数效用下，对整数试验次数直接求和并用二项式定理，得到
+
+\[
+E[\tilde V(K_{\mathrm{m}})]
+=\frac{1}{\alpha}-\frac{1}{\alpha}\bigl(1-\delta+\delta e^{-\alpha}\bigr)^{N_{\mathrm{m}}}
+=\frac{1-M(-\alpha)}{\alpha}. \tag{A.3}
+\]
+
+这就是 (13)。把 \(N_{\mathrm{m}}\) 换成 \(\nu\) 后闭式仍然成立：
+
+\[
+E[\tilde V(K_{\mathrm{m}})]
+=\frac{1}{\alpha}-\frac{1}{\alpha}\bigl(1-\delta+\delta e^{-\alpha}\bigr)^{\nu}. \tag{A.4}
+\]
+
+幂效用没有这种闭式，才需要定理 1。勘注：(A.1)–(A.4) 的期望号里有时省去 \(\tilde V\) 的波浪号，指的仍是 \((1-e^{-\alpha K})/\alpha\)。
+
+**附录 A.2** 列出广义二项式系数的性质，供脚注 7 调用；除性质 2 进入脚注 8 的控制项外，推导 (19) 时没有按编号引用它们。性质 1 即 (A.5)–(A.7)，作者指向 Gould（1972），不是新结果：帕斯卡递推 \(\binom{\alpha+1}{k+1}=\binom{\alpha}{k}+\binom{\alpha}{k+1}\)（\(k\in\mathbb{Z}\)），\(\binom{\alpha}{k}=(\alpha/k)\binom{\alpha-1}{k-1}\)（\(k\in\mathbb{Z}\setminus\{0\}\)），\(\sum_{k\in\mathbb{Z}}\binom{\alpha}{k}=2^{\alpha}\)（\(\alpha>-1\)），\(\sum_{k\in\mathbb{Z}}(-1)^{k}\binom{\alpha}{k}=0\)（\(\alpha>0\)），以及 \(a\in\mathbb{N}\) 时偶数下标与奇数下标各自求和等于 \(2^{a-1}\)。
+
+性质 2、3、4 的证明作者称可来函索取，不在文中。性质 2：上指标 \(\alpha\in[0,\infty)\)、下指标 \(\kappa\in[0,\alpha]\) 时，\(\binom{\alpha}{\kappa}\) 在 \(\kappa=\alpha/2\) 最大。性质 3：\(k\in\mathbb{N}_{0}\)、\(k\ge\lceil\alpha\rceil\) 时符号交替；若 \(\alpha\in\mathbb{N}_{0}\)、\(n\in\mathbb{N}\)，则 \(\binom{\alpha}{\alpha+n}=0\)（A.8a）；若 \(\alpha\notin\mathbb{N}_{0}\)、\(n\in\mathbb{N}_{0}\)，则 \(\binom{\alpha}{\lceil\alpha\rceil+2n}>0\)（A.8b），\(\binom{\alpha}{\lceil\alpha\rceil+2n+1}<0\)（A.8c）。性质 4：\(\alpha\in[0,\infty)\setminus\mathbb{N}_{0}\)、\(k\ge\lceil\alpha\rceil\) 时绝对值下降，\(\bigl|\binom{\alpha}{k}\bigr|>\bigl|\binom{\alpha}{k+1}\bigr|\)。
+
+## 估计与经验
+
+本文没有数据，也没有估计表。第 4 节和第 5 节只用 (19) 作数值图示。软件没有点名，只说常见计算机代数系统能高精度计算伽马函数、上不完全伽马函数和广义二项式系数。第 5 节说，在一台普通消费级笔记本上，算出图 1 所用的大约一千个分数阶矩只需几秒。正文没有报告这一千次分别对应哪些 \((\mu,\delta,\nu)\)，也没有报告级数截断。
+
+图 1（期刊页 19）画的是 \(E[K_{\mathrm{m}}^{\mu}]\)，不是回归。图注：两条粗黑线都是半阶矩 \(\mu=1/2\)；细线改变 \(\mu\)。左图把女性配偶人数固定在圆周率 \(\nu=\pi\)，横轴是生父概率 \(\delta\in(0,1)\)。右图把生父概率固定在 \(\delta=1/\sqrt{2}\)，横轴是 \(\nu\in[1,\pi]\)。竖线与曲线的交点表示性别比平衡时的配对市场出清，即 \(\delta=1/\nu\)。因此左图竖线在 \(\delta=1/\pi\)，右图竖线在 \(\nu=\sqrt{2}\)。左图的 \(\delta\) 穿过 \(1/2\)，两支公式都用到；右图 \(\delta=1/\sqrt{2}>1/2\)，只用 (19) 的第二支。坐标轴刻度大约是左图纵轴 \(0\) 到 \(3\)、右图纵轴 \(0.5\) 到 \(2.5\)、右图横轴 \(1\) 到 \(3\)，文中没有读出曲线上的具体数值，这里也不补。
+
+正文对图的读法有两句，而且用词不一致。相对风险厌恶趋于零，也就是 \(\mu\) 接近 1 时，\(E[K_{\mathrm{m}}^{\mu}]\) 对生父概率和女性配偶人数都接近线性。\(\mu\) 很低时，左图里的效用主要反映有没有亲生子女，子女人数本身不那么重要。紧接着的一句又说：在不确定生父的程度保持不变、只增加配偶人数时，低相对风险厌恶会使效用变成对生殖成功是否发生的指示函数，对亲生子女人数不敏感。勘注：后一句的经济内容（只反映有没有孩子）对应的是很低的 \(\mu\)，按第 2 节的定义那是很高的相对风险厌恶 \(1-\mu\)，不是低相对风险厌恶。前一句已经把 \(\mu\to 1\) 正确说成相对风险厌恶趋于零并且图形接近线性。图题写的是各种相对风险厌恶系数，图例标的却是 \(\mu\) 本身，图注又把 \(\mu\) 叫作相对风险厌恶的常数程度。\(1-\mu\) 与 \(\mu\) 在图里没有同时标出。
+
+附录图也编号为 Figure 1（期刊页 21）。图注说它重复正文图 1，只是把幂效用换成负指数效用；每条线是一个绝对风险厌恶系数 \(\alpha\)，图中为 \(0.01\)、\(0.25\)、\(0.50\)、\(0.75\)、\(0.99\)。勘注：附录图的标题仍印着 “Coefficients of Relative Risk Aversion”，与图注和图例中的绝对风险厌恶 \(\alpha\) 不符，是沿用正文图题。该图有闭式 (A.4)，不需要 (19)。正文没有对附录图逐条读数。
+
+## 文献谱系
+
+生育与不确定生父这一簇只提供公式要服务的经济对象，不进入级数推导。Becker（1991）给出把离散子女数写成连续选择的贝克尔式框架，第 1 节用它说明代表者模型为何把整数决策连续化。Bethmann and Kvasnicka（2011）是本文模型的完整版本；脚注 1 让读者到那里看婚姻制度的细节，第 2 节则明确删掉子女质量与配对市场。Willis（1999）只被用来支持女性生殖能力以 1 为上界，即 (3)。Anke Becker（2019）、Edlund（2013）和 Guha（2012）在第 1 节作为不确定生父正在进入经济文献的例子：分别讨论对女性性行为的限制、婚生推定与监护权、以及不确定生父下祖父母监护与婚后居住的博弈。三者都不提供本文的分布、效用或级数。
+
+分析工具是另一簇。Hoffmann-Jørgensen（1994, p. 303）提供非负随机变量分数阶矩的积分 (10)。Wolfe（1975）说明 (10) 来自分数阶微积分，本文不重做该推导。Protter（1998）是定理 1 的教材出处。Gould（1972）覆盖附录 (A.5)–(A.7) 一类组合恒等式；性质 2–4 不在该书的引用范围内，作者把证明留在文外。匿名审稿人的角色是建议加入常绝对风险厌恶，从而有了 (13) 与附录 A.1；该情形反衬出幂效用为什么需要牛顿展开。
+
+第 4 节提到金融里常用风险中性、因而 (19) 或可用于风险厌恶的金融市场，第 5 节又提到不可分劳动的宏观模型。两处都是可能的用途，没有对应的文献，也没有在本文中写成模型。
+
+## 明确不覆盖
+
+本文不求男性对 \(\nu\) 的最优选择，也不求配对市场均衡。\(N_{\mathrm{f}}\) 被当作给定，\(\delta\) 与 \(\nu\) 在 (19) 里是独立自变量；\(\delta=1/\nu\) 只作为图上的性别比平衡轨迹出现。子女质量、婚外配偶的质量动机、以及 Bethmann and Kvasnicka（2011）里的婚姻制度都不在计算之内。
+
+(19) 只覆盖 \(0<\mu<1\) 的分数阶矩。整数阶矩用普通二项式展开即可，不在本文范围内。\(\delta\in\{0,1\}\) 与 \(\nu-k\le 0\) 的项没有单独的表达式。负指数效用有闭式 (A.4)，但那不是幂效用的近似定理，正文也没有比较两族偏好下的最优配偶人数。
+
+没有样本、没有估计、没有政策实验。金融市场与不可分劳动只被点名，没有资产或劳动的具体设定。级数的截断误差、收敛速度和数值稳定性都没有给出界。
+
+## 阅读路径
+
+先读第 2.2–2.3 节，确认福利为何是 \(E[K_{\mathrm{m}}^{\mu}]\)，以及 (12) 如何从 (10) 与矩母函数 (11) 经分部积分得到。再读第 3 节的定理 1 和 (17a)–(17c)：\(\delta\le 1/2\) 走 (19a)–(19b)，\(\delta>1/2\) 必须在 \(t_{0}\) 两侧交换 \(x\) 与 \(y\)，结果是 (19c)。第 4 节的 (19) 是这两支的汇总，图 1 只用来看 \(\mu\) 接近 1 与 \(\mu\) 接近 0 时曲线的形状；读图时以相对风险厌恶等于 \(1-\mu\) 为准，不要跟着图题把 \(\mu\) 本身当成相对风险厌恶。若要看不必展开的对照，读附录 A.1 的 (A.4)。附录 A.2 只在核对脚注 8 的中央系数和尾项符号时需要。
+
+## 术语对照
+
+| 中文 | English |
+|---|---|
+| 不确定生父 | uncertain paternity |
+| 代表者行为人 | representative agent |
+| 生殖成功 | reproductive success |
+| 幂效用 | power utility |
+| 相对风险厌恶 | relative risk aversion |
+| 生父概率 | probability of fatherhood |
+| 二项分布 | binomial distribution |
+| 分数阶矩 | fractional moment |
+| 矩母函数 | moment generating function |
+| 伽马函数 | Gamma function |
+| 上不完全伽马函数 | upper incomplete gamma function |
+| 广义二项式系数 | generalized binomial coefficient |
+| 牛顿二项式定理 | Newton's binomial theorem |
+| 富比尼–托内利定理 | Fubini–Tonelli theorem |
+| 负指数效用 | negative exponential utility |
+| 常绝对风险厌恶 | constant absolute risk aversion |
+| 分部积分 | integration by parts |
+| 洛必达法则 | L'Hôpital's rule |
+| 分数阶微积分 | fractional calculus |
+
+## 来源定位
+
+本地 PDF：`papers/bethmann-2022-uncertain-paternity-power-utility-and-fractional.pdf`（12 页，`pdfinfo`）。期刊页 11–22。效用与二项概率是 (1)–(9)，分数阶矩积分是 (10)–(12)，负指数对照是 (13)。定理 1 与广义二项式系数是 (15)–(16)，分界是 (17a)–(17c)。三支级数是 (18)、(19a)、(20)、(19b)、(21)、(22)、(19c)，汇总为第 4 节 (19)。正文图 1 在期刊页 19。附录闭式是 (A.1)–(A.4)，附录图 1 在期刊页 21，二项式系数性质是 (A.5)–(A.8c)。

@@ -1,0 +1,205 @@
+---
+title: "保凹积分与委托—代理的一阶方法"
+subtitle: "Xie, Annals of Economics and Finance (2018)"
+description: "状态空间里，结果对行动的二阶导在全空间积分为零、且在每个下水平集上积分非正，是期望积分保持凹性的充要条件。委托—代理模型中，若最优合同凹且该条件成立，代理人期望效用对努力凹，一阶方法不必再要求合同单调。"
+date: 2018-11-01
+categories: [AEF2018, 委托—代理, 一阶方法]
+paper-id: xie-2018-concavity-preserving-integration-and-its
+lang: zh-CN
+---
+
+## 导览
+
+| 项目 | 内容 |
+|---|---|
+| 作者 | Jia Xie，Department of Finance, Mihaylo College of Business and Economics, California State University Fullerton，2550 Nutwood Ave., Fullerton, CA 9283, USA。首页电邮 jxie@fullerton.edu。署名只有这一人，单位以 PDF 首页脚注为准。勘注：邮编印成 CA 9283，少一位 |
+| 出处 | *Annals of Economics and Finance*，第 19 卷第 2 期，期刊页 585–590。刊头印 `19-2, 585–590 (2018)`，与官方卷期一致，不是把期号误印成卷号 |
+| DOI | 官方记录未见 DOI。首页未印 DOI。页脚 `1529-7373/2018` 是刊号，不是 DOI。原文：<http://aeconf.com/Articles/Nov2018/aef190208.pdf> |
+| 日期 | 2018-11-01（期次为 2018 年 11 月，日未知，取该月 1 日）。PDF 元数据 CreationDate 为 2018-10-31 |
+| 页数 | 6（`pdfinfo`；与期刊页 585–590 一致） |
+| 分类号 | 首页印 JEL D8。关键词：Concavity-preserving integration；First-order approach；Principal-agent problems |
+
+PDF 标题为 *Concavity-Preserving Integration and Its Application in Principal-Agent Problems*，与指定书目一致。本文给出凹性保持积分（concavity-preserving integration）的充要条件，再用它说明：委托—代理（principal-agent）问题里，只要最优合同对信号凹，一阶方法（first-order approach）就不必再要求合同单调。全文两个命题，没有估计，也没有数值算例。图 1 只示意边际函数的阶梯逼近。
+
+勘注先列会影响公式的排印。期刊页 586–587 上，式 (3) 至式 (6) 和「Then we have」一段各叠印了两层，几乎同一推导错位重印；图 1 的图题也印了两次，该页正文下方还留有工作论文式页码 4。下面按未叠上的那一层读：式 (1) 是 \(x_{aa}\) 对 \(s\) 的全空间积分，式 (2) 限制在下水平集上。式 (4) 的求和从 \(i=1\) 起，式 (5) 印成从 \(i=0\) 起，见命题 1。必要性反例里，二阶导的分母有一处印成 \(a^2\) 而不是 \(\partial a^2\)。参考文献与脚注的拼写差异放在文献谱系。
+
+## 问题与模型
+
+### 第 1 节：要保持的是凹，不是单调
+
+设信号 \(\tilde x\) 的密度为 \(f(x\mid a)\)，由参数 \(a\) 索引。对函数 \(\phi\)，定义
+
+\[
+\phi^T(a)\equiv\int\phi(x)\,f(x\mid a)\,dx.
+\]
+
+若只要 \(\phi\) 凹，\(\phi^T\) 就对 \(a\) 凹，则称这个积分是凹性保持（concavity preserving）的。引言对比的现成结果都还带着单调：Jewitt（1988）与 Conlon（2009）给出了单调性与凹性同时保持的充分条件，也就是 \(\phi\) 非降且凹时，\(\phi^T\) 对 \(a\) 非降且凹；Conlon（2009）另给了单调性保持（monotonicity preserving）的充分条件，即 \(\phi\) 非降时 \(\phi^T\) 对 \(a\) 非降。作者称，就其所见，只谈凹性保持还没有结果。后文的委托—代理应用依赖这一点：合同可以凹而不必非降，复合后的效用仍凹，因而能调用只保凹、不保单调的积分条件。
+
+### 第 2 节开头：状态空间表述
+
+充要条件写在状态空间表述（state-space formulation）里。另有一个与 \(a\) 无关的随机变量 \(\tilde s\)，密度为 \(f(s)\)，信号由映射生成，\(\tilde x\equiv x(\tilde s,a)\)。于是
+
+\[
+\phi^T(a)=\int\phi\bigl(x(s,a)\bigr)\,f(s)\,ds.
+\]
+
+行动只通过 \(x(s,a)\) 进入分布，\(f(s)\) 本身不依赖于 \(a\)。下文 \(x_a\)、\(x_{aa}\) 表示这个映射对 \(a\) 的一阶、二阶偏导。委托—代理规划要到命题 1 之后才出现，因为它用的是这里的条件，而不是另一套分布假设。
+
+## 识别或主要命题
+
+### 命题 1：凹性保持的充要条件
+
+命题 1（第 2 节）。\(\phi^T(a)\) 为凹性保持，当且仅当对一切 \(a\) 和一切常数 \(\alpha\)，
+
+\begin{align}
+\int x_{aa}(s,a)\,f(s)\,ds&=0, \tag{1}\\
+\int_{S(\alpha,a)} x_{aa}(s,a)\,f(s)\,ds&\le 0, \tag{2}
+\end{align}
+
+其中下水平集 \(S(\alpha,a)\equiv\{s\mid x(s,a)\le\alpha\}\)。式 (1) 的积分域在原文中没有写出，按全空间理解。特别地，若对几乎所有 \(s\)，\(x(s,a)\) 对 \(a\) 是线性的，则 \(x_{aa}=0\) 几乎处处，(1) 与 (2) 都成立，\(\phi^T\) 为凹性保持。
+
+对象是任意凹函数 \(\phi\) 经上述状态空间映射之后的期望，不是某一条特定的合同。结论是期望对 \(a\) 凹。条件的分工是：\(\phi\) 自己的凹性会负责含 \(x_a^2\) 的那一项；(1) 与 (2) 负责含 \(x_{aa}\) 的那一项，而且不能靠 \(\phi\) 非降来帮忙，因为命题不假设 \(\phi\) 单调。
+
+充分性。\(\phi^T\) 凹等价于对一切 \(a\)，\(\partial^2\phi^T/\partial a^2\le 0\)。展开得
+
+\begin{align}
+\frac{\partial^2\phi^T(a)}{\partial a^2}
+&=\int\Bigl[\phi_{xx}\bigl(x(s,a)\bigr)\,x_a(s,a)^2+\phi_x\bigl(x(s,a)\bigr)\,x_{aa}(s,a)\Bigr]f(s)\,ds \nonumber\\
+&=\int\phi_{xx}\,x_a^2\,f(s)\,ds+\int\phi_x\,x_{aa}\,f(s)\,ds. \tag{3}
+\end{align}
+
+\(\phi\) 凹，故 \(\phi_{xx}\le 0\)；\(x_a^2\ge 0\)，密度非负，所以 (3) 的第一项非正。剩下要证第二项非正。凹函数的导数 \(\phi_x\) 非增，广义逆定义为 \(\phi_x^{-1}(\beta)\equiv\sup\{x\mid\phi_x(x)\ge\beta\}\)。取截断 \(\phi_x^\beta(x)\equiv\max\bigl(\beta,\phi_x(x)\bigr)\)，并用阶梯函数从上方一致逼近：
+
+\[
+\phi_x^{\beta,n}(x)=\beta+\sum_{i=1}^{\infty}\frac1n\,I\Bigl(x\le\phi_x^{-1}\bigl(\beta+\tfrac in\bigr)\Bigr), \tag{4}
+\]
+
+其中 \(I(x\le\gamma)\) 在 \(x\le\gamma\) 时为 1，否则为 0。图 1 把这条下降的 \(\phi_x\) 和落在它上方、以 \(\beta,\beta+1/n,\ldots\) 为平台的阶梯画在一起；正文说图中是 \(\phi_x^{\beta,n}\) 与 \(\phi_x^\beta\)，图题印的是 \(\phi_x^{\beta,n}\) 与 \(\phi_x\)。平台从 \(\beta\) 起，图上能看见的是截断之后的形状。
+
+把 (4) 乘上 \(x_{aa}f\) 再积分。常数 \(\beta\) 那一项是 \(\beta\int x_{aa}f\,ds\)，由 (1) 为 0。每一项示性函数把积分限制到某个下水平集 \(S\bigl(\phi_x^{-1}(\beta+i/n),a\bigr)\) 上，由 (2) 非正。原文把这一步收成
+
+\[
+\frac1n\sum_{i=0}^{\infty}\int_{S(\phi_x^{-1}(\beta+i/n),a)}x_{aa}(s,a)\,f(s)\,ds\le 0. \tag{5}
+\]
+
+勘注：(4) 从 \(i=1\) 求和，(5) 印成从 \(i=0\) 起。按正文，第一步代入 (4)，第三步用 (1) 消去 \(\beta\int x_{aa}f\)，末步的不等号来自 (2)。消去之后逻辑上应只剩 \(i\ge 1\)。多出来的 \(i=0\) 项仍是一个下水平集积分，(2) 保证它非正，所以不等号方向不受影响，但等号链与「第三步来自 (1)」并不逐项相符；叠印也使中间两行无法逐符号核对。
+
+作者接着写，由 (5)，
+
+\[
+\int\phi_x^\beta\bigl(x(s,a)\bigr)\,x_{aa}(s,a)\,f(s)\,ds
+=\lim_{n\to\infty}\int\phi_x^{\beta,n}\bigl(x(s,a)\bigr)\,x_{aa}\,f(s)\,ds\le 0, \tag{6}
+\]
+
+再令 \(\beta\to-\infty\)，用单调收敛定理得到 \(\int\phi_x\,x_{aa}\,f\,ds\le 0\)。截断再把下界送到 \(-\infty\)，是为了覆盖 \(\phi_x\) 取负值的区域：命题不假设 \(\phi\) 递增，边际可以是负的，不能把 \(\phi_x\) 直接写成一串正高度的示性函数。勘注：正文先说阶梯从上方一致逼近，积分极限时点名的却是单调收敛定理，没有另写阶梯对 \(n\) 单调，也没有写 \(x_{aa}f\) 的可积支配。充分性的符号方向依赖 (5) 的极限非正，这一步的定理名称比论证更窄。
+
+必要性用两个凹的反例，说明 (1) 或 (2) 失败时存在凹的 \(\phi\) 使 \(\phi^T\) 不凹。
+
+若 (1) 失败，即存在 \(\lambda\neq 0\) 使 \(\int x_{aa}f\,ds=\lambda\)。取 \(\phi(x)=\lambda x\)。它是凹的（也是凸的），\(\phi_x=\lambda\)，\(\phi_{xx}=0\)。代入 (3)，\(\partial^2\phi^T/\partial a^2=\lambda\cdot\lambda=\lambda^2>0\)，故 \(\phi^T\) 不凹。斜率必须取成积分值本身，乘积才是平方；任意斜率不能保证二阶导变号。
+
+若 (2) 失败，即存在 \(\alpha\) 使 \(\int_{S(\alpha,a)}x_{aa}f\,ds=\mu>0\)。记补集 \(S^c(\alpha,a)\equiv\{s\mid x(s,a)>\alpha\}\)。这一步用到 (1)：补集上的积分等于 \(-\mu<0\)。因此 (2) 的必要性是在 (1) 已经成立时证明的；(1) 本身失败时，上一段的线性反例已经够用。构造
+
+\[
+\phi(x)=\begin{cases}
+\mu x & \text{若 }x\le\alpha,\\
+-\mu x & \text{若 }x>\alpha.
+\end{cases}
+\]
+
+斜率在 \(\alpha\) 处从 \(\mu\) 降到 \(-\mu\)，故 \(\phi\) 凹。作者写 \(\phi_{xx}=0\)，并且
+
+\begin{align}
+\phi_x(x)&=\begin{cases}\mu & x\le\alpha,\\ -\mu & x>\alpha,\end{cases} \tag{7}\\
+\phi_x\bigl(x(s,a)\bigr)&=\begin{cases}\mu & s\in S(\alpha,a),\\ -\mu & s\in S^c(\alpha,a).\end{cases} \tag{8}
+\end{align}
+
+代入 (3)，\(\phi_{xx}\) 项被丢掉，只剩
+
+\[
+\frac{\partial^2\phi^T(a)}{a^2}
+=\mu\int_{S}x_{aa}f\,ds-\mu\int_{S^c}x_{aa}f\,ds
+=\mu^2+\mu^2=2\mu^2>0. \tag{9}
+\]
+
+勘注：(9) 左端分母印成 \(a^2\)，少一个 \(\partial\)。折点处 \(\phi\) 不可二阶导，分布意义上 \(\phi_{xx}\) 在 \(x=\alpha\) 是非正的原子；(3) 是为二阶可微的 \(\phi\) 写的。作者把 \(\phi_{xx}\) 当成 0，使二阶导恰好等于 \(2\mu^2\)。若折点原子进入积分且 \(x_a\neq 0\)，它只会再减去一个非负量，原文没有处理这一项。
+
+最后，\(x(s,a)\) 对 \(a\) 线性则 \(x_{aa}=0\)，(1) 与 (2) 同时成立。这只是充分的特例，不是必要条件。
+
+### 第 3 节：委托—代理规划与命题 2
+
+一个委托人、一个代理人。代理人选择努力 \(a\in\mathbb{R}_+\)，随机产生信号 \(\tilde x\)，密度 \(f(x\mid a)\)。结果由 \(\pi(x)\) 决定，支付规则为 \(s(x)\)。委托人风险中性（risk neutral），收益是 \(\pi(x)-s(x)\)。代理人风险厌恶（risk averse），效用为 \(u\bigl(s(x)\bigr)\)，努力成本 \(c(a)\) 递增且凸。委托人选择目标行动 \(a^*\) 和合同 \(s^*(\cdot)\)，求解原文所写的 “follow program”（勘注：应为 following）：
+
+\begin{align}
+\max_{a^*,\,s^*(\cdot)}&\int\bigl[\pi(x)-s^*(x)\bigr]f(x\mid a^*)\,dx, \tag{10}\\
+\text{s.t. }&\int u\bigl(s^*(x)\bigr)f(x\mid a^*)\,dx-c(a^*)\ge 0, \tag{11}\\
+a^*&=\arg\max_a\int u\bigl(s^*(x)\bigr)f(x\mid a)\,dx-c(a). \tag{12}
+\end{align}
+
+(11) 是参与约束（participation constraint）：期望效用不低于外部保留效用（reservation utility），保留效用规范化为 0。(12) 是激励相容约束（incentive compatibility constraint）：给定 \(s^*\)，\(a^*\) 使代理人的期望效用最大。(12) 是一整族约束。一阶方法把它换成一阶必要条件
+
+\[
+\int u\bigl(s^*(x)\bigr)\,f_a(x\mid a^*)\,dx-c_a(a^*)=0, \tag{13}
+\]
+
+下标表示对 \(a\) 的偏导。作者写：一阶方法有效，若
+
+\[
+\int u\bigl(s^*(x)\bigr)\,f(x\mid a)\,dx\quad\text{对 }a\text{ 凹}. \tag{14}
+\]
+
+模型已设 \(c\) 凸，故 \(-c\) 凹。(14) 加上这一维持假设，净目标 \(\int u(s^*)f\,dx-c(a)\) 对 \(a\) 凹，满足 (13) 的内点临界点就是全局最大。正文没有把 \(-c\) 的凹性再写一遍，有效性判据只印了 (14)。
+
+命题 2（第 3 节）。若 \(s^*(x)\) 凹，且条件 (1)、(2) 成立，则 (14) 成立，一阶方法有效。
+
+证明只有复合。\(u\) 递增且凹，\(s^*\) 对 \(x\) 凹，则 \(u(s^*(x))\) 对 \(x\) 凹：先用 \(u\) 递增保住 \(s^*\) 的凹组合，再用 \(u\) 自己的凹性。令 \(\phi=u\circ s^*\)，命题 1 给出 \(\int u(s^*(x))f(x\mid a)\,dx\) 对 \(a\) 凹。这里的密度表述和命题 1 的状态空间表述靠第 2 节开头的等价写法接上：(1)、(2) 约束的是 \(x(s,a)\)，不是直接写在 \(f(x\mid a)\) 上的条件。
+
+\(u\circ s^*\) 凹并不要求 \(s^*\) 非降。\(s^*\) 可以在一段上下降，复合效用仍然凹，只是不再单调。命题 1 允许 \(\phi_x\) 为负，所以这一步用得上。期刊页 590 的推论就是这一句：就作者所称，这是委托—代理文献里第一次不必要求合同非降，一阶方法仍然有效。命题 2 的假设里，合同的凹性是外加的，不是从规划 (10)–(12) 解出来的。
+
+## 估计与经验
+
+本文没有估计量、样本或回归表，也没有数值算例。唯一的图是图 1，横轴为 \(x\)，纵轴为边际高度 \(\beta,\beta+1/n,\ldots,\beta+4/n\)，用来示意式 (4) 的阶梯如何从上方逼近一条下降的边际曲线，不包含可引用的数量。
+
+## 文献谱系
+
+引言里真正进入对比的只有两支，都是关于积分保什么性质，不是关于某一条最优合同的形状。
+
+Jewitt（1988）与 Conlon（2009）给出单调性与凹性同时保持的充分条件。本文把这两条性质拆开，去掉单调，改求凹性保持的充要条件。Conlon（2009）的补充材料列为参考文献的第二条，脚注 1 写成 “Conlon, 2009 a,b”；补充材料的证明没有用在命题 1 里。
+
+脚注 1 把一阶方法的文献列成一串：Rogerson（1985）、Jewitt（1988）、Sinclair-Desgagné（1994）、Mirrlees（1999）、Conlon（2009）的正文与补充、Jung 与 Kim（2015），以及 Xie（2017）。除 Jewitt 与 Conlon 外，正文没有复述这些文章里的分布条件，也没有逐篇说明它们是否把合同单调写进假设。作者的原话是：只要最优合同凹，就可以为一阶方法辩护，而且这是相关文献里第一次不必要求合同单调。这个「第一次」是作者对上述名单的总判断，不是从名单里哪一条定理推导出来的。
+
+勘注：脚注 1 把 Sinclair-Desgagné 印成 Sinclaire-Desgagne，参考文献拼写正确。参考文献把 Rogerson（1985）的页码印成 1357–367。Xie（2017）在参考文献中署名为 Jia Xie，题为 *Information, Risk Sharing and Incentives in Agency Problems*，*International Economic Review*，页 157–182；它只出现在脚注名单里，命题 1 和命题 2 都不用它的结论。
+
+## 明确不覆盖
+
+命题 2 假设最优合同已经凹，但不从 (10)–(12) 证明凹性，也不给 \(1/u'(s(x))\) 那种逐点最优条件。没有例子表明 (1)、(2) 成立而 \(s^*\) 在某处下降，因此「合同不必非降」只是逻辑上的许可，不是构造出来的合同。
+
+(1) 与 (2) 写在状态空间映射 \(x(s,a)\) 上。正文没有把它们改写成只含 \(f(x\mid a)\) 及其对 \(a\) 的导数的条件，也没有讨论这个映射何时存在。线性映射只是使 \(x_{aa}=0\) 的充分特例。
+
+(2) 的反例在证明中用了 (1) 来决定补集积分的符号。多信号、离散努力、有限责任、委托人风险厌恶、保留效用的比较静态，都不在模型里。参与约束是否绑紧、成本函数除递增且凸以外的形状，都没有再讨论。没有数据，也没有校准。
+
+## 阅读路径
+
+先读第 1 节对 \(\phi^T\) 的定义，以及它和 Jewitt、Conlon 的差别：这里只保凹。再读命题 1 的 (1)、(2)；若只想知道结论怎么用，可以停在「\(x(s,a)\) 对 \(a\) 线性则两条都成立」。式 (4) 到 \(\beta\to-\infty\) 是唯一较长的论证，图 1 只是 (4) 的图。第 3 节的规划 (10)–(14) 很短，命题 2 的证明就是 \(u\) 与凹合同的复合。期刊页 590 上那句「合同不必非降」是命题 2 的推论，不是另一个命题。式 (3)–(6) 以叠印后仍能对上的那一层为准。
+
+## 术语对照
+
+| 中文 | English |
+|---|---|
+| 凹性保持积分 | concavity-preserving integration |
+| 凹性保持 | concavity preserving |
+| 单调性保持 | monotonicity preserving |
+| 一阶方法 | first-order approach |
+| 委托—代理 | principal-agent |
+| 状态空间表述 | state-space formulation |
+| 下水平集 | lower contour set \(S(\alpha,a)=\{s\mid x(s,a)\le\alpha\}\)；原文未用英文名称，只给集合定义 |
+| 参与约束 | participation constraint |
+| 激励相容约束 | incentive compatibility constraint |
+| 保留效用 | reservation utility |
+| 风险中性 | risk neutral |
+| 风险厌恶 | risk averse |
+
+术语表里尚无上表各词。本文后文只用上表中文。「下水平集」是按 \(S(\alpha,a)\) 的定义采用的称呼，原文没有这个英文词。
+
+## 来源定位
+
+本地 PDF：`papers/xie-2018-concavity-preserving-integration-and-its.pdf`。命题 1 在第 2 节，式 (1)–(9)，图 1 在期刊页 587。命题 2 在第 3 节，规划与一阶条件为式 (10)–(14)，推论在期刊页 590。脚注 1 在期刊页 586。参考文献在期刊页 590。

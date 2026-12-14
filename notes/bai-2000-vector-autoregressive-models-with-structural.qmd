@@ -1,0 +1,495 @@
+---
+title: "回归系数与协方差同时变点的向量自回归"
+subtitle: "Bai, Annals of Economics and Finance (2000)"
+description: "多元自回归允许回归系数与协方差在共同的未知日期多次跳跃，用拟极大似然估计变点。固定幅度与收缩幅度下分别给出收敛速率、极限分布，并用信息准则估计变点个数。"
+date: 2000-11-01
+categories: [AEF2000, 结构变化, 向量自回归]
+paper-id: bai-2000-vector-autoregressive-models-with-structural
+lang: zh-CN
+---
+
+## 导览
+
+| 项目 | 内容 |
+|---|---|
+| 作者 | Jushan Bai（Department of Economics, Boston College, Chestnut Hill, MA 02467；E-mail: jushan.bai@bc.edu） |
+| 出处 | *Annals of Economics and Finance*，第 1 卷第 2 期，2000 年 11 月。PDF 首页印期刊页码 303–339；书目元数据无期刊页码，页码取自 PDF |
+| DOI | 官方记录未见 DOI。正文链接 <http://aeconf.com/Articles/Nov2000/aef010204.pdf>。首页下方 1529-7373/2000 是刊号，不是 DOI |
+| 日期 | 2000-11-01（发行月为 2000 年 11 月，日未知，取该月 1 日） |
+| 页数 | 37（`pdfinfo`） |
+
+本文讨论带多个未知变点（change point）的向量自回归（vector autoregressive, VAR）。与只允许回归系数跳跃、且只有一个共同变点的 Bai、Lumsdaine and Stock（1998）不同，这里回归系数和方差—协方差矩阵（variance-covariance matrix）都可以按制度改变，变点个数也可以多于一个。估计量是拟极大似然（quasi-maximum likelihood, QMLE）。变点日期在真实时间指标上的误差不随样本量扩大而扩大（固定跳跃幅度时为 $O_p(1)$）；协方差的跳跃本身提供识别变点的信息。全文无数据、无模拟表。
+
+## 问题与模型
+
+### 为什么要在 VAR 里做多个变点，并且允许协方差跳跃
+
+第 1 节把结构变化（structural change）理解成政策制度、经济结构关系或简约式关系的改变，并以菲利普斯曲线随时间移动为例（Alogoskoufis and Smith，1991）。政策含义用两篇应用文献说明，本文自己不做估计：Feldstein and Stock（1993）用结构变化方法发现 M1 与 GDP 的关系很不稳定、M2 与 GDP 相对稳定；Roley and Wheatley（1990）靠估计位移时点，区分利率对货币公告意外的反应是随新制度立即改变，还是随美联储信誉逐步建立。这两篇都不是本文的样本，下文不转述其中的数值。
+
+统计上的直接前驱是 Bai、Lumsdaine and Stock（1998）。该文的结论被本文当作动机：变点估计的精度不能靠把样本拉长来提高，但可以靠加入具有共同变点的序列来提高。因此多方程、共同变点比单方程更值得做。该文只有一个变点，而且只允许回归系数变、不允许协方差变。本文把变点个数放到 $m$ 个，并允许协方差矩阵按制度不同，以便描述经济时间序列的波动率变化。引言说明，所得结论也覆盖单变量时间序列、横截面回归和似不相关回归（seemingly unrelated regressions）；后两类没有单独的定理，只是模型（2）的回归元不必来自滞后 $Y$ 时论证仍然适用。
+
+### 带 $m$ 个变点的 VAR
+
+第 2 节的模型（1）是 $r$ 维序列 $Y_t$。扰动 $\eta_t$ 也是 $r\times 1$，不可观测，$E\eta_t=0$，$\mathrm{Var}(\eta_t)=I_r$。系数 $A_{i,j}$ 为 $r\times r$。真实变点 $k_1^0<\cdots<k_m^0$ 未知，记 $k_0^0=0$、$k_{m+1}^0=T$。第 $i$ 个制度（$t=k_{i-1}^0+1,\ldots,k_i^0$，$i=1,\ldots,m+1$）为
+
+$$
+Y_t=\mu_i+A_{i,1}Y_{t-1}+\cdots+A_{i,p}Y_{t-p}+(\Sigma_i^0)^{1/2}\eta_t.
+$$
+
+因而有 $m$ 个变点、$m+1$ 套参数。至少有一个系数在自回归部分或协方差矩阵上发生跳跃：要么 $(\mu_i,A_{i,1},\ldots,A_{i,p})\neq(\mu_{i+1},A_{i+1,1},\ldots,A_{i+1,p})$，要么 $\Sigma_i^0\neq\Sigma_{i+1}^0$，要么两者同时发生。协方差允许跨制度不同，是相对于 Picard（1985）和 Bai、Lumsdaine and Stock（1998）的主要模型差异。Picard 讨论单变量、单变点且方差不变；Ng and Vogelsang（1997）只允许 VAR 截距移动。
+
+勘注：节首写 “with $m$ regimes”，模型（1）却有 $m+1$ 套 $(\mu_i,A_{i,\cdot},\Sigma_i^0)$。后文 $m$ 一律是变点个数，制度个数是 $m+1$。同页把相邻制度的比较下标写成 $i=1,\ldots,m+1$，此时 $i+1$ 越出制度集合；与假设 A2 及 $m$ 个变点一致的比较范围是 $i=1,\ldots,m$。
+
+把回归元与系数堆叠起来得到模型（2）。令
+
+$$
+V_t'=(1,Y_{t-1}',\ldots,Y_{t-p}'),\qquad
+\theta_i^0=\mathrm{Vec}(\mu_i,A_{i,1},\ldots,A_{i,p}),
+$$
+
+则
+
+$$
+Y_t=(V_t'\otimes I_r)\theta_i^0+(\Sigma_i^0)^{1/2}\eta_t,\qquad t=k_{i-1}^0+1,\ldots,k_i^0.
+$$
+
+$\theta_i^0$ 的维数是 $r(1+rp)$。整套回归系数记为 $\beta=(\theta_1,\ldots,\theta_{m+1})$，整套协方差记为 $\Gamma=(\Sigma_1,\ldots,\Sigma_{m+1})$，真值是 $\beta^0$ 与 $\Gamma^0$。似然使用 $Y_1,\ldots,Y_T$，条件于初始值 $Y_{-p+1},\ldots,Y_0$。
+
+### 拟似然、似然比与搜索集合
+
+拟密度取多元正态的核，但不假定 $\eta_t$ 真为正态。对一段参数 $(\theta_i,\Sigma_i)$，
+
+$$
+f(Y_t\mid Y_{t-1},\ldots,Y_{t-p};\theta_i,\Sigma_i)
+=\frac{1}{(2\pi\det\Sigma_i)^{1/2}}
+\exp\Bigl\{-\frac12\bigl[Y_t-(V_t'\otimes I_r)\theta_i\bigr]'\Sigma_i^{-1}\bigl[Y_t-(V_t'\otimes I_r)\theta_i\bigr]\Bigr\}.
+$$
+
+全样本拟似然是各制度、各时点密度的乘积。参数 $(\beta,\Gamma,k_1,\ldots,k_m)$ 由最大化该乘积得到。Bai and Perron（1998，1999）指出，无论 $m$ 多大，不同区段至多 $O(T^2)$ 个，因此全体拟极大似然计算量是 $O(T^2)$ 量级，而不是对变点组合做穷举指数。
+
+理论分析用拟似然比。记真实扰动 $\varepsilon_t=(\Sigma_i^0)^{1/2}\eta_t$（$t$ 落在第 $i$ 个制度）。全样本拟似然比 $\Lambda_T(k_1,\ldots,k_m,\beta,\Gamma)$ 是「候选分割与候选参数下的拟密度乘积」除以「真实变点与真实参数下的拟密度乘积」；分母也可写成 $\prod_{t=1}^T f(\varepsilon_t)$，其中 $f(\varepsilon_t)$ 是 $N(0,\Sigma_i^0)$ 的密度。在真参数、真变点处 $\Lambda_T=1$。给定分割后先对 $(\beta,\Gamma)$ 求上确界，得到 $\Lambda_T(k_1,\ldots,k_m)$。变点估计是
+
+$$
+(\hat k_1,\ldots,\hat k_m)=\operatorname{argmax}\Lambda_T(k_1,\ldots,k_m),
+$$
+
+式（3）。$\hat\theta_i$、$\hat\Sigma_i$ 是在估计分割所确定的第 $i$ 段子样本上的拟极大似然，式（4）把它们收成 $\hat\beta$ 与 $\hat\Gamma$。计算附录写明，第 $i$ 段是 $(k_{i-1},k_i]$，而不是从 $\hat k_i$ 再往后数一段。
+
+勘注：印出的拟密度把 $2\pi$ 的幂写成 $-1/2$，这是一元正态的归一化；多元正态应为 $(2\pi)^{-r/2}(\det\Sigma_i)^{-1/2}$。$\det\Sigma_i$ 的幂仍是 $-1/2$，与维数无关，二次型也是多元形式。常数 $(2\pi)$ 的幂不进入变点的 $\operatorname{argmax}$。计算附录干脆只保留 $\sum_i(k_i-k_{i-1})\log\det\hat\Sigma_i$ 并对其最小化，与高斯拟似然在残差协方差处集中之后、再丢掉不含参数的项等价。
+
+式（3）的上确界限制在修剪过的分割集合上。对 $m\ge 2$ 和小数 $\nu>0$，式（5）定义
+
+$$
+K_\nu=\bigl\{(k_1,\ldots,k_m):k_2-k_1\ge T\nu,\ldots,k_m-k_{m-1}\ge T\nu,\ 1<k_i<T\bigr\}.
+$$
+
+中间制度在搜索中至少相隔 $\nu T$，但第一段和最后一段的长度没有下界。单个变点时搜索整段 $[1,T]$。两个变点时只要求 $k_1$ 与 $k_2$ 相距 $\nu T$；实践中 $\nu T$ 通常取一个小整数。$\nu$ 可以任意小，所以允许候选变点全部落进同一个真实制度，即 $k_i^0<k_1<\cdots<k_m<k_{i+1}^0$。修剪的作用是证明，不是对边缘制度的实质性约束。
+
+多个变点比单变点难，原因写在第 2 节末：单变点时第一制度的左端点和第二制度的右端点是已知的样本端点；多变点时，一个候选制度可以和真实制度完全不重叠。后文的速率证明把这种错位收成若干个「不含变点的区段」乘上一个含变点的短窗，再分别用附录引理控制。
+
+## 识别或主要命题
+
+变点不是由矩条件解出来的，而是由拟似然在分割上的最大值定义的。识别所依赖的是相邻制度参数确实不同（A2 或收缩形式 A4），以及每个制度的长度随 $T$ 成比例增长（A3）。协方差跳跃和系数跳跃进入同一个目标函数，所以即令回归系数不变，只要 $\Sigma_i^0\neq\Sigma_{i+1}^0$，变点仍然可识别。第 3 节把固定幅度和收缩幅度分开做极限分布：固定幅度的极限过程依赖 $\varepsilon_t$ 的整个分布，不能直接做区间；收缩幅度把该过程收成带漂移的两侧布朗运动（Brownian motion），尺度可以用估计量替换。
+
+### 假设
+
+**A1.** $\{\eta_t,\mathcal F_t\}$ 是鞅差（martingale difference）。$\mathcal F_t=\sigma\{Y_t,Y_{t-1},\ldots\}$，$E(\eta_t\mid\mathcal F_{t-1})=0$，$E(\eta_t\eta_t'\mid\mathcal F_{t-1})=I_r$，并且 $\sup_t E(\lVert\eta_t\rVert^{4+\delta})<\infty$。
+
+**A2.** $(\theta_i^0,\Sigma_i^0)\neq(\theta_{i+1}^0,\Sigma_{i+1}^0)$：这两套参数至少有一个对应元素不同。每个真实制度的 $(\theta_i^0,\Sigma_i^0)$ 对应于一个平稳过程，单位根和爆炸根被排除。
+
+**A3.** $k_i^0=[T\tau_i^0]$，$0<\tau_1^0<\cdots<\tau_m^0<1$。每个制度的观测数随 $T$ 上升。作者明确说这不是数据的真实生成方式，只是渐近分析的装置；有限样本里它自动成立。变点估计的精度主要不由 $T$ 决定，而由跳跃幅度决定。正文提到已有模拟表明渐近分布对有限样本可用，但没有给出设计或数字。
+
+估计的样本分数是 $\hat\tau_i=\hat k_i/T$。
+
+**A4（收缩幅度，shrinking shifts）。** $\theta_{i+1,T}^0-\theta_{i,T}^0=v_T\delta_i$，$\Sigma_{i+1,T}^0-\Sigma_{i,T}^0=v_T\Phi_i$，$(\delta_i,\Phi_i)\neq 0$ 不依赖 $T$，且
+
+$$
+v_T\to 0,\qquad \frac{\sqrt T\, v_T}{(\log T)^2}\to\infty.
+$$
+
+同时每个制度的协方差水平收敛到同一个正定矩阵：$\Sigma_{i,T}^0\to\Sigma_0$。$v_T$ 只是理论装置，不必估计。下文在不引起混淆时省略参数上的 $T$。
+
+A4 的设计写得很具体，是为了避免把问题化成噪声消失或化成固定幅度。若令协方差本身等于 $v_T\Sigma$，则 $v_T\to 0$ 意味着极限里没有噪声。若令系数水平本身等于 $v_T\theta$，则信息噪声比 $\lVert\Sigma_{i,T}^0\rVert/\lVert\theta_{i,T}^0\rVert$ 是常数，极限与固定幅度相同。因此只让相邻制度之差缩小，协方差水平都趋向同一个正定阵：跳跃越小，变点越难找，问题才非平凡。
+
+### 固定幅度：速率与不可枢轴的极限
+
+**定理 1（A1–A3）。** 对每个变点 $i=1,\ldots,m$ 和每个制度 $i=1,\ldots,m+1$，
+
+$$
+T(\hat\tau_i-\tau_i^0)=O_p(1),\qquad
+\sqrt T(\hat\theta_i-\theta_i^0)=O_p(1),\qquad
+\sqrt T(\hat\Sigma_i-\Sigma_i^0)=O_p(1).
+$$
+
+分数 $\hat\tau_i$ 以快于 $\sqrt T$ 的速度贴近 $\tau_i^0$。用日历时间写就是 $\hat k_i=k_i^0+O_p(1)$：样本再长，估计变点离开真变点的观测个数仍以概率停留在一个不随 $T$ 增长的范围里。系数和协方差则是常规的 $\sqrt T$ 一致。
+
+**推论 1（定理 1 的假设）。** $\hat\beta$ 与 $\hat\Gamma$ 的极限分布，和变点 $k_1^0,\ldots,k_m^0$ 已知时相同。
+
+理由是错分的观测只有 $O_p(1)$ 个，放进样本平均后是 $O_p(T^{-1})$，乘上 $\sqrt T$ 后趋于零，不改变系数与协方差的 $\sqrt T$ 极限。正文把这一步指向 Bai（1997）和 Bai and Perron（1998），没有再展开渐近方差公式。因此本文给出变点已知与未知的分布等价，但不给出 $\sqrt T(\hat\theta_i-\theta_i^0)$ 的具体协方差。
+
+固定幅度下变点的极限用一个定义在整数上的随机过程描述。令 $\Delta\theta_i=\theta_{i+1}^0-\theta_i^0$。对 $r=1,2,\ldots$，式（6）为
+
+\begin{align*}
+W_1^{(i)}(r)
+&=-\frac r2\bigl(\log\lvert\Sigma_i^0\rvert-\log\lvert\Sigma_{i+1}^0\rvert\bigr)\\
+&\quad-\frac12\sum_{t=k_i^0+1}^{k_i^0+r}
+\varepsilon_t'\bigl((\Sigma_i^0)^{-1}-(\Sigma_{i+1}^0)^{-1}\bigr)\varepsilon_t\\
+&\quad-\Delta\theta_i'\sum_{t=k_i^0+1}^{k_i^0+r}(V_t\otimes I_r)(\Sigma_i^0)^{-1}\varepsilon_t\\
+&\quad-\frac12\Delta\theta_i'\sum_{t=k_i^0+1}^{k_i^0+r}
+\bigl(V_t V_t'\otimes(\Sigma_i^0)^{-1}\bigr)\Delta\theta_i.
+\end{align*}
+
+对 $r=-1,-2,\ldots$，式（7）把窗口放在变点左侧（真实制度是 $i$，却用制度 $i+1$ 的参数去算）：
+
+\begin{align*}
+W_2^{(i)}(r)
+&=-\frac r2\bigl(\log\lvert\Sigma_{i+1}^0\rvert-\log\lvert\Sigma_i^0\rvert\bigr)\\
+&\quad-\frac12\sum_{t=k_i^0+r}^{k_i^0}
+\varepsilon_t'\bigl((\Sigma_{i+1}^0)^{-1}-(\Sigma_i^0)^{-1}\bigr)\varepsilon_t\\
+&\quad+\Delta\theta_i'\sum_{t=k_i^0+r}^{k_i^0}(V_t\otimes I_r)(\Sigma_{i+1}^0)^{-1}\varepsilon_t\\
+&\quad-\frac12\Delta\theta_i'\sum_{t=k_i^0+r}^{k_i^0}
+\bigl(V_t V_t'\otimes(\Sigma_{i+1}^0)^{-1}\bigr)\Delta\theta_i.
+\end{align*}
+
+两侧过程拼成 $W^{(i)}(r)$：$r>0$ 用 $W_1^{(i)}$，$r<0$ 用 $W_2^{(i)}$，$r=0$ 为 0。它只依赖真实参数和真实扰动，不依赖估计量。$r>0$ 的四项来自「在真变点右侧 $r$ 个观测上，用左侧参数相对用右侧真参数的对数密度比」：前两项是协方差用错的行列式项和二次型项，后两项是系数用错带来的交叉项与平方项。对数变换不改变 $\operatorname{argmax}$。
+
+**定理 2（A1–A3，且每个 $\eta_t$ 有连续分布）。**
+
+$$
+\hat k_i-k_i^0\ \xrightarrow{d}\ \operatorname{argmax}_r W^{(i)}(r).
+$$
+
+连续分布用来保证 $W^{(i)}$ 的最大值几乎处处唯一，从而 $\operatorname{argmax}$ 连续映射可以用。正文紧接着给了三条读法。
+
+1. 只有协方差跳跃时，$\Delta\theta_i=0$，式（6）、（7）的第三、四项消失，极限只由行列式差和二次型差决定。只有自回归参数跳跃时，前两项消失，退回 Bai（1997）和 Bai and Perron（1998）那一类结果。
+2. 极限依赖 $\varepsilon_t$ 的分布，不是渐近分布自由的。
+3. 因此写不出变点估计量的解析密度。办法是让跳跃幅度随 $T$ 收缩到零。收缩之后极限不再含多余参数，密度可以解析写出，置信区间就变得可计算。正文说这样做出的区间对大幅度跳跃也适用，仍无模拟数字。
+
+### 收缩幅度：速率、布朗运动极限与可计算的区间
+
+收缩幅度下还要两组泛函中心极限定理（functional central limit theorem）。注意 $E(\eta_t\eta_t')=I$。式（9）、（10）规定，在真变点右侧（左侧）长度约为 $v/v_T^2$ 的窗口上，
+
+$$
+v_T\sum(\eta_t\eta_t'-I)\Rightarrow\xi_1(v)\quad(v>0),
+\qquad
+v_T\sum(\eta_t\eta_t'-I)\Rightarrow\xi_2(-v)\quad(v<0).
+$$
+
+弱收敛在 $D[0,M]^{q^2}$ 上，$M<\infty$ 任意。脚注说明这等价于 Pollard（1984）意义下、$D[0,\infty)^{q^2}$ 上紧集拓扑的弱收敛。部分和只含 $O(v_T^{-2})$ 项，所以归一化因子是 $v_T$ 而不是窗口长度的平方根。把两侧接成 $\xi(v)$，$\xi(0)=0$，则 $\xi$ 的每个元素是实轴上的两侧布朗运动，但是非标准的：增量协方差由 $\eta_t\eta_t'-I$ 的方差决定，不一定是单位阵。
+
+回归元部分先定义式（11）：
+
+$$
+Q=\operatorname{plim}\frac{1}{\Delta k_i^0}
+\sum_{t=k_i^0+1}^{k_i^0+\Delta k_i^0}
+\bigl(V_t V_t'\otimes(\Sigma_{i+1}^0)^{-1}\bigr),
+$$
+
+$\Delta k_i^0=k_{i+1}^0-k_i^0$ 是第 $i+1$ 个制度的长度。收缩之后各制度的协方差都趋向 $\Sigma_0$，自回归系数之差也趋向零，所以这个 $Q$ 不依赖 $i$。式（12）要求
+
+$$
+v_T\sum_{t=k_i^0+1}^{k_i^0+[v/v_T^2]}
+\bigl[V_t\otimes(\Sigma_i^0)^{-1/2}\bigr]\eta_t
+\Rightarrow Q^{1/2}\zeta_1(v),\qquad v>0,
+$$
+
+$\zeta_1$ 是独立标准布朗运动组成的向量；$v<0$ 的极限记为 $Q^{1/2}\zeta_2(-v)$。接成实轴上的 $\zeta(v)$。$(\xi^{(i)},\zeta^{(i)})$ 是 $(\xi,\zeta)$ 的独立副本，各变点一张。
+
+令 $A_i=\Sigma_0^{-1/2}\Phi_i\Sigma_0^{-1/2}$。式（13）的极限过程是
+
+\begin{align*}
+\Lambda^{(i)}(v)
+&=-\lvert v\rvert\,4^{-1}\operatorname{tr}(A_i^2)
++2^{-1}\operatorname{tr}\bigl(A_i\xi^{(i)}(v)\bigr)\\
+&\quad+\delta_i'Q^{1/2}\zeta^{(i)}(v)
+-\frac12\lvert v\rvert\,\delta_i'Q\delta_i.
+\end{align*}
+
+四项分别对应：协方差跳跃的确定性曲率、协方差跳跃的随机项、系数跳跃的随机项、系数跳跃的确定性曲率。曲率都是负的，所以过程在 $v=0$ 附近倾向取到最大。
+
+**定理 4（A1–A4 以及（9）–（12））。** 在 $v\in[-M,M]$ 的紧集上，
+
+$$
+\log\frac{\Lambda_T(\hat k_1,\ldots,\hat k_{i-1},\,k_i^0+[v/v_T^2],\,\hat k_{i+1},\ldots,\hat k_m)}
+{\Lambda_T(\hat k_1,\ldots,\hat k_{i-1},\,k_i^0,\,\hat k_{i+1},\ldots,\hat k_m)}
+\Rightarrow\Lambda^{(i)}(v).
+$$
+
+也就是说，其他变点放在它们的估计值上、只把第 $i$ 个变点从真值挪开 $[v/v_T^2]$ 个观测，对数似然比的极限就是 $\Lambda^{(i)}$。
+
+**定理 5（定理 4 的假设）。**
+
+$$
+v_T^2(\hat k_i-k_i^0)\ \xrightarrow{d}\ \operatorname{argmax}_v\Lambda^{(i)}(v).
+$$
+
+**定理 3（A1–A4）。** 速率比固定幅度慢一截，系数和协方差的速率不变：
+
+$$
+T v_T^2(\hat\tau_i-\tau_i^0)=O_p(1),\qquad
+\sqrt T(\hat\beta_T-\beta_T^0)=O_p(1),\qquad
+\sqrt T(\hat\Gamma_T-\Gamma_T^0)=O_p(1).
+$$
+
+日历时间上 $\hat k_i-k_i^0=O_p(v_T^{-2})$。$v_T$ 越小，变点估计越散，但仍然是 $o_p(\sqrt T)$：由（8），$\sqrt T\, v_T^2$ 相对 $(\log T)^2 v_T$ 还要更大，错分观测对样本平均的贡献乘上 $\sqrt T$ 后消失。所以收缩并不毁掉系数的 $\sqrt T$ 一致性。
+
+勘注：推论 2 印成 “Under the assumptions of Theorem 2”，但它排在定理 3 之后，结论是收缩幅度下 $\hat\beta$、$\hat\Gamma$ 的极限分布与变点已知时相同。按上下文，假设应是定理 3（A1–A4），不是固定幅度的定理 2。
+
+$\xi$ 与 $\zeta$ 一般相关。若所有分量的三阶矩为零，$E(\eta_{tk}\eta_{t\ell}\eta_{th})=0$，则二者独立；正态 $\eta_t$ 满足这一点。
+
+**推论 3（定理 4，外加三阶矩为零）。** 记 $\Omega=\operatorname{var}(\bar\xi(1))$，$\bar\xi=\operatorname{vec}(\xi)$，$U(v)$ 为实轴上的标准两侧布朗运动。则
+
+$$
+\left[
+\frac{\bigl(2^{-1}\operatorname{tr}(A_i^2)+\delta_i'Q\delta_i\bigr)^2}
+{4^{-1}\operatorname{vec}(A_i)'\Omega\operatorname{vec}(A_i)+\delta_i'Q\delta_i}
+\right]
+v_T^2(\hat k_i-k_i^0)
+\ \xrightarrow{d}\ 
+\operatorname{argmax}_v\bigl\{U(v)-\lvert v\rvert/2\bigr\}.
+$$
+
+括号里的比是信号平方除以随机项的方差。记 $c=2^{-1}\operatorname{tr}(A_i^2)+\delta_i'Q\delta_i$，随机项 $\tfrac12\operatorname{tr}(A_i\xi)+\delta_i'Q^{1/2}\zeta$ 的单位时间方差为 $b^2=4^{-1}\operatorname{vec}(A_i)'\Omega\operatorname{vec}(A_i)+\delta_i'Q\delta_i$。附录对推论 3 的证明用时间变换：$\operatorname{argmax}_v\{-\lvert v\rvert c/2+b B(v)\}$ 与 $(b^2/c^2)$ 倍的 $\operatorname{argmax}\{-\lvert s\rvert/2+B(s)\}$ 同分布，于是 $(c^2/b^2)\,v_T^2(\hat k_i-k_i^0)$ 收敛到后一个 $\operatorname{argmax}$。$\Omega$ 因为 $\xi$ 对称而奇异，$\operatorname{vec}(\xi)$ 有重复分量。注 3.1 说明 $\operatorname{tr}(A_i\xi(1))=\sum_h a_{hh}\xi_{hh}+2\sum_{h<\ell}a_{h\ell}\xi_{h\ell}$，用非冗余元素的协方差算方差，结果与 $\operatorname{vec}(A_i)'\Omega\operatorname{vec}(A_i)$ 相同。
+
+定义 $V^*=\operatorname{argmax}_v\{U(v)-\lvert v\rvert/2\}$。它的解析密度见 Bai（1997）及其所引文献，本文不重印。
+
+推论 3 里的 $v_T$、$\delta_i$、$\Phi_i$ 不可直接使用。可行尺度用相邻制度的估计差代替。令 $\hat B_i=\hat\Sigma_i^{-1/2}(\hat\Sigma_{i+1}-\hat\Sigma_i)\hat\Sigma_i^{-1/2}$，它估计的是 $A_i v_T$；$\hat\theta_{i+1}-\hat\theta_i$ 估计的是 $\delta_i v_T$。分子分母同乘 $v_T^2$ 之后，$v_T$ 被消掉。
+
+**推论 4（推论 3 的条件；$\hat\Omega$、$\hat Q$ 分别一致估计 $\Omega$、$Q$）。**
+
+$$
+\left[
+\frac{\bigl(2^{-1}\operatorname{tr}(\hat B_i^2)+(\hat\theta_{i+1}-\hat\theta_i)'\hat Q(\hat\theta_{i+1}-\hat\theta_i)\bigr)^2}
+{4^{-1}\operatorname{vec}(\hat B_i)'\hat\Omega\operatorname{vec}(\hat B_i)+(\hat\theta_{i+1}-\hat\theta_i)'\hat Q(\hat\theta_{i+1}-\hat\theta_i)}
+\right]
+(\hat k_i-k_i^0)
+\ \xrightarrow{d}\ V^*.
+$$
+
+只证 $\hat\imath_i-\imath_i=o_p(1)$ 不够，因为 $\hat k_i-k_i^0=O_p(v_T^{-2})$ 在 $v_T\to 0$ 时趋于无穷。跳跃本身是 $O(v_T)$，和 $\hat\Sigma_i$、$\hat\theta_i$ 的 $\sqrt T$ 速率合在一起，尺度误差乘上 $(\hat k_i-k_i^0)$ 仍是 $o_p(1)$；附录写明该乘积实际是 $O_p\bigl(1/(\sqrt T\, v_T)\bigr)$。
+
+$\eta_t$ 独立同分布时，$\Omega$ 就是 $\operatorname{vec}(\eta_t\eta_t'-I)$ 的协方差，可用
+
+$$
+\hat\Omega=T^{-1}\sum_{t=1}^T\operatorname{vec}(\hat\eta_t\hat\eta_t'-I)\operatorname{vec}(\hat\eta_t\hat\eta_t'-I)'.
+$$
+
+$Q$ 有三种估计，利弊讨论指向 Bai and Perron（1999），本文不展开。
+
+1. 按制度长度加权，对照式（11）：$\hat Q=T^{-1}\sum_i\sum_t(V_t V_t'\otimes\hat\Sigma_{i+1}^{-1})$，内层和覆盖第 $i+1$ 段。
+2. 等权：$\bar\Sigma=(m+1)^{-1}\sum_{i=0}^{m}\hat\Sigma_i$，$\hat Q=T^{-1}\sum_{t=1}^T(V_t V_t'\otimes\bar\Sigma^{-1})$。
+3. 只使用变点 $i$ 之后那一段：$\hat Q=(\hat k_{i+1}-\hat k_i)^{-1}\sum_{t=\hat k_i+1}^{\hat k_{i+1}}(V_t V_t'\otimes\hat\Sigma_{i+1}^{-1})$。
+
+勘注：第一种写法的求和端点在正文里仍是真实变点 $k_i^0$、$\Delta k_i^0$，协方差则已换成 $\hat\Sigma$。作为估计量，端点必须换成 $\hat k$。第三种写法用的是估计变点。等权公式的下标从 $i=0$ 加到 $m$，共 $m+1$ 个制度，与 $\Gamma$ 的维数一致，只是编号比模型（1）的 $1,\ldots,m+1$ 挪了一位。
+
+单变量自回归可以把尺度收成标量。在估计分割上，
+
+$$
+\hat\sigma_i^2=\frac{1}{\hat k_i-\hat k_{i-1}}\sum_{t=\hat k_{i-1}+1}^{\hat k_i}(Y_t-V_t'\hat\theta_i)^2,
+\quad
+\hat H=T^{-1}\sum_{t=1}^T V_t V_t',
+$$
+
+$\hat\eta_t=(Y_t-V_t'\hat\theta_i)/\hat\sigma_i$（$t$ 属于第 $i$ 段），以及 $\hat B_i=(\hat\sigma_{i+1}^2-\hat\sigma_i^2)/\hat\sigma_i^2$、$\hat Q=\hat H/\hat\sigma^2$、$\hat\Omega=T^{-1}\sum_{t=1}^T(\hat\eta_t^2-1)^2$。其中 $\hat\sigma^2=T^{-1}\sum_{i=0}^{m}(\hat k_{i+1}-\hat k_i)\hat\sigma_{i+1}^2$ 是按长度加权的总方差。$\hat B_i$ 与 $\hat\Omega$ 此时都是标量。
+
+**推论 5（单变量，推论 4 的特例）。** 回归系数不变、只有方差跳跃时，
+
+$$
+\left[\frac{(\hat\sigma_{i+1}^2-\hat\sigma_i^2)^2}{\hat\sigma_i^4\hat\Omega}\right](\hat k_i-k_i^0)\ \xrightarrow{d}\ V^*.
+$$
+
+方差不变、只有回归参数跳跃时，
+
+$$
+\left[\frac{(\hat\theta_{i+1}-\hat\theta_i)'\hat H(\hat\theta_{i+1}-\hat\theta_i)}{\hat\sigma^2}\right](\hat k_i-k_i^0)\ \xrightarrow{d}\ V^*.
+$$
+
+正态还可以再消掉 $\Omega$。证明的关键是：正态下 $\{\eta_{tk}^2-1\}$ 与 $\{\eta_{tk}\eta_{t\ell}\}_{k<\ell}$ 不相关，$E(\eta_{tk}^2-1)^2=2$、$E(\eta_{tk}^2\eta_{t\ell}^2)=1$，因而 $\operatorname{vec}(A_i)'\Omega\operatorname{vec}(A_i)=2\operatorname{tr}(A_i^2)$。推论 3 的分子是分母的平方，尺度退化成 $2^{-1}\operatorname{tr}(A_i^2)+\delta_i'Q\delta_i$ 本身。
+
+**推论 6（$\eta_t\sim N(0,I)$ 的 VAR）。**
+
+$$
+\bigl[2^{-1}\operatorname{tr}(A_i^2)+\delta_i'Q\delta_i\bigr]\,v_T^2(\hat k_i-k_i^0)\ \xrightarrow{d}\ V^*,
+$$
+
+可行形式是
+
+$$
+\bigl[2^{-1}\operatorname{tr}(\hat B_i^2)+(\hat\theta_{i+1}-\hat\theta_i)'\hat Q(\hat\theta_{i+1}-\hat\theta_i)\bigr](\hat k_i-k_i^0)\ \xrightarrow{d}\ V^*.
+$$
+
+**推论 7（单变量且 $\eta_t\sim N(0,1)$）。**
+
+$$
+\left[
+\frac12\left(\frac{\hat\sigma_{i+1}^2-\hat\sigma_i^2}{\hat\sigma_i^2}\right)^2
++\frac{(\hat\theta_{i+1}-\hat\theta_i)'\hat H(\hat\theta_{i+1}-\hat\theta_i)}{\hat\sigma_i^2}
+\right]
+(\hat k_i-k_i^0)\ \xrightarrow{d}\ V^*.
+$$
+
+$\hat\sigma_i^2$ 换成总方差 $\hat\sigma^2$ 不改变极限。
+
+置信区间用推论 4 括号中的尺度，记为 $\hat a$，于是 $\hat a(\hat k_i-k_i^0)\to_d V^*$。$100(1-\alpha)\%$ 区间是
+
+$$
+[\hat k_i-h-1,\ \hat k_i+h+1],\qquad h=\lfloor c/\hat a\rfloor.
+$$
+
+$c$ 由 $V^*$ 的分布查出。正文给的例子是 $\alpha=0.05$ 时 $c=7.0$，出处是 Bai（1997），不是本文算出的表。区间两端各多放一个观测，不是对称的 $\hat k_i\pm h$。
+
+### 变点个数：信息准则
+
+第 4 节用 BIC 估计变点个数，起点是 Yao（1988）。Yao 只处理正态、独立同分布序列的均值跳跃，而且只覆盖固定幅度。本文把惩罚项放宽，固定幅度和满足（8）的收缩幅度都适用。
+
+记 $L(\hat k_1,\ldots,\hat k_m)$ 为允许 $m$ 个变点时、对分割和各段参数都取最大之后的拟似然（密度乘积）。准则是
+
+$$
+\operatorname{BIC}(m)=-\log L(\hat k_1,\ldots,\hat k_m)+m\, g(T),
+$$
+
+在 $m\le M$ 上最小化，$\hat m=\operatorname{argmin}_{m\le M}\operatorname{BIC}(m)$，其中真实个数 $m^0<M$。
+
+惩罚可以落在一个宽区间里，是因为两种错误的似然代价阶数不同。多估一个并不存在的变点，对数似然最多提高 $O_p(\log T)$（这是附录引理 2）。少估一个确实存在的变点，固定幅度下对数似然下降 $O(T)$，收缩幅度下下降 $O(T v_T^2)$。因此夹在 $\log T$ 与 $T v_T^2$ 之间的惩罚都能一致选出 $m^0$。
+
+**定理 6（A1–A4；$v_T\equiv 1$，或 $v_T\to 0$ 且满足（8））。** 若 $g(T)>0$、$g(T)/(T v_T^2)\to 0$ 且 $g(T)/\log T\to\infty$，则 $\hat m\to m^0$。
+
+证明的两半并不对称。$m<m^0$ 时至少有一个变点不能被一致估计到，于是存在一段长度至少为 $T\delta$ 的区段，其系数或协方差离开该段主导制度的真值至少 $b\sqrt T\, v_T$。引理 4（或（A.3））使这段的对数似然比小于 $-c T v_T^2$；其余段的对数似然比至多 $O_p(\log T)$。于是 $\operatorname{BIC}(m)-\operatorname{BIC}(m^0)$ 以趋向 1 的概率走到 $+\infty$。$m>m^0$ 时，每多放一个假变点只让对数似然比增加 $O_p(\log T)$，而惩罚至少多一个 $g(T)$，差值同样走到 $+\infty$。即使真实个数是 0 或 1，准则仍要求把更大的 $m$ 估一遍；计算量仍是 $O(T^2)$ 次拟极大似然，因为不同区段至多 $O(T^2)$ 个，动态规划（dynamic programming）再在这些区段值上选最优分割。动态规划的细节指向 Bai and Perron（1998）。
+
+### 附录里的速率命题和引理
+
+第 5 节强调：速率证明不使用 VAR 的特殊结构，只用一组关于目标函数的引理。极限分布是目标函数的局部性质，速率是整体性质，后者更难。因此同一组引理的对应物若能在广义矩或非线性模型里建立，速率就自动得到，极限分布则要按新的目标函数重做。这是方法上的声称，不是本文已经证明的广义矩定理或非线性变点定理。
+
+附录 A 先在无变点的平稳 VAR 上定义中心化的序贯拟似然比 $L(0,k;\theta,\Sigma)$：前 $k$ 个观测上，参数写成真值加 $T^{-1/2}$ 偏离，再除以真参数下的密度乘积。任意区段 $(k,\ell]$ 的似然比记为 $D(k,\ell;\theta,\Sigma)$，对参数取上确界后记为 $D(k,\ell)$。整样本 $\Lambda_T(k_1,\ldots,k_m)=D(0,k_1)\cdots D(k_m,T)$。一段若跨过真变点，可以拆成两段中心化似然比的乘积。引理 1–5 的证明指向 Bai、Lumsdaine and Stock（1998）的性质 1–3、5；引理 12 指向该文性质 6。
+
+**引理 1.** 对每个 $\delta\in(0,1]$，在 $T\delta\le k\le T$ 上，序贯估计 $\hat\theta(k)$、$\hat\Sigma(k)$ 以及 $L(0,k;\hat\theta(k),\hat\Sigma(k))$ 对 $k$ 一致地 $O_p(1)$。用到的是鞅差的泛函中心极限定理：只要用了正比例的观测，序贯似然比不会爆炸。
+
+**引理 2.** 对每个 $\epsilon>0$ 存在 $B>0$，使 $P\bigl(\sup_{1\le k\le T} T^{-B} L(0,k;\hat\theta(k),\hat\Sigma(k))>1\bigr)<\epsilon$。等价说法是对数序贯似然比的最大值是 $O_p(\log T)$。这是多估变点时似然增益的上界。
+
+**引理 3.** 参数离开真值达到 $\log T$ 的量级时，在 $k\ge T\delta$ 上，$T^{-D}L(0,k;\theta,\Sigma)$ 对任意 $D$ 都均匀地以概率趋于不超过 1 的事件之外。也就是远参数处的似然比比 $T$ 的任意负幂更小。
+
+**引理 4.** 若 $a_T\ge\log T$ 且 $a_T/\sqrt T$ 有界，则在 $k\ge T\delta$ 且 $\lVert\theta\rVert$ 或 $\lVert\Sigma\rVert\ge a_T$ 上，$\log L<-c a_T^2$ 以大概率成立。由此得到两条用在定理 6 里的推论：偏离达到 $a\sqrt T$ 时对数似然比小于 $-cT$；偏离达到 $a\sqrt T\, v_T$（$v_T=1$ 或满足（8））时小于 $-c T v_T^2$。
+
+**引理 5.** $h_T$ 不减，$d_T\to\infty$，$h_T d_T^2/T\to h\in(0,1)$。在长度至少 $A h_T$、参数偏离至少 $d_T$ 的范围内，$L$ 可以均匀地压到任意小。注 A.1：只需要 $\liminf h_T d_T^2/T\ge h>0$；$h=1$ 时集合更小，引理 3 就是 $h=1$ 的情形。这条引理把「变点放得离真值超过 $C/v_T^2$、参数又用错一个 $v_T$ 量级」的似然比打下去，是命题 2 的主要工具。
+
+**引理 6.** 在跳跃量级上再加一个 $O_p(1)$ 的 $\sqrt T$ 尺度扰动：$\lVert\phi\rVert\le M v_T$、$\lVert\Psi\rVert\le M v_T$ 时，
+
+$$
+\sup_{1\le k\le \sqrt T/v_T}\ 
+\sup_{\lVert\lambda\rVert,\lVert\Delta\rVert\le M}
+\frac{L(0,k;\sqrt T\,\phi+\lambda,\sqrt T\,\Psi+\Delta)}
+{L(0,k;\sqrt T\,\phi,\sqrt T\,\Psi)}
+=O_p(1).
+$$
+
+它给出第一次、较粗的速率 $\lvert\hat k_i-k_i^0\rvert=O_p(\sqrt T/v_T)$。证明把对数似然拆成纯协方差部分 $L_{1,T}$ 和带回归元的部分 $L_{2,T}$，对 $I+\Pi_T$ 作一阶展开；窗口短于 $\sqrt T/v_T$ 时，余项被 $v_T^{-1}\lVert\Psi\rVert\le M$ 卡住。
+
+**引理 7.** 同一比的对数，在更短的窗口 $1\le k\le M v_T^{-2}$ 上是 $o_p(1)$。这使局部窗口里「估计参数相对真参数」的似然比可以收成 $1+o_p(1)$，从而定理 2 和定理 4 的极限只留下用真参数写出的 $W^{(i)}$ 或 $\Lambda^{(i)}$。
+
+**引理 8.** 在长窗口 $T\ge k\ge[T\delta]$ 上，对有界的 $(\phi,\Psi,\lambda,\Delta)$，把参数再扰动 $T^{-1/2}$ 只使对数似然比产生 $o_p(1)$。大段上的 $\sqrt T$ 一致估计因此可以互相替换，而不改变似然比的极限。
+
+**引理 9.** 两段拼在一起：前 $T_1=[Ta]$ 个观测来自 $(\phi_1^0,\Psi_1^0)$，后 $T_2=[\sqrt T/v_T]$ 个来自另一套参数，两套之差至多 $M v_T$。用合并样本当作单一制度去估计，得到的 $(\hat\phi_n,\hat\Psi_n)$ 距离主导制度（长的那一段）仍是 $O_p(T^{-1/2})$。错分 $O_p(\sqrt T/v_T)$ 个观测，不会把长制度的估计量推出 $\sqrt T$ 邻域。
+
+**引理 10.** 若污染段只长 $M v_T^{-2}$，则合并估计与主导制度真值相距 $O_p(T^{-1/2})$，并且与「只用主导制度 $T_1$ 个观测」的估计相距 $O_p(T^{-1})$。$v_T\equiv 1$ 时污染段长度有界，结论是显然的；$v_T\to 0$ 时污染段变长，但跳跃幅度同时变小，二者抵消。这一抵消是 Bai（1994，1997）里「变点可以估偏 $M v_T^{-2}$ 个观测、系数速率仍与变点已知时相同」的同一想法。
+
+**引理 11.** 在 $\lvert\ell\rvert\le M v_T^{-2}$ 上，把第 $i$ 个变点挪到 $k_i^0+\ell$、其余变点放在估计值上的分段似然比，等于在局部窗口上用真参数 $\rho_i^0=(\theta_i^0,\Sigma_i^0)$ 与 $\rho_{i+1}^0$ 算出的似然比，再乘 $1+o_p(1)$，对 $\ell$ 一致。这是从全局 $\Lambda_T$ 过渡到 $W^{(i)}(\ell)$ 的桥。
+
+**引理 12.** 在引理 5 的 $h_T$、$d_T$ 下，参数留在偏离小于 $d_T$ 的补集里、窗口长度不超过 $A h_T$ 时，$L=O_p(1)$。它用来证明最优似然比本身随机有界。
+
+**引理 13.** 在真实个数 $m^0$ 的估计变点上，$\Lambda_T(\hat k_1,\ldots,\hat k_{m^0})=O_p(1)$。因为该比至少为 1，对数最优似然比也是 $O_p(1)$。证明把每一段再拆成「纯真实制度」和「两端 $O_p(v_T^{-2})$ 的错位」，中间用引理 1，两端用引理 12。
+
+在这些引理之上有两个不带「定理」编号、但承担速率的命题，固定幅度（$v_T\equiv 1$）和收缩幅度一起证。
+
+**命题 1（A1–A4，含 $v_T\equiv 1$）。** 对每个 $\epsilon>0$ 和每个 $j$，当 $T$ 足够大时 $P\bigl(\lvert\hat k_j-k_j^0\rvert>\sqrt T/v_T\bigr)<\epsilon$。
+
+证法是反证集合 $A_j$：某个变点离开真值超过 $N=[\sqrt T/v_T]$。在 $A_j$ 上的 $\Lambda_T$ 不超过「把真变点和两个 $N$ 边界都加进分割」之后的似然比。后者至多 $2m+2$ 个区段相乘，其中只有 $D(k_j^0-N,k_j^0+N)$ 跨过真变点，其余区段落在单一真实制度里且长度至少 $T\nu$，由引理 1、2 每个是 $O_p(T^B)$。跨变点的那一段再按跳跃的哪一侧至少达到 $\log N$ 来用引理 3，得到任意负幂 $N^{-A}$。$A$ 取得够大就压过 $T^{(2m+1)B}$，因而 $A_j$ 上的上确界趋于 0，而真分割处 $\Lambda_T=1$，估计量不能落在 $A_j$。
+
+**命题 2（A1–A4）。** 对每个 $\epsilon>0$ 存在 $C$ 使 $P\bigl(\lvert\hat k_j-k_j^0\rvert>C v_T^{-2}\bigr)<\epsilon$。
+
+在命题 1 已经把所有变点控制在 $\sqrt T/v_T$ 之内的条件下，再考察第 2 个变点（第 1 个和第 $m$ 个更简单）离开 $k_2^0$ 超过 $C/v_T^2$ 的集合。公共区段消去之后，似然比分成两因子。远离真变点的那一因子用引理 9 得到 $\sqrt T$ 一致的合并估计，再用引理 6 换成 $O_p(1)$；紧贴着被漏掉的真变点的那一因子，因为参数错一个 $v_T$ 而窗口又长于 $C/v_T^2$，由引理 5 可以任意小。于是该集合的概率任意小。
+
+定理 1 和定理 3 的变点速率就是命题 2：$v_T$ 固定时 $O_p(1)$，收缩时 $O_p(v_T^{-2})$。系数与协方差的 $\sqrt T$ 速率是这一快速率的推论。定理 2 在 $\lvert\ell\rvert\le M$ 上使用引理 11，把似然比收成 $W^{(i)}(\ell)$。定理 4 把同一个展开用到 $\ell=[v/v_T^2]$，再对式（6）的四项做收缩展开：对数行列式的线性项与二次型期望的线性项抵消，留下 $-\lvert v\rvert\operatorname{tr}(A_i^2)/4$ 和 $\tfrac12\operatorname{tr}(A_i\xi(v))$；系数项用（11）、（12）收成 $\delta_i'Q^{1/2}\zeta(v)-\lvert v\rvert\delta_i'Q\delta_i/2$。定理 5 把 $\hat v=\operatorname{argmax}_v\Lambda_T(\ldots,k_i^0+[v/v_T^2],\ldots)$ 与 $v_T^2(\hat k_i-k_i^0)$ 的差别用 $\lvert[x]-x\rvert\le 1$ 收成 $o_p(1)$，再引用 $\operatorname{argmax}$ 在「紧集上有唯一最大值的连续函数」上连续（Bai，1992）。速率先把 $\hat v$ 留在紧集里，这一步不能省：$\operatorname{argmax}$ 泛函本身并不连续。
+
+### 计算
+
+计算附录假定 $m$ 已知。给定 $(k_1,\ldots,k_m)$，在 $(k_{i-1},k_i]$ 上估计 $\theta_i^0$，残差协方差是
+
+$$
+\hat\Sigma_i(k_1,\ldots,k_m)
+=\frac{1}{k_i-k_{i-1}}
+\sum_{t=k_{i-1}+1}^{k_i}
+\bigl[Y_t-(V_t'\otimes I_r)\hat\theta_i\bigr]
+\bigl[Y_t-(V_t'\otimes I_r)\hat\theta_i\bigr]'.
+$$
+
+然后最小化 $\sum_{i=1}^{m+1}(k_i-k_{i-1})\log\det\hat\Sigma_i(k_1,\ldots,k_m)$。$\hat\theta_i$ 和 $\hat\Sigma_i$ 只依赖该段的两个端点。动态规划对每个区段 $(k,\ell]$ 只存一个数 $(\ell-k)\log\det\hat\Sigma(k,\ell)$。至少含两个观测的这种区段至多 $T(T-1)/2$ 个。算法依据最优化原理搜索，细节和程序是 Bai and Perron（1999）为单变量最小二乘写的，思想适用于拟极大似然；程序可向作者索取。本文没有给出运算例子。
+
+## 估计与经验
+
+本文没有估计表，没有模拟设计，也没有数值例子。第 3 节有两句定性判断：一是已有模拟表明，由 A3 推出的渐近分布对有限样本的近似可以接受，而且变点精度主要看跳跃幅度、不主要看样本量；二是按收缩幅度做出的置信区间对大幅度跳跃也适用。两句都没有样本、没有重复次数、没有覆盖率。$\alpha=0.05$ 时取 $c=7.0$ 是引用 Bai（1997）对 $V^*$ 分布的分位数，不是本表的计算结果。
+
+因此经验上能直接使用的只有程序结构，而不是一组已经估出来的日期。给定 $m$，对每个区段算一次残差协方差的对数行列式，再用动态规划求 $\operatorname{argmin}$；给定上界 $M$，对 $m=0,1,\ldots,M$ 各做一次，用 $\operatorname{BIC}(m)=-\log L+m g(T)$ 选择，$g(T)$ 须快于 $\log T$、慢于 $T v_T^2$。区间用推论 4 的 $\hat a$，再查 $V^*$ 的临界值 $c$，做成 $[\hat k_i-\lfloor c/\hat a\rfloor-1,\ \hat k_i+\lfloor c/\hat a\rfloor+1]$。$Q$ 的三种算法和单变量的 $\hat\sigma_i^2$、$\hat H$、$\hat\Omega$ 都写在推论 4、推论 5 前面，但没有任何序列被拿来算过。
+
+## 文献谱系
+
+政策与简约式动机，不进入证明。Alogoskoufis and Smith（1991）提供菲利普斯曲线移动这一事例。Feldstein and Stock（1993，NBER 4304）和 Roley and Wheatley（1990，NBER 3471）说明：变点日期会改变对货币总量规则、以及对美联储信誉是立即还是逐步建立的判断。二者是引言中的应用背景，不是估计对象。
+
+经典检验提供问题的来源，而不是本文的统计量。Chow（1960）是变点已知时两组回归系数是否相等的检验。Quandt（1960）把线性回归分成两个制度，变点未知。Andrews（1993）是未知变点下的结构不稳定检验。Stock（1994）是单位根、结构变点与趋势的综述，引言把它和 Andrews、Bai and Perron（1998）并列为较近的研究；本文假设 A2 明确排除单位根，所以这篇综述的作用是划出本文不进入的邻域。
+
+单变点与「共同变点」这条线决定本文要推广什么。Picard（1985）估计和检验时间序列里的变点，但是单变量、并且方差不许变。Ng and Vogelsang（1997，波士顿学院手稿）做 VAR，只让截距移动。Bai、Lumsdaine and Stock（1998）证明多序列的单一共同变点比加长样本更能提高日期精度，但只许回归系数变、不许协方差变，也只有一个变点；附录引理 1–5 和引理 12 直接引用该文的序贯似然比性质。Bai（1994）给出线性过程里一次水平移动的最小二乘理论，附录用它解释「污染段变长但跳跃变小」时系数速率为何不变。Bai（1997）是多元回归里单变点的估计，提供 $V^*$ 的密度、收缩幅度技巧，以及 $c=7.0$ 这个临界值；只有系数跳跃时，本文的 $W^{(i)}$ 退回该文和 Bai and Perron（1998）。Bai（1992，伯克利学位论文）用来说明 $\operatorname{argmax}$ 泛函在唯一最大值的连续路径上连续，这是定理 5 从过程收敛走到变点收敛的一步。
+
+多变点线性回归是技术平台。Bai and Perron（1998）估计并检验线性模型的多个结构变化，本文的分割集合、动态规划计数和「候选制度可能与真实制度不相交」的处理都从那里来；该文不允许本文这样的协方差跳跃，目标函数也是最小二乘而不是高斯拟似然。Bai and Perron（1999，未发表手稿）讨论多种 $\hat Q$ 的利弊，并给出单变量最小二乘的动态规划与程序；本文计算附录声明思想可以搬到拟极大似然，但利弊比较没有重做。
+
+变点个数。Yao（1988）用 Schwarz 准则估计变点个数，设定是正态独立同分布序列的均值跳跃，而且只针对固定幅度。定理 6 把同一准则写到 VAR 的系数与协方差跳跃上，并允许惩罚只要介于 $\log T$ 与 $T v_T^2$ 之间。
+
+弱收敛工具。Pollard（1984）为式（9）的脚注提供 $D[0,\infty)$ 上紧集拓扑的说法。
+
+勘注：参考文献把 Picard（1985）的 *Advances in Applied Probability* 卷号印成 176；Quandt（1960）的页码印成 332–330，前后颠倒。正文引用时不使用这些页码，不影响定理。
+
+## 明确不覆盖
+
+本文不检验「没有变点」这一原假设，没有 Andrews 型的 $\sup$ 统计量。定理 1–5 从 A2 或 A4 出发，相邻制度已经不同；个数是靠 BIC 选的，不是靠检验的临界值。$m^0=0$ 只出现在定理 6 多估一侧的 $O_p(\log T)$ 上界里。
+
+不覆盖单位根、爆炸根、协整或趋势项里的变点。A2 要求每个制度都是平稳 VAR。各方程拥有不同变点日期的情形也不在模型里：全系统只有一套 $k_1,\ldots,k_m$。一部分系数变、其余不变是允许的，因为 A2 只要求至少一对对应元素不同；这和「各方程各有各的日期」不是一回事。
+
+固定幅度的定理 2 依赖 $\varepsilon_t$ 的分布，本文没有把它做成可行的区间。置信区间走的是收缩近似，还要三阶矩为零或正态，以便得到 $V^*$，并且要一致估计 $\Omega$ 和 $Q$。$V^*$ 的密度没有印在文中。$v_T$ 不可识别为单独参数，也不需要估。
+
+没有给出变点已知时 $\sqrt T(\hat\theta_i-\theta_i^0)$ 和 $\sqrt T(\hat\Sigma_i-\Sigma_i^0)$ 的渐近方差，只给出与变点已知情形相同这一等价。拟似然用高斯密度，不讨论对 $\eta_t$ 分布的半参数效率，也不把协方差跳跃和系数跳跃做成可分别检验的假设。
+
+横截面回归和似不相关回归只在引言里声称适用。广义矩、稳健估计和非线性模型只在第 5 节作为「引理搬过去之后速率自动成立」的研究建议，没有对应命题。动态规划的正确性和三种 $\hat Q$ 的有限样本差别都指向 Bai and Perron（1999）。$\nu$ 修剪对中间制度的有限样本影响没有分析。初始值条件似然与精确似然的差别也没有讨论。
+
+全文没有数据、没有模拟表、没有覆盖率。$c=7.0$ 不能当作本文的蒙特卡洛结果。
+
+## 阅读路径
+
+先读第 1 节最后两段，确认相对 Bai、Lumsdaine and Stock（1998）多出来的是多个变点加上协方差跳跃。再读模型（1）、（2）和拟似然比，停在 $K_\nu$。假设 A1–A3 配合定理 1、推论 1、定理 2 是固定幅度的主线；若只关心能否做区间，从 A4 读到推论 4 和区间公式即可，推论 5–7 是单变量和正态两种化简。第 4 节的定理 6 独立于极限过程，但用到同一套 $O_p(\log T)$ 与 $O(T v_T^2)$ 的比较。
+
+证明不必按页读完。命题 1、命题 2 是速率的骨架；引理 2 和引理 4 是个数一致性的骨架；引理 11 加上式（13）的展开是极限分布的骨架。第 5 节只说明这组引理为什么可以搬走。计算附录一页就够，用来把「最大化密度乘积」落成「最小化各段长度乘 $\log\det\hat\Sigma_i$」。
+
+不做区间、也不选个数的读者，可以在定理 2 的三条评论处停下：固定幅度的日期极限不可枢轴，协方差跳跃会单独出现在 $W^{(i)}$ 的前两项里。
+
+## 术语对照
+
+| 中文 | English |
+|---|---|
+| 向量自回归 | vector autoregressive model (VAR) |
+| 结构变化 | structural change |
+| 变点 | change point |
+| 拟极大似然 | quasi-maximum likelihood (QMLE) |
+| 拟似然比 | quasi-likelihood ratio |
+| 方差—协方差矩阵 | variance-covariance matrix |
+| 鞅差 | martingale difference |
+| 收缩幅度 | shrinking shifts |
+| 固定幅度 | fixed magnitude of shift |
+| 信息噪声比 | information-noise ratio |
+| 两侧布朗运动 | two-sided Brownian motion |
+| 泛函中心极限定理 | functional central limit theorem |
+| 贝叶斯信息准则 | BIC（文中亦称 information criterion；Yao 用 Schwarz' criterion） |
+| 动态规划 | dynamic programming |
+| 似不相关回归 | seemingly unrelated regressions |
+| 序贯拟似然比 | sequential quasi-likelihood ratio |
+| 主导制度 | dominating regime |
+
+## 来源定位
+
+本地 PDF 为 `papers/bai-2000-vector-autoregressive-models-with-structural.pdf`，共 37 页，期刊页 303–339。模型（1）、（2）在第 2 节（期刊页 305–306）；拟似然比与估计量（3）、（4）及搜索集合（5）在期刊页 306–307。假设 A1–A3、定理 1、推论 1、过程（6）在期刊页 307–308；过程（7）与定理 2 在期刊页 309。A4、条件（8）、定理 3、推论 2 在期刊页 310。泛函极限（9）–（12）在期刊页 311；极限过程（13）、定理 4、定理 5、推论 3 在期刊页 312。$V^*$、推论 4 与两种 $\hat Q$ 在期刊页 313；第三种 $\hat Q$、单变量尺度与推论 5 在期刊页 314。推论 6、推论 7 与置信区间在期刊页 315。BIC 与定理 6 在期刊页 315–316，定理 6 的证明在期刊页 336–337。附录引理 1–10 在期刊页 317–323，命题 1、命题 2 在期刊页 324–329，引理 11 至定理 2、4、5 的证明在期刊页 329–334，推论 3–7 与引理 12、13、定理 6 的证明在期刊页 334–337。计算附录在期刊页 337–338。

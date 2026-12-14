@@ -1,0 +1,637 @@
+---
+title: "财富依赖的投资机会集"
+subtitle: "Choi 等, Annals of Economics and Finance (2003)"
+description: "财富首次碰到外生临界水平后，可投资产从无风险资产加前 m 只风险资产永久扩大到全部 m+n 只。临界水平之前，最优消费低于永远只有小机会集的基准，已有风险资产上的头寸则更大；幂效用与对数效用下消费在到达时刻向上跳。"
+date: 2003-11-01
+categories: [AEF2003, 消费与投资, 投资机会集]
+paper-id: choi-2003-a-wealth-dependent-investment-opportunity-set
+lang: zh-CN
+---
+
+## 导览
+
+| 项目 | 内容 |
+|---|---|
+| 作者 | Sungsub Choi，Department of Mathematics, Pohang University of Science and Technology, Pohang, 790-784, Korea；Hyeng Keun Koo，School of Business Administration, Ajou University, Suwon, 442-749, Korea，首页电子邮箱印作 koo h@msn.com；Gyoocheol Shim，与 Choi 同一数学系；Thaleia Zariphopoulou，Department of Mathematics, University of Texas at Austin, U.S.A. |
+| 出处 | *Annals of Economics and Finance*，第 4 卷，期刊页 427–469。首页印 “4, 427–469 (2003)”，未印期号；URL 路径 `Nov2003/aef040208` 对应 2003 年 11 月号。书目元数据未单列页码 |
+| DOI | 官方记录未见 DOI。原文 URL：<http://aeconf.com/Articles/Nov2003/aef040208.pdf>。首页版权行印 1529-7373/2003，这是期刊编号，不是 DOI |
+| 日期 | 2003 年 11 月（YAML 记该月 1 日；日未知） |
+| 页数 | 43（`pdfinfo`） |
+| 分类号 | JEL E210，G110（按首页印法；通常对应 E21、G11） |
+
+投资者的投资机会集（investment opportunity set）不是全程固定的：财富过程第一次碰到外生临界财富水平（critical wealth level）\(z\) 之后，可交易的风险资产从 \(m\) 只永久增加到 \(m+n\) 只。偏好是无限期、时间可分（time-separable）的冯·诺伊曼–摩根斯坦效用（von Neumann–Morgenstern utility），市场系数是常数，价格是几何布朗运动（geometric Brownian motion）。正文给出临界水平之前与之后的值函数和反馈策略，并与「永远只有小机会集」的基准比较。比较对象不是「一开始就拥有全部资产」的投资者。致谢写明匿名审稿人与一位合作编辑，资助为 Com\(^2\)MaC-KOSEF 与 KOSEF 1999-1-104-002-3。
+
+## 问题与模型
+
+### 动机与一次扩大、不再收回的菜单
+
+第 1 节指出，消费–投资文献通常把可投资产菜单固定住，实务上却随财富变宽。作者举的例子是：可用于投资的资金不足 10 000 美元时，典型工具是银行账户和共同基金；有限合伙、对冲基金、个股以及期权、期货并不都在公开共同基金的覆盖之内。美国 144A 规则还把未注册证券的交易限制在合格机构投资者。这些叙述只说明菜单可以随资金规模变宽，并不进入后文的状态变量。模型把这件事收成一条外生规则：存在临界水平 \(z>0\)，记 \(T_z\) 为财富首次到达 \(z\) 的时刻；\(t<T_z\) 时只能持有无风险资产和前 \(m\) 只风险资产，\(t\ge T_z\) 时可以持有全部 \(m+n\) 只风险资产。到达之后菜单不再缩小，即便财富后来跌回 \(z\) 以下。因此 \(T_z\) 对机会集是吸收的，不是财富每次穿越 \(z\) 都切换的制度。
+
+若共同基金分离定理覆盖全球全部无风险与风险投资，则贫富面对同一有效菜单，上述区分没有内容。作者明确说现有共同基金做不到这一点，所以分离定理不能把问题消掉。
+
+### 价格、财富与可容许控制
+
+第 2 节设无风险利率 \(r>0\) 为常数，无风险价格 \(dp_0=p_0 r\,dt\)。第 \(j\) 只风险资产，\(j=1,\ldots,m+n\)，
+
+\[
+dp_j(t)=p_j(t)\Bigl(\alpha_j\,dt+\sum_{k=1}^{m+n}\sigma_{jk}\,dw_k(t)\Bigr),\qquad p_j(0)=p_j.
+\]
+
+\(w\) 是概率空间 \((\Omega,\mathcal F,P)\) 上的 \(m+n\) 维标准布朗运动。升值率 \(\alpha_j\) 与波动率 \(\sigma_{jk}\) 都是常数。矩阵 \(D=(\sigma_{ij})\) 非奇异，故没有冗余资产，\(\Sigma\equiv DD^\top\) 正定。\(D_m\) 是 \(D\) 的前 \(m\) 行，\(\Sigma_m=D_m D_m^\top\) 是 \(\Sigma\) 的左上 \(m\times m\) 块，也正定。布朗运动维数等于全部风险资产个数，所以在不施加持仓约束时市场是完全的；临界水平之前强制后 \(n\) 个权重为零，投资者实际面对的是受约束菜单。
+
+财富 \(x_t\) 满足
+
+\[
+\begin{aligned}
+dx_t&=(\alpha-r\mathbf 1_{m+n})\pi_t^\top x_t\,dt+(rx_t-c_t)\,dt+x_t\pi_t D\,dw^\top(t),\\
+x_0&=x>0.
+\end{aligned}
+\tag{1}
+\]
+
+\(\alpha=(\alpha_1,\ldots,\alpha_{m+n})\) 是行向量，\(\pi_t=(\pi_{1,t},\ldots,\pi_{m+n,t})\) 是投入各风险资产的财富比例（不是金额、也不是股数），\(\mathbf 1_{m+n}\) 是相应的全 1 行向量，上标 \(\top\) 表示转置。无风险头寸是剩余比例，模型不另行禁止借贷或卖空，只要求非负财富约束（nonnegative wealth constraint）
+
+\[
+x_t\ge 0\quad\text{对所有 }t\ge 0\text{ 几乎必然}.
+\tag{2}
+\]
+
+消费率 \(c=(c_t)\) 关于 \(w\) 的增广自然滤过适应，非负，且 \(\int_0^t c_s\,ds<\infty\) 对每个 \(t\) 几乎必然成立。记 \(T(\pi)\equiv\sup\{t\ge 0:\int_0^t \pi_s\Sigma\pi_s^\top\,ds<\infty\}\)，并要求 \(T(\pi)=\infty\)，或破产时刻 \(T_0<T(\pi)\)，或 \(t\uparrow T(\pi)\) 时 \(x_t\to 0\)，以使 (1) 有唯一强解。临界水平之前的菜单约束是
+
+\[
+\pi_{m+1,t}=\cdots=\pi_{m+n,t}=0,\qquad t<T_z.
+\tag{3}
+\]
+
+可容许集（admissible set）\(\mathcal A(x)\) 是满足上述条件且 \(x_0=x\) 的控制 \((c,\pi)\)。目标只奖励消费流，没有终端财富或遗产项。对 \(0<x<z\)，
+
+\[
+V_{(c,\pi)}(x)\equiv E_x\int_0^\infty e^{-\beta t}U(c_t)\,dt,
+\]
+
+\(\beta>0\) 是贴现率，\(E_x\) 是给定 \(x_0=x\) 的条件期望。效用 \(U:(0,\infty)\to\mathbb R\) 严格递增、严格凹、三次连续可微，且 \(\lim_{c\to\infty}U'(c)=0\)。\(I\) 是 \(U'\) 的反函数。值函数（value function）
+
+\[
+V^*(x)\equiv\sup\{V_{(c,\pi)}(x):(c,\pi)\in\mathcal A(x)\}.
+\tag{4}
+\]
+
+### 两个常机会集基准
+
+若菜单永远只有无风险资产和前 \(m\) 只风险资产，记最优值为 \(V_m\)。定义半个平方夏普比
+
+\[
+\kappa_1\equiv\frac12(\tilde\alpha-r\mathbf 1_m)\Sigma_m^{-1}(\tilde\alpha-r\mathbf 1_m)^\top,
+\]
+
+\(\tilde\alpha\) 是 \(\alpha\) 的前 \(m\) 个分量。假设 \(\kappa_1>0\)，二次方程
+
+\[
+\kappa_1\lambda^2-(r-\beta-\kappa_1)\lambda-r=0
+\tag{5}
+\]
+
+有两相异实根 \(\lambda_-< -1<\lambda_+\)，且 \(\lambda_+>0\)。根的符号可以用开口向上的二次函数直接看：\(f(0)=-r<0\) 推出正根 \(\lambda_+>0\)；\(f(-1)=-\beta<0\) 推出负根落在 \(-1\) 的左侧，故 \(\lambda_-<-1\)。第 4 节记录由此得到的恒等式
+
+\[
+\lambda_++\lambda_-=\frac{r-\beta-\kappa_1}{\kappa_1},\qquad
+\lambda_+\lambda_-=-\frac r{\kappa_1},\qquad
+\rho_+\rho_-=-\frac\beta{\kappa_1},
+\]
+
+其中 \(\rho_+=1+\lambda_+\)，\(\rho_-=1+\lambda_-\)。因为 \(\lambda_-<-1\)，有 \(\rho_-<0\)。Karatzas、Lehoczky、Sethi 与 Shreve（1986）证明：若对每个 \(c>0\)，
+
+\[
+\int_c^\infty\frac{d\theta}{(U'(\theta))^{\lambda_-}}<\infty,
+\tag{6}
+\]
+
+则 \(V_m(x)\) 对所有 \(x>0\) 有限且可被某个策略达到。幂效用 \(U(c)=c^{1-\gamma}/(1-\gamma)\)、\(0<\gamma\neq 1\) 时，(6) 等价于 \(-\gamma\lambda_->1\)，也等价于
+
+\[
+K_1>0,\qquad
+K_1\equiv r+\frac{\beta-r}\gamma+\frac{\gamma-1}{\gamma^2}\kappa_1.
+\tag{7, 8}
+\]
+
+作者写明 (7) 等价于 Merton（1969）的条件 (40)。对数效用与负指数效用自动满足 (6)。
+
+若菜单永远包含全部 \(m+n+1\) 种资产，记最优值为 \(V_{m+n}\)，并定义
+
+\[
+\kappa_2\equiv\frac12(\alpha-r\mathbf 1_{m+n})\Sigma^{-1}(\alpha-r\mathbf 1_{m+n})^\top.
+\]
+
+\(\kappa_1>0\) 时 \(\kappa_2>0\)（大菜单的可实现平方夏普比不低于小菜单），二次方程
+
+\[
+\kappa_2\eta^2-(r-\beta-\kappa_2)\eta-r=0
+\tag{9}
+\]
+
+有根 \(\eta_-<-1\)、\(\eta_+>0\)。平行的有限性条件是对每个 \(c>0\)，
+
+\[
+\int_c^\infty\frac{d\theta}{(U'(\theta))^{\eta_-}}<\infty,
+\tag{10}
+\]
+
+幂效用下等价于 \(K_2>0\)，
+
+\[
+K_2\equiv r+\frac{\beta-r}\gamma+\frac{\gamma-1}{\gamma^2}\kappa_2.
+\tag{11, 12}
+\]
+
+\(\eta\) 与 \(\nu_+=1+\eta_+\)、\(\nu_-=1+\eta_-\) 满足与上面相同形式的和、积恒等式，只是把 \(\kappa_1\) 换成 \(\kappa_2\)。
+
+**假设 1.** \(\kappa_1>0\)，且 (14)、(15) 对所有 \(c>0\) 成立；(14) 即 (6)，(15) 即 (10)。
+
+显然 \(V_{m+n}(z)\ge V_m(z)\)。若两者相等，则碰到 \(z\) 之前的问题与永远只有小菜单相同，最优值与最优策略都退化到 Karatzas 等（1986）的小市场解。因此后文只处理严格改进
+
+\[
+V_{m+n}(z)>V_m(z).
+\tag{16}
+\]
+
+## 识别或主要命题
+
+第 3 节陈述一般效用下的最优策略，证明全部放在附录。构造沿用常系数无限期问题的对偶坐标：在 \(U'(0)=\infty\) 时用消费 \(c\) 作坐标，在 \(U'(0)<\infty\) 时用边际效用 \(y\) 作坐标。小菜单上的特解记为 \(X_0\)、\(J_0\)，大菜单上记为 \(X_{m+n}\)、\(J_{m+n}\)；临界水平之前的解是在小菜单特解上加一项齐次解，系数由 \(z\) 处的值匹配决定。所谓闭式，是这个反函数表示加上一个标量系数，不是一般效用下消费关于财富的初等函数。
+
+### 边际效用在零处无穷：定理 1
+
+设 \(\hat B\ge 0\)，定义
+
+\[
+X(c;\hat B)=\hat B\,(U'(c))^{\lambda_-}+X_0(c),\qquad c>0,
+\tag{17}
+\]
+
+\[
+\begin{aligned}
+X_0(c)&=\frac c r-\frac{1}{\kappa_1(\lambda_+-\lambda_-)}
+\Biggl\{\frac{(U'(c))^{\lambda_+}}{\lambda_+}\int_0^c\frac{d\theta}{(U'(\theta))^{\lambda_+}}\\
+&\qquad+\frac{(U'(c))^{\lambda_-}}{\lambda_-}\int_c^\infty\frac{d\theta}{(U'(\theta))^{\lambda_-}}\Biggr\}.
+\end{aligned}
+\tag{18}
+\]
+
+附录引理 2 给出 \(c\downarrow 0\) 时 \(U(c)/U'(c)\to 0\) 以及两段积分被 \((U')^{\lambda_\pm}\) 乘后趋于 0，从而 \(X(0)\equiv\lim_{c\downarrow 0}X(c)=0\)；又 \(\lim_{c\to\infty}X(c)=\infty\)。由 \(\lambda_+\lambda_-=-r/\kappa_1\) 和 \(U\) 严格凹，\(X'(c;\hat B)>0\)，故 \(X(\cdot;\hat B)\) 把 \([0,\infty)\) 严格递增地映满自身。\(C(\cdot;\hat B)\) 为其反函数，\(C_0\equiv C(\cdot;0)\) 是 \(X_0\) 的反函数。值函数坐标用 \(\hat A\ge 0\)，
+
+\[
+J(c;\hat A)=\hat A\,(U'(c))^{\rho_-}+J_0(c),
+\tag{19}
+\]
+
+\[
+\begin{aligned}
+J_0(c)&=\frac{U(c)}{\beta}-\frac{1}{\kappa_1(\rho_+-\rho_-)}
+\Biggl\{\frac{(U'(c))^{\rho_+}}{\rho_+}\int_0^c\frac{d\theta}{(U'(\theta))^{\lambda_+}}\\
+&\qquad+\frac{(U'(c))^{\rho_-}}{\rho_-}\int_c^\infty\frac{d\theta}{(U'(\theta))^{\lambda_-}}\Biggr\}.
+\end{aligned}
+\tag{20}
+\]
+
+小菜单永远不变时，
+
+\[
+V_m(x)=J_0(C_0(x)),
+\tag{21}
+\]
+
+\[
+c_t=C_0(x_t),\qquad
+\tilde\pi_t=\frac{V_m'(x_t)}{-x_t V_m''(x_t)}(\tilde\alpha-r\mathbf 1_m)\Sigma_m^{-1}.
+\tag{22}
+\]
+
+\(\tilde\pi_t\) 只含前 \(m\) 只风险资产的比例。大菜单永远不变时，把 \((\kappa_1,\lambda,\rho)\) 换成 \((\kappa_2,\eta,\nu)\)，
+
+\[
+\begin{aligned}
+X_{m+n}(c)&=\frac c r-\frac{1}{\kappa_2(\eta_+-\eta_-)}
+\Biggl\{\frac{(U'(c))^{\eta_+}}{\eta_+}\int_0^c\frac{d\theta}{(U'(\theta))^{\eta_+}}\\
+&\qquad+\frac{(U'(c))^{\eta_-}}{\eta_-}\int_c^\infty\frac{d\theta}{(U'(\theta))^{\eta_-}}\Biggr\},
+\end{aligned}
+\tag{23}
+\]
+
+\(C_{m+n}\) 是其反函数，
+
+\[
+V_{m+n}(x)=J_{m+n}(C_{m+n}(x)),
+\tag{25}
+\]
+
+\[
+c_t=C_{m+n}(x_t),\qquad
+\pi_t=\frac{V_{m+n}'(x_t)}{-x_t V_{m+n}''(x_t)}(\alpha-r\mathbf 1_{m+n})\Sigma^{-1}.
+\tag{26}
+\]
+
+**勘注.** (24) 中 \(J_{m+n}\) 的分母印成 \(\kappa_2(\rho_+-\rho_-)\)，而同一式的幂次已经换成 \(\nu_\pm\)，积分核换成 \(\eta_\pm\)。与 (20) 的平行写法以及后文 (36) 使用的 \(\kappa_2(\nu_+-\nu_-)\) 不一致。按 \(\nu=1+\eta\) 的构造，这里应是 \(\nu_+-\nu_-\)。笔记下文不引用 (24) 的这个分母。
+
+令 \(S\) 为 \(m+n\) 维行向量：前 \(m\) 个分量等于 \((\tilde\alpha-r\mathbf 1_m)\Sigma_m^{-1}\)，后 \(n\) 个分量为 0。于是临界水平之前，投资者只能沿小菜单的瞬时夏普方向持仓。
+
+**定理 1.** 设 \(U'(0)=\infty\)。存在附录 A.1 确定的 \(\hat B>0\)，使 \(0<x<z\) 上
+
+\[
+V^*(x)=J\Bigl(C(x;\hat B);\frac{\lambda_-}{\rho_-}\hat B\Bigr),
+\tag{27}
+\]
+
+最优策略在 \(0\le t<T_z\) 为
+
+\[
+c_t=C(x_t;\hat B),\qquad
+\pi_t=\frac{V^{*\prime}(x_t)}{-x_t V^{*\prime\prime}(x_t)}\,S,
+\tag{28}
+\]
+
+在 \(t\ge T_z\) 为 (29)，即大菜单规则 (26)。
+
+(28) 的后 \(n\) 个分量在到达之前恒为 0。(29) 才把权重放到全部风险资产上，比例由 \(V_{m+n}\) 的相对风险容忍乘以 \((\alpha-r\mathbf 1)\Sigma^{-1}\)。
+
+### 边际效用在零处有限：定理 2
+
+设 \(U'(0)<\infty\)，则 \(U(0)\) 也有限。\(I:(0,U'(0)]\to[0,\infty)\) 是 \(U'\) 的反函数，并延拓为在 \([U'(0),\infty)\) 上 \(I\equiv 0\)。对 \(\hat B\ge 0\)、\(\hat A\ge 0\)，
+
+\[
+\mathcal X(y;\hat B)=\hat B\, y^{\lambda_-}+\mathcal X_0(y),
+\tag{30}
+\]
+
+\[
+\begin{aligned}
+\mathcal X_0(y)&=\frac{I(y)}{r}-\frac{1}{\kappa_1(\lambda_+-\lambda_-)}
+\Biggl[\frac{y^{\lambda_+}}{\lambda_+}\int_0^{I(y)}\frac{d\theta}{(U'(\theta))^{\lambda_+}}\\
+&\qquad+\frac{y^{\lambda_-}}{\lambda_-}\int_{I(y)}^\infty\frac{d\theta}{(U'(\theta))^{\lambda_-}}\Biggr],
+\end{aligned}
+\tag{31}
+\]
+
+\[
+\mathcal J(y;\hat A)=\hat A\, y^{\rho_-}+\mathcal J_0(y),
+\tag{32}
+\]
+
+\(\mathcal J_0\) 是把 (20) 里的 \(c\) 换成 \(I(y)\)、把 \(U'(c)\) 换成 \(y\) 后的同一表达式，见 (33)。\(\mathcal X(\cdot;\hat B)\) 严格递减，把 \((0,\infty)\) 映满 \((0,\infty)\)，反函数记为 \(\mathcal Y(\cdot;\hat B)\)，\(\mathcal Y_0\equiv\mathcal Y(\cdot;0)\)。小菜单基准变为
+
+\[
+V_m(x)=\mathcal J_0(\mathcal Y_0(x)),
+\tag{34}
+\]
+
+\[
+c_t=I(V_m'(x_t)),\qquad
+\tilde\pi_t=\frac{V_m'(x_t)}{-x_t V_m''(x_t)}(\tilde\alpha-r\mathbf 1_m)\Sigma_m^{-1}.
+\tag{35}
+\]
+
+大菜单用 \(\kappa_2,\eta,\nu\) 定义 \(\mathcal X_{m+n}\)、\(\mathcal J_{m+n}\)、反函数 \(\mathcal Y_{m+n}\)，见 (36)。此时分母是 \(\kappa_2(\nu_+-\nu_-)\)。基准为
+
+\[
+V_{m+n}(x)=\mathcal J_{m+n}(\mathcal Y_{m+n}(x)),
+\tag{37}
+\]
+
+\[
+c_t=I(V_{m+n}'(x_t)),\qquad
+\pi_t=\frac{V_{m+n}'(x_t)}{-x_t V_{m+n}''(x_t)}(\alpha-r\mathbf 1_{m+n})\Sigma^{-1}.
+\tag{38}
+\]
+
+**定理 2.** 设 \(U'(0)<\infty\)。存在附录 B 确定的 \(\hat B>0\)，使 \(0<x<z\) 上
+
+\[
+V^*(x)=\mathcal J\Bigl(\mathcal Y(x;\hat B);\frac{\lambda_-}{\rho_-}\hat B\Bigr),
+\tag{39}
+\]
+
+\(0\le t<T_z\) 的最优策略为
+
+\[
+c_t=I(V^{*\prime}(x_t)),\qquad
+\pi_t=\frac{V^{*\prime}(x_t)}{-x_t V^{*\prime\prime}(x_t)}\,S,
+\tag{40}
+\]
+
+\(t\ge T_z\) 为 (41)，即 (38)。
+
+消费可以在一段低财富上正好为零：只要对偶变量不低于 \(U'(0)\)，\(I\) 就取 0。这是有限 \(U'(0)\) 与定理 1 的实质差别。
+
+### 系数 \(\hat B\) 怎样由值匹配定出
+
+附录 A.1 在 \(U'(0)=\infty\) 时定义
+
+\[
+\begin{aligned}
+F(c)&=\frac{\lambda_-}{r}c\,U'(c)-\frac{\rho_-}{\beta}U(c)
++\frac{1}{\kappa_1\lambda_+\rho_+}(U'(c))^{\rho_+}\int_0^c\frac{d\theta}{(U'(\theta))^{\lambda_+}}\\
+&\quad-\lambda_- z U'(c)+\rho_- V_{m+n}(z).
+\end{aligned}
+\tag{A.5}
+\]
+
+引理 2 给出 \(\lim_{c\downarrow 0}F(c)=\infty\)。把 (A.5) 在 \(c=C_0(z)\) 处的 \(V_{m+n}(z)\) 换成较小的 \(V_m(z)=J_0(C_0(z))\)，该表达式化为 0。因为 \(\rho_-<0\) 且 (16) 要求 \(V_{m+n}(z)>V_m(z)\)，乘上 \(\rho_-\) 之后不等式反向，故 \(F(C_0(z))<0\)。中间值定理给出 \(0<d<C_0(z)\) 使 \(F(d)=0\)。再令
+
+\[
+\hat B=\frac{z-X_0(d)}{(U'(d))^{\lambda_-}},
+\tag{A.8}
+\]
+
+即 \(X(d;\hat B)=z\)。\(X_0\) 递增，所以 \(X_0(d)<X_0(C_0(z))=z\)，从而 \(\hat B>0\)。直观上，\(d=C(z;\hat B)\) 是从左侧到达临界财富时的消费，\(\hat B\) 把这条水平锚在 \(z\) 上。
+
+由此定义 \(V(x)=J(C(x);(\lambda_-/\rho_-)\hat B)\)。附录引理 3 证明 \(V\) 严格递增、严格凹，并且 \(V'(x)=U'(C(x))\)、\(V''(x)=U''(C(x))C'(x)\)。把它代进只含前 \(m\) 只风险资产的汉密尔顿–雅可比–贝尔曼方程（Hamilton–Jacobi–Bellman equation）
+
+\[
+\begin{aligned}
+\beta V(x)=\max_{c\ge 0,\,\tilde\pi}\Biggl\{&
+(\tilde\alpha-r\mathbf 1_m)\tilde\pi^\top x V'(x)+(rx-c)V'(x)\\
+&+\frac12\tilde\pi\Sigma_m\tilde\pi^\top x^2 V''(x)+U(c)\Biggr\},
+\end{aligned}
+\tag{A.1}
+\]
+
+\(0<x<z\)。最大化后的投资比例是 \(\tilde\pi=V'(x)(-x V''(x))^{-1}(\tilde\alpha-r\mathbf 1_m)\Sigma_m^{-1}\)，方程收成 (A.15)。用 \(\rho_+\rho_-=-\beta/\kappa_1\) 可以验证 (17)–(20) 使 (A.17) 成恒等式，所以候选值函数解这个 HJB。**勘注.** 引理 3 及后文多次把该方程称作 (A.0)，正文只有 (A.1)。
+
+值匹配是 \(\lim_{x\uparrow z}V(x)=V_{m+n}(z)\)，见 (A.20)；\(x\downarrow 0\) 时 \(V(x)\to U(0)/\beta\)，见 (A.21)。这里匹配的是函数值，不是导数。机会集在 \(T_z\) 不连续地变大，\(z\) 是受限区域的出口，不是自由边界，所以不要求平滑粘贴。引理 1 将说明，幂效用和对数效用下消费本身在 \(T_z\) 向上跳，因而间接效用的导数在 \(z\) 可以不连续：左侧边际值是 \(U'(d)\)，右侧是 \(U'(C_{m+n}(z))\)，而 \(d<C_{m+n}(z)\) 且 \(U'\) 递减，故左导数大于右导数。
+
+\(U'(0)<\infty\) 时附录 B 用对偶变量写 \(\Phi(y)\)，即 (B.2)，结构与 \(F\) 相同。\(\lim_{y\to\infty}\Phi(y)=\infty\)，且由 (16) 与 \(\rho_-<0\) 得 \(\Phi(\mathcal Y_0(z))<0\)，故存在 \(\hat y>\mathcal Y_0(z)\) 使 \(\Phi(\hat y)=0\)。令 \(\mathcal X(\hat y;\hat B)=z\)，即 \(\hat B=(z-\mathcal X_0(\hat y))/\hat y^{\lambda_-}\)。\(\mathcal X_0\) 严格递减，所以 \(\hat B>0\)。引理 4 证明相应的 \(V(x)=\mathcal J(\mathcal Y(x;\hat B);(\lambda_-/\rho_-)\hat B)\) 严格递增、严格凹，满足 (A.1)，并且 \(V'(x)=\mathcal Y(x;\hat B)\)、\(\lim_{x\downarrow 0}V(x)=U(0)/\beta\)、\(\lim_{x\uparrow z}V(x)=V_{m+n}(z)\)。
+
+### 候选策略可达到，且是最优
+
+在候选反馈下，令 \(y_t=U'(c_t)\)。附录 A.1 得到，在碰到 0 或 \(z\) 之前，
+
+\[
+dy_t=-(r-\beta)y_t\,dt-y_t SD\,dw^\top(t),
+\]
+
+因而 \(y\) 是几何布朗运动，\(U'(0)=\infty\) 时 \(y\) 几乎必然不会在有限时间爆炸。于是破产时刻 \(T_0=\infty\)，\(T_0\wedge T_z=T_z\)：最优路径在到达临界财富之前不会破产，见 (A.23)、(A.24)。\(U'(0)<\infty\) 时对 \(Y_t=V'(x_t)\) 有同一线性随机微分方程，同样 \(T_0=\infty\)，见 (B.15)。
+
+沿这条路径的期望报酬 \(H\) 由强马尔可夫性（strong Markov property）写成到达 \(z\) 之前的消费积分加上 \(e^{-\beta T_z}V_{m+n}(z)\)。Dynkin（1965）定理 13.16 的费曼–卡茨公式（Feynman–Kac formula）说明 \(H\) 满足二阶常微分方程 (A.26)–(A.27)，通解是齐次项 \(A(U'(c))^{\rho_+}\) 加上 \(J(c;\hat A)\)。\(U'(0)=\infty\) 时，与 Karatzas 等（1986）定理 8.8 相同的论证把正幂系数 \(A\) 消成 0；值匹配再把 \(\hat A\) 定成 \((\lambda_-/\rho_-)\hat B\)。因此候选策略的报酬正好等于候选值函数。
+
+验证不等式对任意可容许策略都成立。若 \(U(0)\) 有限，任一可容许报酬介于 \(U(0)/\beta\) 与有限的 \(V_{m+n}(x)\) 之间。对 HJB 用 Itô 公式，先在离开 \((\xi_1,\xi_2)\subset(0,z)\) 和二次变差时钟 \(S_n\) 处停止，再令 \(\xi_1\downarrow 0\)、\(\xi_2\uparrow z\)、\(n\to\infty\)，用单调收敛与 Fatou 引理得到报酬不超过 \(V(x)\)。候选策略又达到 \(V(x)\)，故 \(V=V^*\)，策略如定理 1。若 \(U(0)=-\infty\)，用 Karatzas 等（1986）推论 10.3 把可容许集缩成期望报酬有限、因而不破产的控制，同样的比较成立。定理 2 的验证被写成与定理 1 相同；附录 B 里把正幂系数 \(A\) 消成 0 的步骤写得更细：上界与 Fatou 引理排除 \(A<0\)，\(H\) 在 \([\hat y,\infty)\) 上有上界排除 \(A>0\)。
+
+### 命题 1：到达之前消费更低
+
+比较基准始终是永远只有小菜单的投资者，不是永远拥有大菜单的投资者。
+
+**命题 1.** 若 \(U'(0)=\infty\)，则对 \(0<x<z\)，
+
+\[
+C(x;\hat B)<C_0(x).
+\tag{42}
+\]
+
+若 \(U'(0)<\infty\) 且 \(\mathcal X_0(U'(0))<z\)，则
+
+\[
+I(V^{*\prime}(x))=I(V_m'(x))=0,\qquad x\le\mathcal X_0(U'(0)),
+\tag{43}
+\]
+
+\[
+I(V^{*\prime}(x))<I(V_m'(x)),\qquad \mathcal X_0(U'(0))<x<z.
+\tag{44}
+\]
+
+\(U'(0)=\infty\) 时的理由很短：\(\hat B>0\) 推出对所有 \(c>0\) 有 \(X(c;\hat B)>X_0(c)\)，两者都严格递增，反函数不等式反向。(42) 对所有 \(x>0\) 都成立，命题只在 \(0<x<z\) 上使用它。经济含义是：为了更快碰到更好的菜单，投资者压低当前消费。压低的对象是「若菜单永远不扩大、她会选择的消费」，不是大菜单上的消费规则 \(C_{m+n}\)。
+
+\(U'(0)<\infty\) 时，\(\mathcal X(\cdot;\hat B)\) 与 \(\mathcal X_0\) 严格递减且 \(\mathcal X>\mathcal X_0\)，故反函数 \(\mathcal Y(x;\hat B)>\mathcal Y_0(x)\)。又 \(V^{*\prime}(x)=\mathcal Y(x;\hat B)\)、\(V_m'(x)=\mathcal Y_0(x)\)。附录把 (43)、(44) 拆成三段，比命题正文细：
+
+- \(x\le\mathcal X_0(U'(0))\) 时，两个对偶变量都不少于 \(U'(0)\)，两侧消费都是 0；
+- \(\mathcal X_0(U'(0))<x\le\mathcal X(U'(0);\hat B)\) 时，小菜单基准已经开始正消费，财富依赖策略的对偶变量仍不少于 \(U'(0)\)，消费仍是 0；
+- \(x>\mathcal X(U'(0);\hat B)\) 时，两侧对偶变量都落在 \((0,U'(0))\) 内，\(I\) 严格递减，故财富依赖策略的消费严格更小。
+
+因此 (44) 在中间段是「0 小于正数」，在右段才是两个正消费之间的比较。若 \(\mathcal X(U'(0);\hat B)\ge z\)，则在整个 \((0,z)\) 上财富依赖策略的消费都是 0。命题要求 \(\mathcal X_0(U'(0))<z\)，否则 \((0,z)\) 上两侧都可以是 0，严格不等式没有房间。**勘注.** 附录该证明有一处把 \(\mathcal X_0(U'(0))\) 印成 \(\mathcal X(U'(0))\)，并把 \(\mathcal Y(x;\hat B)>\mathcal Y_0(x)\) 的右括号印丢；上面的三段按同一段证明里前后一致的不等式复述，不按那一处笔误。
+
+### 命题 2：已有风险资产上的头寸更大
+
+**命题 2.** 无论 \(U'(0)=\infty\) 还是 \(U'(0)<\infty\)，对 \(0<x<z\) 都有
+
+\[
+\frac{V^{*\prime}(x)}{-V^{*\prime\prime}(x)}>\frac{V_m'(x)}{-V_m''(x)}.
+\]
+
+左侧是财富依赖问题里间接效用的绝对风险容忍，右侧是小菜单基准的同一比值。因为到达之前两侧的风险资产方向都是 \(S\)（后 \(n\) 个分量为 0），而且比例公式里还除以同一个 \(x\)，这个不等式等价于：在前 \(m\) 只风险资产上，财富依赖策略的金额头寸和财富比例都严格大于永远只有小菜单的策略。它不表示投资者已经持有那 \(n\) 只尚未开放的资产，也不与大菜单上的 Merton 比例 \(\frac1\gamma(\alpha-r\mathbf 1)\Sigma^{-1}\) 或 (26) 比较。
+
+\(U'(0)=\infty\) 时，附录把金额头寸写成消费的函数
+
+\[
+-\frac{U'(C)X'(C)}{U''(C)}
+=-\lambda_-\Biggl\{x-\frac C r+\frac1r(U'(C))^{\lambda_+}\int_0^C\frac{d\theta}{(U'(\theta))^{\lambda_+}}\Biggr\}.
+\]
+
+花括号对 \(c\) 求导后可以核对：整个表达式随 \(c\) 递减。命题 1 已有 \(C(x;\hat B)<C_0(x)\)，故头寸更大，并且该头寸为正。\(U'(0)<\infty\) 时，对应表达式
+
+\[
+-\lambda_- x+\frac{\lambda_-}{r}I(y)+\frac{1}{\kappa_1\lambda_+}y^{\lambda_+}\int_0^{I(y)}\frac{d\theta}{(U'(\theta))^{\lambda_+}}
+\]
+
+随对偶变量 \(y\) 严格递增；\(\mathcal Y(x;\hat B)>\mathcal Y_0(x)\) 再推出同一方向的头寸更大。两条证明都依赖 \(\hat B>0\) 所带来的坐标严格分离，而 \(\hat B>0\) 又来自 (16)。若大菜单并不真正更好，分离消失，命题里的严格不等式不再成立，问题退回小菜单基准。
+
+### 幂效用、对数效用与引理 1
+
+第 4 节把双曲绝对风险厌恶（hyperbolic absolute risk aversion, HARA）里的两类算完。常相对风险厌恶（constant relative risk aversion, CRRA）取 \(U(c)=c^{1-\gamma}/(1-\gamma)\)，\(0<\gamma\neq 1\)，于是 \(U'(c)=c^{-\gamma}\)，\(U'(0)=\infty\)。假设 1 收成 \(K_1>0\)、\(K_2>0\)。计算给出 \(X_0(c)=c/K_1\)，故 \(C_0(x)=K_1 x\)，并且
+
+\[
+J_0(c)=\frac{1}{(1-\gamma)K_1}c^{1-\gamma}.
+\tag{47}
+\]
+
+小菜单基准为
+
+\[
+V_m(x)=\frac{K_1^{-\gamma}}{1-\gamma}x^{1-\gamma},\qquad
+c_t=K_1 x_t,\qquad
+\tilde\pi_t=\frac1\gamma(\tilde\alpha-r\mathbf 1_m)\Sigma_m^{-1}.
+\tag{48, 49}
+\]
+
+大菜单把 \(K_1\) 换成 \(K_2\)、把 \(\Sigma_m\) 换成 \(\Sigma\)、把 \(\tilde\alpha\) 换成 \(\alpha\)：
+
+\[
+V_{m+n}(x)=\frac{K_2^{-\gamma}}{1-\gamma}x^{1-\gamma},\qquad
+c_t=K_2 x_t,\qquad
+\pi_t=\frac1\gamma(\alpha-r\mathbf 1_{m+n})\Sigma^{-1}.
+\tag{50, 51}
+\]
+
+(16) 在这一族里等价于 \(\kappa_1<\kappa_2\)，即 (52)。理由是 \(K\) 对 \(\kappa\) 的系数 \((\gamma-1)/\gamma^2\) 在 \(\gamma<1\) 时为负、在 \(\gamma>1\) 时为正，再乘上 \(K^{-\gamma}/(1-\gamma)\) 的单调性：\(0<\gamma<1\) 时 \(\kappa_1<\kappa_2\) 推出 \(K_1>K_2>0\)，\(\gamma>1\) 时推出 \(0<K_1<K_2\)，两种情形都使 \(V_{m+n}(z)>V_m(z)\)。
+
+财富依赖的值函数仍是 (27) 的特化，
+
+\[
+V^*(x)=\frac{\lambda_-}{\rho_-}\hat B\bigl(C(x;\hat B)\bigr)^{-\gamma\rho_-}
++\frac{1}{(1-\gamma)K_1}\bigl(C(x;\hat B)\bigr)^{1-\gamma},
+\tag{53}
+\]
+
+其中 \(C(\cdot;\hat B)\) 是 \(X(c;\hat B)=\hat B\, c^{-\gamma\lambda_-}+c/K_1\) 的反函数。到达之前
+
+\[
+c_t=C(x_t;\hat B),\qquad
+\pi_t=\frac1{x_t}\Bigl(-\lambda_-\hat B\, c_t^{-\gamma\lambda_-}+\frac{1}{\gamma K_1}c_t\Bigr)S,
+\tag{54}
+\]
+
+到达之后回到 (55)，即 \(c_t=K_2 x_t\) 与 (51) 的比例。\(c=C(x)\) 要反解一个幂次一般不同的两项之和，除特殊参数外不是初等函数；图 1、图 2 是数值反函数，不是 (54) 的进一步闭式。
+
+对数效用 \(U(c)=\log c\) 仍有 \(U'(0)=\infty\)，(6) 与 (10) 自动成立。此时 \(X_0(c)=c/\beta\)，\(C_0(x)=\beta x\)，
+
+\[
+J_0(c)=\frac{\beta\log c+\kappa_1+r-\beta}{\beta^2},
+\tag{58}
+\]
+
+\[
+V_m(x)=\frac{\beta\log(\beta x)+\kappa_1+r-\beta}{\beta^2},\qquad
+c_t=\beta x_t,\qquad
+\tilde\pi_t=(\tilde\alpha-r\mathbf 1_m)\Sigma_m^{-1}.
+\tag{59, 60}
+\]
+
+大菜单只把 \(\kappa_1\) 换成 \(\kappa_2\)，消费规则仍是 \(c_t=\beta x_t\)，比例换成 \((\alpha-r\mathbf 1)\Sigma^{-1}\)，见 (61)、(62)。(16) 再次等价于 \(\kappa_1<\kappa_2\)，因为两个值函数只差 \((\kappa_2-\kappa_1)/\beta^2\)。到达之前
+
+\[
+V^*(x)=\frac{\lambda_-}{\rho_-}\hat B\bigl(C(x;\hat B)\bigr)^{-\rho_-}
++\frac{\beta\log C(x;\hat B)+\kappa_1+r-\beta}{\beta^2},
+\tag{63}
+\]
+
+\[
+\pi_t=\Biggl(1+\frac{(-1-\lambda_-)\hat B\, c_t^{-\lambda_-}}{x_t}\Biggr)S,\qquad
+c_t=C(x_t;\hat B).
+\tag{64}
+\]
+
+由于 \(\lambda_-<-1\)，系数 \(-1-\lambda_->0\)，括号大于 1，头寸严格大于小菜单的单位相对风险容忍所对应的 \(S\)。到达之后 \(c_t=\beta x_t\)，比例为全菜单的瞬时均值–方差需求 (65)。对数情形的消费–财富映射同样要反解 \(X(c;\hat B)=\hat B\, c^{-\lambda_-}+c/\beta\)。
+
+**引理 1.** 若 \(U(c)=c^{1-\gamma}/(1-\gamma)\)（\(c>0\)，\(0<\gamma\neq 1\)）或 \(U(c)=\log c\)，最优消费过程在 \(T_z\) 有一个正的跳跃。
+
+附录 B.1 的证明只比较两侧极限，不计算跳跃数值。幂效用下 (A.5) 变成
+
+\[
+F(c)=\frac{-1-\gamma\lambda_-}{(1-\gamma)K_1}c^{1-\gamma}-\lambda_- z c^{-\gamma}+\rho_-\frac{K_2^{-\gamma}}{1-\gamma}z^{1-\gamma}.
+\tag{B.1}
+\]
+
+**勘注.** 这个 (B.1) 与附录 B 前面把有限 \(U'(0)\) 的 HJB 也编成 (B.1) 重号；此处是 \(F\) 的幂效用特化。条件 \(K_1>0\) 即 \(1+\gamma\lambda_-<0\)，故 \(F\) 在 \(0<c<-\frac{\gamma\lambda_-}{1+\gamma\lambda_-}K_1 z\) 上严格递减、其右侧严格递增。由 \(\kappa_1<\kappa_2\) 得 \(F(K_1 z)<0\)，因而使 \(F(d)=0\) 的那个 \(d\) 满足 \(0<d<K_1 z\)。再算得 \(F(K_2 z)<0\)，故 \(d<K_2 z\)。但 \(C(z;\hat B)=d\)，\(C_{m+n}(z)=K_2 z\)，左侧消费极限小于右侧，跳跃为正。对数效用下
+
+\[
+F(\beta z)=-\frac{\rho_+(\kappa_2-\kappa_1)}{\kappa_1\rho_+^2\beta}<0,
+\]
+
+唯一根满足 \(0<d<\beta z\)，而 \(C_{m+n}(z)=\beta z\)，同样向上跳。图 1 与图 3 的文字说明与此一致：存在临界水平时，消费率曲线在 \(z\) 处间断。引理没有覆盖负指数效用。
+
+### 负指数效用
+
+常绝对风险厌恶（constant absolute risk aversion, CARA）取 \(U(c)=-\exp(-ac)\)，\(a>0\)，则 \(U'(c)=a e^{-ac}\)，\(U'(0)=a<\infty\)，(6) 与 (10) 自动成立。反函数
+
+\[
+I(y)=\begin{cases}
+\frac1a\log(a/y), & 0<y\le a,\\
+0, & y\ge a.
+\end{cases}
+\tag{66}
+\]
+
+小菜单的 \(\mathcal X_0\)、\(\mathcal J_0\) 可以积出来，见 (67)、(68)：含 \(y^{\lambda_+}\bigl(e^{a\lambda_+ I(y)}-1\bigr)\) 与 \(y^{\lambda_-}e^{a\lambda_- I(y)}\) 两项。值函数即 \(\mathcal J_0(\mathcal Y_0(x))\)，写在 (69)。由附录 B 的 (B.9)，\(V_m'(x)=\mathcal Y_0(x)\)，故
+
+\[
+c_t=\begin{cases}
+\frac1a\log\bigl(a/\mathcal Y_0(x_t)\bigr), & x_t\ge\mathcal X_0(a),\\
+0, & x_t\le\mathcal X_0(a),
+\end{cases}
+\tag{70}
+\]
+
+\[
+\tilde\pi_t=\frac{\mathcal Y_0(x_t)\,\mathcal X_0'(\mathcal Y_0(x_t))}{-x_t}(\tilde\alpha-r\mathbf 1_m)\Sigma_m^{-1}.
+\tag{71}
+\]
+
+大菜单是把 \((\kappa_1,\lambda,\rho)\) 换成 \((\kappa_2,\eta,\nu)\) 的同一组公式，(72)–(74)。财富依赖策略在 \(t<T_z\) 为
+
+\[
+c_t=\begin{cases}
+\frac1a\log\bigl(a/\mathcal Y(x_t;\hat B)\bigr), & x_t\ge\mathcal X(a;\hat B),\\
+0, & x_t\le\mathcal X(a;\hat B),
+\end{cases}
+\tag{75}
+\]
+
+\[
+\tilde\pi_t=\frac{\mathcal Y(x_t;\hat B)\,\mathcal X'(\mathcal Y(x_t;\hat B);\hat B)}{-x_t}(\tilde\alpha-r\mathbf 1_m)\Sigma_m^{-1},
+\tag{76}
+\]
+
+\(t\ge T_z\) 回到 (77)、(78)。正文在 (76) 写的是 \(\tilde\pi_t\)，到达之后才写成含全部资产的 \(\pi_t\)。
+
+**附注 4.1.** (69)、(72) 与 (70)、(71)、(73)、(74) 不同于 Merton（1969）。Merton 没有施加非负财富约束 (2)。一旦加上该约束，CARA 投资者投在风险资产上的金额不再是常数；这一点 Karatzas 等（1986）已经指出，本文只是在两个菜单以及带临界水平的菜单上沿用它。
+
+第 5 节的结论没有新命题：一般时间可分效用下有上述闭式，投资者为了更早到达临界水平而少消费、在风险资产上多承担风险；幂效用（含正文单独写出的对数效用）下，消费在财富碰到临界水平时跳到更高水平。对数效用的跳跃写在引理 1，不在第 5 节另编号码。
+
+## 估计与经验
+
+本文没有估计量，也没有数据表。第 4 节只有六幅参数图，比较「永远只有一只无风险资产和一只风险资产」的虚线，与「\(m=n=1\)、财富碰到 \(z\) 后多出第二只风险资产」的实线。图注给出的是输入参数，不是从市场估计的数字。图中消费率和风险资产投资的坐标读数没有在正文另列，下面只记原文写明的参数和唯一一处近似值。
+
+图 1–图 4 共用 \(\alpha_1=0.07\)、\(\alpha_2=0.10\)，
+
+\[
+\Sigma=\begin{pmatrix}0.04&0.01\\0.01&0.05\end{pmatrix},
+\]
+
+以及 \(\beta=0.05\)、\(r=0.01\)、\(z=1\)、\(m=n=1\)。图 1、图 2 另设 \(\gamma=2.0\)，效用为 \(c^{1-\gamma}/(1-\gamma)\)。图 1 比较消费率，图 2 比较风险资产上的总投资；正文用它们分别图示 (42) 和命题 2，并指出存在临界水平时消费率在 \(z\) 处跳跃。图 3、图 4 把效用换成 \(\log c\)，其余参数不变，分别图示消费率与风险资产投资，角色与图 1、图 2 相同。
+
+图 5、图 6 使用同一组 \(\alpha\)、\(\Sigma\)、\(\beta\)、\(r\) 和 \(m=n=1\)，但 \(a=2.0\)、\(z=3\)，效用为 \(-\exp(-ac)\)。第 4.2 节写明：在 \(x_t\le\mathcal X_0(U'(0))\approx 1.3\) 时两条消费路径都是 0；存在临界水平时，消费一直到 \(x_t=z=3\) 仍为 0，而永远只有小菜单的消费在约 1.3 与 3 之间已远离 0。这是在该参数下 \(\mathcal X(a;\hat B)\) 至少达到 \(z\) 的情形，对应命题 1 中间段一直延伸到临界水平，不是正文另行估计出来的门槛。图 6 图示到达 \(z\) 之前风险资产投资更大。六幅图都没有报告 \(\hat B\)、\(d\)、\(\kappa_1\) 或 \(\kappa_2\) 的计算值，也没有报告跳跃的幅度。
+
+## 文献谱系
+
+**常系数消费–投资的显式解，本文的基准和证明模板。** Merton（1969）在几何布朗运动和常数相对或绝对风险厌恶下给出消费与组合的显式规则；本文的 \(K_1>0\) 被写成等价于该文条件 (40)，CARA 金额头寸是否为常数则在附注 4.1 里与该文分开。Merton（1971）把效用、价格和非资本利得收入做得更一般；本文不引入劳动收入，价格系数保持常数，这一支只作为固定菜单传统被引用。Karatzas、Lehoczky、Sethi 与 Shreve（1986）解决无限期、一般效用、几何布朗运动价格下的消费最大化，值函数和反馈规则可以写出来。本文的 \(V_m\)、\(V_{m+n}\) 以及 (21)、(22)、(25)、(26)、(34)、(35) 都直接取自该文；附录还使用其引理 8.7、定理 8.8、推论 10.3 和引理 13.2 来处理边界、齐次解系数和破产。Karatzas、Lehoczky 与 Shreve（1987）处理有限期限，并把消费效用与终端财富效用拆开；本文只有无限期消费积分，不用这套分解，引用它是为了标出固定菜单文献的另一条主线。Karatzas 与 Wang（2000）允许在给定终端时刻之前自由停止；本文的 \(T_z\) 是财富的首达时，不是效用最大化里的停止控制，该文同样不进入证明。Lehoczky、Sethi 与 Shreve（1983）讨论消费约束和破产；本文用它支撑「可容许策略与破产」这一背景，但候选最优策略在到达 \(z\) 之前几乎必然不破产。
+
+**机会集或投资约束随状态改变。** Zariphopoulou（1992）研究带约束的消费–投资模型，处理的是一般约束下的值函数，不是「财富首达某一水平后菜单永久扩大」。本文的约束在 \(T_z\) 之前是后 \(n\) 个权重为零，到达之后约束消失，HJB (A.1) 只在 \(x<z\) 上使用小菜单的 \(\Sigma_m\)。Koo 与 Zariphopoulou（1995）是预印本，题目即「投资机会对富人比对穷人更好」，作者是本文四位作者中的两位。参考文献列了它，正文证明不再引用其结论；它在本文中的角色是同一问题的前身，而不是一个被调用的定理。
+
+**证明里单独调用的分析工具。** Dynkin（1965）《马尔可夫过程》第二卷定理 13.16 把候选策略的期望报酬 \(H\) 或 \(G\) 写成扩散生成元的边值问题，用来确认通解只含 \(J\) 的特解和一项目齐次项，然后再把正幂系数消掉。没有这一步，值匹配只能定出 \(\hat B\) 的一个方程，还不能说明沿反馈路径的真实报酬等于 \(J(C(x);(\lambda_-/\rho_-)\hat B)\)。
+
+## 明确不覆盖
+
+菜单只有一次扩大，而且扩大是永久的。财富跌回 \(z\) 以下不会失去后 \(n\) 只资产，模型也不含多个临界水平或随财富连续变宽的菜单。\(z\) 外生，不由参与成本、认证或 144A 资格内生决定；引言里的 10 000 美元和 144A 规则都不是状态变量。
+
+没有劳动收入、没有单独的遗产效用、没有习惯、没有递归效用。期限是无限的。市场系数是常数，每个制度内部布朗运动维数等于当时可交易风险资产的生成方式：全市场里 \(D\) 非奇异。本文不处理冗余资产，也不处理「风险源多于可交易资产」那种与菜单约束无关的不完全性。除了到达之前后 \(n\) 个权重必须为零，以及财富不得为负，没有卖空限制、借贷限制或交易费用。
+
+(16) 不成立时，作者只说明问题退回小菜单，不再展开。\(\hat B\) 由标量方程 \(F(d)=0\) 或 \(\Phi(\hat y)=0\) 决定，一般效用下没有比较静态公式。命题 1 和命题 2 的对照是永远的小菜单，不是永远的大菜单，也不是到达之后的自己。引理 1 的消费跳跃只对幂效用和对数效用证明；CARA 只在图 5 的文字里表现为该组参数下消费直到 \(z\) 仍为零，没有平行的引理。
+
+六幅图是指定参数下的示意图。原文没有报告这些参数对应的 \(\kappa_1\)、\(\kappa_2\)、\(\hat B\) 或跳跃大小，本文也不把图改写成表。没有样本、没有估计、没有对共同基金门槛或 144A 的实证检验。
+
+## 阅读路径
+
+先读第 1 节的菜单故事和第 2 节的财富方程 (1)、约束 (3)、假设 1 与条件 (16)，确认比较只在 \(V_{m+n}(z)>V_m(z)\) 时有内容。再读第 3 节定理 1、定理 2 和命题 1、命题 2，暂时把 \(\hat B\) 当成由值匹配定出的正数。第 4.1 节的幂效用与对数效用把反函数具体化，引理 1 解释图 1、图 3 在 \(z\) 处的间断；第 4.2 节和附注 4.1 说明有限 \(U'(0)\) 时低财富消费为零，以及 CARA 金额头寸为什么不是常数。
+
+证明不必按页码通读。附录 A.1 里 \(F(d)=0\) 与 (A.8) 是 \(\hat B\) 的来源，引理 3 核对 HJB，(A.23) 说明到达前不破产，随后用 Dynkin 定理 13.16 和 Itô–Fatou 论证完成定理 1。附录 B 是定理 2 的对偶版本，命题 1 在有限 \(U'(0)\) 下的三段细分也在这里。附录 B.1 只服务引理 1。第 5 节可以不读，它不增加命题。
+
+## 术语对照
+
+| 中文 | English |
+|---|---|
+| 投资机会集 | investment opportunity set |
+| 临界财富水平 | critical wealth level |
+| 首次到达时刻 | first hitting time |
+| 非负财富约束 | nonnegative wealth constraint |
+| 可容许集 | admissible set |
+| 值函数 | value function |
+| 时间可分 | time-separable |
+| 冯·诺伊曼–摩根斯坦效用 | von Neumann–Morgenstern utility |
+| 几何布朗运动 | geometric Brownian motion |
+| 汉密尔顿–雅可比–贝尔曼方程 | Hamilton–Jacobi–Bellman equation |
+| 强马尔可夫性 | strong Markov property |
+| 费曼–卡茨公式 | Feynman–Kac formula |
+| 双曲绝对风险厌恶 | hyperbolic absolute risk aversion (HARA) |
+| 常相对风险厌恶 | constant relative risk aversion (CRRA) |
+| 常绝对风险厌恶 | constant absolute risk aversion (CARA) |
+| 绝对风险容忍 | absolute risk tolerance |
+
+## 来源定位
+
+本地 PDF 为 `papers/choi-2003-a-wealth-dependent-investment-opportunity-set.pdf`，共 43 页，期刊页 427–469。财富动态、菜单约束与假设 1 在第 2 节 (1)–(16)。定理 1 为 (27)–(29)，定理 2 为 (39)–(41)，命题 1 为 (42)–(44)，命题 2 在第 3 节末，未再编号公式。小菜单与大菜单的基准公式是 (17)–(26) 与 (30)–(38)。HARA 特化在第 4 节 (45)–(78)，引理 1 在第 4.1 节末，附注 4.1 紧挨 CARA 基准策略。图 1–图 6 的参数写在各图内，不是单独的表。HJB 为附录 (A.1)；\(\hat B\) 的构造是 (A.5)–(A.8) 与 (B.2)–(B.4)；引理 2、引理 3 在附录 A，引理 4 在附录 B；验证用到 (A.23)–(A.33) 与 (B.14)–(B.16)。引理 1 的证明在附录 B.1 的 (B.1)–(B.10)，与前面的 HJB (B.1) 重号。参考文献在期刊页 469。

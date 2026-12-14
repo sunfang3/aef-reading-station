@@ -1,0 +1,421 @@
+---
+title: "跳跃市场中的增长最优组合"
+subtitle: "Yan, Zhang, and Zhang, Annals of Economics and Finance (2000)"
+description: "半鞅市场里，若某可接受自融资财富使历史测度成为鞅测度，则该财富必是增长最优的。文中据此解出跳跃扩散型系数与 Lévy 驱动下的股票权重。"
+date: 2000-05-01
+categories: [AEF2000, 增长最优组合, 资产定价]
+paper-id: yan-2000-growth-optimal-portfolio-in-a-market-driven-by-a
+lang: zh-CN
+---
+
+## 导览
+
+| 项目 | 内容 |
+|---|---|
+| 作者 | 严加安（Jia-an Yan），中国科学院数学与系统科学研究院应用数学研究所，北京 100080；张强（Qiang Zhang），香港城市大学经济与金融系；张曙光（Shuguang Zhang），中国科学技术大学统计与金融系，合肥 230026。通讯作者为严加安 |
+| 出处 | *Annals of Economics and Finance*，第 1 卷第 1 期，期刊页 101–116。页码印在 PDF 页眉；书目元数据未单列页码 |
+| DOI | 官方记录未见 DOI。原文 URL：<http://aeconf.com/Articles/May2000/aef010106.pdf> |
+| 日期 | 2000 年 5 月（YAML 记该月 1 日） |
+| 页数 | 16（`pdfinfo`） |
+| 分类号 | JEL G11，G13 |
+
+不完全市场里等价鞅测度不唯一，不可复制或有要求权（contingent claim）没有单一的无套利价格。Long（1990）与 Bajeux、Portait（1995a, 1995b）改用计价单位组合（numeraire portfolio）：找一项衍生资产作计价单位，使基础资产的计价价格在历史概率测度（historical probability measure）下为鞅。该文指出这一计价单位必须是增长最优组合（growth optimal portfolio）的财富，但未给证明。扩散情形的增长最优组合已见 Karatzas、Shreve（1998）。本文先在一般正半鞅市场里补上证明，并给出相对熵刻画；再在一股加储蓄账户的跳跃扩散型模型与 Lévy 模型里把股票权重解出来。
+
+## 问题与模型
+
+### 一般半鞅市场
+
+第 1 节把问题收成：资产收益为跳跃扩散型过程或 Lévy 过程时，增长最优组合是什么。第 2 节先脱离具体驱动，在有限时域 $[0,T]$ 上考虑 $m+1$ 个资产。价格 $S^i$（$i=0,\ldots,m$）是满足通常条件的滤过空间 $(\Omega,\mathcal{F},(\mathcal{F}_t),\mathbb{P})$ 上的严格正半鞅（semimartingale），$\mathcal{F}_0$ 为平凡 $\sigma$-代数。任取资产 0 为计价资产，紧缩因子（deflator）为 $\gamma_t=(S_t^0)^{-1}$。记 $S_t=(S_t^1,\ldots,S_t^m)$，$\widetilde{S}_t^i=\gamma_t S_t^i$，则 $(\widetilde{S}_t)$ 为紧缩价格（deflated price）；资产 0 的紧缩价格恒为 1。
+
+交易策略用向量半鞅积分定义（Jacod, 1980）。若可料过程 $(H^0,H)$ 对 $(X^0,X)$ 可积且 $H^0$ 对 $X^0$ 可积，则
+
+$$
+(H^0,H)\cdot(X^0,X)=H^0\cdot X^0+H\cdot X. \tag{1}
+$$
+
+策略 $\phi=\{\theta^0,\theta\}$ 是对 $(S^0,S)$ 可积的 $\mathbb{R}^{m+1}$ 值可料过程，$\theta^i(t)$ 为 $t$ 时持有资产 $i$ 的股数。财富与自融资（self-financing）条件为
+
+$$
+V_t(\phi)=\theta^0(t)S_t^0+\theta(t)\cdot S_t, \tag{2}
+$$
+
+$$
+V_t(\phi)=V_0(\phi)+\int_0^t \phi(u)\,d(S_u^0,S_u). \tag{3}
+$$
+
+积分区间约定为 $(0,t]$，故 $(H\cdot X)_0=0$。任给对 $(S_t)$ 可积的 $\mathbb{R}^m$ 值可料过程 $\theta$ 与初值 $x$，都存在可料的 $\theta^0$ 使 $\{\theta^0,\theta\}$ 自融资且 $V_0=x$。紧缩财富为 $\widetilde{V}_t(\phi)=V_t(\phi)\gamma_t$。
+
+市场称为公平（fair），若存在与历史测度 $\mathbb{P}$ 等价的概率 $\mathbb{Q}$，使 $(\widetilde{S}_t)$ 为 $\mathbb{Q}$-鞅；这样的 $\mathbb{Q}$ 称为等价鞅测度（equivalent martingale measure）。$\mathcal{M}^j$ 表示以资产 $j$ 为计价单位时全体等价鞅测度。公平性不随计价单位改变（Yan, 1998）。财富过程非负的策略称为可接受（admissible）。若存在常数 $c>0$ 使 $V_t\ge -c\sum_{i=0}^m S_t^i$，策略称为下有界（allowable）。可接受策略必下有界。
+
+定义 2.1：可接受自融资策略 $\{\theta^0,\theta\}$ 为增长最优策略，若对其财富 $V$ 与任一初值同为 $V_0$ 的可接受自融资财富 $X$，
+
+$$
+\mathbb{E}[\log X_t]\le \mathbb{E}[\log V_t],\qquad t\ge 0. \tag{4}
+$$
+
+$(V_t)$ 称为增长最优财富过程。准则是对数财富的期望，不是终端幂效用，也没有消费。
+
+### 跳跃扩散型市场
+
+第 3 节把资产收到一个储蓄账户与一只股票。勘注：该节标题印作 “JUMP-DIFFUSIN-LIKE”，少一个字母 o。价格满足
+
+$$
+\begin{aligned}
+dS_t^0&=S_t^0 r(t)\,dt,\qquad S_0^0=1,\\
+dS_t&=S_{t-}\bigl\{b(t)\,dt+\sigma(t)\,dB_t+\phi(t)\,dN_t\bigr\},
+\end{aligned}
+\tag{9}
+$$
+
+其中 $(B_t)$ 是 $(\mathcal{F}_t,\mathbb{P})$ 标准布朗运动，$N$ 是强度 $\lambda(t)>0$ 的 $\mathcal{F}_t$ 适应计数过程（counting process）。$r,b,\sigma,\phi,\lambda$ 为有界可料过程；$\phi(t)>-1$，且 $|\sigma|$、$|\phi|$、$\lambda$ 一致地下界为正常数，从而扩散与跳跃都不退化，股价严格为正。若 $b,\sigma,\phi$ 只通过 $(t,S_t)$ 以确定性函数进入且 $\lambda$ 为常数，则 $S$ 是通常的跳跃扩散（jump-diffusion）；系数保持一般可料过程时，作者称为跳跃扩散型。
+
+可接受自融资策略 $\{\theta^0,\theta\}$ 的财富满足 $dV_t=\theta(t)\,dS_t+\theta^0(t)S_t^0 r(t)\,dt$。记 $\widetilde{V}_t=e^{-\int_0^t r}\,V_t$，$\widetilde{S}_t=e^{-\int_0^t r}\,S_t$，超额收益 $\bar{b}(t)=b(t)-r(t)$，财富比例 $\pi(t)=\theta(t)S_{t-}/V_{t-}$，则
+
+$$
+d\widetilde{V}_t=\widetilde{V}_{t-}\pi(t)\bigl[\bar{b}(t)\,dt+\sigma(t)\,dB_t+\phi(t)\,dN_t\bigr]. \tag{11}
+$$
+
+$\pi(t)\phi(t)>-1$ 时 $\widetilde{V}$ 严格为正；后文在此前提下讨论。$\pi$ 是股票仓位占当前财富的比例，不是股数。
+
+### Lévy 市场
+
+第 4 节对照 Chan（1999）。Chan 把股价写成 $dS_t=\sigma_t S_{t-}\,dX_t+b_t S_{t-}\,dt$，其中 $\sigma_t,b_t$ 确定性，$X_t=cB_t+N_t+\alpha t$，$(B)$ 为布朗运动，$N$ 为纯间断鞅。本文用更一般的 càdlàg Lévy 过程（Lévy process）$X$，即具有平稳独立增量。跳跃测度（jump measure）为
+
+$$
+\mu(\omega,dt,dx)=\sum_{s>0} I_{\{\Delta X_s(\omega)\ne 0\}}(s)\,\delta_{(s,\Delta X_s(\omega))}.
+$$
+
+对 $\Lambda\subset\mathbb{R}\setminus\{0\}$，$N_t(\omega,\Lambda)=\mu(\omega,[0,t]\times\Lambda)$，$\nu(\Lambda)=\mathbb{E}[N_1(\cdot,\Lambda)]$ 为 Lévy 测度（Lévy measure）。已知 $\int_{\mathbb{R}\setminus\{0\}}(x^2\wedge 1)\nu(dx)<\infty$。小跳补偿后得到平方可积鞅
+
+$$
+M_t=\int_{|x|<1} x\bigl(N_t(\cdot,dx)-t\nu(dx)\bigr), \tag{18}
+$$
+
+大跳 $A_t=\int_{|x|\ge 1} x\,N_t(\cdot,dx)=\sum_{0<s\le t}\Delta X_s I_{\{|\Delta X_s|\ge 1\}}$。Lévy 分解（Lévy decomposition；Protter, 1989）为
+
+$$
+X_t=\alpha t+cB_t+M_t+A_t. \tag{19}
+$$
+
+市场仍是一只股票加一个储蓄账户：
+
+$$
+dS_t=S_{t-}[\sigma_t\,dX_t+b_t\,dt], \tag{21}
+$$
+
+$\sigma_t>0$ 与 $b_t$ 为 $t$ 的确定性函数，$r_t$ 亦然。假设存在 $c_1\in[0,1)$ 与 $0<c_2\le\infty$，使 $-c_1\le\Delta X\le c_2$，故 $\nu$ 支在 $[-c_1,c_2]$ 上；并假设 $c_1\sigma_t<1$，以保证 $S$ 严格为正。后文恒令 $\alpha=0$，否则把 $b_t$ 换成 $b_t+\alpha\sigma_t$。
+
+勘注：正文把储蓄账户价值印成 $\beta_t=\int_0^t e^{r_s}\,ds$。同一页的自融资方程是 $dV_t=\theta_t\,dS_t+\theta_t^0 r_t\beta_t\,dt$，紧缩后的股票漂移是 $b_t-r_t$（式 (23)）。后一结构对应 $d\beta_t=r_t\beta_t\,dt$，即 $\beta_t=\exp(\int_0^t r_s\,ds)$，与所印的积分式不相容。下文按式 (22)–(24) 的实际用法，把 $\beta$ 当作短期利率为 $r$ 的储蓄账户，紧缩为 $\widetilde{V}_t=\beta_t^{-1}V_t$、$\widetilde{S}_t=\beta_t^{-1}S_t$，仓位 $\pi_t=\theta_t S_{t-}/V_{t-}$。于是
+
+$$
+\begin{aligned}
+d\widetilde{S}_t&=\widetilde{S}_{t-}\bigl[(b_t-r_t)\,dt+\sigma_t(c\,dB_t+dM_t+dA_t)\bigr],\\
+d\widetilde{V}_t&=\widetilde{V}_{t-}\pi_t\bigl[(b_t-r_t)\,dt+\sigma_t(c\,dB_t+dM_t+dA_t)\bigr].
+\end{aligned}
+\tag{23, 24}
+$$
+
+当 $\pi_t\sigma_t$ 取值于 $(-c_2^{-1},c_1^{-1})$ 时，$V$ 严格为正。跳跃被截在有限或单侧无界的区间上，双侧无界的 Lévy 测度不在这组假设里。
+
+## 识别或主要命题
+
+本节没有统计识别。选择准则是定义 2.1 的对数财富期望，外加“以该财富为计价单位时历史测度成为鞅测度”。命题按节序写。
+
+### 自融资的紧缩形式
+
+引理 2.1（Yan, 1998，本文复述）：策略 $\phi=\{\theta^0,\theta\}$ 自融资，当且仅当 $d\widetilde{V}_t=\theta(t)\,d\widetilde{S}_t$，其中 $\widetilde{V}_t=V_t\gamma_t$。因此，任一下有界自融资策略的紧缩财富，对每个 $\mathbb{Q}\in\mathcal{M}^0$ 都是局部 $\mathbb{Q}$-鞅，从而是 $\mathbb{Q}$-上鞅。
+
+对象是以资产 0 为计价单位时的下有界自融资财富。非负局部鞅为上鞅，所以可接受策略自动落到这条下界里。后文用它把“可接受财富相对计价单位是上鞅”转成期望不等式。
+
+### 鞅计价单位即增长最优财富
+
+定理 2.1。设 $(V_t)$ 是可接受自融资策略的财富，$V_0=1$，且对每个 $0\le j\le m$，$V_t^{-1}S_t^j$ 为 $\mathbb{P}$-鞅。则 $(V_t)$ 是初值为 1 的唯一增长最优财富过程。
+
+作者说明，Bajeux、Portait（1995a）将这一事实追溯到 Samuelson（1963），本文给出证明。
+
+证明先固定 $j$，用假设定义与 $\mathbb{P}$ 等价的 $\mathbb{P}^j$：
+
+$$
+M_t^j=\frac{d\mathbb{P}^j}{d\mathbb{P}}\Big|_{\mathcal{F}_t}=V_t^{-1}S_t^j(S_0^j)^{-1}. \tag{5}
+$$
+
+因 $d\mathbb{P}/d\mathbb{P}^j|_{\mathcal{F}_t}=(M_t^j)^{-1}$，对每个 $i$，$S_t^i(S_t^j)^{-1}= (M_t^j)^{-1}S_t^i V_t^{-1}$ 为 $\mathbb{P}^j$-鞅，故 $\mathbb{P}^j\in\mathcal{M}^j$。再设 $X$ 为另一可接受自融资财富且 $X_0=1$。引理 2.1 给出 $X_t(S_t^j)^{-1}$ 为非负 $\mathbb{P}^j$-局部鞅，因而是 $\mathbb{P}^j$-上鞅，于是
+
+$$
+\mathbb{E}\Bigl[\frac{X_t}{V_t}\Bigr]=\mathbb{E}^{(j)}\Bigl[\frac{X_t}{V_t}\frac{d\mathbb{P}}{d\mathbb{P}^j}\Big|_{\mathcal{F}_t}\Bigr]=\mathbb{E}^{(j)}\bigl[X_t(S_t^j)^{-1}\bigr]S_0^j\le 1. \tag{6}
+$$
+
+Jensen 不等式得
+
+$$
+\mathbb{E}\Bigl[\log\frac{X_t}{V_t}\Bigr]\le\log\mathbb{E}\Bigl[\frac{X_t}{V_t}\Bigr]\le 0, \tag{7}
+$$
+
+即 $\mathbb{E}[\log X_t]\le\mathbb{E}[\log V_t]$。所以 $V$ 增长最优。
+
+唯一性：若 $X$ 也是初值为 1 的增长最优财富，则 $\mathbb{E}\log(X_t/V_t)\ge 0$。与 (7) 合起来，$\mathbb{E}[\log(X_t/V_t)]=\log\mathbb{E}[X_t/V_t]=0$。Jensen 等式在正随机变量上迫使 $X_t/V_t$ 几乎必然为常数；期望为 1，故常数为 1，$X_t=V_t$ a.s.。正文还写：二者既已是 $\mathbb{P}$-上鞅，期望关系又使 $X/V$ 与 $\log(X/V)$ 升为 $\mathbb{P}$-鞅。上鞅这一步在印出的证明里写得紧，等式情形本身已给出几乎必然相等。
+
+该定理把“寻找增长最优组合”收成“寻找可接受自融资财富 $V$，使每个 $V^{-1}S^j$ 在历史测度下为鞅”。第 3、4 节都只构造这一对象，再引用定理 2.1，并不重新比较对数期望。
+
+### 历史测度在等价鞅测度族中的相对熵
+
+相对熵（relative entropy）定义为
+
+$$
+I_{\mathbb{Q}}(\mathbb{P})=\mathbb{E}_{\mathbb{Q}}\Bigl[\frac{d\mathbb{P}}{d\mathbb{Q}}\log\frac{d\mathbb{P}}{d\mathbb{Q}}\Bigr]=-\mathbb{E}_{\mathbb{P}}\Bigl[\log\frac{d\mathbb{Q}}{d\mathbb{P}}\Bigr].
+$$
+
+按此定义，$I_{\mathbb{Q}}(\mathbb{P})=\mathbb{E}_{\mathbb{P}}[\log(d\mathbb{P}/d\mathbb{Q})]$，即 $\mathbb{P}$ 对 $\mathbb{Q}$ 的 Kullback–Leibler 散度。
+
+定理 2.2。对一切 $\mathbb{Q}\in\mathcal{M}^j$，
+
+$$
+\mathbb{E}\Bigl[\log\Bigl(\frac{d\mathbb{P}^j}{d\mathbb{P}}\Big|_{\mathcal{F}_t}\Bigr)\Bigr]\ge\mathbb{E}\Bigl[\log\Bigl(\frac{d\mathbb{Q}}{d\mathbb{P}}\Big|_{\mathcal{F}_t}\Bigr)\Bigr]. \tag{8}
+$$
+
+因而在 $\mathcal{M}^j$ 内，$I_{\mathbb{P}^j}(\mathbb{P})$ 最小：历史测度相对定理 2.1 所造的 $\mathbb{P}^j$ 的相对熵，不超过它相对该族中任何其他等价鞅测度的相对熵。作者指出这与 Chan（1999）关于 Esscher 变换（Esscher transform）的结果成对偶形式。
+
+证明设 $\mathbb{Q}\in\mathcal{M}^j$，$N_t=d\mathbb{Q}/d\mathbb{P}|_{\mathcal{F}_t}$，$L_t=d\mathbb{Q}/d\mathbb{P}^j|_{\mathcal{F}_t}$。$V_t(S_t^j)^{-1}$ 是非负 $\mathbb{Q}$-局部鞅，故为 $\mathbb{Q}$-上鞅，从而 $L_t V_t^{-1}S_t^j$ 为 $\mathbb{P}^j$-上鞅。正文由此得到 $L$ 是 $\mathbb{P}$-上鞅，所以 $\mathbb{E}[L_t]\le\mathbb{E}[L_0]=1$，Jensen 给出 $\mathbb{E}[\log L_t]\le 0$。又
+
+$$
+\mathbb{E}[\log N_t]=\mathbb{E}[\log L_t]+\mathbb{E}[\log(V_t^{-1}S_t^j)],
+$$
+
+密度分解 $d\mathbb{Q}/d\mathbb{P}=(d\mathbb{Q}/d\mathbb{P}^j)(d\mathbb{P}^j/d\mathbb{P})$ 使右边第二项正是 $\mathbb{E}[\log(d\mathbb{P}^j/d\mathbb{P}|_{\mathcal{F}_t})]$ 减去与 $\mathbb{Q}$ 无关的 $\log S_0^j$（式 (5)）。于是 $\mathbb{E}\log N_t\le\mathbb{E}\log(d\mathbb{P}^j/d\mathbb{P}|_{\mathcal{F}_t})$，即 (8)。这里没有构造全市场的最小熵鞅测度算法，只比较已经由增长最优财富定义出来的 $\mathbb{P}^j$ 与 $\mathcal{M}^j$ 中的其他元。
+
+### 跳跃扩散型模型的权重
+
+引理 3.1 是 Itô 公式要用的跳恒等式。由 (11)，$\Delta\widetilde{V}_t=\widetilde{V}_{t-}\pi(t)\phi(t)\Delta N_t$，因而
+
+$$
+\widetilde{V}_t^{-1}-\widetilde{V}_{t-}^{-1}+\widetilde{V}_{t-}^{-2}\Delta\widetilde{V}_t=\widetilde{V}_{t-}^{-1}\frac{\pi(t)^2\phi(t)^2}{1+\pi(t)\phi(t)}\Delta N_t. \tag{12}
+$$
+
+定理 3.1。若
+
+$$
+\pi=\frac{-(\sigma^2-\phi\bar{b})+\sqrt{(\sigma^2+\phi\bar{b})^2+4\sigma^2\phi^2\lambda}}{2\sigma^2\phi}, \tag{13}
+$$
+
+则 $V_t^{-1}S_t^0$（即 $\widetilde{V}_t^{-1}$）与 $V_t^{-1}S_t$ 都是 $\mathbb{P}$-鞅，从而 $(\pi_t)$ 是增长最优组合。并且
+
+$$
+d\widetilde{V}_t^{-1}=\widetilde{V}_{t-}^{-1}\Bigl[-\pi(t)\sigma(t)\,dB_t+\bigl((1+\pi(t)\phi(t))^{-1}-1\bigr)\,dM_t\Bigr], \tag{14}
+$$
+
+其中 $M_t=N_t-\int_0^t\lambda(s)\,ds$ 为 $(\mathcal{F}_t,\mathbb{P})$-鞅。
+
+证明用 $dX_t\sim dY_t$ 表示 $X-Y$ 为 $\mathbb{P}$-局部鞅。对 $\widetilde{V}^{-1}$ 用 Itô 公式与 (12)，连续有限变差部分收成
+
+$$
+d\widetilde{V}_t^{-1}\sim\widetilde{V}_{t-}^{-1}\pi(t)\Biggl(\bar{b}(t)+\phi(t)\lambda(t)-\pi(t)\sigma(t)^2-\frac{\pi(t)\phi(t)^2\lambda(t)}{1+\pi(t)\phi(t)}\Biggr)dt.
+$$
+
+对 $V^{-1}S=\widetilde{V}^{-1}\widetilde{S}$ 同样计算，漂移因子是同一个括号，只是前面不再乘 $\pi(t)$。因此两者同为局部鞅，当且仅当括号为零。跳项可合并：
+
+$$
+\phi\lambda-\frac{\pi\phi^2\lambda}{1+\pi\phi}=\frac{\phi\lambda}{1+\pi\phi},
+$$
+
+得到标量方程
+
+$$
+\bar{b}-\pi\sigma^2+\frac{\phi\lambda}{1+\pi\phi}=0. \tag{16}
+$$
+
+这是 $\pi$ 的二次方程，两个根里只有 (13) 的正号根满足 $\pi\phi>-1$。把该根代回，连续鞅部分与 $M$ 的系数就写成 (14)。
+
+局部鞅升为真鞅的理由是显式表示加上有界性：$\pi,\bar{b},\sigma,\phi$ 在有限时域上有界，作者把 $\widetilde{V}^{-1}$ 与 $V^{-1}S$ 写成 $B$ 与 $N$ 的指数泛函，从而它们在 $[0,T]$ 上一致可积，一致可积局部鞅是鞅。注记 3.1 补了一句必要性：$\widetilde{V}^{-1}$ 与 $V^{-1}S$ 为 $\mathbb{P}$-鞅当且仅当 $\pi$ 由 (13) 给出；若某时刻 $\bar{b}(t)+\phi(t)\lambda(t)=0$，则 $\pi(t)=0$。补偿后的超额漂移为零时，增长最优仓位离开股票。
+
+定理 3.2。设 $\pi$ 由 (13) 给出，$V_0=1$。定义 $\widehat{\mathbb{P}}$ 使 $d\widehat{\mathbb{P}}/d\mathbb{P}|_{\mathcal{F}_t}=\widetilde{V}_t^{-1}$，$0\le t\le T$。则在 $\widehat{\mathbb{P}}$ 下，
+
+$$
+\widehat{B}_t=B_t+\int_0^t\pi(s)\sigma(s)\,ds
+$$
+
+是 $(\mathcal{F}_t)$ 标准布朗运动，$N$ 仍是计数过程，强度变为 $(1+\pi(t)\phi(t))^{-1}\lambda(t)$，并且
+
+$$
+d\widetilde{S}_t=\widetilde{S}_{t-}\Bigl[\sigma(t)\,d\widehat{B}_t+\phi(t)\bigl(dN_t-((1+\pi(t)\phi(t))^{-1}\lambda(t))\,dt\bigr)\Bigr].
+$$
+
+即：以储蓄账户计价时，股票在 $\widehat{\mathbb{P}}$ 下没有漂移，$\widehat{\mathbb{P}}\in\mathcal{M}^0$。密度过程正是 $V^{-1}S^0=\widetilde{V}^{-1}$，故 $\widehat{\mathbb{P}}$ 就是定理 2.1–2.2 里 $j=0$ 的 $\mathbb{P}^0$。
+
+证明是两条 Girsanov 核对。$d(\widehat{B}_t\widetilde{V}_t^{-1})\sim\widetilde{V}_t^{-1}\,dB_t$，所以 $\widehat{B}\widetilde{V}^{-1}$ 为 $\mathbb{P}$-局部鞅，$\widehat{B}$ 为 $\widehat{\mathbb{P}}$-局部鞅；二次变差 $[\widehat{B},\widehat{B}]_t=t$ 在等价测度变换下不变，Lévy 表征定理给出 $\widehat{B}$ 是 $\widehat{\mathbb{P}}$-布朗运动。计数过程的强度改写与此平行：乘子 $(1+\pi\phi)^{-1}$ 来自 (14) 里 $dM$ 的系数 $(1+\pi\phi)^{-1}-1$ 所诱导的补偿改变。定理 3.2 不另给期权价格，只写出这个测度下的 $(B,N)$ 动力学。
+
+### Lévy 模型的权重
+
+引理 4.1。对 $a\in(-c_2^{-1},c_1^{-1})$，
+
+$$
+\int_{\mathbb{R}\setminus\{0\}}\frac{x^2}{(1+ax)^2}\nu(dx)<\infty. \tag{25}
+$$
+
+给定 $b,r$ 与 $\sigma>0$，定义
+
+$$
+f(a)=b-r-a\sigma c^2+\sigma\int_{\mathbb{R}\setminus\{0\}}\Biggl(\frac{x}{1+ax}-x I_{|x|<1}\Biggr)\nu(dx). \tag{26}
+$$
+
+$f(a)=0$ 在 $(-c_2^{-1},c_1^{-1})$ 内有唯一解 $a^*$，当且仅当
+
+$$
+\lim_{a\downarrow -c_2^{-1}}f(a)>0,\qquad\lim_{a\uparrow c_1^{-1}}f(a)<0. \tag{27}
+$$
+
+证明先用 $x\in[-c_1,c_2]$ 与 $a$ 同号控制，把被积函数用 $\nu$ 可积的 $x^2\wedge 1$ 支配，故 $f$ 有定义且 (25) 成立；若 $c_2=\infty$，边界项里 $c_2/(1+ac_2)$ 理解为 $1/a$。控制收敛给出
+
+$$
+f'(a)=-\sigma c^2-\sigma\int_{\mathbb{R}\setminus\{0\}}\frac{x^2}{(1+ax)^2}\nu(dx)<0,
+$$
+
+$f$ 严格递减，零点唯一等价于两端极限一正一负。纯漂移且 $c=0,\nu=0$ 时 $f'=0$，但那时 (27) 的两端不能同时成立，所以在引理的条件下唯一性不被这一退化情形破坏。
+
+把系数换成时间函数，
+
+$$
+f_t(a)=b_t-r_t-a\sigma_t c^2+\sigma_t\int_{\mathbb{R}\setminus\{0\}}\Biggl(\frac{x}{1+ax}-x I_{|x|<1}\Biggr)\nu(dx), \tag{28}
+$$
+
+并假设对每个 $t\in[0,T]$，
+
+$$
+\lim_{a\downarrow -c_2^{-1}}f_t(a)>0,\qquad\lim_{a\uparrow c_1^{-1}}f_t(a)<0. \tag{29}
+$$
+
+引理 4.1 给出唯一的 $a_t^*\in(-c_2^{-1},c_1^{-1})$。相应财富比例是 $\pi_t^*=\sigma_t^{-1}a_t^*$，$V_0=1$。这里 $a=\pi\sigma$ 才是 $f_t$ 的自变量，所以是 $\sigma^{-1}a^*$ 而不是 $\sigma a^*$。
+
+定理 4.1。设 (29) 成立，并且
+
+$$
+\int_0^T(a_s^*)^2\,ds<\infty,\qquad\int_0^T(1-\pi_s^*)^2\sigma_s^2\,ds<\infty, \tag{30}
+$$
+
+$$
+\int_0^T\int_{\mathbb{R}\setminus\{0\}}\frac{(a_s^*)^2 x^2}{(1+a_s^* x)^2}\nu(dx)\,ds<\infty, \tag{31}
+$$
+
+$$
+\int_0^T\int_{\mathbb{R}\setminus\{0\}}\frac{(1-\pi_s^*)^2\sigma_s^2 x^2}{(1+a_s^* x)^2}\nu(dx)\,ds<\infty. \tag{32}
+$$
+
+则 $V_t^{-1}\beta_t$ 与 $V_t^{-1}S_t$ 是严格正的平方可积鞅，从而 $(\pi_t^*)$ 是增长最优组合。
+
+证明对满足 $\sigma_t\pi_t\in(-c_2^{-1},c_1^{-1})$ 的可接受自融资仓位用 Itô 公式。$d\widetilde{V}^{-1}$ 的有限变差漂移是
+
+$$
+-\widetilde{V}_{t-}^{-1}\pi_t\,f_t(\pi_t\sigma_t)\,dt,
+$$
+
+$d(V^{-1}S)$ 的相应漂移是
+
+$$
+\widetilde{V}_{t-}^{-1}\widetilde{S}_{t-}(1-\pi_t)\,f_t(\pi_t\sigma_t)\,dt.
+$$
+
+两者同时为零，当且仅当 $f_t(\pi_t\sigma_t)=0$。由 $a_t^*$ 的定义，这就是 $\pi_t^*=\sigma_t^{-1}a_t^*$。至此只得到局部鞅。
+
+升到平方可积鞅用随机指数（Doléans exponential）。对 $Y_0=0$ 的半鞅，
+
+$$
+\mathcal{E}(Y)_t=\exp\Bigl\{Y_t-\tfrac12\langle Y^c,Y^c\rangle_t\Bigr\}\prod_{0<s\le t}(1+\Delta Y_s)e^{-\Delta Y_s},
+$$
+
+它是 $dW=W_-\,dY$、$W_0=1$ 的唯一解。令
+
+$$
+Z_t=\int_0^t\int_{\mathbb{R}\setminus\{0\}}\frac{\sigma_s x}{1+a_s^* x}\bigl[\mu(\cdot,ds,dx)-\nu(dx)\,ds\bigr].
+$$
+
+(31) 使 $\pi^*\cdot Z$ 的可料二次变差（oblique bracket）
+
+$$
+\langle\pi^*\cdot Z,\pi^*\cdot Z\rangle_t=\int_0^t\int_{\mathbb{R}\setminus\{0\}}\frac{(\sigma_s\pi_s^*)^2 x^2}{(1+a_s^* x)^2}\nu(dx)\,ds
+$$
+
+有限，故 $\pi^*\cdot Z$ 平方可积。再利用 $f_t(a_t^*)=0$ 消掉有限变差漂移，得到
+
+$$
+V_t^{-1}\beta_t=\mathcal{E}\bigl(-\pi^*\cdot(c\sigma\cdot B+Z)\bigr)_t.
+$$
+
+该鞅在 $T$ 的可料二次变差为 $c^2\int_0^T(a_s^*)^2\,ds+\langle\pi^*\cdot Z,\pi^*\cdot Z\rangle_T$。系数确定性，(30) 与 (31) 使它等于一个有限常数。Lépingle、Mémin（1978）因此推出该随机指数平方可积。同样，
+
+$$
+V_t^{-1}S_t=\mathcal{E}\bigl((1-\pi^*)\cdot(c\sigma\cdot B+Z)\bigr)_t,
+$$
+
+(30) 的第二项与 (32) 给出其括号有限，再次引用 Lépingle–Mémin。严格正来自 $\pi^*\sigma=a^*$ 落在开区间 $(-c_2^{-1},c_1^{-1})$ 内，跳不把财富打到非正。
+
+注记 4.1：若 $[-c_1,c_2]$ 恰好是 $\nu$ 的支撑，则 (27) 对财富严格为正也是必要的。作者说复合泊松过程（compound Poisson process）等具体模型容易检验该条件，但没有写出检验，也没有数值例子。第 4 节没有平行于定理 3.2 的测度变换动力学；密度过程已经由上面的随机指数给出。
+
+## 估计与经验
+
+本文无估计表，也无数值模拟或校准。全部结论是有限时域上的几乎必然与期望命题。注记 4.1 只声称复合泊松情形下 (27) 容易核对，没有给出参数、强度或跳幅分布，因此没有可以引用的数值。
+
+## 文献谱系
+
+计价单位与增长最优这一支是正文的直接前件。Long（1990）提出计价单位组合：用一项资产去除价格，使历史测度下基础资产成为鞅。Bajeux、Portait（1995a）把“该计价单位必是增长最优财富”陈述出来但未证明，定理 2.1 补的就是这一证明；他们并把它追溯到 Samuelson（1963）关于大数法则与对数准则的讨论。Bajeux、Portait（1995b）把同一计价单位用于不完全市场中的或有要求权定价，那是本文动机，不是本文定理。Karatzas、Shreve（1998）覆盖扩散收益下的增长最优组合，本文第 1 节用它标出扩散情形已经知道、间断情形才是缺口。Geman、El Karoui、Rochet（1995）与 Harrison、Kreps（1979）列在参考文献中，分别对应计价单位变换与多期鞅定价的背景；正文证明没有指名使用这两篇。
+
+作者自己的 Yan（1998）提供两处结构：公平性在计价单位变换下不变，以及引理 2.1 的自融资充要条件。定理 2.2 的相对熵比较则明确写成 Chan（1999）Esscher 结果的对偶；第 4 节的股价方程也从 Chan 的 Lévy 模型放宽到一般 Lévy 分解，系数仍限制为时间的确定性函数，并加上跳幅支撑 $[-c_1,c_2]$。
+
+间断收益模型在引言里以 “see references” 整组出现，角色是说明跳跃扩散与 Lévy 已被用来做期权定价，而增长最优权重尚未算出。组内 Merton（1976）是股价跳扩散期权定价的起点。同组其余文献正文未再引用：Aase（1993）的跳扩散消费资产定价，Bardhan、Chao（1995）的间断收益鞅分析，Jeanblanc-Picqué、Pontier（1990）的间断价格下小投资者最优组合，Madan、Seneta（1990）的方差伽马模型，Mercurio、Runggaldier（1993）的跳扩散期权近似，Naik、Lee（1990）的间断市场组合一般均衡定价。它们不进入定理假设。勘注：Aase（1993）的标题在参考文献里印成 “equality premium puzzle”。
+
+技术工具单独成组。Jacod（1980）负责向量半鞅积分，式 (1) 即由此来；参考文献所印页码为 181–172，起止页倒置。Jacod、Shiryaev（1987）与 He、Wang、Yan（1992）是半鞅与随机分析的书目背景，证明中没有单独调用某条定理编号。Protter（1989）被点名为 Lévy 分解 (19) 的出处。Lépingle、Mémin（1978）是定理 4.1 里随机指数平方可积的依据：可料二次变差在 $T$ 为有限常数时适用。致谢中的 M. Schweizer 只提供评论，没有写成假设。
+
+## 明确不覆盖
+
+本文不给不可复制要求权的定价公式。引言以计价单位定价为动机，定理停在增长最优财富及其诱导的鞅测度。
+
+效用只有对数增长准则 (4)。没有幂效用、没有消费、没有劳动收入，也没有中间消费约束。
+
+第 2 节的抽象市场可以有 $m$ 只风险资产，第 3、4 节的显式解都只有一只股票加一个储蓄账户。多股票的跳跃或 Lévy 情形没有联立方程。
+
+第 3 节系数是有界可料过程，第 4 节 $\sigma_t,b_t,r_t$ 必须是确定性时间函数，Lévy 过程本身时齐。随机利率、随机波动或时变 Lévy 特征三元组不在第 4 节。
+
+跳幅有支撑限制：第 3 节每次跳跃的相对幅度是同一个过程 $\phi(t)>-1$，计数过程不携带跳幅分布；第 4 节要求 $-c_1\le\Delta X\le c_2$。正态跳扩散里常见的无界高斯跳幅、以及方差伽马之类两侧无界的纯跳 Lévy 测度，都不能直接套用定理 4.1 的开区间 $(-c_2^{-1},c_1^{-1})$。
+
+没有证明等价鞅测度的存在性定理。存在性来自把候选权重代进去之后，$V^{-1}S^j$ 确实是鞅；若 (13) 的分母 $\sigma^2\phi$ 退化，或 (29) 的两端极限条件失败，构造停止，市场是否仍公平要另证。
+
+不讨论市场完全性，不比较最小鞅测度、方差最优测度与这里的 $\mathbb{P}^j$ 是否重合，也不做均衡。注记 4.1 的复合泊松检验没有展开。
+
+## 阅读路径
+
+先读第 2 节到定理 2.1：一般结论就是“$V^{-1}S^j$ 全为历史测度下的鞅，则 $V$ 为唯一增长最优财富”。定理 2.2 是同一对象的相对熵附注，不参与第 3、4 节的求解。
+
+第 3 节适合作为显式例子。只需跟到方程 (16) 为何同时清掉 $\widetilde{V}^{-1}$ 与 $V^{-1}S$ 的漂移，以及为何只保留 (13) 的正号根。定理 3.2 是该权重诱导的 Girsanov 核，读到强度乘子 $(1+\pi\phi)^{-1}$ 即可。
+
+第 4 节把同一漂移消去写成 $f_t(a)=0$。引理 4.1 的 $f'<0$ 解释唯一性，定理 4.1 的后半用随机指数与 Lépingle–Mémin 处理平方可积，这部分依赖半鞅指数的括号计算，可以在接受“局部鞅已由 $f_t(a_t^*)=0$ 得到”之后再读。
+
+预备知识是半鞅 Itô 公式、点过程的补偿，以及随机指数。不必预先掌握 Esscher 变换；定理 2.2 只是指向 Chan（1999）的对偶，证明自足。
+
+## 术语对照
+
+| 中文 | English | 备注 |
+|---|---|---|
+| 增长最优组合 | growth optimal portfolio | 定义 2.1 的对数财富准则；定理 4.1 印作 growth portfolio，同一对象 |
+| 计价单位组合 | numeraire portfolio | 使历史测度成为鞅测度的那个计价财富 |
+| 紧缩因子 | deflator | $\gamma_t=(S_t^0)^{-1}$；不作「贴现因子」以免与 $\beta^{-1}$ 混用 |
+| 紧缩价格 | deflated price | $\widetilde{S}=\gamma S$ |
+| 公平市场 | fair market | 存在等价鞅测度 |
+| 可接受策略 | admissible strategy | 财富非负 |
+| 下有界策略 | allowable strategy | 财富下界 $-c\sum_i S^i$；可接受蕴含下有界 |
+| 增长最优财富过程 | growth optimal wealth process | 定义 2.1 |
+| 相对熵 | relative entropy | 正文 $I_{\mathbb{Q}}(\mathbb{P})$ |
+| 跳跃扩散型过程 | jump-diffusion-like process | 系数可为可料过程，不限于 $(t,S_t)$ 的函数 |
+| 财富比例 | portfolio weight | $\pi=\theta S_-/V_-$ |
+| 跳跃测度 | jump measure | $\mu$ |
+| Lévy 测度 | Lévy measure | $\nu$ |
+| 随机指数 | Doléans exponential | 正文 $\mathcal{E}(Y)$ |
+| 可料二次变差 | oblique bracket | 正文 $\langle Y,Y\rangle$ |
+| Esscher 变换 | Esscher transform | 仅作与 Chan（1999）的对照，本文未构造 |
+
+## 来源定位
+
+PDF 路径：`papers/yan-2000-growth-optimal-portfolio-in-a-market-driven-by-a.pdf`。期刊页 101–116 与 PDF 第 1–16 页对齐。
+
+模型与定义：计价与紧缩在期刊页 102–103；策略、自融资与公平市场在页 103；引理 2.1、定义 2.1 在页 104。跳跃扩散型方程 (9)–(11) 在页 106；Lévy 分解 (17)–(21) 与储蓄账户、仓位方程 (22)–(24) 在页 110–111。储蓄账户印成积分式而漂移按 $b-r$ 书写，见页 111，勘注已在上文说明。第 3 节标题的拼写错误在页 106。
+
+命题：定理 2.1 与式 (5)–(7) 在页 104–105；相对熵与定理 2.2 的式 (8) 在页 105。引理 3.1 式 (12) 在页 106；定理 3.1 式 (13)–(16) 在页 107–108；显式指数与注记 3.1 在页 108–109；定理 3.2 在页 109–110。引理 4.1 式 (25)–(27) 在页 111–112；式 (28)–(29) 与 $\pi_t^*=\sigma_t^{-1}a_t^*$ 在页 112；定理 4.1 式 (30)–(32) 在页 112–113，随机指数表示与 Lépingle–Mémin 在页 114–115；注记 4.1 在页 115。
+
+参考文献里 Aase（1993）标题与 Jacod（1980）页码的排印问题在页 115–116。全文没有表，也没有编号算例。

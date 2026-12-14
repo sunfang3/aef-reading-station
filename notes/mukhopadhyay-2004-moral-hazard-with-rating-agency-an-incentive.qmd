@@ -1,0 +1,308 @@
+---
+title: "评级机构的道德风险与激励合同"
+subtitle: "Mukhopadhyay, Annals of Economics and Finance (2004)"
+description: "评级机构对外声称的评价标准外人看不见，更严的标准又有成本，因而会把标准定得比声称的更松。监管者把激励报酬与事后债务价值挂钩，并让份额随声称的标准上升，才能在好企业不太少、边际成本足够低时实施诚实申报；只挂钩股权价值做不到。"
+date: 2004-11-01
+categories: [AEF2004, 信用评级, 道德风险, 激励合同]
+paper-id: mukhopadhyay-2004-moral-hazard-with-rating-agency-an-incentive
+lang: zh-CN
+---
+
+## 导览
+
+| 项目 | 内容 |
+|---|---|
+| 作者 | Bappaditya Mukhopadhyay（Management Development Institute，Sukhrali, Gurgaon 122001, India；首页电邮 bappa@mdi.ac.in）。单位以 PDF 首页署名行为准。脚注感谢 Shubhashis Gangopadhyay，以及 India Development Foundation、Indian Statistical Institute（文中拼作 Kolkatta）与 Management Development Institute 的研讨会参加者 |
+| 出处 | *Annals of Economics and Finance*，第 5 卷，2004 年（书目为第 2 期）。PDF 刊头印期刊页 313–333。刊头未印期号 |
+| DOI | 官方记录未见 DOI。首页印有 1529-7373/2004，这是刊号而不是 DOI。原文：<http://aeconf.com/Articles/Nov2004/aef050208.pdf> |
+| 日期 | 2004-11-01（期次为 2004 年 11 月，日未知，取该月 1 日） |
+| 页数 | 21（`pdfinfo`；与期刊页 313–333 一致） |
+| 分类 | 首页印 JEL G140、G200、G290。关键词：Credit rating；Information production；Moral hazard |
+
+信用评级（credit rating）的使用者不直接付费，费用由被评企业支付，行业又是受监管的寡头。本文把信用评级机构（credit rating agency, CRA）写成生产信息的金融中介，道德风险（moral hazard）来自评价标准（evaluation standard）不可观察：机构可以声称自己采用更严的标准，实际采用更松的标准。脚注 1 把故意虚报评级排除在道德风险之外，只处理隐藏行动。PDF 标题 *Moral Hazard with Rating Agency: An Incentive Contracting Approach* 与书目题一致。
+
+## 问题与模型
+
+### 第 1 节：谁为评级付钱
+
+第 1 节用印度的两家主要机构说明制度背景：CRISIL（Credit Rating Information Services of India Limited）与 ICRA（Investment Information and Credit Rating Agency of India Limited）。反对增加机构数目的理由是「不健康竞争」，作者认为寡头本身就会带来道德风险。模型里有四个风险中性主体：投资者、企业、评级机构、拥有监管权的政府。企业有一个需要固定启动成本、收益不确定的项目，并私下知道项目风险；自有资金为零，先接受评级，再以债务向投资者融资。投资者持有贝叶斯信念（Bayesian beliefs）。评级费事前收取，并且对所有类型相同。机构用筛选技术（screening technology）评价企业。推断类型的准确程度随评价标准变严而上升，更严的标准成本更高，且外人看不见，所以机构可能把标准定得严格低于它所声称的水平。
+
+信息生产（information production）的经验文献只作背景：Partnoy（2001）综述截至当时的经验工作；Ederington、Goh 与 Nelson（1996）比较评级机构与股票分析师；White（2001）讨论债券评级的有效性与福利；Partnoy 还检验「评级有效，但市场事先已经预期，因而评级滞后公布」。理论起点是 Nayar（1993）对马来西亚企业自愿评级与强制评级的比较。Kuhner（2001）给出投资者完全忽视评级或完全依赖评级的情形，并有一个传播了有用信息的分离贝叶斯纳什均衡。Boot 与 Milbourn（2001）认为评级机构收敛到焦点。脚注 2 指出 Biglaiser（1993）、Albano 与 Lizzeri（1997）也把专家写成质量评估者，框架相近，问题不同。
+
+路线图：第 2 节是基准模型；第 3 节让评价标准可观察；第 4 节处理道德风险；第 5 节是结论。证明都在附录。勘注：正文写「Appendix in 1」，刊印附录标题是 Appendix A。
+
+### 第 2 节：四主体与对数正态债务
+
+投资者 \(I\) 有资本，可以买无风险资产，也可以投给企业。无风险利率为 \(r\)。企业的项目今天需要一单位资本，\(T\) 期后的收益 \(S_T\in[0,\infty)\)，分布为 \(G(S_T)\)。债务是零息债券（zero coupon bond），面值（face value）为每单位资本 \(D\)，到期一次支付，没有中期付款。脚注 3 说零息只是为了简化，对论证不关键。有限责任（limited liability）下，\(S_T\ge D\) 时债务足额偿还；\(S_T<D\) 时投资者拿走全部 \(S_T\)。政府对企业的股权利润和投资者的债务所得按同一税率 \(t\) 征税。企业得到 \((1-t)\max\{S_T-D,0\}\)，投资者得到 \((1-t)\min\{S_T,D\}\)。债务价值（value of debt）是这两笔所得的现值
+
+\[
+V_D=e^{-rT}(1-t)\left(\int_0^D S_T\,dG(S_T)+\int_D^\infty D\,dG(S_T)\right).
+\]
+
+假设 A.1：\(S_T\) 服从对数正态（log normal）。正文把均值写成 \(\bigl(\mu-\frac{\sigma^2}{2}T\bigr)\)，并把「年波动率（以百分比计）」写成 \(\sigma\sqrt{T}\)。式 (1) 的排印把分布符号与均值叠在一起，可读成
+
+\[
+\ln(S_T)\;\sim\;\varphi\Bigl(\ln(S_0)+\mu-\frac{\sigma^2}{2}T,\;\sigma\sqrt{T}\Bigr).
+\]
+
+\(S_0\) 是企业当前的全权益价值。波动率 \(\sigma\sqrt{T}\) 是企业类型，只有企业知道真实的 \(\sigma\)；外人只知道 \(\sigma\in[0,\bar\sigma]\)，以及累积分布 \(F\) 与密度 \(f\)。勘注：后文 \(\varphi(x)\) 是正态密度，式 (1) 里的 \(\varphi\) 却被用来标记正态律；A.1 的文字均值不含 \(\ln(S_0)\)，与式 (1) 不一致。式 (1) 的漂移用 \(\mu\)，下面的 \(d_1\) 用 \(r\)。显式积分在刊印里指数与积分限重叠，后文不再使用它，实际使用的是闭式 (2)、(3)。
+
+股权价值（value of equity）与债务价值为
+
+\begin{align}
+V_E(\sigma)&=(1-t)\bigl\{S_0\Phi(d_1)-De^{-rT}\Phi(d_2)\bigr\}, \tag{2}\\
+V_D(\sigma)&=(1-t)\bigl\{S_0\bigl[1-\Phi(d_1)\bigr]+De^{-rT}\Phi(d_2)\bigr\}, \tag{3}
+\end{align}
+
+\[
+d_1\equiv\frac{\ln(S_0/D)+\bigl(r+\sigma^2/2\bigr)T}{\sigma\sqrt{T}},\qquad d_2=d_1-\sigma\sqrt{T}.
+\]
+
+\(\Phi\) 是正态累积分布函数。由 (2)、(3)，税后企业总价值 \(V_D+V_E=(1-t)S_0\)，不随 \(\sigma\) 或 \(D\) 变化。
+
+引理 1 的对象是这对或有要求权。结论：\(V_E(\sigma)\) 随 \(\sigma\) 上升，\(V_D(\sigma)\) 随 \(\sigma\) 下降。附录把股权对波动率的导数写成欧式不分红看涨期权的维加，
+
+\[
+\frac{\partial V_E}{\partial\sigma}=(1-t)S_0\varphi(d_1)\sqrt{T}>0,
+\]
+
+并由 \(V_D+V_E\) 不随 \(\sigma\) 变化得到债务导数为上式的相反数。勘注：附录写成 \(S_0=V_D+V_E\)，与 (2)、(3) 只在 \(t=0\) 时一致；导数互为相反数这一步只需要二者之和不依赖 \(\sigma\)，不需要把和写成 \(S_0\)。
+
+由 (2)、(3) 直接有边界：\(V_E(0)=S_0-De^{-rT}\)，\(V_D(0)=De^{-rT}\)，\(\sigma\to\infty\) 时 \(V_E\to S_0\)、\(V_D\to 0\)。勘注：按 (2)、(3)，\(\sigma\to\infty\) 时股权应趋于 \((1-t)S_0\) 而不是 \(S_0\)。引理 1 保证存在 \(\tilde\sigma\) 使 \(V_D(\tilde\sigma)=1\)。对投资者而言，好类型是 \(\sigma\le\tilde\sigma\)。此后一直假设：若没有能区分类型的额外信息，投资者不向企业投资。因为 \(V_D\) 对 \(\sigma\) 递减，这被写成假设 A.2：
+
+\[
+\int_0^{\bar\sigma}V_D(\sigma)\,dF(\sigma)<1 \iff \sigma^e\equiv E(\sigma)>\tilde\sigma.
+\]
+
+勘注：左端是无条件债务价值低于出资额，右端是平均波动率高于盈亏平衡类型。\(V_D\) 递减只保证 \(\tilde\sigma\) 唯一，并不推出二者等价，除非 \(V_D\) 对 \(\sigma\) 是线性的。后文把 \(\tilde\sigma<\sigma^e\) 当作好企业测度较小的条件来用。
+
+假设 A.3：\(F\) 是 \([0,\bar\sigma]\) 上的均匀分布，\(F(0)=0\)，\(F(\bar\sigma)=1\)。
+
+机构向政府收取评价费（evaluation fee）\(X\)。正文说，这相当于机构申请执照时政府支付净费用 \(X\)；脚注 5 把「净」定义成政府付给机构的金额减去可能的执照费。政府随后向投资者和企业征税以收回 \(X\)。\(X\) 在全篇可观察且外生。勘注：摘要、第 1 节和结论写评级费由企业支付，且对所有类型相同；第 2 节改由政府付 \(X\)；企业利润 (5) 不扣除 \(X\)；附录对命题 3 的证明又把 \(X\) 说成「由所有希望被评级的企业支付」。三处支付者不一致。下文按各节原文复述，不把它们合成一种收费制度。
+
+机构的准确程度依赖于评价标准 \(e\in[0,1]\)。正文此处一度把被区分的对象写成企业成功率 \(p\)，后文的状态变量仍是 \(\sigma\)。机构宣布「好」\(g\)，若它认定 \(\sigma\le\tilde\sigma\)；否则宣布「坏」\(b\)。投资者按宣布更新信念，只在有利可图时出资。脚注 6 承认真实评级是多档的，从高风险投机级到低风险投资级；模型收成两档，以免代数变复杂。
+
+政府的角色是把机构的道德风险压到最小。技术产出报告（report）\(r(\sigma)\)，只说明 \(\sigma\) 落在 \(\tilde\sigma\) 的哪一侧。给定 \(e\)，\(0\le l(\sigma;e)\le r(\sigma)\le u(\sigma;e)\le\bar\sigma\)。\(r(\sigma)\le\tilde\sigma\) 则结论为好，否则为坏。\(e=1\) 是完美推断：\(l=u=r=\sigma\)。\(e=0\) 时 \(l=0\)、\(u=\bar\sigma\)，报告除了 \(\sigma\) 来自 \(F\) 之外不增加信息。勘注：同一段又写 \(e=0\) 时任何类型都以等概率产生 \([0,1]\) 上的报告；若 \(\bar\sigma\neq 1\)，这与 \(u=\bar\sigma\) 冲突。\(e\) 被做成一维，作者解释为各机构所查参数的加权。战略性宣布被假定掉：\(e\) 不可验证，但 \(r(\cdot)\) 可被外人验证；若 \(r(\sigma,e)>\tilde\sigma\)，机构不能把企业宣布成好。作者把 \(r\) 解释成审计师交给机构的报告，藏起报告另发评级会被追究。因此本文的隐藏行动只是选 \(e\)，不是在看到 \(r\) 之后撒谎。
+
+\(\alpha(\sigma,e)\in[0,1]\) 是类型 \(\sigma\) 被宣布为好的概率，即 \(r\le\tilde\sigma\) 的概率。式 (4) 在 \(e=1\) 时为
+
+\[
+\alpha(\sigma,\tilde\sigma,1)=\begin{cases}1,&\sigma\le\tilde\sigma,\\0,&\sigma>\tilde\sigma.\end{cases}
+\]
+
+对 \(e\in[0,1)\)，
+
+\[
+\alpha(p,\tilde\sigma,e)=\begin{cases}
+1,& F(u(\sigma,e))<F(\tilde\sigma),\\[4pt]
+\dfrac{F(\tilde\sigma)-F(l(\sigma,e))}{F(u(\sigma,e))-F(l(\sigma,e))},& F(u)\ge F(\tilde\sigma)\ge F(l),\\[6pt]
+0,& F(\tilde\sigma)\le F(l(\sigma,e)).
+\end{cases}
+\]
+
+勘注：左端写成 \(\alpha(p,\tilde\sigma,e)\)，\(p\) 是前面一闪而过的成功率，不是式子里的自变量。均匀分布的例子取 \(l(\sigma,e)=\sigma e\)，\(u(\sigma,e)=\sigma e+\bar\sigma(1-e)\)，于是 \(e=1\) 时同上，而 \(e\in[0,1)\) 时
+
+\[
+\alpha=\begin{cases}
+1,& \bar\sigma(1-e)+e\sigma<\tilde\sigma,\\[4pt]
+\dfrac{\tilde\sigma-e\sigma}{\bar\sigma(1-e)},& \bar\sigma(1-e)+e\sigma\ge\tilde\sigma\ge e\sigma,\\[6pt]
+0,& \tilde\sigma\le e\sigma.
+\end{cases}
+\]
+
+报告区间长度是 \(u-l=\bar\sigma(1-e)\)。\(e\) 越高，低 \(\sigma\) 越容易被判好，高 \(\sigma\) 越容易被判坏。附录把 \(\alpha(\sigma,e)\) 对 \(\sigma\) 非增当作已知性质。
+
+## 识别或主要命题
+
+本节没有统计识别。作者称为识别的对象，是可观察标准下的纯策略贝叶斯纳什均衡，以及不可观察标准下能够实施诚实申报（truthful revelation）的激励合同（incentive contract）。下面按命题编号写假设、对象和结论。
+
+### 第 3 节：评价标准可观察
+
+时序放在第 3 节，虽然道德风险要到第 4 节才打开。第一阶段，监管者发执照并净支付 \(X\)。执照条款规定一项取决于机构所声称标准的激励支付。机构声称执照到手后会把标准定为 \(m\)，\(0\le m\le 1\)。第二阶段，机构实际设定 \(e\)。\(e\neq m\) 就是道德风险的来源。第三阶段，企业决定是否接受评级；不评级就直接向投资者要资金。第四阶段，机构评价并公布，评级公开。投资者根据宣布决定是否出资，项目因此上马或不上马。日期 \(T\)，从项目收益中付款；投资者和企业纳税，政府按第一阶段的合同把激励部分付给机构。
+
+内生变量：政府定固定部分 \(X\) 和激励部分 \(\theta(m)\)；机构定声称值 \(m\) 与实际值 \(e\)；企业定是否评级；投资者定是否出资。税率 \(t\) 外生，因为作者不讨论预算平衡。脚注 7 说可以构造使政府不出现赤字、且全部结论仍成立的 \(t\)，但没有给出这个 \(t\)。
+
+投资者的决策记为 \(\Lambda(e)=\{\gamma(e),\beta(e),\varphi(e)\}\)。\(\gamma(e)\)、\(\beta(e)\) 分别是宣布为好、宣布为坏时的出资概率，\(\varphi(e)\) 是企业不经评级直接来融资时的出资概率。标准可观察时，投资者不看声称值 \(m\)，只看实际 \(e\)，所以 \(\Lambda\) 定义在 \(e\) 上，且 \(\gamma,\beta\in[0,1]\)。她计算 \(E(V_D\mid a=g)\) 与 \(E(V_D\mid a=b)\)。宣布为好则当且仅当 \(E(V_D\mid a=g)\ge 1\) 时放贷；宣布为坏则当且仅当 \(E(V_D\mid a=b)\ge 1\)；没有评级则当且仅当无条件期望不低于 1。比较对象是今天的一单位资本：\(V_D\) 已经按 \(r\) 折现。
+
+企业去评级的期望利润是
+
+\[
+\Pi_\sigma=V_E(\sigma)\bigl\{\alpha(\sigma,e)\gamma(e)+\bigl[1-\alpha(\sigma,e)\bigr]\beta(e)\bigr\}. \tag{5}
+\]
+
+只有投资者出资时企业才拿到 \(V_E(\sigma)\)：以概率 \(\alpha\) 被判好再以概率 \(\gamma\) 得到资金，或以概率 \(1-\alpha\) 被判坏再以概率 \(\beta\) 得到资金。评级对企业不收费，所以任何风险类型去评级都可行。直接融资的利润是 \(\Pi^0_\sigma=V_E(\sigma)\varphi\)。
+
+命题 1 的对象是企业在评级与直接融资之间的选择。结论：所有类型都去评级。附录设 \(\sigma_m\) 为两者无差异的类型，于是 \(\alpha(\sigma_m,e)[\gamma(e)-\beta(e)]+\beta(e)=\varphi\)。\(\alpha\) 对 \(\sigma\) 非增，所以 \(\sigma>\sigma_m\) 更愿意直接去找投资者。证明接着写：投资者正确推断所有 \(\sigma>\tilde\sigma\) 的类型会直接来融资；\(V_D\) 递减，因而她对任何直接来的类型都不出资。不评级的期望利润为零，评级的期望利润非负，于是全部类型去评级。勘注：无差异类型是 \(\sigma_m\)，推断步骤却跳到 \(\tilde\sigma\)，两套门槛没有对齐。
+
+宣布为好或坏时的条件期望是
+
+\begin{align}
+E(V_D\mid a=g)&=\frac{\int_0^{\bar\sigma}V_D(\sigma)\alpha(\sigma,e)\,dF(\sigma)}{\int_0^{\bar\sigma}\alpha(\sigma,e)\,dF(\sigma)},\\
+E(V_D\mid a=b)&=\frac{\int_0^{\bar\sigma}V_D(\sigma)\bigl[1-\alpha(\sigma,e)\bigr]\,dF(\sigma)}{\int_0^{\bar\sigma}\bigl[1-\alpha(\sigma,e)\bigr]\,dF(\sigma)}.
+\end{align}
+
+因此
+
+\begin{align}
+E(V_D\mid a=g)\ge 1 &\Rightarrow \int_0^{\bar\sigma}(V_D(\sigma)-1)\alpha(\sigma,e)\,dF(\sigma)\ge 0, \tag{6}\\
+E(V_D\mid a=b)\ge 1 &\Rightarrow \int_0^{\bar\sigma}(V_D(\sigma)-1)\bigl[1-\alpha(\sigma,e)\bigr]\,dF(\sigma)\ge 0. \tag{7}
+\end{align}
+
+机构设定 \(e\) 的成本是 \(c(e)\)，期望利润是
+
+\[
+X-c(e). \tag{8}
+\]
+
+式 (8) 不依赖有多少企业被判好、投资者出不出资。后文的均衡论证却口头假定：投资者不理睬宣布时机构不能盈利。这个落差下面随命题 2 一起记。
+
+命题 2 在 A.1–A.3 下给出唯一的纯策略贝叶斯纳什均衡 \(\{e^\ast,\Lambda^\ast\}\)：
+
+- (a) \(E(V_D\mid a=g)=1>E(V_D\mid a=b)\)，因而 \(\gamma^\ast=1\)，\(\beta^\ast=0\)。
+- (b) \(\displaystyle\int_0^{\bar\sigma}[V_D(\sigma)-1]\alpha(\sigma,e^\ast)\,dF(\sigma)=0\)，且 \(0<e^\ast<1\)。
+
+正文对 (a) 的解说是：\(e^\ast>0\)，否则机构分不出类型，评级不增加信息；\(e^\ast<1\)，因为提高 \(e\) 有成本，机构会把 \(e\) 定在投资者刚好盈亏平衡的最低水平上。均衡唯一且只用纯策略，关键是技术让不同 \(\sigma\) 以不同概率被判好。
+
+附录先给两条只在证明里出现的引理。引理 2：(i) 对一切 \(e\in[0,1]\)，\(E(V_D\mid a=g)\ge E(V_D\mid a=b)\)，因为 \(\alpha\) 随 \(\sigma\) 下降，好宣布更可能来自低 \(\sigma\)；(ii) 对任意 \(\tilde\sigma\)，存在 \(e\in[0,1]\) 使 \(E(\sigma\mid a=g)\le\tilde\sigma\)。取 \(e=1\) 即可，此时好宣布恰好是 \(\sigma\le\tilde\sigma\)。定义
+
+\[
+H(\tilde\sigma,e)\equiv\int_0^{\bar\sigma}(V_D(\sigma)-1)\alpha(\sigma,e)\,dF(\sigma),
+\]
+
+即式 (6) 的左端。引理 3：\(H_e\ge 0\)。证明把积分在 \(\tilde\sigma\) 处切开。\(\sigma<\tilde\sigma\) 时 \(V_D-1>0\) 且提高 \(e\) 提高 \(\alpha\)；\(\sigma>\tilde\sigma\) 时 \(V_D-1<0\) 且提高 \(e\) 降低 \(\alpha\)。两部分对 \(H_e\) 都非负。
+
+命题 2 的证明。(a) 由引理 2(i)，\(\gamma(e)\ge\beta(e)\)。再证均衡里好宣布的条件期望恰好为 1，且严格高于坏宣布。若 \(E(V_D\mid a=g)<1\)，则坏宣布也不会得到资金，投资者等于不使用评级，机构不能盈利；但机构可以改设 \(e=1\)，\(\sigma\le\tilde\sigma\) 被确定地判好并得到资金，机构获得正的期望利润。若 \(E(V_D\mid a=g)>1\)，投资者在好宣布时出资，而 \(\Pi_C\) 随 \(e\) 下降，机构可以稍稍降低 \(e\) 仍满足该不等式并提高利润，所以严格大于 1 不是均衡。若 \(E(V_D\mid a=b)\ge 1\)，则好宣布的条件期望也至少为 1，沿用上一情形即可排除。勘注：式 (8) 的利润不随投资者是否出资而变，\(e=1\)「正利润」与「降低 \(e\) 提高利润」都只在把 \(X\) 理解成依赖于业务能否做成时才成立；正文没有把这个依赖写进 (8)。
+
+(b) 因为利润随 \(e\) 下降，机构选择使投资者盈亏平衡的最小 \(e^\ast\)。投资者的期望利润是
+
+\[
+\int_0^{\bar\sigma}[V_D(\sigma)-1]\bigl\{\alpha(\sigma,e)[\gamma(e)-\beta(e)]-\beta(e)\bigr\}\,dF(\sigma).
+\]
+
+勘注：企业得到资金的概率是 \(\alpha\gamma+(1-\alpha)\beta=(\gamma-\beta)\alpha+\beta\)，这里大括号写成 \((\gamma-\beta)\alpha-\beta\)，符号与 (5) 相反。在 (a) 的均衡 \(\gamma^\ast=1\)、\(\beta^\ast=0\) 下，负号项消失，\(e^\ast\) 由 \(H(\tilde\sigma,e^\ast)=0\) 刻画，这一步不受影响。若 \(e<e^\ast\)，引理 3 给出 \(H<0\)，好宣布和坏宣布都得不到资金，机构亏损，故不是均衡。若 \(e>e^\ast\)，\(H>0\)，好宣布得到资金，但机构可改到 \(e^\ast<e'<e\) 并提高利润。若 \(e^\ast=0\)，证明写 \(\alpha(p,0)=\tilde\sigma\)：要么谁也不出资，此时改成 \(e=1\) 更好；要么所有类型都得到资金，于是由 A.2 有 \(E(\sigma\mid a=g)=E(\sigma\mid a=b)<\tilde\sigma\)，与均衡要求矛盾。勘注：\(e=0\) 时均匀分布下 \(\alpha=\tilde\sigma/\bar\sigma\)，不是 \(\tilde\sigma\)，除非 \(\bar\sigma=1\) 或作者只写下了分子。A.2 是 \(E(\sigma)>\tilde\sigma\)，无信息时两个条件期望都等于 \(E(\sigma)\)，不等式方向与附录所写的 \(<\tilde\sigma\) 相反。能排除 \(e=0\) 且全体获资的，应是 A.2 的原式 \(\int V_D\,dF<1\)，而不是条件期望波动率低于 \(\tilde\sigma\)。\(e^\ast=1\) 会使 \(E(V_D\mid a=g)>1\)，已由 (a) 排除。唯一性来自 \(\Pi_C\) 对 \(e\) 递减，所以满足 \(H=0\) 的最低标准只有一个。
+
+### 第 4 节：评价标准不可观察
+
+第 4 节要一个激励合同，使任何声称均衡标准为 \(e^\ast\) 的机构真的设定 \(e=e^\ast\)。合同成为共同知识之后，投资者确信 \(e=e^\ast\)，第 3 节的结论可以原样用。因此这一节只刻画合同，不再重解 \(\Lambda\)。
+
+\(m\in[0,1]\) 是机构关于自己将设定的标准的声称。目标是诚实申报：声称 \(m=e^\ast\) 时实际选择 \(e=e^\ast\)。合同是监管者向机构的转移，要定两件事：钱在申请执照时付还是在评级之后付；挂钩的是债务价值、股权价值，还是二者一起。
+
+命题 3 的对象是激励只依赖于事前声称 \(m\) 的合同。结论：这样的合同不能实施诚实申报。证明：事前支付时 \(\phi\) 只能写在可签约变量 \(m\) 上。设声称 \(m\)、实际 \(e\) 的利润为 \(\Pi_c(m,e)=X-c(e)+\phi(m)\)。诚实申报要求 \(\Pi_c(m,m)>\Pi_c(m,e)\) 且 \(\Pi_c(e,e)>\Pi_c(e,m)\)。两式分别是 \(-c(m)>-c(e)\) 与 \(-c(e)>-c(m)\)，不能同时成立。因此激励必须条件于项目实现。勘注：这一证明把 \(X\) 说成由希望被评级的企业支付的固定部分，与第 2 节政府付 \(X\) 不同。
+
+接着比较两份合同。\(\Delta\) 挂钩债务价值，\(\Omega\) 挂钩股权价值。设计合同时这两项价值还未知，所以支付按期望价值计算。\(\Pi^k_c(m,e)\)，\(k=\Delta,\Omega\)，是声称 \(m\)、设定 \(e\) 时的期望利润。\(e\) 设定之后，外人能验证的只有 \(r(\sigma)\) 以及据此作出的宣布。监管者只能把激励建立在可签约的 \(m\) 上。总支付为 \(X+\phi(m)\)，\(\phi(m)\) 是对所声称标准的或有支付。
+
+第一份合同：监管者事后按单位税率 \(t\) 向企业征税，并把所征税款的比例 \(\theta_\Delta(m)\) 付给机构。第二份合同：事后按单位税率 \(t\) 向投资者征税，并把比例 \(\theta_\Omega(m)\) 付给机构。于是 \(\phi(m)=\{t\theta_\Delta V_D,\, t\theta_\Omega V_E\}\)，份额只能条件于 \(m\)。脚注 8 说也可以不要监管者，由投资者直接承诺 \(\Delta\)、由企业直接承诺 \(\Omega\)，\(\theta_\Delta\) 与 \(\theta_\Omega\) 就是他们自己向机构的转移；作者仍让监管者设计合同，理由是现实中更可行。刊印的利润是
+
+\begin{align}
+\Pi^\Delta_c(m,e)&=X-c(e)+\theta_\Delta(m)\,t\int_0^{\bar\sigma}V_D(\sigma)\bigl\{[\gamma(m)-\beta(m)]\alpha(\sigma,e)-\beta(m)\bigr\}\,dF(\sigma),\\
+\Pi^\Omega_c(m,e)&=X-c(e)+\theta_\Delta(m)\,t\int_0^{\bar\sigma}V_E(\sigma)\bigl\{[\gamma(m)-\beta(m)]\alpha(\sigma,e)-\beta(m)\bigr\}\,dF(\sigma).
+\end{align}
+
+勘注：股权合同的份额在这一行印成 \(\theta_\Delta(m)\)，按前文定义应为 \(\theta_\Omega(m)\)。紧接着的文字又把积分上限写成 1 而不是 \(\bar\sigma\)，并按 \(k=\Delta\) 时 \(j=D\)、\(k=\Omega\) 时 \(j=E\) 写成 \(\theta_k(m)\,t\int V_j\)。被积函数里的 \(-\beta(m)\) 与出资概率 \((\gamma-\beta)\alpha+\beta\) 差一个符号；后面比较两套标准时，不依赖 \(e\) 的 \(\beta\) 项相减消失，所以不等式 (A)、(B) 不受这一项的符号影响。\(\gamma\) 与 \(\beta\) 只条件于可签约的 \(m\)，不条件于隐藏的 \(e\)。
+
+对 \(e_1>e_2\)，\(\Delta\) 下的诚实申报是 \(\Pi^\Delta_c(e_1,e_1)>\Pi^\Delta_c(e_1,e_2)\) 且 \(\Pi^\Delta_c(e_2,e_2)>\Pi^\Delta_c(e_2,e_1)\)，即
+
+\begin{align}
+&t\theta_\Delta(e_1)\int_0^{\bar\sigma}V_D(\sigma)[\gamma(e_1)-\beta(e_1)][\alpha(\sigma,e_1)-\alpha(\sigma,e_2)]\,dF(\sigma) \nonumber\\
+&\qquad > c(e_1)-c(e_2) \tag{A}\\
+&\qquad \ge t\theta_\Delta(e_2)\int_0^{\bar\sigma}V_D(\sigma)[\gamma(e_2)-\beta(e_2)][\alpha(\sigma,e_1)-\alpha(\sigma,e_2)]\,dF(\sigma). \nonumber
+\end{align}
+
+\(\Omega\) 下把 \(V_D\)、\(\theta_\Delta\) 换成 \(V_E\)、\(\theta_\Omega\)，得到 (B)。作者称这组不等式的解给出分离均衡的条件。
+
+命题 4 的对象是合同 \(\Omega\)。结论：\(\Omega\) 不能实施诚实申报。证明取 \(e_1>e_2\)。\(X-c(e)\) 随 \(e\) 下降，所以只要表明提高实际标准不会提高股权挂钩的期望报酬。把积分在 \(\tilde\sigma\) 处切开：\(\sigma<\tilde\sigma\) 时 \(\alpha_1>\alpha_2\)，\(\sigma\ge\tilde\sigma\) 时 \(\alpha_1\le\alpha_2\)，且 \(\alpha_1-\alpha_2\) 被说成对 \(\sigma\) 线性。前一段积分非负，后一段为负。由 \(\tilde\sigma<\sigma^e\)，前一段的类型测度小于后一段；\(V_E\) 又随 \(\sigma\) 上升，负的那一段权数更大，两段之和为负。于是声称 \(e_1\) 却实际用 \(e_2\) 更好，(B) 的第一支不成立。经济理由在第 4 节后半：股权收益随风险上升，按股权付费会鼓励机构放行高 \(\sigma\) 项目。
+
+命题 5 在 A.1–A.3 下给出存在性。存在 \(\tilde\sigma^\ast\)，使得 \(\tilde\sigma\le\tilde\sigma^\ast\) 时没有诚实申报均衡；\(\tilde\sigma>\tilde\sigma^\ast\) 且提高评价标准的边际成本较低时，存在诚实申报均衡，其中 \(\theta^\ast_\Delta(m)\) 随声称 \(m\) 上升。正文把「足够大」写成 \(\tilde\sigma\ge\tilde\sigma^\ast\)，与命题陈述的严格大于差在端点；并设 \(c(e_1)-c(e_2)=\varepsilon\)，\(\varepsilon\) 小而正，此时可以定义诚实申报的函数，文中记成 \(\theta_\delta(m)\)。
+
+证明与命题 4 对称，并先用到均衡里对一切 \(e\) 有 \(\gamma(e)=1\)、\(\beta(e)=0\)。步骤 I：\(\tilde\sigma\to 0\) 时 \(\int V_D[\alpha(\sigma,e_1)-\alpha(\sigma,e_2)]\,dF<0\)。低 \(\sigma\) 区间上 \(\alpha_1-\alpha_2>0\)，高 \(\sigma\) 区间上为负；\(\tilde\sigma\) 趋于 0 时正的区间消失，和为负。步骤 II：\(\tilde\sigma\to\sigma^e\) 时同一积分大于 0。两段的类型测度接近，但 \(V_D\) 随 \(\sigma\) 下降，负的那段权数更小。因此 (A) 的两边要同时成立，\(\tilde\sigma\) 不能太低：好企业已经很少时，更严的标准只能把更少的好类型判成值得投资，债务挂钩的期望报酬随 \(e\) 下降，机构仍会把标准定得低于声称值。边际成本 \(|c(e_1)-c(e_2)|\) 足够低，且 \(\theta_\Delta(e_1)\) 足够大、\(\theta_\Delta(e_2)\) 足够小（附录把后者印成 \(\theta_{De}(e_2)\)）时，两支不等式成立。单调性：在 \(\tilde\sigma\to\sigma^e\) 使积分严格为正时，(A) 要求 \(\theta^\ast_\Delta(e_1)>\theta^\ast_\Delta(e_2)\)，对一切 \(e_1>e_2\)。
+
+连续形式把 \(e_1=e_2+h\)，令 \(h\to 0\)，得到
+
+\[
+\theta^\ast(m)=c'(m)\left(t\int_0^{\bar\sigma}V_D(\sigma)\frac{\partial\alpha(\sigma,e)}{\partial e}\Big|_{e=m}\,dF(\sigma)\right)^{-1}.
+\]
+
+固定费用满足刊印式 \(X^\ast=c(e^\ast)-\theta^\ast(e^\ast)\)。勘注：\(\theta^\ast\) 是份额，不是货币支付。零利润应是 \(X\) 加上 \(\theta^\ast(e^\ast)\,t\) 乘以均衡时的期望债务税基等于 \(c(e^\ast)\)。在命题 2 的 \(e^\ast\) 上，\(\int(V_D-1)\alpha\,dF=0\)，税基是 \(\int\alpha\,dF\)，并不自动等于 1。刊印式把税基和税率都吸收掉了，没有说明归一化。
+
+#### 第 4.1 节：波动率为什么不能换成成功率
+
+第 4.1 节问引理 1 的相反单调性是否必要。设某个变量 \(x\) 同时提高债务和股权，\(V_D'(x),V_E'(x)\ge 0\)，这是式 (9)。例子是二元收益 \(S_T\in\{H,L\}\)，\(H>L\)，\(x=\Pr(S_T=H)\)，
+
+\[
+V_D(x)=xD+(1-x)L,\qquad V_E(x)=x(H-D),
+\]
+
+两者都随 \(x\) 上升。\(\tilde x\) 由 \(V_D(\tilde x)=1\) 定义。下一句「若机构按……宣布好或坏」在刊印处中断，没有把 \(\alpha\) 改写到 \(x\) 上。
+
+命题 6 仍在 A.1–A.3 下，对象是债务与股权使用同一份额的合同。结论有三层：若 \(\theta_\Delta(m)=\theta_\Omega(m)=\theta(m)\)，则激励部分不能实施诚实申报；诚实申报必须 \(\theta_\Delta(m)>\theta_\Omega(m)\)；当激励同时挂钩债务与股权时，债务上的份额必须大于只挂钩债务时的债务份额。作者的解释是，混合合同是两份合同的线性组合，股权上任何正的份额都会抵消债务合同的分离性质，所以债务权重必须比单独挂钩时更高。
+
+附录先证等份额不可行。诚实申报要求
+
+\begin{align*}
+&t\theta(e_1)\int_0^{\bar\sigma}[V_D(\sigma)+V_E(\sigma)][\alpha(\sigma,e_1)-\alpha(\sigma,e_2)]\,dF(\sigma)\\
+&\qquad > c(e_1)-c(e_2)\\
+&\qquad \ge t\theta(e_2)\int_0^{\bar\sigma}[V_D+V_E][\alpha_1-\alpha_2]\,dF.
+\end{align*}
+
+作者断言左端积分本身为负。依据是「由 (3) 和 (4)」，\(V_D+V_E=S_0\) 与 \(\sigma\) 无关。勘注：与 \(\sigma\) 无关来自 (2) 与 (3) 之和 \((1-t)S_0\)，不是 (3) 与定义 \(\alpha\) 的 (4)；写成 \(S_0\) 又丢掉了 \(1-t\)。于是积分变成 \(t\theta(e_1)S_0\int(\alpha_1-\alpha_2)\,dF\)。附录把这个积分显示成 \(t\theta(e_1)S_0\) 乘以一个上下标重叠的分式，分子里能辨认的是 \(\frac12\) 以及带 \(\frac12\tilde\sigma^2\) 与 \(\bar\sigma\) 的项，分母是 \(2e_1\)，并在 \(\bar\sigma<1\) 下断言该式为负。重叠的指数无法可靠复原，这里不把它写成一条确定的代数式。等份额因此不能诚实申报。存在性则取 \(\theta_\Omega(m)=0\)，回到命题 5。所以同时挂钩两边时，加在 \(V_D\) 上的权必须大于加在 \(V_E\) 上的权；并且只挂钩债务时的 \(\theta_\Delta(m)\)，小于同时挂钩时的债务份额（附录把后者印成 \(\theta_{De}(m)\)）。
+
+第 4 节后半用文字把合同收成两条。(a) 激励必须与项目实现挂钩，因而事后支付。评价效率本身不可签约，投资者和企业的收益可以签约。(b) 必须挂钩债务价值而不是股权价值；若项目平均风险很高，即使挂钩债务也不能排除道德风险。股权挂钩失败，是因为股权收益随 \(\sigma\) 上升，机构会推销更险的项目。债务价值的期望收益随 \(\sigma\) 下降，机构若放行高 \(\sigma\)，自己的激励报酬在期望上下降。但若 \(\sigma^e\) 与 \(\tilde\sigma\) 差距大，好企业的测度已经很小，更严的标准能宣布为值得投资的好类型更少，机构就会把实际标准定得低于声称值。政府因此可以设计一份简单合同：支付随两项上升，一是机构声称的评价标准，二是债务的事后价值，从而迫使第二阶段的 \(e\) 等于第一阶段的声称。
+
+### 第 5 节：作者自己的三条均衡结论
+
+第 5 节不再给出新命题，而是把行业动机和上面的合同结论并在一起。评级机构可以声称采用能缩小第一类错误（type I error）和第二类错误（type II error）的高标准，实际采用低得多的标准，因为更严的标准有成本。动机有二：使用者不直接付费；行业是几乎没有竞争的寡头。费用由企业支付，损害性评级会降低企业下次仍找这家机构的概率，机构因而偏向企业。模型里的投资者有足够资金、持有贝叶斯信念，项目收益随机且风险是企业的私人信息，投资者依赖机构传递这一风险。均衡中的三条是：激励支付从事后的项目收益中支付；合同挂钩债务价值而不是股权价值；若同时挂钩两边，债务部分不但要超过股权部分，还要超过单独挂钩债务时的债务部分。第三条就是命题 6，前两条分别对应命题 3 与命题 4–5。第一类、第二类错误在正文模型里没有单独的符号，只出现在这段结论里；模型里的误差由 \(\alpha(\sigma,e)\) 对 \(\sigma\le\tilde\sigma\) 与 \(\sigma>\tilde\sigma\) 的偏离表示。
+
+## 估计与经验
+
+本文没有估计量、样本、回归或数值表。印度的 CRISIL 与 ICRA 只出现在第 1 节的制度动机里，没有评级数量、市场份额或收费数据。\(e^\ast\) 由积分方程 \(H(\tilde\sigma,e^\ast)=0\) 定义，\(\theta^\ast(m)\) 由边际成本与 \(\partial\alpha/\partial e\) 的积分之比定义，都没有代入参数，也没有算例。本文无数值结果。
+
+## 文献谱系
+
+经验有效性，只提供问题背景，不进入均衡。Partnoy（2001）在正文里两用：一是截至当时经验研究的综述，二是「评级含有信息但公布滞后」这一待检验假说；参考文献里的题目是 *The paradox of credit ratings*（圣地亚哥法学院法律与经济学研究论文第 20 号）。Ederington、Goh 与 Nelson（1996）比较评级机构与股票分析师谁先知道信息，用来说明评级的信息含量可以被市场数据对照，本文不建立这种对照。White（2001）从产业组织讨论评级机构的有效性与福利；本文的福利语言停留在「消除道德风险」，没有做 White 那种市场结构分析。
+
+评级的理论模型，用来标明本文换了哪一个摩擦。Nayar（1993）比较马来西亚的自愿评级与强制评级，是正文所称近期理论工作的起点；本文的企业内生地全部去评级（命题 1），但不比较强制与自愿。Kuhner（2001）刻画投资者何时忽视、何时使用评级，并给出传递了有用信息的分离贝叶斯纳什均衡；本文的信息摩擦是隐藏的评价标准，不是系统性风险下的报告激励，均衡概念同样是贝叶斯纳什均衡，但是纯策略且由盈亏平衡的 \(e^\ast\) 固定。Boot 与 Milbourn（2001）把评级机构写成协调装置并收敛到焦点；本文没有多重焦点，标准被成本与投资者的盈亏平衡钉住。Biglaiser（1993）、Albano 与 Lizzeri（1997）在脚注 2 里作为产品市场上的专家评估者，作者明确说框架相似、问题不同，不把他们的定价或认证结论搬进来。
+
+参考文献中有 Boom（2001）的 *A Monopolistic Rating Agency*，正文没有引用。寡头和垄断只留在第 1 节与第 5 节的文字动机里，模型是单一机构。
+
+合同理论的标准部件没有单独引用。诚实申报条件是两套隐藏行动下的利润比较 (A)、(B)，连续情形用 \(h\to 0\) 得到份额的导数形式。期权分解只用了不分红欧式看涨期权的维加，用来证明引理 1，不讨论期权定价本身。
+
+## 明确不覆盖
+
+故意误报被脚注 1 排除：机构在按自己选定的标准得出「不值得投资」之后，仍可能为了私利把企业认证成值得投资。作者称这是欺诈，不是本文的道德风险。报告 \(r\) 可验证，是这条排除得以成立的制度假设。
+
+模型没有评级寡头之间的竞争、评级购买或多机构认证，尽管引言把寡头和「不健康竞争」当作道德风险的来源。机构只有一家，\(X\) 外生。税率外生，预算平衡只在脚注 7 里被断言为可以构造，没有构造。四名主体全部风险中性，债务是一单位本金的零息债，项目只有一种期限 \(T\)。
+
+宣布被收成好或坏。\(e\) 是一维的。第 4.1 节想把状态变量从波动率换成成功率，句子在宣布规则处中断，命题 6 的证明仍使用 \(\sigma\) 与 \(V_D+V_E\) 不随 \(\sigma\) 变化，并没有在式 (9) 的环境里重证。第一类与第二类错误没有概率表达式。
+
+没有声誉、评级滞后、市场是否已经提前反映评级，也没有对 CRISIL、ICRA 或任何市场的估计。命题 5 的诚实申报还要求 \(\tilde\sigma\) 足够接近 \(\sigma^e\) 且边际成本足够低；平均风险很高时，作者明确说债务挂钩也不能排除道德风险。可观察标准下的 \(e^\ast\) 只是投资者盈亏平衡的最低标准，不是一个写出了目标函数的社会最优。
+
+## 阅读路径
+
+先读第 2 节的 (2)、(3) 和引理 1，确认股权与债务对 \(\sigma\) 的单调性方向相反，以及 \(\tilde\sigma\) 由 \(V_D(\tilde\sigma)=1\) 定义。A.2 的等价号不要照单全收。式 (4) 只需记住：\(e\) 越高，低 \(\sigma\) 越常被判好、高 \(\sigma\) 越常被判坏。
+
+第 3 节先看时序和 (5)、(6)，再看命题 1、命题 2。命题 2 的证明依赖附录的引理 2、引理 3；读证明时对照式 (8)，利润并不显式依赖出资决策。\(e=0\) 那一段的不等式方向与 A.2 不一致。
+
+第 4 节按命题 3、4、5、6 的顺序读。(A)、(B) 是诚实申报的全部正式条件。命题 4 用 \(V_E\) 递增把积分打成负的，命题 5 用 \(V_D\) 递减在 \(\tilde\sigma\) 不太小时把积分打成正的，份额必须随 \(m\) 上升。连续公式里的 \(X^\ast=c(e^\ast)-\theta^\ast(e^\ast)\) 缺税基。第 4.1 节的二元例子没有写完，命题 6 的积分显示式排印重叠，能用的是结论：等份额不行，债务权重大于股权权重，且混合合同里的债务份额高于单独的债务合同。第 5 节的三条是这些命题的复述，不是新结果。
+
+## 术语对照
+
+| 中文 | English | 备注 |
+|---|---|---|
+| 信用评级机构 | credit rating agency (CRA) | 正文简称 CRA |
+| 评价标准 | evaluation standard | 隐藏行动 \(e\in[0,1]\)；声称值记为 \(m\) |
+| 筛选技术 | screening technology | 与 \(e\) 一起决定报告区间 \([l,u]\) |
+| 信息生产 | information production | 第 2 节标题用语 |
+| 评价费 | evaluation fee | 固定部分 \(X\)；支付者在各节不一致 |
+| 债务价值 | value of debt | \(V_D\)；与今天的出资额 1 比较 |
+| 股权价值 | value of equity | \(V_E\) |
+| 诚实申报 | truthful revelation | 术语表对 truth-telling 用「诚实申报」。本文亦写 truth revealing、truth telling |
+| 激励合同 | incentive contract | \(\Delta\) 挂钩债务，\(\Omega\) 挂钩股权 |
+| 纯策略贝叶斯纳什均衡 | pure strategy Bayesian Nash equilibrium | 命题 2；标准可观察 |
+| 分离均衡 | separating equilibrium | 正文用来称呼 (A)、(B) 的解 |
+| 第一类错误 / 第二类错误 | type I error / type II error | 只出现在第 5 节，模型中没有单独符号 |
+
+全站术语表已有「诚实申报（truth-telling）」。本篇沿用该中文，英文以本文的 truthful revelation 为准。信用评级、评价标准、债务价值是否收入总表，留待别篇复现后再定。
+
+## 来源定位
+
+本地 PDF 为 `papers/mukhopadhyay-2004-moral-hazard-with-rating-agency-an-incentive.pdf`，21 页，期刊页 313–333。债务与股权的闭式是式 (2)、(3)，\(d_1,d_2\) 在同页；对数正态为式 (1) 与假设 A.1，显式积分排印重叠。判好概率是式 (4)。企业利润是式 (5)，投资者盈亏平衡是式 (6)、(7)，机构基准利润是式 (8)。可观察标准的均衡是命题 1、命题 2；引理 1 在第 2 节，引理 2、引理 3 只在附录。不可观察标准的合同是命题 3–6，不等式 (A)、(B) 在第 4 节；连续份额 \(\theta^\ast(m)\) 与 \(X^\ast\) 在期刊页 325；成功率例子是式 (9)，该小节句子未完。命题 6 的积分显示式在附录期刊页 332，上下标重叠。参考文献在期刊页 332–333；Boom（2001）仅见于参考文献。

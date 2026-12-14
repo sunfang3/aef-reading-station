@@ -1,0 +1,489 @@
+---
+title: "习惯、资本主义精神与稳健消费组合"
+subtitle: "Wang and Hou, Annals of Economics and Finance (2015)"
+description: "连续时间里把习惯形成、资本主义精神、递归效用和对模型误设的稳健放进同一消费与资产组合问题。闭式把名义风险厌恶换成 R 加 κ；股权溢价之谜只对照 Masten（2003）校准下有效相对风险厌恶的无条件均值 9.3183，没有估计表。"
+date: 2015-11-01
+categories: [AEF2015, 消费与资产组合, 习惯形成, 稳健控制]
+paper-id: wang-2015-robust-consumption-and-portfolio-choice-with
+lang: zh-CN
+---
+
+## 导览
+
+| 项目 | 内容 |
+|---|---|
+| 作者 | Haijun Wang（标题下印 School of Mathematics, Shanghai University of Finance & Economics, Shanghai, China，并另起一行 Shanghai Key Laboratory of Financial Information Technology；电邮 whj@mail.shufe.edu.cn）；L. Steven Hou（Department of Mathematics, Iowa State University, Ames, IA, United States）。姓名与单位都以 PDF 首页为准。Haijun 是名，Wang 是姓；L. Steven 是名，Hou 是姓。这位 Haijun Wang 不是本站 2015 年资本主义精神与股权溢价笔记里的 Qin Wang，也不是汇率传递笔记里的 Sheng Wang，也不是 2016 年失业等待笔记里的 Tan Wang。L. Steven Hou 不是 Lei Hou。本文同样使用资本主义精神这一短语，但是另一篇文章，不与 Qin Wang、Yiheng Zou、Yu Ren、Zhuo Huang 那一篇合并。星号脚注写本文受国家自然科学基金（批准号 11101256）和上海财经大学 211 工程第四期重点学科资助。Hou 的首页没有电邮 |
+| 出处 | *Annals of Economics and Finance*，第 16 卷第 2 期（2015），期刊页码 393–416。首页刊头印 “16-2, 393–416 (2015)”。这里的 16-2 是该刊卷–期写法，与官方第 16 卷第 2 期一致。页眉在 “ROBUST CONSUMPTION AND PORTFOLIO CHOICE” 与 “HAIJUN WANG AND L. STEVEN HOU” 之间交替。版权行 1529-7373/2015，并印 “All rights of reproduction in any form reserved.” |
+| DOI | 官方记录未见 DOI。首页无 DOI。版权行是期刊编号，不是 DOI。正文链接 <http://aeconf.com/Articles/Nov2015/aef160208.pdf> |
+| 日期 | 2015-11-01（书目发行月为 2015 年 11 月，日未知，取该月 1 日）。PDF 元数据的创建与修改时间都是 2015-10-28 09:27:14 CST，是排版时间，不作为发行日 |
+| 页数 | 24（`pdfinfo`）。期刊页 393–416 共 24 页，与 PDF 页数一致 |
+| 标题 | PDF 标题为 “Robust Consumption and Portfolio Choice with Habit Formation, the Spirit of Capitalism and Recursive Utility”。书目字符串与这句英文逐词相同。paper-id 不改 |
+
+关键词印为 Consumption and portfolio choice、Habit formation、The spirit of capitalism、Recursive utility、Robustness。JEL 为 G11、D91、C61。摘要说：在连续时间随机模型里研究带习惯形成、资本主义精神、递归效用和稳健性的消费与资产组合，并考察这四项如何影响消费与组合、消费动态和资产定价。稳健问题有显式解；随后给出消费动态和资产定价公式。摘要的判断是，四项合在一起，比只考虑其中一项更能解释消费平滑之谜和股权溢价之谜。后文的「均衡」是代表性投资者最优性对风险溢价的协方差限制，不是一个解出价格过程的一般均衡。
+
+全文有编号结果：第 3 节定理 1，第 4 节定理 2，第 5 节定理 3。没有引理、推论或命题编号。附录 A、B、C 分别是三个定理的证明。没有估计表。数值部分是第 5 节借用 Masten（2003）北美参数画出的图 1 至图 4，正文只给出一个精确的有效相对风险厌恶无条件均值 9.3183。
+
+## 问题与模型
+
+### 第 1 节：四条文献各只处理一个因素
+
+第 1 节把连续时间消费与资产组合选择（consumption and portfolio choice）的起点放在 Merton（1969, 1971）的随机控制。随后点名的组合文献是 Schroder and Skiadas（1999, 2003, 2005）、Chacko and Viceira（2005）、Liu（2007）、Bekaert、Engstrom and Xing（2009）以及 Liu（2010, 2011, 2013）。这些文章停在动机里，不进入后文的汉密尔顿–雅可比–贝尔曼方程。
+
+作者把既有工作收成四条，并说几乎每篇只取其中一条。第一条是习惯形成（habit formation）：过去消费影响当期消费带来的效用，引 Carroll、Overland and Weil（2000）。被点名做消费与组合含义的是 Sundaresan（1989）、Constantinides（1990）、Campbell and Cochrane（1999）、Masten（2003）和 Munk（2008）。本文后来明确选用 Masten（2003）的习惯表达式，而不是 Constantinides（1990）那一种。第二条是资本主义精神（spirit of capitalism）：Weber（1958）和 Keynes（1971）被用来刻画资本家为财富本身而积累。Bakshi and Chen（1996）被说成在经验上考察了资本主义精神与股票定价的关系，并试图处理 Mehra and Prescott（1985）的股权溢价之谜（equity premium puzzle）。作者转述他们的结论：在乎地位的投资者风险承担更保守、消费更节俭，股票价格也更波动。延伸文献只列名字：Yang（1999）、Smith（2001）、Gong and Zou（2002）、Kenc and Dibooglu（2007）、Roussanov（2010）。第三条是递归效用（recursive utility）：可加时间可分期望效用把跨期替代弹性（elasticity of intertemporal substitution）和相对风险厌恶系数（coefficient of relative risk aversion）锁成倒数。Svensson（1989）和 Weil（1989）被标成最早把递归效用放进消费与组合；其后是 Obstfeld（1994）、Smith（1996），以及 Schroder and Skiadas（2003, 2005）、Bhamra and Uppal（2006）、Kraft、Seifried and Steffensen（2011）、Buss、Uppal and Vilkov（2011）。第四条是模型不确定性（model uncertainty），作者也称为稳健性（robustness）：多数组合模型假定投资者完全相信状态变量的概率律。Maenhout（2004）用 Anderson、Hansen and Sargent（2003）的稳健控制讨论消费与组合。Maenhout（2006）和 Liu（2010）处理均值回复风险溢价下的跨期组合，分别对应常相对风险厌恶和随机微分效用。Miao（2009）在不完全信息的 Merton 式模型里用递归多重先验区分模型不确定性与风险。Liu（2011）让风险资产期望收益服从不可观测的隐马尔可夫链。
+
+本文声称的差别有五点，都对应后文的设定，不是另证的定理。第一，习惯用 Masten（2003），不用 Constantinides（1990）；有习惯时，风险资产与无风险资产之间的最优组合不随年龄保持常数，而随习惯和财富变化。第二，资本主义精神进入模型后，在乎社会地位及其跌落风险的投资者会对这些风险做套期，从而影响消费和组合。第三，递归效用把风险态度和跨期替代分开：前者是跨状态平滑消费的愿望，后者是跨时间平滑消费的愿望。第四，投资者担心模型误设，在参考模型周围的一组备择模型里考虑内生的最坏情形，并按最大最小效用寻求稳健决策，路线是 Anderson 等（2003）和 Maenhout（2004, 2006）。第五，用连续时间随机模型，而不是相关文献里更常见的马尔可夫链离散时间近似。作者承认连续时间技术更受限制，但认为结果更透明。
+
+路线图与后文一致：第 2 节带四个因素的连续时间参数化偏好，第 3 节稳健消费与组合及其显式解，第 4 节消费动态和消费平滑之谜（consumption smoothing puzzle），第 5 节资产定价和股权溢价之谜，第 6 节结论。
+
+### 第 2.1 节：一种风险资产、内部习惯、绝对财富进入效用
+
+经济里有总测度为 1 的连续统同质投资者，无限期生存，竞争，只消费一种商品。后文马上改称代表性投资者，没有异质性，也没有加总步骤。
+
+每种投资者在无风险资产和一种风险资产之间选择。无风险资产的瞬时收益率是常数 \(r\)。风险资产价格 \(P(t)\) 服从几何布朗运动（geometric Brownian motion），式 (1)
+
+\[
+\frac{dP(t)}{P(t)}=\mu\,dt+\sigma\,dB(t),
+\tag{1}
+\]
+
+\(\mu\) 与 \(\sigma\) 是单位时间收益的条件期望和标准差，\(B\) 是标准布朗运动。\(\mu\)、\(\sigma\)、\(r\) 在第 2 节都是外生常数。记 \(W(t)\) 为实际财富，\(\theta(t)\) 为投在风险资产上的财富比例，\(c(t)\) 为消费流。财富约束是式 (2)
+
+\[
+dW(t)=\bigl([\theta(t)(\mu-r)+r]W(t)-c(t)\bigr)dt+\theta(t)\sigma W(t)\,dB(t).
+\tag{2}
+\]
+
+没有劳动收入，没有交易费用，也没有借贷或卖空限制。市场里只有一个布朗运动和一种风险资产，扩散风险可以被该资产对冲。
+
+习惯存量（habit stock）\(z(t)\) 是过去消费的指数衰减加权平均，式 (3)，写法沿 Sundaresan（1989）、Masten（2003）和 Munk（2008）：
+
+\[
+z(t)=z_0 e^{-\beta t}+\beta\int_0^t e^{\beta(s-t)}c(s)\,ds\ge 0,\qquad \beta\ge 0,
+\tag{3}
+\]
+
+\(z_0\ge 0\) 是初始习惯存量。\(\beta\) 越大，近期消费的权重越大。对式 (3) 微分得到式 (4)
+
+\[
+dz(t)=\beta\bigl[c(t)-z(t)\bigr]dt.
+\tag{4}
+\]
+
+习惯关于消费路径是局部决定的，没有自己的扩散项。这是内部习惯：\(z\) 由本人过去的消费构成，不是 Campbell and Cochrane（1999）那种外部习惯。
+
+效用依赖当期消费、习惯存量，以及用绝对财富度量的社会地位。作者把最后一项称为资本主义精神，见 Weber（1958）和 Zou（1994, 1995）。效用的变元写成代数和 \(c(t)-z(t)+\lambda W(t)\)，\(\lambda\ge 0\) 度量资本主义精神的强度。\(\lambda=0\) 时回到剩余消费 \(c-z\)。正文要求消费率超过习惯水平与偏好财富之差 \(z-\lambda W\)，并说 \(z-\lambda W\) 扮演由过去消费和当期财富决定的最低消费或生存消费，而且约束 \(c\ge z-\lambda W\) 在投资者作决策时总是起作用（binding）。勘注：这里的 binding 和通常「约束取等号」不是一回事。第 3 节最优消费是最低水平再加上自由财富的一个正比例，只要自由财富为正，消费严格高于 \(z-\lambda W\)。约束是效用变元保持为正的定义域，不是等式约束。作者强调，模型允许 \(c<z\)，这是和传统习惯文献的差别：最低消费是 \(z-\lambda W\)，可以低于习惯存量本身。
+
+递归目标沿 Svensson（1989）和 Obstfeld（1994）。式 (5) 定义 \(U(c(t),z(t),W(t))\)。页面上的 \(\epsilon\) 在若干处字形脱落，下面按正文给出的名称补回：\(R>1\) 是相对风险厌恶系数，\(0<\epsilon<1\) 是跨期替代弹性，\(\rho>0\) 是时间偏好率。\(E_t\) 是 \(t\) 时信息下的条件期望。
+
+\[
+\begin{aligned}
+&f\bigl([1-R]U(c_t,z_t,W_t)\bigr)\\
+&\quad=\lim_{dt\to 0^+}\Biggl\{\frac{1-R}{1-1/\epsilon}(c_t-z_t+\lambda W_t)^{1-1/\epsilon}\,dt\\
+&\qquad\qquad+e^{-\rho dt}f\bigl([1-R]E_t U(c_{t+dt},z_{t+dt},W_{t+dt})\bigr)\Biggr\},
+\end{aligned}
+\tag{5}
+\]
+
+\[
+f(x)=\frac{1-R}{1-1/\epsilon}\,x^{(1-1/\epsilon)/(1-R)}.
+\]
+
+勘注：式 (5) 的财富在一处印成小写 \(w_t\)，上下文都是 \(W\)。当 \(R=1/\epsilon\) 时 \(f(x)=x\)，目标退化成式 (6) 的常相对风险厌恶（constant relative risk aversion, CRRA）
+
+\[
+U(c(t),z(t),W(t))=E_t\int_t^\infty \frac{\bigl(c(s)-z(s)+\lambda W(s)\bigr)^{1-R}}{1-R}e^{-\rho(s-t)}\,ds.
+\tag{6}
+\]
+
+此时风险厌恶和跨期替代不能分开。再令 \(\lambda=0\)，式 (6) 成为 Munk（2008）的幂效用。全文维持 \(0<\epsilon<1\)，所以跨期替代弹性大于或等于 1 的情形不在模型里。
+
+### 第 2.2 节：只扭曲财富漂移
+
+稳健性沿 Anderson 等（2003）和 Maenhout（2004, 2006）。第 2.1 节是参考模型（reference model）。投资者接受它有用，但怀疑误设，并对一组与参考模型足够接近的备择模型中的不利模型设防。因为习惯局部决定，备择模型不另给习惯方程，只扭曲财富动态。式 (7) 把参考模型的布朗增量换成带内生漂移调整的增量。记漂移调整（drift adjustment）为 \(u(W,z)\)。这个 \(u\) 不是效用。效用仍是 \(U\) 和后面的值函数 \(V\)。
+
+\[
+\begin{aligned}
+dW(t)&=\bigl([\theta(\mu-r)+r]W-c\bigr)dt+\theta\sigma W\bigl[\theta\sigma W\,u(W,z)\,dt+dB\bigr]\\
+&=\bigl([\theta(\mu-r)+r]W-c+\theta^2\sigma^2 W^2 u(W,z)\bigr)dt+\theta\sigma W\,dB.
+\end{aligned}
+\tag{7}
+\]
+
+备择模型与参考模型的距离用相对熵（relative entropy）惩罚。递归效用下的扭曲目标是式 (8)。\(U^*\) 是稳健的跨期目标，\(\Psi(W,z)\ge 0\) 是稳健偏好参数。相对熵项是 \(\frac{1}{2\Psi(W,z)}\theta^2\sigma^2 W^2 u^2\ge 0\)。
+
+\[
+\begin{aligned}
+&f\bigl([1-R]U^*(c_t,z_t,W_t)\bigr)\\
+&\quad=\lim_{dt\to 0^+}\Biggl\{(1-R)\Biggl[\frac{(c_t-z_t+\lambda W_t)^{1-1/\epsilon}}{1-1/\epsilon}+\frac{1}{2\Psi(W_t,z_t)}\theta_t^2\sigma^2 W_t^2 u(W_t,z_t)^2\Biggr]dt\\
+&\qquad\qquad+e^{-\rho dt}f\bigl([1-R]E_t U^*(c_{t+dt},z_{t+dt},W_{t+dt})\bigr)\Biggr\}.
+\end{aligned}
+\tag{8}
+\]
+
+\(R=1/\epsilon\) 时退化成式 (9)，即在式 (6) 的被积函数里加上同一熵项。作者说这与没有习惯和资本主义精神的 Maenhout（2004）相似。
+
+投资者担心备择模型对非期望效用有不利影响，决策时考虑最坏情形。问题是式 (10) 的最大最小：
+
+\[
+\max_{c,\theta}\min_u U^*(c,z,W)\quad\text{subject to (7) and (4)}.
+\tag{10}
+\]
+
+外层对消费和组合最大化，内层对漂移调整最小化。
+
+## 识别或主要命题
+
+本文没有计量识别。主要命题是三个定理：稳健问题的闭式策略，消费增长率及其习惯–消费比的平稳分布，以及风险溢价的协方差公式。第 4 节在定理 2 之后还有四条没有编号的比较静态，对象是消费增长与财富增长的标准差之比。
+
+### 第 3 节：一阶条件与定理 1
+
+记 \(V(W,z)\) 为从 \(t\) 时财富和习惯出发、\(U^*\) 能达到的最大终身效用。稳健问题的汉密尔顿–雅可比–贝尔曼方程（Hamilton–Jacobi–Bellman equation）是式 (11)、式 (12)。\(V_W\)、\(V_z\)、\(V_{WW}\) 是一阶和二阶偏导。
+
+\[
+\begin{aligned}
+0=\max_{c,\theta}\min_u\Biggl\{&(1-R)\Biggl[\frac{(c-z+\lambda W)^{1-1/\epsilon}}{1-1/\epsilon}+\frac{1}{2\Psi}\theta^2\sigma^2 W^2 u^2\Biggr]\\
+&-\rho f([1-R]V)+(1-R)f'([1-R]V)\frac{E\,dV}{dt}\Biggr\},
+\end{aligned}
+\tag{11}
+\]
+
+\[
+\frac{E\,dV}{dt}=\bigl([\theta(\mu-r)+r]W-c+\theta^2\sigma^2 W^2 u\bigr)V_W+\beta(c-z)V_z+\frac12\theta^2\sigma^2 W^2 V_{WW}.
+\tag{12}
+\]
+
+先做最小化，得到式 (13)
+
+\[
+u^*(W,z)=-\Psi(W,z)\,f'([1-R]V)\,V_W.
+\tag{13}
+\]
+
+\(\Psi=0\) 时 \(u^*=0\)，投资者不对参考模型做稳健修正。把式 (13) 代回之后，消费和组合的一阶条件是式 (14)、式 (15)
+
+\[
+c=z-\lambda W+\bigl[f'([1-R]V)\,(V_W-\beta V_z)\bigr]^{-\epsilon},
+\tag{14}
+\]
+\[
+\theta=\frac{\mu-r}{\sigma^2}\frac{V_W}{-W\bigl[V_{WW}-\Psi(W,z)f'([1-R]V)V_W^2\bigr]}.
+\tag{15}
+\]
+
+作者写明：稳健性不改变消费最优条件的形式，但改变组合规则。式 (15) 的分母里多出含 \(\Psi\) 的一项，式 (14) 没有 \(\Psi\)。这是形式判断。闭式里消费仍通过 \(h\) 依赖 \(\kappa\)，因为值函数本身依赖稳健参数。
+
+为得到显式解，把 \(\Psi\) 设成状态依赖的式 (16)
+
+\[
+\Psi(W,z)=\frac{\kappa}{(1-R)f'([1-R]V)\,V}\ge 0,
+\tag{16}
+\]
+
+\(\kappa\ge 0\) 表示对稳健的偏好，或不确定性厌恶（uncertainty aversion）。作者强调，这与 Maenhout（2004, 2006）和 Liu（2010）不同：那里用值函数的倒数 \(1/V\) 做缩放，这里的分母是 \((1-R)f'([1-R]V)V\)。在后文的解上，\(R>1\)、\(W-k_1 z>0\) 使 \(V<0\)，\(0<\epsilon<1\) 使 \(f'(x)>0\)，因而 \((1-R)f'V>0\)，式 (16) 的非负号与 \(\kappa\ge 0\) 相容。这一点是对解的符号核对，不是定理里单独列出的一步。
+
+**定理 1**（第 3 节；证明在附录 A）。假设是可允许条件 \(\lambda<h<1/k_1\)、\(W_t-k_1 z_t>0\)，以及 \(\Psi\) 取式 (16)。对象是式 (10) 的稳健投资者。结论是漂移调整、消费、组合和值函数由式 (17)–(20) 给出：
+
+\[
+u^*(W,z)=-\frac{\kappa}{W-k_1 z},
+\tag{17}
+\]
+\[
+\begin{aligned}
+c^*(t)&=z(t)-\lambda W(t)+h\bigl(W(t)-k_1 z(t)\bigr)\\
+&=(h-\lambda)W(t)+(1-hk_1)z(t),
+\end{aligned}
+\tag{18}
+\]
+\[
+\theta^*(t)=\frac{\mu-r}{(R+\kappa)\sigma^2}\left(1-\frac{k_1 z(t)}{W(t)}\right),
+\tag{19}
+\]
+\[
+V(W,z)=\frac{k_0^{(1-R)/(1-\epsilon)}\bigl(W-k_1 z\bigr)^{1-R}}{1-R},
+\tag{20}
+\]
+
+其中
+
+\[
+\begin{aligned}
+h&=\frac{1}{1+\beta k_1}\Biggl\{\epsilon\rho+(1-\epsilon)\Biggl[r+(1+\beta k_1)\lambda+\frac{(\mu-r)^2}{2(R+\kappa)\sigma^2}\Biggr]\Biggr\},\\
+k_0&=\frac{1}{(1+\beta k_1)^{1-\epsilon}}\Biggl\{\epsilon\rho+(1-\epsilon)\Biggl[r+(1+\beta k_1)\lambda+\frac{(\mu-r)^2}{2(R+\kappa)\sigma^2}\Biggr]\Biggr\},\\
+k_1&=\frac{1}{2\beta\lambda}\Biggl[\sqrt{(r+\lambda)^2+4\beta\lambda}-(r+\lambda)\Biggr].
+\end{aligned}
+\]
+
+由这两个显示，$k_0=h(1+\beta k_1)^{\epsilon}$。附录 A 的可允许条件写成 \(h-\lambda>0\)、\(1-hk_1>0\) 和 \(W-k_1 z>0\)，与定理陈述的 \(\lambda<h<1/k_1\) 是同一组不等式，只要 \(k_1>0\)。\(k_1\) 的代数式要求 \(\beta>0\) 且 \(\lambda>0\)；\(\lambda=0\) 的情形在定理 1 之后单独处理。
+
+证明路线不是逐步随机控制，而是猜测。把式 (13)–(15) 代回式 (11)、(12)，得到均衡汉密尔顿–雅可比–贝尔曼方程 (A.1)。仿照常相对风险厌恶，猜测值函数形如 (A.2)，也就是式 (20)。代入后令 \(W\) 与 \(z\) 的系数分别为零，解出 \(k_0\) 和 \(k_1\)，再代回一阶条件得到式 (17)–(19)。
+
+定理 1 之后的解读有三句，都贴着闭式，不是新的定理。第一，稳健相当于把名义风险厌恶 \(R\) 换成 \(R+\kappa\)。这句对组合式 (19) 成立；消费里的 \(h\) 也通过分母 \(2(R+\kappa)\sigma^2\) 依赖 \(\kappa\)。第二，最优消费是当期最低水平 \(z-\lambda W\) 加上自由财富（free wealth）\(W-k_1 z\) 的一个比例 \(h\)。自由财富被解释为超过为未来最低消费流融资所需成本的那一部分。第三，\(\theta^*\) 是切点组合（tangency portfolio）上的风险头寸，切点组合由夏普比率（Sharpe ratio）\((\mu-r)/\sigma\) 表示，投资者特定的仓位由相对风险容忍 \(\frac{1}{R+\kappa}\bigl(1-k_1 z/W\bigr)\) 决定。相对习惯水平是 \(z/W\)，\(k_1\) 是过去消费所设参照的重要程度。\(z/W\) 越高，风险资产权重越低。作者说这一性质与 Merton（1971）、Constantinides（1990）和 Bakshi and Chen（1996）一致，并说那些模型是本文的特例。参数如何退回这三篇，正文没有逐项写出，只在后文明确写出 \(\lambda=0\) 和 Masten 校准那两个退化。
+
+同一段给出
+
+\[
+\frac{\partial k_1}{\partial\beta}=-\frac{k_1^2\lambda}{2\beta k_1\lambda+r+\lambda}<0,\qquad
+\frac{\partial k_1}{\partial\lambda}=-\frac{k_1(1+\beta k_1)}{2\beta k_1\lambda+r+\lambda}<0.
+\]
+
+对象是定理 1 的 \(k_1\)，要求 \(\beta>0\)、\(\lambda>0\)，否则定义式在分母上为零。结论：近期消费越重要、资本主义精神越强，\(k_1\) 越小，也就是习惯形成的重要性越低。作者写明这与 Sundaresan（1989）、Masten（2003）和 Munk（2008）不一致。没有资本主义精神时，\(\lambda=0\)，\(k_1=1/r\)，\(\beta\) 不再影响 \(k_1\)。这是 \(\lambda\to 0\) 的极限：代数式本身在 \(\lambda=0\) 处无定义。\(\beta\to 0\) 而 \(\lambda\) 固定时，同一代数式的极限是 \(k_1\to 1/(r+\lambda)\)，正文没有写这一极限，只在第 4 节直接给出 \(\beta=0\) 时的消费–财富波动比。
+
+### 第 4 节：定理 2 与消费平滑的四条比较
+
+第 4 节先给出消费动态。有效相对风险厌恶要到第 5 节才定义，那里它是 \(\xi(t)=z(t)/c(t)\) 的函数。定理 2 给出这个比率的平稳分布，供第 5 节计算无条件均值。
+
+**定理 2**（第 4 节；证明在附录 B）。假设是可允许条件
+
+\[
+M=\frac{2(n+\beta k_1\lambda)}{m^2\sigma^2}>1,
+\]
+
+\(k_1\)、\(h\) 由定理 1 给出。对象是均衡中的消费增长率和 \(\xi(t)=z(t)/c(t)\)。结论有两句。消费增长是式 (21)
+
+\[
+\frac{dc(t)}{c(t)}=\Bigl\{(\beta+n)\bigl[1-(1-k_1\lambda)\xi(t)\bigr]-\beta k_1\lambda\Bigr\}dt+\bigl[1-(1-k_1\lambda)\xi(t)\bigr]m\sigma\,dB(t),
+\tag{21}
+\]
+
+其中
+
+\[
+m=\frac{\mu-r}{(R+\kappa)\sigma^2},\qquad
+n=\frac{R}{R+\kappa}m(\mu-r)+r-(1+\beta k_1)(h-\lambda).
+\tag{22}
+\]
+
+\(\xi\) 有平稳分布，密度为
+
+\[
+\Psi(x)=\frac{N^{M-1}}{\Gamma(M-1)}\,x^{-2}\left(\frac{1-(1-k_1\lambda)x}{x}\right)^{M-2}\exp\left(-N\frac{1-(1-k_1\lambda)x}{x}\right),
+\]
+
+支撑在定理陈述里印成 \(0\le x\le 1/(1-k_1\lambda)\)，附录 B 印成 \(0\le x<1/(1-k_1\lambda)\)。两端点是否含入，两处不一致。
+
+\[
+N=\frac{2\beta}{m^2\sigma^2}.
+\]
+
+证明分两步。第一步，在均衡里把式 (17)–(19) 代入扭曲后的财富方程和式 (4)，得到自由财富的几何布朗运动 (B.1)：\(d(W-k_1 z)=(W-k_1 z)(n\,dt+m\sigma\,dB)\)。由式 (18)，剩余消费与自由财富成比例，\(c-z+\lambda W=h(W-k_1 z)\)，所以二者增长率相同，即 (B.2)。再用 \(W=[c-(1-hk_1)z]/(h-\lambda)\) 换回 \(dc/c\)，得到式 (21)。剩余消费为正推出 \(\xi\) 落在上述区间内；可允许条件 \(\lambda<h<1/k_1\) 保证 \(1-k_1\lambda>0\)，上界有限。第二步，对 \(\xi=z/c\) 用伊藤公式，再令 \(\zeta=\xi/[1-(1-k_1\lambda)\xi]\)，得到线性自治方程 (B.3)
+
+\[
+d\zeta=\bigl[\beta-(n+\beta k_1\lambda-m^2\sigma^2)\zeta\bigr]dt-m\sigma\zeta\,dB.
+\]
+
+\(\zeta\) 是齐次马尔可夫过程。转移密度满足科尔莫戈罗夫向前方程。勘注：(B.4) 把含 \(\partial p/\partial t\) 的向前方程整式写成 0，并且二阶项里写成平稳密度 \(\pi\) 而不是转移密度 \(p\)。(B.5) 才是平稳密度的方程。其解是 (B.6)，
+
+\[
+\pi(y)=\frac{N^{M-1}}{\Gamma(M-1)}y^{-M}e^{-N/y},\qquad y\ge 0,
+\]
+
+即形状参数 \(M-1\)、尺度 \(N\) 的逆伽马密度，归一化要求 \(M>1\)。\(\xi\) 是 \(\zeta\) 的严格增函数，密度换元后就是定理 2 的 \(\Psi\)。
+
+消费平滑之谜在本节的用法沿 Sundaresan（1989）：要说明消费波动低于财富波动。作者定义消费增长与财富增长的标准差之比
+
+\[
+\eta=\frac{\mathrm{std}(dc)}{\mathrm{std}(dW)}=\frac{1-(1-k_1\lambda)\xi}{1-k_1 z/W}\cdot\frac{c}{W}=h-\lambda.
+\]
+
+勘注：英文四次把标准差印成 standard derivation。比值的中间表达式仍含状态 \(\xi\)，右端 \(h-\lambda\) 只依赖参数。这是恒等式，不是近似：由式 (18)，\(c-z+k_1\lambda z=(h-\lambda)(W-k_1 z)\)，状态项消掉。因此 \(\eta\) 不是随机变量。开篇那句「证明消费波动低于财富波动」要求的是 \(\eta<1\)。后文没有在参数上验证 \(h-\lambda<1\)，给出的是 \(\eta\) 小于关掉习惯、关掉资本主义精神、或在常相对风险厌恶和没有稳健时的对应值。比较的是相对这些特例更平滑，不是相对财富的绝对波动。
+
+四条比较都没有编号。对象都是 \(\eta=h-\lambda\)。它们是第 4 节的正文结论，不是另立的定理。
+
+习惯。在定理 1 的 \(h\)、\(k_1\) 下，
+
+\[
+\frac{\partial\eta}{\partial\beta}=-\frac{\epsilon\rho+(1-\epsilon)\Bigl[r+\beta k_1\lambda+\dfrac{(\mu-r)^2}{2(R+\kappa)\sigma^2}\Bigr]}{(1+\beta k_1)^2(2\beta k_1\lambda+r+\lambda)}<0.
+\]
+
+分子里习惯与资本主义精神的交叉项印成 \(\beta k_1\lambda\)，不是 \(h\) 的定义里的 \((1+\beta k_1)\lambda\)。这是对 \(\beta\) 的全导数，\(k_1\) 随 \(\beta\) 变化，不能把 \(k_1\) 当成常数再对 \(h\) 求导来核对。结论：\(\beta\) 上升总是降低 \(\eta\)；近期消费越重要，当期消费越平滑。\(\beta=0\) 时
+
+\[
+\eta_{\beta=0}=\epsilon\rho+(1-\epsilon)\Biggl[r+\lambda+\frac{(\mu-r)^2}{2(R+\kappa)\sigma^2}\Biggr]-\lambda,
+\]
+
+因而 \(\eta<\eta_{\beta=0}\)，习惯形成可以解释消费平滑之谜。这个「因而」用的是偏导为负，比较在其他参数不变时成立。
+
+资本主义精神。
+
+\[
+\frac{\partial\eta}{\partial\lambda}=-\frac{\epsilon(r+\lambda)+(1+\epsilon)\beta k_1\lambda}{2\beta k_1\lambda+r+\lambda}<0.
+\]
+
+\(\lambda\) 上升总是降低 \(\eta\)。文字解释是：资本主义精神越强，投资者越在乎社会地位和财富的力量，会少消费、多积累，消费因此更平滑。\(\lambda=0\) 时 \(k_1=1/r\)，
+
+\[
+\eta_{\lambda=0}=\frac{1}{1+\beta/r}\Biggl\{\epsilon\rho+(1-\epsilon)\Biggl[r+\frac{(\mu-r)^2}{2(R+\kappa)\sigma^2}\Biggr]\Biggr\}.
+\]
+
+作者说这一结果类似于 Constantinides（1990）在没有资本主义精神、递归效用和稳健性时的情形，并因为 \(\eta<\eta_{\lambda=0}\) 而认为资本主义精神可以解释消费平滑之谜。勘注：印出的 \(\eta_{\lambda=0}\) 仍含 \(\epsilon\) 和 \(\kappa\)。要同时关掉递归效用和稳健，还须令 \(\epsilon=1/R\) 且 \(\kappa=0\)。句子里的「没有」比式子更强。
+
+递归效用。
+
+\[
+\frac{\partial\eta}{\partial\epsilon}=\frac{1}{1+\beta k_1}\Biggl\{\rho-\Biggl[r+(1+\beta k_1)\lambda+\frac{(\mu-r)^2}{2(r+\kappa)\sigma^2}\Biggr]\Biggr\}.
+\]
+
+勘注：溢价项的分母印成 \(2(r+\kappa)\sigma^2\)。对定理 1 的 \(h\) 关于 \(\epsilon\) 求导，\(k_1\) 不依赖 \(\epsilon\)，该项应是 \((\mu-r)^2/[2(R+\kappa)\sigma^2]\)。紧接着的「合理参数」一句又写成
+
+\[
+\rho-\Biggl[r+(1+\beta k_1)\lambda+\frac{(\mu-r)^2}{2R\sigma^2}\Biggr]<0,
+\]
+
+这里用的是 \(R\) 而不是 \(r\)，并且把 \(\kappa\) 去掉了。同一页上 \(\epsilon=1/R\) 的特例和 \(\partial\eta/\partial\kappa\) 都使用 \(R+\kappa\)，与定理 1 一致。若按定理 1 改分母，则 \(\partial\eta/\partial\epsilon<0\) 的条件是时间偏好率低于无风险利率、资本主义精神项和稳健调整后的风险溢价项之和。作者在这个条件下的结论是：跨期替代弹性更高，使投资者比过去消费得更少，并降低 \(\eta\)。\(\epsilon=1/R\) 时印出的比值是
+
+\[
+\eta_{\epsilon=1/R}=\frac{1}{(1+\beta k_1)R}\Biggl\{\rho-(1-R)\Biggl[r+(1+\beta k_1)\lambda+\frac{(\mu-r)^2}{2(R+\kappa)\sigma^2}\Biggr]\Biggr\}-\lambda.
+\]
+
+\(-(1-R)=R-1\)，所以大括号里对溢价项的系数是正的 \(R-1\)，与把 \(\epsilon=1/R\) 代入 \(h-\lambda\) 一致。作者由此说：在 \(\epsilon>1/R\) 时，递归效用可以解释消费平滑之谜。这依赖前面那个偏导为负的参数限制，不是只依赖 \(\epsilon>1/R\)。
+
+稳健性。
+
+\[
+\frac{\partial\eta}{\partial\kappa}=-\frac{(1-\epsilon)(\mu-r)^2}{2(1+\beta k_1)(R+\kappa)^2\sigma^2}<0.
+\]
+
+\(k_1\) 不依赖 \(\kappa\)，这一导与对 \(h\) 直接求导一致。在 \(0<\epsilon<1\) 下，不确定性厌恶越高，\(\eta\) 越低。\(\kappa=0\) 时
+
+\[
+\eta_{\kappa=0}=\frac{1}{1+\beta k_1}\Biggl\{\epsilon\rho+(1-\epsilon)\Biggl[r+(1+\beta k_1)\lambda+\frac{(\mu-r)^2}{2R\sigma^2}\Biggr]\Biggr\}-\lambda.
+\]
+
+结论：有稳健性时比没有稳健性更能解释消费平滑之谜。比较仍是 \(\eta<\eta_{\kappa=0}\)，不是 \(\eta<1\)。
+
+### 第 5 节：定理 3 与有效相对风险厌恶
+
+**定理 3**（第 5 节；证明在附录 C）。假设是习惯形成、资本主义精神、递归效用和稳健性都在模型里，并且消费与组合取定理 1 的最优规则。对象是风险资产的均衡风险溢价 \(\mu-r\)。结论是它必须满足式 (23)
+
+\[
+\begin{aligned}
+\mu-r&=\left(1+\frac{\kappa}{R}\right)\frac{1}{\epsilon}\left(1-\frac{\lambda}{h}(1+\beta k_1)\right)\frac{c^*}{c^*-(1-k_1\lambda)z}\,\sigma_{Pc^*}\\
+&\quad+\left(1+\frac{\kappa}{R}\right)\left[R-\frac{1}{\epsilon}\left(1-\frac{\lambda}{h}(1+\beta k_1)\right)\right]\frac{W}{W-k_1 z}\,\sigma_{PW},
+\end{aligned}
+\tag{23}
+\]
+
+其中 \(\sigma_{Pc^*}\)、\(\sigma_{PW}\) 是风险资产收益与投资者消费增长、财富增长的协方差：
+
+\[
+\sigma_{Pc^*}\,dt=\mathrm{cov}_t\left(\frac{dP}{P},\frac{dc^*}{c^*}\right),\qquad
+\sigma_{PW}\,dt=\mathrm{cov}_t\left(\frac{dP}{P},\frac{dW}{W}\right).
+\]
+
+显示的式 (23) 里消费符号有的地方带星号、有的地方不带；协方差定义在附录里用的是最优消费 \(c^*\)。上面按定理陈述和附录 C 的推导对象写成 \(c^*\)。
+
+证明把式 (14)、(15) 改写成边际价值 \(V_W\) 和溢价的协方差形式 (C.1)、(C.2)，再利用式 (16) 把稳健项收成 \(1+\kappa/R\)，得到
+
+\[
+(\mu-r)\,dt=-\left(1+\frac{\kappa}{R}\right)\mathrm{cov}_t\left(\frac{dP}{P},\frac{dV_W}{V_W}\right).
+\tag{C.3}
+\]
+
+然后对 \(V_W\) 用伊藤公式，把 \(dV_W/V_W\) 展开成消费增长和财富增长的协方差，代回即得式 (23)。展开的中间步骤在页面上有若干指数挤在一起，结构以上面两式为准。
+
+式 (23) 的含义作者写了三句。消费风险不是均衡中唯一要补偿的风险；风险溢价由资产与消费的协变和与财富的协变共同决定。在乎社会地位时，投资者既对冲未来消费的不确定性，也对冲影响未来地位的因素；地位由本人财富决定，所以与财富相关的风险要有补偿。有稳健性时，市场风险和模型不确定性都在均衡中被定价。因子 \(1+\kappa/R\) 同时乘在两项上，就是这句「模型不确定性被定价」的位置。第 2 节的 \(\mu\) 仍是外生常数。定理 3 是最优性对这个常数的限制，不是从股利或禀赋解出 \(P(t)\)。正文没有把式 (23) 收成一个可以对照 Mehra and Prescott 样本溢价的标量。
+
+股权溢价之谜在本节改用有效相对风险厌恶来讨论。沿 Constantinides（1990），有效相对风险厌恶系数（effective relative risk aversion）由一场改变当期财富的非时际赌博的结果来定义。由式 (20)，
+
+\[
+\mathrm{ERRA}=-\frac{W V_{WW}}{V_W}=\frac{R}{1-k_1 z/W}=R\left(1+\frac{k_1(h-\lambda)\xi}{1-(1-k_1\lambda)\xi}\right)\ge R.
+\]
+
+对象是值函数对财富的曲率，不是式 (19) 分母里的 \(R+\kappa\)。名义系数是 \(R\)，有效系数不小于 \(R\)。中间两项相等，是因为 \(V\) 对自由财富是幂函数，曲率 \(R/(1-k_1 z/W)\) 再用式 (18) 改写成 \(\xi\) 的函数。作者转述 Constantinides（1990）：较低的有效相对风险厌恶意味着股权溢价之谜得到解决。按这个标准，本节要找的是把有效系数压低的因素，而不是把它抬高的因素。
+
+\(\xi\) 有稳态分布，所以有效系数也有平稳分布。由定理 2，在更强的条件 \(M>2\) 下，无条件均值是
+
+\[
+\begin{aligned}
+E[\mathrm{ERRA}]&=R\left(1+k_1(h-\lambda)E\left[\frac{\xi}{1-(1-k_1\lambda)\xi}\right]\right)\\
+&=R\left(1+k_1(h-\lambda)\frac{N}{M-2}\right)\ge R.
+\end{aligned}
+\]
+
+第二步用 \(\zeta=\xi/[1-(1-k_1\lambda)\xi]\) 的平稳均值 \(E[\zeta]=N/(M-2)\)。逆伽马在形状参数 \(M-1>1\) 即 \(M>2\) 时均值存在，所以这里的条件强于定理 2 的 \(M>1\)。作者写明，四个因素对 \(E[\mathrm{ERRA}]\) 的影响太复杂，改用数值方法。数值的参数、图和图上与这句话不一致的地方放在下一节。本节收束时的文字判断是：四张图能得到低于 Masten（2003）那个 9.3183 的有效系数，因此本文更能解释股权溢价之谜。习惯本身在图 1 的实线上把均值推高，作者明确说习惯不能解释这个谜；压低均值的是资本主义精神、更高的跨期替代弹性，以及在二者已经加入之后的稳健性。
+
+## 估计与经验
+
+本文没有估计表，没有微观或宏观样本，也没有把式 (23) 对到某一段股权溢价数据上。第 5 节只有一组校准图。基本参数取 Masten（2003）对北美的对应值：\(\mu=0.073\)，\(\sigma=0.159\)，\(r=0.02\)，\(R=3.9\)，\(\rho=0.005\)。这些数是借用的校准，不是本文估计的。\(\beta\) 的参照也是 Masten（2003），\(\kappa\) 的参照是 Maenhout（2004）。作者考虑的区域是 \(\beta\in[0,0.1]\)，\(\lambda\in[0,0.02]\)，\(\epsilon\in[0.15,0.35]\)，\(\kappa\in[0,200]\)，并且参数必须满足 \(\lambda<h<1/k_1\) 和 \(M>2\)。可行子区域没有另印。当 \(\beta=0.06\)、\(\lambda=0\)、\(\epsilon=1/3.9\)、\(\kappa=0\) 时，模型退化为 Masten（2003），\(E[\mathrm{ERRA}]=9.3183\)。这是正文唯一给出的有效系数精确值。作者说这个数仍然很高，所以即使 Masten 已经引入习惯，股权溢价之谜还在。
+
+图 1 至图 4 的横轴分别是 \(\beta\)、\(\lambda\)、\(\epsilon\) 和 \(\kappa\)，纵轴都是 \(E[\mathrm{ERRA}]\) 的无条件均值。图例里的参数组是印出来的，中间读数除 9.3183 以外正文没有列表。下面只按刻度和曲线相对刻度的位置转述，不把眼睛读出的中间值写成正文数字。
+
+图 1 横轴 \(\beta\) 从 0 到 0.1，纵轴刻度从 3 到 10。实线 \((\lambda,\epsilon,\kappa)=(0,1/3.9,0)\) 只含习惯，随 \(\beta\) 上升，右端接近上沿刻度 10。正文给出的 9.3183 是这条线上 \(\beta=0.06\) 的点。另外两条是 \((0.01,0.2,100)\) 和 \((0.02,0.3,200)\)，先升后缓降，全程低于实线。作者的结论：习惯参数 \(\beta\) 提高无条件均值，因此习惯不能解释股权溢价之谜。这与 Constantinides（1990）方向相反。原因写在习惯动态上：Constantinides 用 \(dz=(bc-az)\,dt\)，\(E[\mathrm{ERRA}]\) 对 \(a\) 和 \(b\) 的反应相反；本文令 \(a=b=\beta\)，\(dz=\beta(c-z)\,dt\)，在本文这组参数下均值随 \(\beta\) 上升。加入资本主义精神、递归效用和稳健之后，习惯仍然不能解释该谜，但均值可以低于 Masten 的水平。正文把后两条线称为点划线和虚线；图例是虚线和点线。参数组以图例为准。
+
+图 2 横轴是资本主义精神强度 \(\lambda\)，从 0 到 0.02，纵轴刻度从 4 到 24。三条线都随 \(\lambda\) 下降。实线 \((\beta,\epsilon,\kappa)=(0.06,1/3.9,0)\) 是把资本主义精神加进 Masten（2003），\(\lambda=0\) 的端点就是 9.3183 那个情形。另外两条是 \((0.06,0.2,100)\) 和 \((0.06,0.3,200)\)，从更高的位置下降，右端与实线一起靠近纵轴下沿。作者的结论：资本主义精神有利于解决股权溢价之谜，如果像 Bakshi and Chen（1996）那样把 \(\lambda\) 取得更高。图上 \(\lambda\) 只画到 0.02，没有 Bakshi and Chen 的估计值，也没有标出「多高才算解决」。
+
+图 3 横轴是跨期替代弹性，从 0.15 到 0.35，纵轴刻度从 3 到 12。三条线都下降。实线 \((\beta,\lambda,\kappa)=(0.06,0,0)\) 是把递归效用加进 Masten，应在 \(\epsilon=1/3.9\) 处经过 9.3183；线的左端在 11 与 12 之间，右端在 8 附近。另外两条是 \((0.06,0.01,100)\) 和 \((0.06,0.02,200)\)，位于实线下方，也随 \(\epsilon\) 下降。作者的结论：若 \(\epsilon>1/3.9\)，股权溢价之谜可以得到解决。这句话没有给出除「低于 9.3183」之外的门槛。实线在区间右端仍在 8 的刻度附近，只比 9.3183 略低；明显更低的是另外两条，它们同时改变了 \(\lambda\) 和 \(\kappa\)，不是只改变 \(\epsilon\)。
+
+图 4 横轴是不确定性厌恶 \(\kappa\)，从 0 到 200，纵轴刻度从 0 到 30。实线 \((\beta,\lambda,\epsilon)=(0.06,0,1/3.9)\) 是只把稳健性加进 Masten。它离开 \(\kappa=0\) 之后先陡升，峰值落在 25 与 30 两道刻度之间，再回落，但在右端仍高于 15 的刻度，全程远高于 9.3183。另外两条是 \((0.06,0.01,0.2)\) 和 \((0.06,0.02,0.3)\)，整段靠近 5 的刻度，远低于实线，斜率近于平坦、略向下。作者的结论分成两句。只加稳健性不能在 Masten 的基础上解释股权溢价之谜；若再加入资本主义精神和递归效用，点划线与虚线表明稳健性可以解释。后一句「不确定性厌恶上升会降低 \(E[\mathrm{ERRA}]\)」与实线左段的上升不符，只与见顶之后的回落、以及另外两条的轻微下降同向。第 4 节 \(\partial\eta/\partial\kappa<0\) 针对的是消费–财富波动比 \(\eta\)，不是这张图上的 \(E[\mathrm{ERRA}]\)。两件对象不能当成同一个导数。
+
+四张图合在一起，作者的总结是：模型可以得到比 9.3183 更低的有效相对风险厌恶，因此比只含习惯的 Masten 情形更能解释股权溢价之谜。这个「更能」是图上若干参数组合的无条件均值更低，不是式 (23) 算出的溢价更接近某一观测值。
+
+## 文献谱系
+
+**连续时间组合是技术传统，不是本文的识别对象。** Merton（1969, 1971）提供随机控制下的消费与组合，并在定理 1 之后被说成 \(\theta^*\) 的特例。正文没有写出退回 Merton 的完整参数组。一个能对上式 (19) 的读法是 \(\beta=0\)、\(\lambda=0\)、\(\kappa=0\) 且 \(\epsilon=1/R\)，此时风险权重变成 \((\mu-r)/(R\sigma^2)\)，不再随 \(z/W\) 变化。Schroder and Skiadas（1999, 2003, 2005）、Chacko and Viceira（2005）、Liu（2007）、Bekaert 等（2009）、Liu（2013）只出现在第 1 节的组合文献名单里。Liu（2013）发在本刊，讨论的是均值回复风险溢价下的模糊性，不是本文这个四因素闭式。
+
+**习惯文献提供函数形式、平滑之谜的比法，以及唯一的校准锚。** Carroll 等（2000）只负责「过去消费影响当期效用」这句话。Sundaresan（1989）有两个角色：习惯存量的指数加权，以及第 4 节用消费波动相对财富波动来谈消费平滑之谜。Constantinides（1990）是被对照的习惯资产定价：第 4 节说 \(\lambda=0\) 时的 \(\eta\) 与之相似，第 5 节说本文对股权溢价之谜的方向与之相反，并把差别归到 \(dz=(bc-az)\,dt\) 对 \(a=b=\beta\)。Campbell and Cochrane（1999）只在引言里作为外部习惯传统被点名，模型用的是内部习惯。Masten（2003）是习惯动态的直接来源，也是图 1 实线和数字 9.3183 的来源；参数 \(\mu\)、\(\sigma\)、\(r\)、\(R\)、\(\rho\) 从他的北美校准借入。Munk（2008）提供 \(\lambda=0\) 时式 (6) 应退化成的幂效用，并与 Sundaresan、Masten 一起被说成和本文 \(\partial k_1/\partial\beta<0\) 的方向不一致。
+
+**资本主义精神提供财富直接进入效用的名称，不提供 \(\lambda\) 的估计。** Weber（1958）和 Keynes（1971）被引来支持为财富本身而积累。Keynes 这一条在参考文献里是 *The Economic Consequences of the Peace*。Zou（1994, 1995）在第 2.1 节与 Weber 并列，作为「社会地位偏好称为资本主义精神」的出处。本文的变元是 \(c-z+\lambda W\)，不是 Zou 的增长模型，也不是把年轻储蓄和老年遗赠分开的世代交叠。Bakshi and Chen（1996）的角色有两层：引言转述地位关注使投资者更保守、更节俭、股价更波动；第 5 节说若把 \(\lambda\) 取得像他们那样更高，则资本主义精神有利于股权溢价之谜。他们的估计没有进入图 2。Yang（1999）、Smith（2001）、Gong and Zou（2002）、Kenc and Dibooglu（2007）、Roussanov（2010）只列在延伸名单里，不进入一阶条件。
+
+**递归效用提供把 \(R\) 和 \(\epsilon\) 分开的目标，函数形式只沿两篇。** Svensson（1989）和 Obstfeld（1994）是式 (5) 的直接来源。Weil（1989）在引言里与 Svensson 并列，作为用这种分离处理股权溢价之谜的早期工作。Obstfeld（1994）之后，Smith（1996）被用来标记可行性与横截条件那条文献，本文没有再检验横截条件。Schroder and Skiadas（2003, 2005）、Bhamra and Uppal（2006）、Kraft 等（2011）、Buss 等（2011）说明递归效用已经常用于消费与组合，不提供本文的 \(h\) 或 \(k_1\)。
+
+**稳健控制提供最大最小和熵惩罚，缩放方式被改过。** Anderson、Hansen and Sargent（2003）是参考模型、备择模型和稳健决策的来源。Maenhout（2004）是没有习惯和资本主义精神时式 (9) 的对照，也是 \(\kappa\) 取值区间的参照；Maenhout（2006）与之一起作为均值回复溢价下稳健组合的文献位置。本文的 \(\Psi\) 故意不用他们的 \(1/V\)。Liu（2010）同样被点名为使用 \(1/V\) 缩放的对照，其问题是时变投资机会，不是本文的常数 \(\mu\)、\(\sigma\)。Miao（2009）的角色是区分模型不确定性与风险，并在结论里再次出现为不完全信息的可延伸方向。Liu（2011）是隐马尔可夫期望收益下的消费与组合，同样只作为动机和结尾的延伸。本文没有检测误差概率，所以 \(\kappa\in[0,200]\) 没有用 Maenhout 的检测误差口径筛选。
+
+**股权溢价之谜是解释目标，不是重新估计的对象。** Mehra and Prescott（1985）只被当成谜的名称。本文没有引用他们的样本溢价或无风险利率。Constantinides（1990）提供「有效相对风险厌恶较低则谜得到解决」这一句判据。按本文自己的计算，习惯把 \(E[\mathrm{ERRA}]\) 从名义的 \(R=3.9\) 抬到 9.3183 以上，作者把这个抬高读成谜没有解决。这和「习惯靠抬高有效风险厌恶来配上高溢价」不是同一条标准。作者自己把方向差异写进了第 5 节。
+
+**结尾点名的文献是明确不做的延伸。** 劳动收入一条是 Gomes and Michaelides（2003）、Cocco、Gomes and Maenhout（2005）、Polkovnichenko（2007）和 Wang（2009）。不完全信息一条是 Xia（2001）、Brennan and Xia（2001）、Honda（2003）、Lundtofte（2006, 2008）、David（2008）、Miao（2009）、Liu（2011）和 Branger、Larsen and Munk（2013）。它们不进入三个定理。
+
+参考文献里有几处不影响正文公式、但会妨碍核对出处的排印：Merton（1971）的刊名印成 *Journal of Economy Theory*；Bakshi and Chen（1996）的卷次印成 81，页码 133–157 与通常著录的 *American Economic Review* 第 86 卷相同而卷次不同；Brennan and Xia（2001）的刊名印成 *Journal of Moneary Economics*；Roussanov（2010）的 *Journal of Finance* 卷次印成 5。这些条目都没有在正文里被引用到具体页码或系数。
+
+## 明确不覆盖
+
+本文不估计消费或资产组合，不使用家庭、基金或股市样本，也不把式 (23) 的两项协方差换成 Mehra and Prescott（1985）或任何其他样本的股权溢价。9.3183 是在借入的北美校准上算出的有效相对风险厌恶，不是溢价本身。
+
+不处理劳动收入、生命周期、不可分散的劳动风险和借贷约束。第 6 节把这些写成可沿 Gomes and Michaelides（2003）等继续做的问题。也不处理不完全信息、体制转换、收益可预测性或学习。风险资产只有一种，\(\mu\)、\(\sigma\)、\(r\) 都是常数，没有随机投资机会，因此也没有对冲期限结构或随机波动的额外组合项。
+
+习惯是内部的、一维的，权重由单个 \(\beta\) 概括。没有外部习惯，没有 Campbell and Cochrane 的盈余消费比，也没有 Constantinides 那种 \(a\) 与 \(b\) 分开的习惯积累。资本主义精神用绝对财富，不用相对财富或他人消费构成的地位财。\(\lambda\) 没有结构性估计。
+
+递归效用的定义域把跨期替代弹性限制在 \((0,1)\)。弹性大于或等于 1、以及 \(R\le 1\) 的情形，包括对数效用，都不在式 (5) 里。\(R=1/\epsilon\) 只作为退回常相对风险厌恶的边界被讨论。
+
+稳健性是对一个布朗运动的漂移扭曲加上熵惩罚，不是多重先验的矩形信念集，也没有检测误差概率。习惯方程不被扭曲。\(\kappa\) 到 200 的图没有说明投资者是否还能在统计上把参考模型和最坏情形分开。式 (16) 的状态依赖缩放是为了闭式而设的，正文没有给出这一缩放的检测误差或财富等价。
+
+资产定价停在协方差限制式 (23)。没有股利过程，没有市场出清决定的价格函数，也没有算出 \(\mu-r\) 的数值。消费平滑的论证比较的是 \(\eta\) 与关掉某一因素之后的 \(\eta\)，没有报告 \(h-\lambda\) 是否小于 1。图上除 9.3183 以外的高度都不是正文数字；「谜得到解决」没有一个独立于这张图的定量标准。
+
+## 阅读路径
+
+先读第 2.1 节的式 (1)–(6)，确认效用变元是 \(c-z+\lambda W\)，并且 \(c\) 可以低于 \(z\)。再读第 2.2 节的式 (7)–(10)，把漂移调整 \(u\) 和效用 \(U\) 分开。第 3 节只需盯住式 (16) 为什么能使问题闭式化，然后读定理 1 的式 (17)–(20)。\(R+\kappa\) 和自由财富 \(W-k_1 z\) 是后文所有比较的来源。
+
+第 4 节先读定理 2 的式 (21)、(22) 和 \(M>1\)，再读 \(\eta=h-\lambda\) 这个恒等式。四条导数按习惯、资本主义精神、递归效用、稳健性的顺序看。\(\partial\eta/\partial\epsilon\) 以定理 1 的分母 \(R+\kappa\) 为准，不按页面上的 \(r+\kappa\) 抄。第 5 节先读定理 3，注意它限制的是外生的 \(\mu-r\)，再读有效系数及其无条件均值。\(M>2\) 比定理 2 更强。图 1 至图 4 只与 9.3183 和「均值更高还是更低」一起读；图 4 的实线左段是上升的，不能读成 \(\kappa\) 单调降低有效系数。
+
+第 6 节不增加命题。它把劳动收入和不完全信息划出本文范围，可以作为读完三个定理之后的边界，而不是作为结果。
+
+## 术语对照
+
+| 中文 | English | 备注 |
+|---|---|---|
+| 消费与资产组合选择 | consumption and portfolio choice | 标题与第 1 节的对象 |
+| 习惯形成 | habit formation | 式 (3)、(4)；内部习惯 |
+| 习惯存量 | habit stock | \(z(t)\) |
+| 资本主义精神 | spirit of capitalism | \(\lambda\)；变元是绝对财富。与本站世代交叠笔记用同一中文，函数形式不同 |
+| 递归效用 | recursive utility | 式 (5)；\(0<\epsilon<1\)，\(R>1\) |
+| 跨期替代弹性 | elasticity of intertemporal substitution | \(\epsilon\) |
+| 相对风险厌恶系数 | coefficient of relative risk aversion | 名义系数 \(R\) |
+| 常相对风险厌恶 | constant relative risk aversion | \(R=1/\epsilon\) 时的式 (6) |
+| 有效相对风险厌恶 | effective relative risk aversion | \(\mathrm{ERRA}=-WV_{WW}/V_W\) |
+| 稳健性 | robustness | 对模型误设的稳健控制，不是回归的稳健标准误 |
+| 模型不确定性 | model uncertainty | 第 1 节与稳健性并用 |
+| 参考模型 | reference model | 第 2.1 节 |
+| 漂移调整 | drift adjustment | \(u(W,z)\)，不是效用 |
+| 相对熵 | relative entropy | 式 (8) 的惩罚项 |
+| 不确定性厌恶 | uncertainty aversion | \(\kappa\ge 0\) |
+| 自由财富 | free wealth | \(W-k_1 z\) |
+| 切点组合 | tangency portfolio | 式 (19) 的文字解释 |
+| 夏普比率 | Sharpe ratio | 正文写成 \((\mu-r)/\sigma\) |
+| 消费平滑之谜 | consumption smoothing puzzle | 第 4 节用 \(\eta=h-\lambda\) 讨论 |
+| 股权溢价之谜 | equity premium puzzle | 第 5 节用 \(E[\mathrm{ERRA}]\) 讨论，不估计溢价 |
+| 消费增长与财富增长的标准差之比 | ratio of the standard deviations of consumption growth and wealth growth | \(\eta\)；原文 derivation 是笔误 |
+
+## 来源定位
+
+笔记依据 `papers/wang-2015-robust-consumption-and-portfolio-choice-with.pdf`，共 24 页，刊头页码 393–416。价格、财富和习惯是第 2.1 节的式 (1)–(4)，期刊页 396–397。递归目标是式 (5)、(6)，期刊页 398。扭曲财富、熵惩罚和最大最小是第 2.2 节的式 (7)–(10)，期刊页 399。汉密尔顿–雅可比–贝尔曼方程和一阶条件是式 (11)–(16)，期刊页 400。定理 1 是式 (17)–(20)，期刊页 401；\(k_1\) 的两个偏导在期刊页 401–402。定理 2 是式 (21)、(22) 及 \(\xi\) 的密度，期刊页 402。\(\eta\) 及其四个比较在期刊页 403–404，其中 \(\partial\eta/\partial\epsilon\) 的分母印刷在期刊页 404。定理 3 是式 (23)，有效相对风险厌恶及其无条件均值在期刊页 405–406。校准数字 9.3183 和参数区域在期刊页 406。图 1 在期刊页 406，图 2 在期刊页 407，图 3 与图 4 在期刊页 408。第 6 节在期刊页 409。附录 A 的均衡方程是 (A.1)–(A.3)，期刊页 410。附录 B 的自由财富动态是 (B.1)–(B.3)，平稳密度是 (B.6)，期刊页 411–412。附录 C 的定价推导是 (C.1)–(C.3)，期刊页 412–414。正文没有估计表。

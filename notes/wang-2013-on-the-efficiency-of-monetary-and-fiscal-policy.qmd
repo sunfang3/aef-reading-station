@@ -1,0 +1,641 @@
+---
+title: "开放经济中货币与财政政策的效率"
+subtitle: "Wang、Zou, Annals of Economics and Finance (2013)"
+description: "Chan Wang 与 Heng-fu Zou 在 Obstfeld–Rogoff（2000）的两国粘性工资模型里加入随机政府支出份额。命题 1 给出完全消除垄断扭曲后复制弹性工资配置的货币政策，以及该规则可被帕累托改进的不等式；命题 2 说保留垄断扭曲时同一形式的规则有效；命题 3 说内生财政政策复制不了弹性工资下的实际配置。"
+date: 2013-05-01
+categories: [AEF2013, 开放经济宏观, 货币与财政政策]
+paper-id: wang-2013-on-the-efficiency-of-monetary-and-fiscal-policy
+lang: zh-CN
+---
+
+## 导览
+
+| 项目 | 内容 |
+|---|---|
+| 作者 | Chan Wang（China Economics and Management Academy, Central University of Finance and Economics, Beijing, 100081, China；电邮 `wangchanist@gmail.com`）、Heng-fu Zou（同一学院与同一北京地址；另列 Institute for Advanced Study, Wuhan University, Wuhan, 430072, China，以及 Institute for Advanced Study, Shenzhen University, Shenzhen, 518060, China；电邮 `Hzoucema@gmail.com`）。首页印出这两位英文姓名，连字符印作 Heng-fu。首页没有中文姓名，没有星号，没有通讯作者，也没有致谢或资助脚注。不是 Zhiguo Wang、Qin Wang、Haijun Wang、Tan Wang、Sheng Wang 或 X. Henry Wang。Heng-fu Zou 同时出现在 Huang 与 Zou（2013）的生产经济资产定价笔记，以及 2014 年滞后地区和公共服务笔记；单位写法并不相同，那是另外的文章 |
+| 出处 | *Annals of Economics and Finance*，第 14 卷第 1 期，期刊页 179–206。首页刊头印 `ANNALS OF ECONOMICS AND FINANCE 14-1, 179–206 (2013)`。刊头的 `14-1` 与官方第 14 卷第 1 期一致，没有卷期冲突。运行页眉是 *ON THE EFFICIENCY OF MONETARY AND FISCAL POLICY* 与 *CHAN WANG AND HENG-FU ZOU* |
+| 书目题名 | 印出的英文标题是 *On the Efficiency of Monetary and Fiscal Policy in Open Economies*。目录字符串与这句一致。文件名在 policy 处截断；笔记不改文件名，paper-id 仍是 `wang-2013-on-the-efficiency-of-monetary-and-fiscal-policy` |
+| DOI | 官方记录未见 DOI。页 179 下方的 `1529-7373/2013` 是刊号片段，不是 DOI。原文 URL：<http://aeconf.com/Articles/May2013/aef140109.pdf> |
+| 日期 | 2013 年 5 月（YAML 记该月 1 日；日未知。URL 路径为 `May2013`。PDF 元数据的 CreationDate 是 2013-03-21，是排版日期，不是发行日） |
+| 页数 | 28（`pdfinfo`；与期刊页 179–206 的页数一致） |
+| 分类号 | 关键词：New open-economy macroeconomics; Efficiency of global monetary policy rules; Stochastic government spending; Monopoly distortions。JEL：E52, E61, E62, E63, F33 |
+
+本文把随机政府支出份额放进 Obstfeld and Rogoff（2000，下称 OR）的两国一般均衡：垄断竞争、名义工资在期初设定并在期内粘住，产品价格灵活。问题是，复制弹性工资下实际配置的全球货币政策，在加入这份随机支出之后是否仍然有效；完全抵消劳动市场和产品市场加成的比例补贴，是否仍能把该配置送到竞争均衡的效用。全文只有命题 1–3，没有引理、定理、表或图。第 4 节给出预期贸易条件、预期支出和三种工资制度下的期望效用；第 5 节比较货币政策，第 6 节只有一句关于财政政策的证明。下面几处会改变印出的式子能不能按字面读完，后文在相应节展开，这里只作索引。
+
+1. 劳动负效用的凸性在效用 (1) 的指数位置印成 \(\nu\)，紧接着的正文写成 \(v>1\)，脚注 5 与工资一阶条件 (9) 用 \(\upsilon\)。第 4 节的 (15)、(16) 把 \(\nu\) 和 \(\upsilon\) 留在同一式里。命题 1–3 只使用 \(\upsilon\)。正文没有把三者定义成不同参数。
+2. 劳动之间的替代弹性在第 2 节到 (16) 印成 \(\varphi\)，从期望效用 (22) 起印成 \(\phi\)。加成、补贴和命题里的劳动市场垄断势力用的是后者。正文没有声明换了参数。
+3. 期望算子和名义汇率都印成 \(E\)。(13)、(14) 的期望内部还有一个作为底的 \(E\)。笔记在两套符号同时出现时，把名义汇率写成 \(\mathcal{E}\)，并标明这是为了分开两种 \(E\)，不是原文另有一个花体符号。
+4. 政府预算里的 \(PT\) 是价格水平乘以人均总量税，与可贸易品价格指数 \(P_T\) 同形。效用 (22)、(23) 的劳动项把生产率冲击写成 \(\kappa\)，而 \(\kappa\) 在第 4 节开头定义为 \(\log K\)；(24) 的产出用的是水平 \(K\)。
+5. 命题 1 的证明把比较对象写成没有定义的 \(E\bar U\)。命题 2 的证明说 (35)、(36) 与「命题 2」中的对应式相同。脚注 15 引用不存在的不等式 (45)。期刊页 195 把外国产出对政府支出的导数印成对 \(g\) 而不是对 \(g^*\)。
+
+## 问题与模型
+
+### 第 1 节：弹性价格配置是否仍是有效的全球货币政策
+
+第 1 节的对象是开放经济里的最优全球货币政策规则（global monetary policy rules）。近作的一条结论是：在不完全竞争和价格粘性下，最优规则是去复制弹性价格（flexible prices）下的实际配置。点名的是 OR（2000、2002），Devereux and Engel（2003，下称 DE）在生产者货币定价（producer currency pricing, PCP）下的情形，以及 Benigno and Benigno（2003，下称 BB）在若干限制条件下的情形。等价的说法是：复制弹性价格实际配置的全球货币规则是有效的。直观理由被写成：若政府能用总量税融资的补贴拆掉产品和要素市场上不完全竞争带来的无效率，弹性价格就能把资源在不同用途和时间上配到有效位置。
+
+本文要检验的是：把随机政府支出冲击放进 OR（2000）之后，复制弹性价格实际配置的全球货币规则是否仍然有效。脚注 4 说明，OR（2000、2002）假定名义工资粘、产品价格完全灵活，并认为这更接近现实。因此后文的「弹性价格配置」在模型里具体写成弹性工资（flexible wages）下的实际配置；价格在模型里本来就是灵活的。财政角色与脚注 3 那组货币—财政相互作用文献不同：分析货币规则的效率时，政府支出只是外生给定的冲击，不是与货币规则同时优化的稳定化工具。内生财政规则留到第 6 节。
+
+导言对 OR（2000、2002）和 DE（2003）的 PCP 情形给出的隐含结果是：垄断扭曲（monopoly distortions）被政府的比例补贴完全消除之后，复制弹性工资实际配置的全球货币规则是有效的。加入随机政府支出之后，这个结果在一组条件下会被推翻。机制在第 1 节先口头说出，第 5 节再用期望效用的差来写。粘性工资下，劳动市场和产品市场的垄断扭曲都会降低劳动带来的负效用；随机政府支出使这种较低负效用的好处，超过垄断扭曲对消费期望效用的不利影响。把两处垄断扭曲完全消除，会在政府支出存在时去掉这块可能很大的收益，于是外生货币政策有余地帕累托改进（Pareto improve）「复制弹性工资和随机政府支出份额、且垄断扭曲已被完全消除」的规则。若上述条件不成立，则这些没有垄断扭曲的复制规则仍然有效。
+
+第 1 节列出的条件是：产品和劳动市场上的加成（markup）都大；政府支出份额的期望大；政府支出份额的方差满足自愿参与约束（voluntary participation constraints）；本国与外国外生货币冲击的方差小、并且彼此接近；两国货币冲击的协方差小；生产率冲击的方差小。这些条件被说成与模型里的自愿参与约束有关。正文在这里没有给加成、份额或方差的数值门槛。
+
+同一导言的第二层比较是：随机政府支出使垄断扭曲本身影响复制规则的效率。完全消除两处扭曲时，复制规则在上述条件下可以被帕累托改进；政府把垄断扭曲原样留下时，复制弹性工资和随机政府支出份额的货币规则是有效的。因此，在所列条件下，完全消除扭曲会把同一类复制规则从有效变成无效。这与 OR（2000）里垄断扭曲被补贴拆掉之后规则仍然有效的含义相反。
+
+第三层是效用水平，而不只是「能否被改进」。OR（2000、2002）中，完全消除垄断扭曲后再复制弹性工资配置，可以达到帕累托最优的效用。加入随机政府支出之后，完全消除扭曲并复制弹性工资和随机支出份额的期望效用，低于同一货币规则配上某些特别选取的补贴时的期望效用。这些特别补贴下的规则，在与上面相同的条件下仍可以被外生货币政策帕累托改进；否则它们有效。特别补贴的两个候选式在第 5 节末尾才写出。
+
+第四层是财政政策。引入随机政府支出的一个潜在好处是可以讨论内生的全球财政规则：政府在观察到生产率冲击和货币冲击之后，把财政政策当作稳定化工具来选。与 Lombardo and Sutherland（2004）类似，这样的内生财政规则不能复制弹性工资下的实际配置。组织句是：第 2–4 节把 OR（2000）的新开放经济宏观经济学（new open-economy macroeconomics）模型推广到随机政府支出；第 5 节分析复制弹性工资配置的内生全球货币规则是否有效；第 6 节分析内生财政规则；第 7 节作结。
+
+### 第 2 节：两国、单期、粘性工资
+
+世界由规模相等的本国（Home）和外国（Foreign）组成。差异化产品的生产使用 \([0,1]\) 上的差异化劳动。本国可贸易品（tradables）的指标是 \([0,1]\)，外国可贸易品是 \([1,2]\)。各国还有 \([0,1]\) 上的差异化不可贸易品（nontradables）。工人作为垄断供给者向厂商提供差异化劳动，每人是 \([0,1]\) 上的一点。星号表示外国变量。分析只做单期。理由是：效用在可贸易品和不可贸易品之间可分，并且可贸易品的消费风险在国际上完全分担。后文 \(C_T=C_T^*\) 被用来落实这第二句；一般的常相对风险厌恶偏好下，这个等式并不保证有效的国际风险分担，正文把这一点推给 OR（2002），自己仍沿用 OR（2000）的对数消费。
+
+#### 第 2.1 节：偏好、政府支出份额和货币
+
+类型 \(i\) 的本国个人最大化 (1) 的期望：
+
+\[
+U^i=\log(C^i)+\frac{\chi}{1-\varepsilon}\left(\frac{M^i}{P}\right)^{1-\varepsilon}-\frac{K}{\nu}(L^i)^\nu, \tag{1}
+\]
+
+其中
+
+\[
+L^i\equiv\int_0^1\bigl[L_H(i,j)+L_N(i,j)\bigr]\,dj,
+\]
+
+并且正文紧接着写 \(v>1\)。\(M\) 是外生随机货币供给，\(K\) 是本国生产率冲击，\(K\) 下降表示正的生产率冲击。\(L^i\) 是个人向可贸易品厂商和不可贸易品厂商提供的劳动之和。脚注 5 说，相对 OR（2000）的改动是把 \(\upsilon=1\) 排除在外；努力成本的凸性 \(\upsilon\) 严格大于 1，也被 OR（1995、2001）、Hau（2000）、Tille（2001）、Corsetti and Pesenti（2001）采用。勘注：(1) 的指数和系数用 \(\nu\)，正文用 \(v\)，脚注和后文工资条件用 \(\upsilon\)。后文闭式和命题把凸性写成一个参数。笔记复述印出的式子时保留该式的符号，不把三者收成一个字母。
+
+总消费 \(C\) 是可贸易品消费指数 \(C_T\) 和不可贸易品消费指数 \(C_N\) 的几何平均，
+
+\[
+C=\frac{C_T^\gamma C_N^{1-\gamma}}{\gamma^\gamma(1-\gamma)^{1-\gamma}}.
+\]
+
+可贸易品指数是
+
+\[
+C_T=2C_H^{1/2}C_F^{1/2}. \tag{2}
+\]
+
+三个子指数是常替代弹性形式，\(\theta>1\) 既是商品之间的替代弹性，也是垄断扭曲的一个指数：
+
+\[
+C_H=\Biggl[\int_0^1 C_T(j)^{\frac{\theta-1}{\theta}}\,dj\Biggr]^{\frac{\theta}{\theta-1}},\quad
+C_F=\Biggl[\int_1^2 C_T(j)^{\frac{\theta-1}{\theta}}\,dj\Biggr]^{\frac{\theta}{\theta-1}},\quad
+C_N=\Biggl[\int_0^1 C_N(j)^{\frac{\theta-1}{\theta}}\,dj\Biggr]^{\frac{\theta}{\theta-1}}.
+\]
+
+对应的价格指数 \(P_H\)、\(P_F\)、\(P_N\) 是以 \(1-\theta\) 为指数的积分，再取 \(1/(1-\theta)\) 次方。可贸易品价格指数和总价格指数是
+
+\[
+P_T=P_H^{1/2}P_F^{1/2}, \tag{3}
+\]
+
+\[
+P=P_T^\gamma P_N^{1-\gamma}. \tag{4}
+\]
+
+成本最小化给出的需求是标准的支出份额和相对价格：\(C_T=\gamma(P_T/P)^{-1}C\)，\(C_N=(1-\gamma)(P_N/P)^{-1}C\)，本国与外国可贸易品各占 \(C_T\) 的一半并再乘相对价格的 \(-1\) 次方，单个品种的需求弹性是 \(-\theta\)。这些需求式没有编号。
+
+政府支出不直接进入私人效用，这一句注明与 O&R（1995）一致。政府支出指数与个人消费使用相同的常替代弹性形式，但只定义在本国商品上：\(G_H\) 是政府的可贸易品支出指数，\(G_N\) 是不可贸易品支出指数。正文还假定政府在可贸易部门和不可贸易部门的支出占该部门产出的比例相同，
+
+\[
+g=\frac{G_H}{\int_0^1 Y_H(j)\,dj}=\frac{G_N}{\int_0^1 Y_N(j)\,dj},
+\]
+
+并把 \(g\) 称为政府规模（government size），点名 Barro（1990）。\(g\) 在后文称为政府支出份额（government spending share）。政府在商品市场上行为是竞争的，需求函数与个人同形，因此单个品种上的政府需求是 \(g\) 乘以该部门总产出再乘相对价格的 \(-\theta\) 次方。政府支出有完全的本国偏向（home bias），这一点注明沿用 Beetsma and Jensen（2005）。因此正文不为政府支出构造像私人消费那样的本国—外国总指数。
+
+货币的一阶条件是
+
+\[
+\frac{1}{C^i}=\chi\Biggl(\frac{M^i}{P}\Biggr)^{-\varepsilon}. \tag{5}
+\]
+
+这是货币进入效用（money in the utility, MIU）的标准条件。正文提醒单期假定要一起考虑，没有多期的跨期货币欧拉方程。
+
+#### 第 2.2 节：厂商
+
+本国可贸易部门和不可贸易部门的生产函数是劳动的常替代弹性综合：
+
+\[
+Y_H(j)=\Biggl[\int_0^1 L_H(i,j)^{\frac{\varphi-1}{\varphi}}\,di\Biggr]^{\frac{\varphi}{\varphi-1}},\qquad
+Y_N(j)=\Biggl[\int_0^1 L_N(i,j)^{\frac{\varphi-1}{\varphi}}\,di\Biggr]^{\frac{\varphi}{\varphi-1}}.
+\]
+
+\(\varphi>1\) 是劳动之间的替代弹性，也被写成不完全竞争的一个递减指数：\(\varphi\) 越低，劳动需求越不富有弹性。外国生产函数结构相同，外国可贸易品记为 \(Y_F(j)\)，\(j\in[1,2]\)。工资指数是
+
+\[
+W=\Biggl[\int_0^1 W(i)^{1-\varphi}\,di\Biggr]^{\frac{1}{1-\varphi}}. \tag{6}
+\]
+
+厂商 \(j\) 对劳动 \(i\) 的需求是
+
+\[
+L(i,j)=\Biggl[\frac{W(i)}{W}\Biggr]^{-\varphi} Y(j). \tag{7}
+\]
+
+#### 第 2.3 节：资产市场与两条预算
+
+本国利润和本国货币的初始存量在本国个人之间平均分配。与 OR（2000、2002）一样，本国和外国之间不存在事前的股权交易。个人 \(i\) 的预算是
+
+\[
+M^i+PC^i+PT=M_0^i+W(i)L^i+\int_0^1\bigl[\Pi_H(j)+\Pi_N(j)\bigr]\,dj. \tag{8}
+\]
+
+\(\Pi_H\)、\(\Pi_N\) 是厂商利润，\(T\) 是以综合消费品计价的人均总量税（lump-sum tax）。勘注：\(PT\) 是 \(P\cdot T\)，不是 (3) 的 \(P_T\)。
+
+政府用总量税和发行货币取得的铸币税（seigniorage）为支出融资。预算没有编号：
+
+\[
+M-M_0+PT=P_H G_H+P_N G_N.
+\]
+
+左边同样把 \(PT\) 读成 \(P\cdot T\)。模型里没有政府债务，也没有把政府支出写进生产函数。
+
+### 第 3 节：均衡价格、粘性工资和市场出清
+
+工人在期初设定名义工资，工资在期内粘住。事后，工人按约定工资满足厂商任何意外的劳动需求。正文注明，下面的分析只在冲击方差足够小、参与约束从不被违反时才有意义，依据是 Corsetti and Pesenti（2001、2005）。参与约束本身没有写成不等式。
+
+#### 第 3.1 节：最优预设工资
+
+个人优化给出预设名义工资（preset nominal wage）
+
+\[
+W(i)=\Biggl(\frac{\varphi}{\varphi-1}\Biggr)\frac{E\bigl\{K(L^i)^\upsilon\bigr\}}{E\bigl\{L^i/(PC^i)\bigr\}}. \tag{9}
+\]
+
+没有不确定性时，(9) 要求实际工资的边际效用等于劳动边际负效用之上的常数加成 \(\varphi/(\varphi-1)\)。分子里的 \(\upsilon\) 与 (1) 印出的 \(\nu\) 不是同一字母。若负效用是 \((K/\nu)L^\nu\)，则劳动的边际负效用是 \(K L^{\nu-1}\)，再乘上被需求的劳动 \(L\) 之后，工资加成条件的分子应含 \(K L^{\nu}\) 这一项。(9) 的结构与这一步一致，只是指数印成 \(\upsilon\)。
+
+#### 第 3.2 节：定价、实际汇率和贸易条件
+
+厂商可以自由定价。面对本国和外国不变且相同的需求弹性时，最优是在边际成本上加固定加成，本国和外国都如此：
+
+\[
+P_H=P_N=\Biggl(\frac{\theta}{\theta-1}\Biggr)W=\mathcal{E} P_H^*,\qquad
+P_N^*=P_F^*=\Biggl(\frac{\theta}{\theta-1}\Biggr)W^*=\frac{P_F}{\mathcal{E}}. \tag{10}
+\]
+
+\(\mathcal{E}\) 是名义汇率，以每单位外币的本币价格计；原文印成 \(E\)。产品价格灵活，所以粘性只在工资上。一价定律写在 (10) 的汇率换算里。导言区分 PCP 和当地货币定价（local currency pricing, LCP），但第 2–6 节没有第二套以当地货币标价的价格方程。实际汇率（real exchange rate）和贸易条件（terms of trade）是
+
+\[
+\frac{\mathcal{E} P^*}{P}=\Biggl(\frac{\mathcal{E} W^*}{W}\Biggr)^{1-\gamma}, \tag{11}
+\]
+
+\[
+\frac{P_F}{\mathcal{E} P_H^*}=\frac{\mathcal{E} W^*}{W}. \tag{12}
+\]
+
+(11) 的中间步是 \(\mathcal{E} P_T^{*\gamma} P_N^{*(1-\gamma)}/(P_T^\gamma P_N^{1-\gamma})\)。(12) 定义的是本国进口相对本国出口的价格。后文的对数贸易条件 \(\tau\) 上升时，正文说本国贸易条件恶化；\(\tau\) 下降时说改善。因此本文的「改善」不是 \(\tau\) 变大。
+
+#### 第 3.3 节：产出市场出清
+
+不可贸易品出清是 \(C_N=(1-g)Y_N\)。可贸易品要求
+
+\[
+(1-g)P_H Y_H=\frac12 P_T C_T+\frac12 \mathcal{E} P_T^* C_T^*,
+\]
+
+外国有对称式，从而 \((1-g)P_H Y_H=(1-g^*)P_F Y_F\)。预算约束和不可贸易品出清还给出 \(P_T C_T=(1-g)P_H Y_H\)，以及 \(\mathcal{E} P_T^* C_T^*=P_T C_T^*=(1-g^*)P_F Y_F\)，于是 \(C_T=C_T^*\)。这个结果也出现在 OR（2000、2001、2002）和 DE（2003）的 PCP 情形。正文强调，OR（2002）指出在一般常相对风险厌恶下 \(C_T=C_T^*\) 不能保证可贸易品消费风险的有效国际分担；本文坚持 OR（2000），用可贸易品与不可贸易品效用可分推出 \(C_T=C_T^*\) 时的完全风险分担。
+
+\(C_T=C_T^*\) 并不意味着总消费指数 \(C=C^*\)。若用以可贸易品为单位的家庭支出 \(Z\equiv C_T+(P_N/P_T)C_N\) 来度量，则 \(Z=Z^*\)。因为 \(P_N/P_T=((1-\gamma)/\gamma)(C_T/C_N)\)，所以 \(Z=C_T/\gamma\)，\(Z^*=C_T^*/\gamma\)。
+
+#### 第 3.4 节：均衡预设工资
+
+用国民收入恒等式 \(PC=(1-g)[P_H Y_H+P_N Y_N]=P_T Z\)、定价 (10)，以及由对称和加总得到的 \(L=Y_H+Y_N\)，(9) 被改写成
+
+\[
+\Biggl(\frac{W}{W^*}\Biggr)^{\nu/2}
+=\frac{\varphi}{\varphi-1}\frac{\theta}{\theta-1}
+\frac{E\bigl\{K(1-g)^{-\nu}\mathcal{E}^{\upsilon/2} Z^{\nu}\bigr\}}{E\bigl\{(1-g)^{-1}\bigr\}}. \tag{13}
+\]
+
+(13) 与其外国对应式合在一起是
+
+\[
+\Biggl(\frac{W}{W^*}\Biggr)^{\nu}
+=\frac{E\bigl\{K(1-g)^{-\nu}\mathcal{E}^{\upsilon/2} Z^{\nu}\bigr\}\,E\bigl\{(1-g^*)^{-1}\bigr\}}
+{E\bigl\{K^*(1-g^*)^{-\nu}\mathcal{E}^{-\upsilon/2} Z^{\nu}\bigr\}\,E\bigl\{(1-g)^{-1}\bigr\}}. \tag{14}
+\]
+
+勘注：期望内部的汇率幂在 (13)、(14) 印成 \(\upsilon/2\)，\((1-g)\) 和 \(Z\) 的幂印成 \(\nu\)。若 \(\nu\) 与 \(\upsilon\) 是同一个凸性参数，这两处指数应当相同；原文没有说明为何汇率单独用 \(\upsilon\)。左边 (13) 的指数是 \(\nu/2\)，(14) 的指数是 \(\nu\)，与「(14) 由 (13) 及其外国对应式合并」相容的读法是：两国式子相除时，公共的支出项和一半的汇率项留下来，指数从 \(\nu/2\) 加倍成 \(\nu\)。正文说 (13)、(14) 会给出工资、预期支出和预期贸易条件的简单闭式。
+
+### 第 4 节：对数正态下的闭式
+
+外生冲击 \(\{m,m^*,\kappa,\kappa^*,\log(1-g),\log(1-g^*)\}\) 联合正态。\(m=\log M\)，\(m^*=\log M^*\)，\(\kappa=\log K\)，\(\kappa^*=\log K^*\)。小写字母表示自然对数。求解时还加上 \(E\kappa=E\kappa^*\) 和 \(\sigma^2_\kappa=\sigma^2_{\kappa^*}\)：两国生产率冲击的均值和方差相同，货币和政府支出没有被加上同样的对称限制。
+
+#### 第 4.1 节：预期贸易条件和世界支出
+
+对 (14) 取对数得到预期对数贸易条件。因为 (12) 的对数是 \(\tau=e+w^*-w\)，且工资在期初已定，所以 \(E\tau=Ee+w^*-w\)。印出的展开是
+
+\begin{align}
+E\tau={}&-\nu\sigma_{ez}-\frac12(\sigma_{\kappa e}+\sigma_{\kappa^* e})-(\sigma_{\kappa z}-\sigma_{\kappa^* z}) \nonumber\\
+&+\frac{\upsilon-1}{\upsilon}\bigl[E\log(1-g)-E\log(1-g^*)\bigr] \nonumber\\
+&+\frac{1-\nu^2}{2\upsilon}\bigl[\sigma^2_{\log(1-g)}-\sigma^2_{\log(1-g^*)}\bigr]
++\bigl[\sigma_{\kappa\log(1-g)}-\sigma_{\kappa^*\log(1-g^*)}\bigr] \nonumber\\
+&+\frac{\upsilon}{2}\bigl[\sigma_{e\log(1-g)}+\sigma_{e\log(1-g^*)}\bigr]
++\upsilon\bigl[\sigma_{z\log(1-g)}-\sigma_{z\log(1-g^*)}\bigr]. \tag{15}
+\end{align}
+
+对数实际汇率是 \((1-\gamma)\tau\)。把 (13) 的对数与 (15) 合起来，预期的、以可贸易品为单位的支出是
+
+\begin{align}
+Ez={}&\frac1\upsilon\Biggl\{\log\Biggl[\frac{(\varphi-1)(\theta-1)}{\varphi\theta}\Biggr]-E\kappa-\frac12\sigma^2_\kappa\Biggr\}
+-\frac{\nu}{2}\sigma^2_z-\frac{\upsilon}{8}\sigma^2_e
+-\frac12(\sigma_{\kappa z}+\sigma_{\kappa^* z}) \nonumber\\
+&-\frac14(\sigma_{\kappa e}-\sigma_{\kappa^* e})
++\frac{\nu-1}{2\nu}\bigl[E\log(1-g)+E\log(1-g^*)\bigr] \nonumber\\
+&+\frac{1-\upsilon^2}{4\nu}\bigl(\sigma^2_{\log(1-g)}+\sigma^2_{\log(1-g^*)}\bigr)
++\frac12\bigl(\sigma_{\kappa\log(1-g)}+\sigma_{\kappa^*\log(1-g^*)}\bigr) \nonumber\\
+&+\frac{\upsilon}{4}\bigl(\sigma_{e\log(1-g)}-\sigma_{e\log(1-g^*)}\bigr)
++\frac{\upsilon}{2}\bigl(\sigma_{z\log(1-g)}+\sigma_{z\log(1-g^*)}\bigr). \tag{16}
+\end{align}
+
+若政府支出消失，(15)、(16) 与 OR（2000）的对应式相同，解释也相同。有政府支出时，正文用 (15) 说明不确定性如何进入预期贸易条件。\(\kappa\) 与 \(1-g\) 的协方差为正，表示劳动负效用高的时候对本国劳动的需求低，这鼓励劳动供给，本国个人设定较低的工资，厂商雇用更多劳动、生产更多，本国预期贸易条件 \(E\tau\) 恶化。按上面的符号约定，恶化对应 \(E\tau\) 上升；(15) 中 \(\sigma_{\kappa\log(1-g)}\) 的系数是 \(+1\)，与这句一致。\(\sigma_{e\log(1-g)}\) 和 \(\sigma_{z\log(1-g)}\) 的解释被说成类似。
+
+\(Eg\) 上升使 \(E\log(1-g)\) 更负，脚注 6 只强调这一点。更高的、在所有状态下都更高的预期政府支出有两条渠道。一条是劳动需求上升，个人事前把工资定得更高，高工资压低产出。另一条是工资已经事前定住时，更高的预期政府支出促使厂商多生产。净效应取决于事前高工资的抑制和预期政府支出的直接刺激哪一边更大。无论如何，更高的预期政府支出会挤出预期私人消费。脚注 7 写下 \(Ey=-E\log(1-g)+\frac12 E\tau+Ez\)，并说 \(g\) 的期望上升会带来更高的刺激效应，从而更高的预期产出。勘注：\(E\tau\) 和 \(Ez\) 本身含 \(E\log(1-g)\)，脚注没有把这两项对 \(Eg\) 的导数加进 \(Ey\)。同一页正文刚说过净效应取决于两条渠道的比较，脚注的「从而更高」比正文强。脚注 8 用 \(Ec=Ez+\frac{1-\gamma}{2}E\tau\) 以及 \(Ez\)、\(E\tau\) 的表达式，说挤出预期私人消费是显然的，没有再写导数。
+
+预期政府支出对 \(E\tau\) 的方向还取决于本国是否高于外国。若本国更高，本国用于私人交易的可贸易品更稀缺，本国预期贸易条件改善，也就是 \(E\tau\) 下降。(15) 里 \(E\log(1-g)\) 的系数 \((\upsilon-1)/\upsilon\) 在 \(\upsilon>1\) 时为正：本国 \(E\log(1-g)\) 下降会降低 \(E\tau\)，与「改善」的用法一致。
+
+政府支出份额的方差只通过更高的事前工资产生抑制，从而降低产出、减少用于私人交易的可贸易品，本国预期贸易条件改善。脚注 9 把这句话限制为本国政府支出份额的波动大于外国。若 \(\nu>1\)，(15) 中 \(\sigma^2_{\log(1-g)}\) 的系数 \((1-\nu^2)/(2\upsilon)\) 为负，本国方差上升降低 \(E\tau\)，再次对应改善。(16) 里那些因政府支出才出现的项，对以可贸易品计的预期支出有类似解释。正文没有逐项给出 (16) 的符号表。
+
+#### 第 4.2 节：事后支出、事后汇率和名义工资
+
+事后支出和事后汇率与 OR（2000）相同：
+
+\begin{align}
+z&=\frac{\varepsilon}{2}(m+m^*)-\frac{\varepsilon}{2}(w+w^*)-\log\chi-\varepsilon\log\Biggl(\frac{\theta}{\theta-1}\Biggr), \tag{17}\\
+e&=\frac{\varepsilon(m-m^*)}{1-\gamma+\gamma\varepsilon}-\frac{(\varepsilon-1)(1-\gamma)(w-w^*)}{1-\gamma+\gamma\varepsilon}. \tag{18}
+\end{align}
+
+名义工资的水平被印成
+
+\begin{align}
+w&=Em-\log\Biggl(\frac{\theta}{\theta-1}\Biggr)-\frac{Ez+\log\chi}{\varepsilon}
+-\frac{(1-\gamma)+\gamma\varepsilon}{\varepsilon}\frac{E\tau}{2}, \nonumber\\
+w^*&=Em^*-\log\Biggl(\frac{\theta}{\theta-1}\Biggr)-\frac{Ez+\log\chi}{\varepsilon}
++\frac{(1-\gamma)+\gamma\varepsilon}{\varepsilon}\frac{E\tau}{2}. \nonumber
+\end{align}
+
+这两式没有编号。堆叠排印把 \((Ez+\log\chi)\)、\((1-\gamma)+\gamma\varepsilon\) 和 \(E\tau\) 放在分子行，把两个 \(\varepsilon\) 和 \(2\) 放在分母行。上面的读法是：\(E\tau\) 项的系数整体为 \(\pm[(1-\gamma)+\gamma\varepsilon]/\varepsilon\)，外国相对本国变号。政府支出不直接进入事后的 \(z\) 和 \(e\)，只通过已经由 \(Ez\) 和 \(E\tau\) 决定的事前工资进入；(15)、(16) 正是政府支出进入这两个事前变量的渠道。
+
+#### 第 4.3 节：用外生冲击写出方差
+
+在计算 (15)、(16) 的协方差之前，正文假定货币政策和财政支出都不响应生产率冲击，并且货币政策和财政支出互不响应。于是 \(\sigma_{\kappa e}\)、\(\sigma_{\kappa^* e}\)、\(\sigma_{\kappa z}\)、\(\sigma_{\kappa^* z}\)、\(\sigma_{\kappa\log(1-g)}\)、\(\sigma_{\kappa^*\log(1-g^*)}\)、\(\sigma_{e\log(1-g)}\)、\(\sigma_{e\log(1-g^*)}\)、\(\sigma_{z\log(1-g)}\)、\(\sigma_{z\log(1-g^*)}\) 全部为零。剩下的二阶矩是
+
+\begin{align}
+\sigma^2_e&=\Biggl(\frac{\varepsilon}{1-\gamma+\gamma\varepsilon}\Biggr)^2\bigl(\sigma^2_m-2\sigma_{mm^*}+\sigma^2_{m^*}\bigr), \tag{19}\\
+\sigma^2_z&=\frac{\varepsilon^2}{4}\bigl(\sigma^2_m+2\sigma_{mm^*}+\sigma^2_{m^*}\bigr), \tag{20}\\
+\sigma_{ze}&=\Biggl(\frac{\varepsilon^2}{1-\gamma+\gamma\varepsilon}\Biggr)\frac{\sigma^2_m-\sigma^2_{m^*}}{2}. \tag{21}
+\end{align}
+
+正文说内生的货币和财政政策留到后面。第 5 节的复制规则 (31)、(32) 确实响应 \(\kappa\) 和 \(g\)，因此不落在本节「不响应生产率」的假定里。但命题 1、命题 2 用来比较福利的不等式，仍然把 (19)–(21) 的外生货币冲击二阶矩代进粘性工资的期望效用。这一点在命题的证明里再写。
+
+#### 第 4.4 节：三种制度下的期望效用
+
+福利比较取 \(\chi\to 0\) 的极限，即实际余额的效用在总效用中的份额很小，写法注明与 O&R（1995、2000、2001、2002）等相同。从这一小节起，劳动市场的垄断参数印成 \(\phi\)，不再印 \(\varphi\)。
+
+粘性工资、随机政府支出份额和垄断扭曲都在时，本国个人的期望效用写成
+
+\begin{align}
+EU&=E\Biggl\{\log C-\frac{\kappa}{\upsilon}L^\upsilon\Biggr\} \nonumber\\
+&=Ez+\frac{1-\gamma}{2}E\tau-\frac{(\phi-1)(\theta-1)}{\upsilon\phi\theta}
+\exp\Biggl[-E\log(1-g)+\frac{\sigma^2_{\log(1-g)}}{2}\Biggr] \nonumber\\
+&=\frac1\upsilon\Biggl\{\log\frac{(\phi-1)(\theta-1)}{\phi\theta}
+-\frac{(\phi-1)(\theta-1)}{\phi\theta}
+\exp\Biggl[-E\log(1-g)+\frac{\sigma^2_{\log(1-g)}}{2}\Biggr]-E\kappa\Biggr\} \nonumber\\
+&\quad+\frac{\upsilon-1}{2\upsilon}\bigl[(2-\gamma)E\log(1-g)+\gamma E\log(1-g^*)\bigr]+\Omega+\Phi. \tag{22}
+\end{align}
+
+勘注：第一行的劳动项用 \(\kappa\)，而 \(\kappa=\log K\)。若把水平冲击 \(K\) 放进 \((K/\upsilon)L^\upsilon\)，对数正态下的期望负效用才是 \((1/\upsilon)\) 乘以 \(\exp[-E\log(1-g)+\sigma^2/2]\) 再乘加成因子，与 (22) 的第二、三行以及后面的 (24) 一致。字面保留 \(\kappa L^\upsilon/\upsilon\) 对不上这些闭式。
+
+\(\Omega\) 和 \(\Phi\) 分别是
+
+\begin{align}
+\Omega={}&-\frac{1}{2\upsilon}\sigma^2_\kappa-\frac{\upsilon}{2}\sigma^2_z-\frac{\upsilon}{8}\sigma^2_e
+-\frac{(1-\gamma)\upsilon}{2}\sigma_{ez}
+-\frac12\bigl[(2-\gamma)\sigma_{\kappa z}+\gamma\sigma_{\kappa^* z}\bigr] \nonumber\\
+&-\frac14\bigl[(2-\gamma)\sigma_{\kappa e}-\gamma\sigma_{\kappa^* e}\bigr], \nonumber
+\end{align}
+
+\begin{align}
+\Phi={}&\frac{1-\upsilon^2}{4\upsilon}\bigl[(2-\gamma)\sigma^2_{\log(1-g)}+\gamma\sigma^2_{\log(1-g^*)}\bigr]
++\frac12\bigl[(2-\gamma)\sigma_{\kappa\log(1-g)}+\gamma\sigma_{\kappa^*\log(1-g^*)}\bigr] \nonumber\\
+&+\frac{\upsilon}{4}\bigl[(2-\gamma)\sigma_{e\log(1-g)}-\gamma\sigma_{e\log(1-g^*)}\bigr]
++\frac{\upsilon}{2}\bigl[(2-\gamma)\sigma_{z\log(1-g)}+\gamma\sigma_{z\log(1-g^*)}\bigr]. \nonumber
+\end{align}
+
+\(\Omega\) 与 OR（2000）相同，收的是生产率冲击和货币政策。\(\Phi\) 是加入随机政府支出之后新出现的。正文用它和 \(E\log(1-g)\)、\(E\log(1-g^*)\)、\(\sigma^2_{\log(1-g)}\) 一起说明财政支出如何进入期望效用。更高的预期份额 \(g\) 挤出消费，对应项是 \((\upsilon-1)/(2\upsilon)\) 乘 \([(2-\gamma)E\log(1-g)+\gamma E\log(1-g^*)]\)：\(E\log(1-g)\) 更负则该项更小。同一预期份额还通过
+
+\[
+\frac{(\phi-1)(\theta-1)}{\phi\theta}\exp\Biggl[-E\log(1-g)+\frac{\sigma^2_{\log(1-g)}}{2}\Biggr]
+\]
+
+增加劳动负效用。脚注 10 的理由是：由 (9) 和 \(PC=(1-g)\frac{\theta}{\theta-1}WL\)，更高的预期政府支出经挤出提高实际工资的预期边际效用，从而增加劳动供给。更波动的政府支出份额使个人设定更高的工资，更低的预期产出降低来自消费的期望效用，这一项收在 \(\Phi\) 的 \((1-\upsilon^2)/(4\upsilon)\) 里；因为 \(\upsilon>1\)，该系数为负，方差越大，\(\Phi\) 越小。同一波动也通过上面的指数项增加劳动负效用，脚注 11 把它说成抑制效应提高了实际工资的预期边际效用。\(\kappa\) 与 \(1-g\) 的正协方差使工资定得更低、厂商产出更多，消费效用更高。\(\sigma_{e\log(1-g)}\) 和 \(\sigma_{z\log(1-g)}\) 被说成可以同样分析。
+
+外国期望效用是
+
+\begin{align}
+EU^*&=Ez-\frac{1-\gamma}{2}E\tau-\frac{(\phi-1)(\theta-1)}{\upsilon\phi\theta}
+\exp\Biggl[-E\log(1-g^*)+\frac{\sigma^2_{\log(1-g^*)}}{2}\Biggr] \nonumber\\
+&=\frac1\upsilon\Biggl\{\log\frac{(\phi-1)(\theta-1)}{\phi\theta}
+-\frac{(\phi-1)(\theta-1)}{\phi\theta}
+\exp\Biggl[-E\log(1-g^*)+\frac{\sigma^2_{\log(1-g^*)}}{2}\Biggr]-E\kappa\Biggr\} \nonumber\\
+&\quad+\frac{\upsilon-1}{2\upsilon}\bigl[\gamma E\log(1-g)+(2-\gamma)E\log(1-g^*)\bigr]+\Omega^*+\Phi^*. \tag{23}
+\end{align}
+
+\(\Omega^*\) 与 \(\Omega\) 的差别是 \(\sigma_{ez}\) 项变号，生产率与政策的协方差换成 \(\gamma\) 与 \(2-\gamma\) 对调后的权重；\(\Phi^*\) 同样把 \((2-\gamma)\) 和 \(\gamma\) 对调，并且 \(e\) 与 \(\log(1-g)\) 的协方差项使用外国权重时带着减号。财政对本国效用的口头解释被原样用于外国。
+
+正文强调，垄断扭曲项 \((\phi-1)(\theta-1)/(\phi\theta)\) 进入效用的方式与 OR（2000）不同，这一点是改变 OR（2000）主要结论的关键。与 OR（2000）一样，\(\theta\) 和 \(\phi\) 不进入 \(\Omega\)、\(\Omega^*\)、\(\Phi\)、\(\Phi^*\)。记
+
+\[
+\mu=\frac{(\phi-1)(\theta-1)}{\phi\theta}.
+\]
+
+\(\phi>1\)、\(\theta>1\) 时 \(0<\mu<1\)。\(\mu\) 越小，劳动和产品的联合加成越大。(22) 里被减去的劳动负效用带着 \(\mu\)，消费效用里的对数项是 \((1/\upsilon)\log\mu\)。完全消除扭曲对应于把这个因子送到 1，而不是送到 0。
+
+弹性工资、随机政府支出份额、但没有垄断扭曲时，比例工资补贴 \(1/(\phi-1)\) 和比例生产补贴 \(1/(\theta-1)\) 把两处扭曲完全去掉。此时弹性工资的工资设定是 \((1/(PC))W=KL^{\upsilon-1}\)。又因 \(PC=(1-g)WY\) 且 \(Y=L\)，带帽的产出和劳动是
+
+\[
+\hat Y=\hat L=\Biggl(\frac{1}{(1-g)K}\Biggr)^{1/\upsilon}, \tag{24}
+\]
+
+\[
+\hat Y^*=\hat L^*=\Biggl(\frac{1}{(1-g^*)K^*}\Biggr)^{1/\upsilon}. \tag{25}
+\]
+
+因而 \(\partial\hat y/\partial\kappa=\partial\hat y^*/\partial\kappa^*=-1/\upsilon<0\)。正的生产率冲击是 \(K\) 和 \(\kappa\) 下降，所以产出上升，工人提供更多劳动。另外 \(\partial\hat y/\partial g=1/(\upsilon(1-g))>0\)，\(\partial\hat y^*/\partial g^*=1/(\upsilon(1-g^*))>0\)：更高的政府支出份额挤出消费、提高消费的边际效用，个人提供更多劳动，产出更高。这是弹性工资下的比较静态，与第 4.1 节粘性工资下「预期政府支出对预期产出的净效应不一定为正」不是同一对象。
+
+本国在这一制度下的期望效用没有编号：
+
+\[
+E\hat U=\frac1\upsilon\Biggl\{-\exp\Biggl[-E\log(1-g)+\frac{\sigma^2_{\log(1-g)}}{2}\Biggr]-E\kappa\Biggr\}
++\frac{\upsilon-1}{2\upsilon}\bigl[(2-\gamma)E\log(1-g)+\gamma E\log(1-g^*)\bigr].
+\]
+
+外国对应式编为 (26)，指数项改用 \(g^*\)，权重改成 \(\gamma\) 与 \(2-\gamma\)。相对 (22)，这里没有 \((1/\upsilon)\log\mu\)，指数项前面的因子是 1 而不是 \(\mu\)，也没有 \(\Omega\) 和 \(\Phi\)。弹性工资把事后的劳动调到实现了的 \(K\) 和 \(g\) 上，期望效用不再携带货币规则的二阶矩。
+
+第三种制度保留垄断扭曲，工资灵活。波浪号表示该制度下的变量：
+
+\[
+\tilde Y=\tilde L=\tilde L_H+\tilde L_N=\Biggl[\frac{(\theta-1)(\phi-1)}{\theta\phi K(1-g)}\Biggr]^{1/\upsilon}, \tag{27}
+\]
+
+\[
+\tilde Y^*=\tilde L^*=\tilde L_F^*+\tilde L_N^*=\Biggl[\frac{(\theta-1)(\phi-1)}{\theta\phi K^*(1-g^*)}\Biggr]^{1/\upsilon}. \tag{28}
+\]
+
+即 \(\tilde L=[\mu/((1-g)K)]^{1/\upsilon}\)。导数仍是 \(\partial\tilde y/\partial\kappa=\partial\tilde y^*/\partial\kappa^*=\partial\tilde l/\partial\kappa=\partial\tilde l^*/\partial\kappa^*=-1/\upsilon\)，以及对政府支出份额的导数为正。勘注：期刊页 195 把外国的政府支出导数印成 \(\partial\tilde y^*/\partial g=\partial\tilde l^*/\partial g^*=1/(\upsilon(1-g^*))\)。左边对 \(g\) 求导，右边的分母却是 \(1-g^*\)。与 (28) 一致的写法是对 \(g^*\) 求导。
+
+本国期望效用是
+
+\begin{align}
+E\tilde U={}&\frac1\upsilon\Biggl\{\log\mu-\mu\exp\Biggl[-E\log(1-g)+\frac{\sigma^2_{\log(1-g)}}{2}\Biggr]-E\kappa\Biggr\} \nonumber\\
+&+\frac{\upsilon-1}{2\upsilon}\bigl[(2-\gamma)E\log(1-g)+\gamma E\log(1-g^*)\bigr], \tag{29}
+\end{align}
+
+外国是 (30)，结构与 (26) 相同，只是多了 \((1/\upsilon)\log\mu\) 并把指数项乘上 \(\mu\)。与 OR（2000）相反的一点是：即使 \(E\kappa=E\kappa^*\)，一般也有 \(E\tilde U\neq E\tilde U^*\)，除非两国财政政策的分布相同，即 \(E\log(1-g)=E\log(1-g^*)\) 且 \(\sigma^2_{\log(1-g)}=\sigma^2_{\log(1-g^*)}\)。这句在原文是一个断片，对象就是 (29) 和 (30) 里不对称的政府支出项。\(\Omega\) 不出现在弹性工资的效用里，所以货币冲击的方差不会单独把 \(E\tilde U\) 和 \(E\tilde U^*\) 分开。
+
+## 识别或主要命题
+
+### 第 5 节：什么样的复制规则算有效
+
+OR（2000、2002）的一条主要结论是：复制弹性工资配置的全球货币规则是约束有效的（constrained efficiency）。DE（2003）、Corsetti and Pesenti（2005）在 PCP 下，以及 BB（2003）在冲击对称或结构性扭曲相同时，也记录了这一点。约束有效在 OR（2000）里的含义是：所诱导的配置在模型中行为人最优行为的约束下，最大化本国与外国期望效用的平均。正文接着说，进一步看 OR（2000），补贴政策与复制弹性工资配置的全球货币规则合在一起，可以达到帕累托最优配置。脚注 12 重述完全消除扭曲所需的补贴：本国给工人比例工资补贴 \(1/(\phi-1)\)，给厂商比例生产补贴 \(1/(\theta-1)\)，外国同样。\(1+1/(\phi-1)=\phi/(\phi-1)\)，正好抵消劳动加成；生产补贴同理抵消 \(\theta/(\theta-1)\)。问题是加入随机政府支出之后，同一结论是否还成立。
+
+命题 1 的对象是两国政府的货币规则和上述两种比例补贴。假设是：政府在观察到生产率冲击 \(K,K^*\) 和财政支出冲击 \(g,g^*\) 之后再选货币；工资补贴 \(1/(\phi-1)\) 和生产补贴 \(1/(\theta-1)\) 把垄断扭曲完全消除。结论分两部分。
+
+第一部分：存在货币规则，复制弹性工资、随机政府支出份额、且没有垄断扭曲时的实际配置。本国规则是
+
+\begin{align}
+m={}&Em+\frac{1}{2\upsilon\varepsilon}\bigl\{\gamma(\varepsilon-1)(\kappa^*-E\kappa^*)-(2+\gamma(\varepsilon-1))(\kappa-E\kappa)\bigr\} \nonumber\\
+&+\frac{1}{2\varepsilon}\Biggl(1-\frac1\upsilon\Biggr)\bigl\{(2-\gamma(1-\varepsilon))(\log(1-g)-E\log(1-g)) \nonumber\\
+&\qquad+\gamma(1-\varepsilon)(\log(1-g^*)-E\log(1-g^*))\bigr\}, \tag{31}
+\end{align}
+
+外国是
+
+\begin{align}
+m^*={}&Em^*+\frac{1}{2\upsilon\varepsilon}\bigl\{\gamma(\varepsilon-1)(\kappa-E\kappa)-(2+\gamma(\varepsilon-1))(\kappa^*-E\kappa^*)\bigr\} \nonumber\\
+&+\frac{1}{2\varepsilon}\Biggl(1-\frac1\upsilon\Biggr)\bigl\{\gamma(1-\varepsilon)(\log(1-g)-E\log(1-g)) \nonumber\\
+&\qquad+(2-\gamma(1-\varepsilon))(\log(1-g^*)-E\log(1-g^*))\bigr\}. \tag{32}
+\end{align}
+
+第二部分：若 (33) 与 (34) 同时成立，则 (31)、(32) 可以被帕累托改进；或者把 (33) 的严格大于换成大于等于、同时把 (34) 的大于等于换成严格大于，二者同时成立时，也可以被帕累托改进。否则 (31)、(32) 是有效的。两条不等式是
+
+\begin{align}
+&\frac1\upsilon\exp\Biggl[-E\log(1-g)+\frac{\sigma^2_{\log(1-g)}}{2}\Biggr]\Biggl[1-\mu\Biggr]
+-\frac{(1-\gamma)\upsilon}{2}\Biggl(\frac{\varepsilon^2}{1-\gamma+\gamma\varepsilon}\Biggr)\frac{\sigma^2_m-\sigma^2_{m^*}}{2} \nonumber\\
+&\quad>-\frac1\upsilon\log\mu+\Theta-\frac{1-\upsilon^2}{4\upsilon}\bigl[(2-\gamma)\sigma^2_{\log(1-g)}+\gamma\sigma^2_{\log(1-g^*)}\bigr], \tag{33}
+\end{align}
+
+\begin{align}
+&\frac1\upsilon\exp\Biggl[-E\log(1-g^*)+\frac{\sigma^2_{\log(1-g^*)}}{2}\Biggr]\Biggl[1-\mu\Biggr]
++\frac{(1-\gamma)\upsilon}{2}\Biggl(\frac{\varepsilon^2}{1-\gamma+\gamma\varepsilon}\Biggr)\frac{\sigma^2_m-\sigma^2_{m^*}}{2} \nonumber\\
+&\quad\ge-\frac1\upsilon\log\mu+\Theta-\frac{1-\upsilon^2}{4\upsilon}\bigl[\gamma\sigma^2_{\log(1-g)}+(2-\gamma)\sigma^2_{\log(1-g^*)}\bigr], \tag{34}
+\end{align}
+
+其中
+
+\[
+\Theta=\frac{1}{2\upsilon}\sigma^2_\kappa+\frac{\upsilon\varepsilon^2}{8}\bigl(\sigma^2_m+2\sigma_{mm^*}+\sigma^2_{m^*}\bigr)
++\frac{\upsilon}{8}\Biggl(\frac{\varepsilon}{1-\gamma+\gamma\varepsilon}\Biggr)^2\bigl(\sigma^2_m-2\sigma_{mm^*}+\sigma^2_{m^*}\bigr)>0.
+\]
+
+\(\Theta\) 的后两项就是把 (20)、(19) 代进 \((\upsilon/2)\sigma^2_z\) 和 \((\upsilon/8)\sigma^2_e\)。在第 4.3 节那些与生产率的协方差为零的条件下，\(\Omega=-\Theta-((1-\gamma)\upsilon/2)\sigma_{ez}\)，而 \(\sigma_{ez}\) 用 (21) 写出后，正是 (33)、(34) 里带 \((\sigma^2_m-\sigma^2_{m^*})\) 的那一项。因此 (33)、(34) 比较的是：粘性工资且保留垄断扭曲时、货币冲击仍按 (19)–(21) 生成的期望效用，与弹性工资且消除垄断扭曲时的期望效用。
+
+证明的第一部分只说：对 (24)、(25) 取对数得 \(\hat y=(1/\upsilon)[-\log(1-g)-\kappa]\) 和 \(\hat y^*=(1/\upsilon)[-\log(1-g^*)-\kappa^*]\)，再令 \(\hat y=y\)、\(\hat y^*=y^*\)，并把 \(z\) 和 \(e\) 用 \(m\)、\(m^*\) 表示，就得到 (31)、(32)。中间没有写出粘性工资下的 \(y\) 如何依赖 \(m\)，也没有把 (17)、(18) 代回去。证明的第二部分说：把
+
+\[
+-\frac1\upsilon E\kappa+\frac{\upsilon-1}{2\upsilon}\bigl[(2-\gamma)E\log(1-g)+\gamma E\log(1-g^*)\bigr]
+\]
+
+加到 (33) 两边，把外国的对应公共项加到 (34) 两边，整理后得到 \(EU>E\hat U\) 和 \(EU^*\ge E\hat U^*\)。对调严格与非严格之后，同样得到另一对。任一对成立，就表示存在其他全球货币规则帕累托占优 (31)、(32)。若两对都不成立，则 (31)、(32) 有效。勘注：证明在这一段把 \(\hat U\) 写成 \(\bar U\)。\(\bar U\) 没有定义。占优规则没有被写成一条像 (31) 那样的状态依存公式；它被落实为使 (22)、(23) 在 (19)–(21) 的二阶矩下高于 \(E\hat U\)、\(E\hat U^*\) 的那组外生货币冲击。这比命题陈述里的「其他全球货币政策规则」窄：第 4.3 节已经排除了货币对生产率的响应，而 (31)、(32) 本身是响应生产率的。
+
+(31) 的比较静态在命题 2 之后才口头写出，但 (35)、(36) 与 (31)、(32) 印成同一式，所以符号可以在这里核对。正的生产率冲击是 \(\kappa-E\kappa<0\)。本国对该项的系数是 \(-(2+\gamma(\varepsilon-1))/(2\upsilon\varepsilon)<0\)，乘上负的 \(\kappa-E\kappa\) 之后 \(m\) 上升，即对本国正生产率冲击作扩张性反应。\(\varepsilon>1\) 且 \(\gamma>0\) 时，同一本国冲击在 (32) 里的系数 \(\gamma(\varepsilon-1)/(2\upsilon\varepsilon)>0\)，乘上负的 \(\kappa-E\kappa\) 使 \(m^*\) 下降，外国作紧缩反应。政府支出的正冲击是 \(\log(1-g)\) 下降。\(\upsilon>1\) 时 \((1-1/\upsilon)>0\)，而 \(2-\gamma(1-\varepsilon)=2-\gamma+\gamma\varepsilon\ge 1>0\)，所以 (31) 对本国 \(\log(1-g)\) 创新的系数为正：\(\log(1-g)\) 下降使 \(m\) 下降，本国对自身政府支出正冲击作紧缩反应。\(\varepsilon>1\) 时，同一冲击使外国货币扩张。\(\gamma=0\)（没有可贸易品）或 \(\varepsilon=1\)（没有超调或低调）时，\(\kappa^*\) 和 \(g^*\) 的系数为零，一国货币只响应本国生产率冲击和本国政府支出冲击。这些句子是正文对命题 2 的规则说的，式子与命题 1 相同。
+
+把 (31) 和 (32) 相加，正文给出的全球货币是
+
+\begin{align}
+m+m^*={}&Em+Em^*-\frac{1}{\upsilon\varepsilon}\bigl[(\kappa-E\kappa)+(\kappa^*-E\kappa^*)\bigr] \nonumber\\
+&+\frac1\varepsilon\Biggl(1-\frac1\upsilon\Biggr)\bigl[(\log(1-g)-E\log(1-g))+(\log(1-g^*)-E\log(1-g^*))\bigr]. \nonumber
+\end{align}
+
+无论正生产率冲击发生在哪一国，净全球货币反应都是扩张；无论正的政府支出冲击发生在哪一国，净全球货币反应都是紧缩。\(\gamma\) 和两国交叉项在相加时消去，这个全球式不依赖 \(\gamma\)。
+
+命题 1 与 OR（2000）的差别被写成：随机政府支出可以影响「垄断扭曲已被完全消除时，复制弹性工资配置的全球货币规则」是否有效。表面上，粘性工资和垄断扭曲两层扭曲都去掉之后，期望效用似乎应当无条件更高。命题 1 说并非如此。关键是粘性工资下，劳动市场和产品市场的垄断扭曲降低劳动负效用；随机政府支出使这块收益超过垄断扭曲对消费期望效用的损害。厂商垄断势力越强，加成 \(\theta/(\theta-1)\) 越高，产品价格越高，个人面对更低的实际工资会减少劳动供给。劳动垄断势力越强，加成 \(\phi/(\phi-1)\) 越高，也就是 \(\phi\) 越低；脚注 14 注明 \(\phi\) 是劳动需求的工资弹性，所以更低的 \(\phi\) 使厂商的劳动需求更稳定。两处扭曲都保留时的劳动负效用，低于扭曲被消除时。正文用
+
+\[
+\frac1\upsilon\mu\exp\Biggl[-E\log(1-g)+\frac{\sigma^2_{\log(1-g)}}{2}\Biggr]
+\quad\text{对比}\quad
+\frac1\upsilon\exp\Biggl[-E\log(1-g)+\frac{\sigma^2_{\log(1-g)}}{2}\Biggr]
+\]
+
+来确认这一点。当收益
+
+\[
+\frac1\upsilon\exp\Biggl[-E\log(1-g)+\frac{\sigma^2_{\log(1-g)}}{2}\Biggr](1-\mu)
+\]
+
+足够大时，(31)、(32) 就留有改进余地。
+
+脚注 13 用泰勒展开说明，为什么没有政府支出时这块净效应近似为零，有政府支出时不再为零。没有政府支出时，较低劳动负效用的收益是 \((1/\upsilon)(1-\mu)\)，垄断扭曲对消费期望效用的不利影响是 \((1/\upsilon)\log\mu\)。净效应 \((1/\upsilon)[1-\mu+\log\mu]\) 在把 \(\log\mu\) 在 \(\mu=1\) 附近展开后近似为零。有随机政府支出时，净效应是
+
+\[
+\frac1\upsilon\exp\Biggl[-E\log(1-g)+\frac{\sigma^2_{\log(1-g)}}{2}\Biggr](1-\mu)+\frac1\upsilon\log\mu,
+\]
+
+把指数和对数都展开之后近似为
+
+\[
+\frac1\upsilon\Biggl[-E\log(1-g)+\frac{\sigma^2_{\log(1-g)}}{2}\Biggr](1-\mu),
+\]
+
+脚注把它写成大于零。大于零还需要方括号为正，即 \(E\log(1-g)\) 足够负或政府支出份额的方差足够大；\(g\) 接近 0 且方差为 0 时，近似式回到 OR 的零。展开本身没有写出余项。
+
+正文对 (33) 两边的指数项和 \(-\,(1/\upsilon)\log\mu\) 做泰勒展开并整理，得到
+
+\begin{align}
+&\frac1\upsilon(1-\mu)\Biggl[-E\log(1-g)+\frac{\sigma^2_{\log(1-g)}}{2}\Biggr]
+-\frac{(1-\gamma)\upsilon}{2}\Biggl(\frac{\varepsilon^2}{1-\gamma+\gamma\varepsilon}\Biggr)\frac{\sigma^2_m-\sigma^2_{m^*}}{2} \nonumber\\
+&\quad>\Theta-\frac{1-\upsilon^2}{4\upsilon}\bigl[(2-\gamma)\sigma^2_{\log(1-g)}+\gamma\sigma^2_{\log(1-g^*)}\bigr]. \nonumber
+\end{align}
+
+脚注 15 说，对不等式 (45) 做同样的步骤可以得到类似不等式。全文编号停在 (38)，没有 (45)。从这条展开式，正文读出第 1 节已经列过的条件：两处加成大，政府支出份额的期望大，政府支出份额的方差满足自愿参与约束，两国货币冲击的方差小且接近，两国货币冲击的协方差小，生产率冲击的方差小。这些是从不等式各项的方向读出来的，不是逐项必要且充分的门槛，也没有数值。\(\Theta\) 里生产率方差和货币方差、协方差越大，右边越大，不等式越难成立；\(\mu\) 越小、\(-E\log(1-g)\) 越大，左边的第一项越大。政府支出方差同时出现在左边的指数展开里和右边带 \((1-\upsilon^2)\) 的项里。因为 \(\upsilon>1\)，\((1-\upsilon^2)/(4\upsilon)<0\)，所以 \(-\,(1-\upsilon^2)/(4\upsilon)\) 乘方差是正的，本国政府支出方差越大，右边越小。正文没有把这个方向单独写成「方差越大越容易改进」，只把方差放进「满足自愿参与约束」一句。参与约束仍然没有显示式。
+
+命题 2 把补贴拿掉，垄断扭曲保持原样。假设仍是政府在观察到 \(K,K^*\) 和 \(g,g^*\) 之后内生地选择货币。结论分两部分。第一部分：复制弹性工资和随机政府支出份额下实际配置的本国货币规则是 (35)，外国是 (36)。两式与 (31)、(32) 逐项相同。第二部分：由 (35)、(36) 给出的全球货币规则是有效的。
+
+证明说 (35)、(36) 与命题 2 中的对应式相同，并用同样方法得到。勘注：它们与命题 1 的 (31)、(32) 相同，不是与命题 2 自身相同。正文给出的理由是垄断扭曲对 \(\tilde y\) 的影响与其他因素对 \(\tilde y\) 的影响可分： (27) 里 \(\mu^{1/\upsilon}\) 是乘性常数，不改变为了让事后产出跟踪 \((1-g)\) 和 \(K\) 所需要的货币反应。因此消除或不消除扭曲，复制弹性工资配置所用的货币规则形式一样。扭曲改变的是这条规则所复制的配置是否有效，不是规则里 \(m\) 对 \(\kappa\) 和 \(\log(1-g)\) 的系数。
+
+有效性的证法是反设。设存在其他全球货币规则，使 \(EU>E\tilde U\) 且 \(EU^*\ge E\tilde U^*\) 同时成立，或者 \(EU\ge E\tilde U\) 且 \(EU^*>E\tilde U^*\) 同时成立。由 (19)–(23) 和 (29)、(30)，前一对等价于
+
+\begin{align}
+&-\frac{(1-\gamma)\upsilon}{2}\Biggl(\frac{\varepsilon^2}{1-\gamma+\gamma\varepsilon}\Biggr)\frac{\sigma^2_m-\sigma^2_{m^*}}{2} \nonumber\\
+&\quad>\Theta-\frac{1-\upsilon^2}{4\upsilon}\bigl[(2-\gamma)\sigma^2_{\log(1-g)}+\gamma\sigma^2_{\log(1-g^*)}\bigr] \tag{37}
+\end{align}
+
+和
+
+\begin{align}
+&\frac{(1-\gamma)\upsilon}{2}\Biggl(\frac{\varepsilon^2}{1-\gamma+\gamma\varepsilon}\Biggr)\frac{\sigma^2_m-\sigma^2_{m^*}}{2} \nonumber\\
+&\quad\ge\Theta-\frac{1-\upsilon^2}{4\upsilon}\bigl[\gamma\sigma^2_{\log(1-g)}+(2-\gamma)\sigma^2_{\log(1-g^*)}\bigr] \tag{38}
+\end{align}
+
+同时成立。正文说，在 \(\phi>1\)、\(\theta>1\)、\(\upsilon>1\)、\(0\le\gamma\le 1\)、\(\varepsilon>0\)、\(\sigma^2_\kappa>0\)、\(\sigma^2_z>0\)、\(\sigma^2_e>0\)、\(\sigma^2_{\log(1-g)}>0\) 和 \(\sigma^2_{\log(1-g^*)}>0\) 下，(37) 和 (38) 不能同时成立，因此第一对效用不等式不能同时成立；第二对同样不能。这与「存在其他规则帕累托改进 (35)、(36)」矛盾。
+
+把 (37) 和 (38) 相加，左边的货币不对称项互消，右边是 \(2\Theta\) 减去 \((1-\upsilon^2)/(4\upsilon)\) 乘 \(2(\sigma^2_{\log(1-g)}+\sigma^2_{\log(1-g^*)})\)。\(\upsilon>1\) 时 \((1-\upsilon^2)\) 为负，后一项整体为正，\(\Theta\) 在正文的定义下又被写成大于零，所以右边为正，而相加后的左边是 0，严格大于不能成立。这个相加没有用到 \(\phi\) 和 \(\theta\)。\(\sigma^2_z\) 和 \(\sigma^2_e\) 也不是 (37)、(38) 里的独立符号，它们只通过 \(\Theta\) 的货币方差项出现；\(\Theta\) 的印刷定义用的是 \(\sigma^2_\kappa\) 和货币冲击的方差、协方差。证明把 \(\phi\)、\(\theta\)、\(\sigma^2_z\)、\(\sigma^2_e\) 列进「因而不能同时成立」的条件，比相加论证所用的对象多。和命题 1 一样，被排除的「其他规则」是其期望效用落在 (22)、(23) 且二阶矩由 (19)–(21) 给出的那些规则，不是任意的状态依存货币规则。
+
+命题 1 与命题 2 合在一起的结论是：垄断扭曲对「复制弹性工资和随机政府支出份额的实际配置」这条货币规则是否有效是必要的。完全去掉扭曲，规则可以在 (33)、(34) 的区域里失效；留下扭曲，同一形式的规则在证明所比较的政策类里有效。这是正文所说的、与 OR（2000、2002）不同的地方。
+
+第 5 节最后一段不再编号。OR（2000）里，补贴加货币规则可以复制没有垄断扭曲的弹性工资配置，并达到帕累托最优效用。加入随机政府支出份额之后，政府仍然可以用消除扭曲的补贴，加上复制弹性工资和随机支出份额的货币规则，去复制 (24)、(25) 那种没有垄断扭曲的配置。但是这条规则在扭曲被完全消除时提供的期望效用，低于同一货币规则配上特别选取的补贴时的期望效用。两个候选是：比例工资补贴
+
+\[
+\frac{\phi}{\phi-1}\exp\bigl[E\log(1-g)\bigr]-1,
+\]
+
+配上比例生产补贴
+
+\[
+\frac{\theta}{\theta-1}\exp\Biggl[-\frac{\sigma^2_{\log(1-g)}}{2}\Biggr]-1;
+\]
+
+或者把指数因子对调，工资补贴使用 \(\exp[-\sigma^2_{\log(1-g)}/2]\)，生产补贴使用 \(\exp[E\log(1-g)]\)。外国把 \(g\) 换成 \(g^*\)。脚注 16 说，这些补贴来自选择 \(\mu\) 以最大化
+
+\[
+\log\mu-\mu\exp\Biggl[-E\log(1-g)+\frac{\sigma^2_{\log(1-g)}}{2}\Biggr].
+\]
+
+记 \(A=\exp[-E\log(1-g)+\sigma^2_{\log(1-g)}/2]\)。对 \(\mu\) 的无约束一阶条件是 \(1/\mu-A=0\)，即 \(\mu^*=1/A=\exp[E\log(1-g)-\sigma^2_{\log(1-g)}/2]\)。两个候选把 \(\exp[E\log(1-g)]\) 和 \(\exp[-\sigma^2/2]\) 分别放进工资补贴和生产补贴的总额因子：若 \(1+s_w\) 和 \(1+s_p\) 等于上述「加成的倒数分母再乘指数」，它们的乘积把有效的 \(\mu\) 正好送到 \(\mu^*\)。完全消除扭曲是把有效 \(\mu\) 送到 1。因为目标函数的二阶导数为负，\(\mu^*\) 若可达到，就给出比 \(\mu=1\) 更高的、不依赖 \(\Omega\) 的那一部分效用。正文由此比较的是期望效用水平，不是又一条复制规则。
+
+勘注：脚注 16 的最大化没有写 \(\mu\in(0,1]\) 或补贴率的符号约束。当 \(-E\log(1-g)+\sigma^2_{\log(1-g)}/2<0\) 时，\(\mu^*>1\)，比例补贴要超过刚好抵消加成的水平。正文没有讨论这个角落，也没有证明两个候选在政府预算里如何用总量税融资。
+
+接着的未编号结论是：政府采用上述补贴时，复制弹性工资和随机政府支出份额的全球货币规则，在与命题 1 相同的条件下可以被帕累托改进；否则有效。证明方法被说成与命题 1 相同。没有新的不等式。
+
+### 第 6 节：命题 3
+
+第 5 节说明政府可以内生地选择货币，去复制弹性工资和随机政府支出份额下的实际配置。第 6 节问财政能否做同一件事。
+
+命题 3 的对象是内生财政政策。结论是：无论垄断扭曲是否存在，政府都不能用内生财政规则去复制弹性工资和随机政府支出份额下的实际配置；即便政府在观察到生产率冲击 \(K,K^*\) 和货币冲击 \(M,M^*\) 之后再选择，仍然不能。命题标题里的 allocation 用单数，第 7 节的复述用复数。
+
+证明只有一句：由 (24)、(25)、(27)、(28)，这些实际配置都依赖于随机的政府支出份额，因此政府显然不能用内生选择的财政政策去复制它们。没有写出财政工具的反应函数，没有定义被复制的目标与工具之间的残差，也没有说明「份额 \(g\) 既是冲击又是选择变量」时目标配置如何定义。若 \(g\) 是选择变量，(24) 和 (27) 的右边跟着 \(g\) 移动，用 \(g\) 去命中一个仍含 \(g\) 的配置，这句话本身不构成独立的不能命中的证明。正文把结果说成与 Lombardo and Sutherland（2004）同类，只是更简单。简单之处就是这一句，而不是把那篇的政策规则在本文模型里重推一遍。
+
+### 第 7 节：没有新条件的复述
+
+第 7 节把命题 1 的条件句再讲一遍：随机政府支出放进 OR（2000）之后，完全消除垄断扭曲时，复制弹性工资和随机政府支出份额的全球货币规则在一些条件下可以被帕累托改进，否则有效。与 OR（2000、2002）的对比仍然是那条机制：粘性工资下两处垄断扭曲降低劳动负效用，随机政府支出使这块收益超过对消费期望效用的损害，完全消除扭曲会去掉政府支出存在时的潜在收益。保留垄断扭曲时，如 OR（2000、2002），复制规则有效。命题 1 和命题 2 的对比被用来说明，与 OR（2000、2002）及许多其他论文的含义不同，垄断扭曲也会影响全球货币规则的效率。
+
+另一处偏离是效用水平：完全消除扭曲的复制规则，其效用低于同一货币规则加上特别选取的补贴；带特别补贴的规则在一些条件下仍可以被外生的全球货币规则帕累托改进，否则有效。财政政策方面，无论垄断扭曲是否存在，政府都不能内生地选择财政去复制弹性工资和随机政府支出份额下的实际配置。第 7 节没有新的假设、新的不等式或新的配置。
+
+## 估计与经验
+
+本文没有数据、没有估计量、没有估计表，也没有校准或数值算例。命题 1 的条件——加成大、政府支出份额的期望大、货币冲击方差小且接近、协方差小、生产率方差小——都没有样本、没有单位、没有数值门槛。自愿参与约束没有被算成一个概率或一个效用下限。\(\chi\to 0\) 是福利比较的极限，不是估计出来的货币效用权重。第 4 节的闭式全部停在符号上。因此没有可以从表或图里核对的经验数字。
+
+## 文献谱系
+
+**被改写的基准是 OR 的粘性工资开放经济，不是价格粘性的新凯恩斯框架。** OR（2000）提供模型、记号和「复制弹性工资配置的全球货币规则在垄断扭曲被比例补贴消除后有效」这一被检验的结论。(15)、(16) 在政府支出为零时被说成与该文的对应式相同，(17)、(18) 被说成与该文相同，\(\Omega\) 被说成与该文相同。本文的新对象是 \(\Phi\)、政府支出进入 (22) 的方式，以及命题 1–3。OR（2002）被用来定义约束有效，并用来标明：一般常相对风险厌恶下 \(C_T=C_T^*\) 不等于有效的国际风险分担；本文不采用那篇的常相对风险厌恶，仍用对数消费。OR（1995）在正文里写成 O&R（1995），角色是政府支出不进入私人效用，以及 \(\chi\to 0\) 的福利极限；它不提供随机政府支出份额。OR（2001）出现在脚注 5 的 \(\upsilon>1\) 文献里，也出现在 \(C_T=C_T^*\) 的引用串里，没有单独的命题被使用。
+
+**「复制弹性价格配置是有效的」这一簇标出本文要偏离的结论，方程不从它们推导。** DE（2003）是 PCP 下的开放经济货币政策；本文只在 PCP 这一侧引用它，不重做它的定价。BB（2003）是开放经济中的价格稳定，被限制在冲击对称或结构性扭曲相同的情形。Corsetti and Pesenti（2005）同样在 PCP 一侧被当作约束有效的记录。脚注 1 还把 Clarida、Galí and Gertler（2002），Benigno（2004），Galí and Monacelli（2005），Corsetti、Dedola and Leduc（2011），Engel（2011），以及 OR（1995、2001）列进「非穷尽清单」。这些文献的角色是说明导言第一句所概括的研究传统。本文没有使用它们的福利损失近似、最优简单规则或货币区条件。
+
+**货币与财政相互作用的文献提供动机，只有两篇进入模型语句。** 脚注 3 列出 Lombardo and Sutherland（2004），Beetsma and Jensen（2005），Kirsanova、Satchi、Vines and Wren-Lewis（2007），Galí and Monacelli（2008），Ferrero（2009）。导言明确说，本文把政府支出写成外生冲击，财政角色与这一簇不同。Beetsma and Jensen（2005）另有一个模型内的角色：政府支出的完全本国偏向从该文借来，所以本文不为政府支出构造跨国总指数。Lombardo and Sutherland（2004）是命题 3 的对照：内生财政不能复制弹性工资配置；本文声称结论同类、证明更短。其余三篇没有进入 (31)–(38)。
+
+**参与约束、劳动凸性和政府规模是技术性引用。** Corsetti and Pesenti（2001、2005）为第 3 节的小方差和参与约束提供依据；参与约束没有在本文重新推导。Corsetti and Pesenti（2001）还与 Hau（2000）、Tille（2001）、OR（1995、2001）一起，支持 \(\upsilon>1\)。Barro（1990）只被用来把 \(g\) 叫做政府规模。本文的 \(g\) 不进入效用，也不进入生产，不是那篇内生增长里的生产性公共支出。
+
+**只出现在参考文献、正文和脚注都没有引用的文献，不承担论证。** Adão、Correia and Teles（2009），Benigno and De Paoli（2010），Betts and Devereux（2000），Chari、Kehoe and McGrattan（2002），Duarte and Obstfeld（2008），Farhi、Gopinath and Itskhoki（2011），Schmitt-Grohé and Uribe（2004），Woodford（2003），以及 Zou（1993、1994）都在这个集合里。Zou（1993）是两国模型里的美元化与通胀，Zou（1994）是有限期界里的财政政策与经常账户。作者之一是这两篇的 Zou，但本文没有使用它们的预算或汇率方程，不把三篇文章并成一篇。参考文献里的若干刊名和书名有排印错误，例如 *Internationl Economics*、*ecnomics*、*Wordford*；这些不改变正文已经点名的文献在论证里的角色。
+
+## 明确不覆盖
+
+本文不估计加成、政府支出份额、货币冲击方差或福利收益，也不给出使 (33)、(34) 成立的数值区域。没有校准，没有脉冲响应。
+
+模型是单期的。没有资本、没有跨期经常账户、没有多期的工资交错，也没有利率规则。单期由可贸易品与不可贸易品的可分性和 \(C_T=C_T^*\) 下的风险分担来辩护；一般常相对风险厌恶下的风险分担只被点名，没有被分析。
+
+产品价格灵活，粘性只在名义工资。导言提到的价格粘性和 LCP 没有第二套均衡条件。PCP 在本文的落实是 (10) 的一价定律，不是一条另写的生产者货币定价合同。
+
+政府支出不进入效用和生产。没有公共资本，没有内生增长，也没有把 \(g\) 写成产出比例以外的其他财政工具。政府预算只有总量税和铸币税，没有公债。脚注 16 的最优 \(\mu\) 没有政府预算里的融资约束。
+
+命题 1 和命题 2 没有展示帕累托改进所对应的那条货币规则，只给出用 (19)–(21) 写的效用不等式。一般的、可以任意响应生产率冲击和政府支出的货币规则类上的约束有效性，没有被证明。命题 3 没有构造内生财政规则，只指出 (24)、(25)、(27)、(28) 含有 \(g\)。
+
+两国规模相等，事前没有股权交易，债券市场没有被单独写出来。劳动在事后按预设工资任意供给，只受没有写出来的参与约束限制。\(\nu\)、\(v\) 和 \(\upsilon\) 的混用，以及 \(\varphi\) 与 \(\phi\) 的换字，使 (13)–(16) 不能直接当作已经核对过的计算程序。
+
+## 阅读路径
+
+先读第 1 节的三层结论：随机政府支出可以推翻「消除扭曲后的复制规则有效」；留下扭曲时复制规则有效；完全消除扭曲的效用低于一组特别补贴。第 2 节需要记住的是 (1) 的劳动负效用、\(g\) 的定义、完全本国偏向、(5) 和 (9)。消费子指数只要知道弹性是 \(\theta\)。第 3.3 节的结论是 \(C_T=C_T^*\) 和 \(Z=Z^*\)，不必重推每一条市场出清。(13)、(14) 是闭式的起点，读的时候把期望号里的汇率和期望算子分开。
+
+第 4.1 节抓政府支出进入 \(E\tau\) 和 \(Ez\) 的渠道，以及「\(\tau\) 上升等于贸易条件恶化」这个用法。脚注 7 与正文关于预期产出的那句不一致，以正文的「净效应取决于比较」为准，脚注的式子只说明直接项。第 4.3 节的 (19)–(21) 是后文不等式里货币二阶矩的来源，尽管复制规则本身响应冲击。第 4.4 节按三种制度读：(22) 对 \(E\hat U\)，(22) 对 (29)。\(\mu\) 乘在劳动负效用上、\(\log\mu\) 进消费效用，是命题 1 和脚注 13 的全部机制。
+
+第 5 节按命题 1 的规则、命题 1 的不等式、脚注 13 的展开、命题 2 的反证、然后是未编号的特别补贴。命题 2 的规则不必再抄一遍。(33) 与 (37) 的差别就是 \(\mu\) 是否还留在不等式里。第 6 节只有命题 3 那一句。第 7 节可以用来核对导言，不增加条件。
+
+## 术语对照
+
+| 中文 | English | 备注 |
+|---|---|---|
+| 新开放经济宏观经济学 | new open-economy macroeconomics | 关键词。模型是 OR（2000）的推广 |
+| 全球货币政策规则 | global monetary policy rules | 对象是复制弹性工资配置的规则，不是一个已估计的利率规则 |
+| 工资粘性 | wage stickiness | 名义工资期初设定、期内不调。产品价格灵活 |
+| 弹性工资 | flexible wages | 带帽变量是无垄断扭曲，波浪号是保留垄断扭曲 |
+| 弹性价格 | flexible prices | 导言用语。模型里对应弹性工资下的实际配置 |
+| 垄断扭曲 | monopoly distortions | 劳动加成 \(\phi/(\phi-1)\) 与产品加成 \(\theta/(\theta-1)\)。联合因子记为 \(\mu\) |
+| 加成 | markup | 正文用 mark-up。劳动需求弹性是 \(\phi\) 或 \(\varphi\) |
+| 随机政府支出 | stochastic government spending | 分析货币规则时是外生冲击 |
+| 政府支出份额 | government spending share | \(g\)。可贸易与不可贸易部门相同 |
+| 政府规模 | government size | Barro（1990）的称呼，不是生产性公共支出 |
+| 生产者货币定价 | producer currency pricing, PCP | 导言和文献对照。模型内由 (10) 的一价定律体现 |
+| 当地货币定价 | local currency pricing, LCP | 只在脚注 2 作为另一种设定被点名 |
+| 贸易条件 | terms of trade | (12)。对数为 \(\tau\)。正文把 \(E\tau\) 下降称为改善 |
+| 实际汇率 | real exchange rate | (11)，等于贸易条件的 \(1-\gamma\) 次方 |
+| 本国偏向 | home bias | 政府支出的完全本国偏向，沿 Beetsma and Jensen（2005） |
+| 货币进入效用 | money in the utility, MIU | (5)。福利比较取 \(\chi\to 0\) |
+| 总量税 | lump-sum tax | \(T\)，以综合消费品计价 |
+| 铸币税 | seigniorage | 政府预算中的 \(M-M_0\)。原文拼作 Seigniorage |
+| 比例工资补贴 | proportional wage subsidy | 完全消除时为 \(1/(\phi-1)\) |
+| 比例生产补贴 | proportional production subsidy | 完全消除时为 \(1/(\theta-1)\) |
+| 约束有效 | constrained efficiency | 沿 OR（2000）：在行为人最优的约束下最大化两国期望效用的平均。命题表述多用 efficient |
+| 帕累托改进 | Pareto improvement | 一国期望效用严格更高、另一国至少一样高 |
+| 自愿参与约束 | voluntary participation constraints | 引自 Corsetti and Pesenti（2001、2005），本文没有写出不等式 |
+| 预设名义工资 | preset nominal wage | (9) |
+| 可贸易品 | tradables | 本国 \([0,1]\)，外国 \([1,2]\) |
+| 不可贸易品 | nontradables | 各国 \([0,1]\) |
+| 完全风险分担 | perfect risk sharing | 仅指对数效用下 \(C_T=C_T^*\) 时的可贸易品消费 |
+
+术语表已有的译名，本文没有用到另一套说法。\(\nu\)、\(v\)、\(\upsilon\) 以及 \(\varphi\)、\(\phi\) 是同一篇论文里的印法差异，不另造中文名。
+
+## 来源定位
+
+笔记依据 `papers/wang-2013-on-the-efficiency-of-monetary-and-fiscal-policy.pdf`，共 28 页，刊头页码 179–206。标题、作者、单位、电邮、摘要、关键词和 JEL 在期刊页 179。第 1 节在页 180–182，脚注 1–4 在页 180。偏好 (1)、消费指数和价格指数在页 183–184，政府支出份额和 (5) 在页 184–185，生产函数和 (6) 在页 185–186。(7)、(8)、政府预算和 (9) 在页 186。(10)–(12) 和市场出清在页 187，(13)、(14) 在页 188。联合正态假定和 (15) 在页 188，(16) 及脚注 6–8 在页 189，贸易条件的口头解释和脚注 9 在页 190。(17)、(18) 和工资水平在页 190。(19)–(21) 和 (22) 在页 191，\(\Omega\)、\(\Phi\) 和脚注 10 在页 192，(23) 和脚注 11 在页 193。(24)、(25) 在页 194，无编号的 \(E\hat U\) 与 (26)–(29) 在页 195，(30) 在页 196。第 5 节的约束有效定义和命题 1 的陈述起于页 196，(31)–(34) 在页 197，证明的前半和 \(\bar U\) 的印法在页 198，脚注 13、14 在页 199，泰勒展开和命题 2 的 (35) 在页 200，(36)–(38) 在页 201，全球货币之和与特别补贴的前半在页 202，补贴的两个候选、脚注 16 和命题 3 的陈述在页 203，命题 3 的证明在页 204。第 7 节在页 204–205。参考文献在页 205–206。正文没有估计表，也没有图。

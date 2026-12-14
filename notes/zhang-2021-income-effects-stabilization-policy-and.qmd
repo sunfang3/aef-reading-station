@@ -1,0 +1,473 @@
+---
+title: "单部门模型里的收入效应与稳定化政策"
+subtitle: "Zhang, Annals of Economics and Finance (2021)"
+description: "在带产能利用率和生产外部性的单部门实际经济周期模型中，用可变收入效应的 Jaimovich–Rebelo 偏好重看 Guo and Lansing (1998)。收入效应足够强、局部凹性仍成立时，温和累进的所得税可以产生局部不确定性；引致不确定性所需的最低外部性随收入效应上升而下降。"
+date: 2021-05-01
+categories: [AEF2021, 局部不确定性, 累进所得税]
+paper-id: zhang-2021-income-effects-stabilization-policy-and
+lang: zh-CN
+---
+
+## 导览
+
+| 项目 | 内容 |
+|---|---|
+| 作者 | Yan Zhang（中南财经政法大学文澜商学院副教授，Wenlan School of Business, Zhongnan University of Economics and Law, 182 Nanhu Avenue, Wuhan, 430073, People’s Republic of China；z0004984@zuel.edu.cn）。首页只印这一位作者。脚注致谢审稿人、Jess Benhabib 与编辑 Yulei Luo，并致谢中南财经政法大学的技术支持 |
+| 出处 | *Annals of Economics and Finance*，第 22 卷第 1 期，期刊页 109–133。首页刊头印 “22-1, 109–133 (2021)”，是该刊卷–期写法，与官方卷 22、期 1 一致，不是期号被印成卷号。内文跑头是标题缩写，不印卷期 |
+| DOI | 官方记录未见 DOI。首页权利行印 1529-7373/2021，这是刊号与年份，不是 DOI。原文：<http://aeconf.com/Articles/May2021/aef220105.pdf> |
+| 日期 | 2021-05-01（期次为 2021 年 5 月，日未知，取该月 1 日；PDF 创建时间为 2021-04-20） |
+| 页数 | 25（`pdfinfo`；与期刊页 109–133 一致） |
+| 分类 | 首页印 JEL E30、E32、E62。关键词：Progressive income tax schedules; Income effects; Local indeterminacy |
+
+首页标题为 *Income effects, stabilization policy, and indeterminacy in one-sector models*，与指定篇目一致。作者是 Yan Zhang，不是 Zaifu Yang 与 Rong Zhang，也不是 Qinghua Zhang 或其他 Zhang 论文。本文是纯理论加校准图。连续时间模型在引理 1 的局部凹性之下，由命题 1 给出局部不确定性的充要条件；显式区间只在附录 A.3 的两个端点偏好上写清。第 3 节和第 5 节用美国税率累进程度的既有估计做数值例子，图 1–3 画出不确定性区域。没有估计表，也不构造太阳黑子均衡的实现。
+
+勘注：正文把 Greenwood–Hercowitz–Huffman 印成 Greenwood–Hercovitz–Huffman。第 3 节正文写 “Kim and Shapiro (2003)”，参考文献是 Kimball and Shapiro。第 4 节把 \(\gamma\) 的区间印成 \([0,968,0.99)\)，按上下文与图 2 应读作 \([0.968,0.99)\)。式 (31) 里劳动变动项的系数含 \(+(u_{NN}/u_N)N\)，同页定义第一效应时写成减去 \(\varepsilon_{NN}^{-1}\)；后文又说第一效应随 \(\gamma\) 下降。两处符号不一致，机制叙述以式 (31) 和后文定性为准。参考文献把 Jaimovich and Rebelo (2009) 印成 *American Economic Review* 21, 309–342，把 King, Plosser and Rebelo (1988) 印成 *Journal of Monetary Economics* 37, 421–443；Chetty et al. (2012) 的标题把 extensive 印成 exensive。
+
+## 问题与模型
+
+第 1 节要重看的是 Guo and Lansing (1998) 的稳定化结论。在带生产外部性或递增报酬（increasing returns）的实际经济周期（real business cycle, RBC）模型里，局部不确定性（local indeterminacy）指有一束均衡路径收敛到同一个稳态。Benhabib and Farmer (1994) 表明，单部门模型要出现不确定性，需要足够大的生产外部性，而且他们的效用对闲暇有正的收入效应（income effect）。Jaimovich (2008) 指出，若效用没有收入效应，这一结论可以被推翻；很小的收入效应又可能把不确定性找回来。可变收入效应的偏好来自 Jaimovich and Rebelo (2009)，下文记 JR，并经 Nourry, Seegmuller and Venditti (2013) 修改，下文记 NSV。Guo and Lansing (1998) 在 Benhabib and Farmer (1994) 上加入所得税表：税则越累退，不确定性越容易出现；税则越累进，确定性越容易出现。本文要说明，一旦同时放入产能利用率（capacity utilization）和 NSV 修改后的 JR 偏好，这个方向需要重看。
+
+作者把贡献收成两条。第一，收入效应较大、递增报酬处在还算高但仍可辩护的水平时，温和累进的所得税可以制造局部不确定性，从而破坏稳定。累进程度的数值对照取 Dromel and Pintus (2008) 对美国 1940–1993 年的计算。第二，在模型已经不确定、税率累进程度现实地偏低时，收入效应的强度与「为了不确定所需要的最低外部性」负相关。两条都和 Guo and Lansing (1998) 相反：那里累进税能稳住带递增报酬的单部门经济。
+
+引言里的机制预告到第 4 节才展开。若行为人因为财富边际效用（影子价格，shadow price）上升而预期资本更高，期内替代效应会压低劳动与消费，期内收入效应会提高劳动供给。收入效应占优、递增报酬不太小、税则又不是太累进时，税后资本边际报酬预期上升，影子价格必须下降才能把资本总报酬压回 \(\rho+\delta_t\)，路径才能回到稳态。跨期一边则把劳动和消费的变动拆成第一效应和第二效应：校准例子里前者为正且随收入效应下降，后者由负变正且随收入效应上升；不确定性要求前者小而正、后者大而正。作者把这看成 Guo and Lansing (1998) 的直接延伸：固定且不太大的收入效应会把「跨期机制对收入效应非单调」这一段漏掉。
+
+第 2 节的技术沿 Wen (1998)，外部性的写法沿 Benhabib and Farmer (1994)。私人规模报酬不变，
+
+\[
+Y_t=EB_t(e_t K_t)^a N_t^{1-a},\qquad a\in(0,1),
+\tag{1}
+\]
+
+\(K_t\) 是资本，\(N_t\) 是劳动，\(e_t\in[0,1]\) 是产能利用率。生产外部性（productive externality）为
+
+\[
+EB_t=\bigl(\bar e_t\bar K_t^a\bar N_t^{1-a}\bigr)^\theta,\qquad\theta\ge 0,
+\tag{2}
+\]
+
+字母上的横线是经济范围的平均，厂商把它当成给定。要素市场完全竞争，所以租金和工资是
+
+\[
+R_t=a\frac{Y_t}{K_t},\qquad W_t=(1-a)\frac{Y_t}{N_t}.
+\tag{3--4}
+\]
+
+对称均衡要求 \(K_t=\bar K_t\)、\(N_t=\bar N_t\)、\(e_t=\bar e_t\)。社会生产函数因而写成
+
+\[
+Y_t=(e_t K_t)^{a(1+\theta)}N_t^{(1-a)(1+\theta)}.
+\tag{5}
+\]
+
+私人报酬不变，社会报酬由 \(\theta\) 提高。后文还要求 \(a(1+\theta)<1\)，否则约化生产函数里的资本权重不再小于 1。
+
+代表性行为人最大化
+
+\[
+\max_{C_t,N_t}\int_0^\infty e^{-\rho t}u(C_t,N_t)\,dt,
+\tag{6}
+\]
+
+资本积累为
+
+\[
+\dot K_t=(1-\tau_t)(R_t K_t+W_t N_t)-C_t-\delta_t K_t,
+\tag{7}
+\]
+
+\(K_0\) 给定。\(\tau_t\) 是平均所得税率。折旧沿 Wen (1998)，
+
+\[
+\delta_t=\frac{1}{\eta_1}e_t^{\eta_1},\qquad\eta_1>1.
+\]
+
+利用率越高，折旧越快，而且边际折旧递增。偏好是 NSV 修改后的 JR 效用，收入效应的强度由 \(\gamma\in[0,1]\) 表示：
+
+\[
+u(C_t,N_t)=\frac{1}{1-\sigma}\Biggl[\Biggl(C_t-B\frac{N_t^{1+\chi}}{1+\chi}C_t^\gamma\Biggr)^{1-\sigma}-1\Biggr],
+\tag{8}
+\]
+
+\(\sigma\)、\(B\) 与 \(\chi\ge 0\) 是参数。\(\gamma=1\) 时括号里的消费项可以提出 \(C_t\)，效用落到 King–Plosser–Rebelo（KPR）类；\(\gamma=0\) 时劳动项不再乘 \(C^\gamma\)，成为没有收入效应的 Greenwood–Hercowitz–Huffman（GHH）偏好。\(\gamma\) 越小，收入效应越弱。脚注 3 说明：JR 原式与 NSV 修改式的稳态相同，局部动态等价，所以用哪一种不改变后文的局部结论。
+
+政府每期预算平衡，
+
+\[
+G_t=\tau_t Y_t.
+\tag{9}
+\]
+
+\(G_t\) 不进入效用，也不进入生产，只在资源约束里被抽走。税表沿 Guo and Lansing (1998)：
+
+\[
+\tau_t=1-\eta\Biggl(\frac{\bar Y}{Y_t}\Biggr)^\phi,\qquad\eta\in(0,1],\ \phi\in[0,1),
+\tag{10}
+\]
+
+\(Y_t=R_t K_t+W_t N_t\) 是个人税基，\(\bar Y\) 是人均收入的稳态值。边际税率是
+
+\[
+\tau_{mt}=\frac{\partial(\tau_t Y_t)}{\partial Y_t}=1-\eta(1-\phi)\Biggl(\frac{\bar Y}{Y_t}\Biggr)^\phi.
+\tag{11}
+\]
+
+\(\eta\) 管税表的水平，\(\phi\) 管斜率。\(\phi>0\) 时边际税率高于平均税率，税则累进；\(\phi<0\) 时累退；\(\phi=0\) 时税率不变，税则是平的。\(\eta\) 与 \(\phi\) 的限制用来保证内点稳态存在，并且稳态上 \(0<\tau<1\)、\(0<\tau_m<1\)。脚注 4 还要求税后利率 \((1-\tau_{mt})R_t\) 对 \(K_t\) 严格递减，这给出 \(\phi\) 的下界 \([a(1+\theta)-1]/[a(1+\theta)]\)。在 \(a(1+\theta)<1\) 时该下界为负。本文实际用到的限制更紧：沿 Chen and Guo (2013)，家庭预算 (7) 必须对预先决定的 \(K_t\) 和自由变量 \(C_t,N_t\) 联合凹，这要求 \(\phi\ge 0\)。因此累退税被二阶条件排除，Guo and Lansing (1998) 里「越累退越不确定」的那一支不在本文的可行参数里。脚注 5 称行为人问题的二阶条件已经满足。
+
+对 \(C_t,N_t,e_t,K_t\) 的一阶条件是
+
+\begin{align}
+u_C(C_t,N_t)&=\Lambda_t, \tag{12}\\
+-u_N(C_t,N_t)&=(1-\tau_{mt})\Lambda_t W_t, \tag{13}\\
+(1-\tau_{mt})\frac{a Y_t}{e_t}&=e_t^{\eta_1-1}K_t, \tag{14}\\
+\dot\Lambda_t&=\Lambda_t\bigl[\rho+\delta_t-(1-\tau_{mt})R_t\bigr], \tag{15}
+\end{align}
+
+横截条件为 \(\lim_{t\to\infty}e^{-\rho t}\Lambda_t K_t=0\)，式 (16)。\(\Lambda_t\) 是收入的边际效用。式 (13) 用的是边际税率，式 (7) 扣的是平均税率：行为人面对整条税表，边际与平均可以分开。式 (14) 是利用率的最优条件，左边是税后的利用率边际产品，右边是提高利用率带来的边际折旧。资源约束是
+
+\[
+Y_t=G_t+C_t+\dot K_t+\delta_t K_t.
+\tag{17}
+\]
+
+把最优利用率代回去，均衡可以收成式 (18)–(22)。消费的一阶条件是
+
+\[
+\frac{1-\gamma B\frac{N_t^{1+\chi}}{1+\chi}C_t^{\gamma-1}}{\Biggl(C_t-B\frac{N_t^{1+\chi}}{1+\chi}C_t^\gamma\Biggr)^\sigma}=\Lambda_t.
+\tag{18}
+\]
+
+劳动与消费的期内关系是
+
+\[
+\frac{B N_t^\chi C_t^\gamma}{1-\gamma B\frac{N_t^{1+\chi}}{1+\chi}C_t^{\gamma-1}}=\eta(1-\phi)\Biggl(\frac{\bar Y}{Y_t}\Biggr)^\phi(1-a)\frac{Y_t}{N_t}.
+\tag{19}
+\]
+
+约化后的产出是
+
+\[
+Y_t=A\,\eta_1^{\,a(1+\theta)/[\eta_1-a(1+\theta)(1-\phi)]}\,K_t^{a(1+\theta)t_k}N_t^{(1-a)(1+\theta)t_n},
+\tag{20}
+\]
+
+其中 \(A=a\eta(1-\phi)\bar Y^\phi\) 在稳态附近被当成常数，
+
+\[
+t_k=\frac{\eta_1-1}{\eta_1-a(1+\theta)(1-\phi)},\qquad
+t_n=\frac{\eta_1}{\eta_1-a(1+\theta)(1-\phi)}.
+\]
+
+影子价格与资本的运动方程是
+
+\begin{align}
+\dot\Lambda_t&=\Lambda_t\Biggl[\rho+\delta_t-\eta(1-\phi)\Biggl(\frac{\bar Y}{Y_t}\Biggr)^\phi\frac{a Y_t}{K_t}\Biggr], \tag{21}\\
+\dot K_t&=\eta\bar Y^\phi Y_t^{1-\phi}-C_t-\delta_t K_t. \tag{22}
+\end{align}
+
+式 (20) 里 \(\alpha\equiv a(1+\theta)t_k\) 和 \(\beta\equiv(1-a)(1+\theta)t_n\) 被看成资本和劳动的有效报酬。因为 \(\eta_1>1\) 且 \(a(1+\theta)<1\)，有 \(t_k<1\)、\(t_n>1\)。利用率把社会劳动报酬再放大一次，所以有效规模报酬可以超过社会规模报酬。这是后文能用较小 \(\theta\) 得到不确定性的技术来源，Wen (1998) 已用过同一渠道。脚注 6 给出最优利用率
+
+\[
+e_t=\Biggl[A K_t^{a(1-\phi)(1+\theta)-1}N_t^{(1-a)(1-\phi)(1+\theta)}\Biggr]^{1/[\eta_1-a(1+\theta)(1-\phi)]}.
+\]
+
+竞争均衡的定义写在第 2 节后部：价格 \(\{R_t,W_t\}\)、数量 \(\{C_t,N_t,K_t,e_t\}\) 与财政政策 \(\{\tau_t,G_t\}\) 构成竞争均衡，若数量解行为人问题，\(\{K_t,N_t\}\) 解厂商问题，并且预算 (9) 在该政策下成立。
+
+稳态由 \(\dot K=0\) 与 \(\dot\Lambda=0\) 给出：\(\eta\bar Y=C+\delta K\)，以及 \(Y/K=(\rho+\delta)/[a\eta(1-\phi)]\)。由此
+
+\begin{align}
+K&=M_0 N^{(1-a)(1+\theta)t_n/[1-a(1+\theta)t_k]}, \tag{23}\\
+C&=M_1 N^{(1-a)(1+\theta)t_n/[1-a(1+\theta)t_k]}, \tag{24}
+\end{align}
+
+\(M_1=M_0[(\rho+\delta)/(a(1-\phi))-\delta]\)。稳态上 \(\delta=(Y/K)\,a\eta(1-\phi)/\eta_1\)，与 \(Y/K\) 的表达式合在一起得到 \(\eta_1=(\rho+\delta)/\delta\)。给定 \(N\)，其余稳态值就定了。为简化，把稳态劳动正规化成 \(N=1\)。正规化稳态（normalized steady state, NSS）是 \((C,K,N)=(C(1),K(1),1)\)，\(C(1)=M_1\)，\(K(1)=M_0\)。式 (19) 把 \(B\) 钉在
+
+\[
+B^*=\frac{M_2}{M_1^{\gamma-1}\bigl[1+\gamma M_2/(1+\chi)\bigr]},
+\tag{25}
+\]
+
+\(M_2=\eta(1-\phi)(1-a)A\eta_1^{a(1+\theta)/[\eta_1-a(1+\theta)(1-\phi)]}M_0^{a(1+\theta)t_k}/M_1\)。脚注 7 把稳态产出 \(Y(1)\) 与常数 \(A\) 再解一次，因为 \(A\) 本身含 \(\bar Y^\phi=Y(1)^\phi\)；解出来的 \(A\) 依赖 \(k_1=(k_2-\phi a(1+\theta))/k_2\) 与 \(k_2=[\eta_1-a(1+\theta)(1-\phi)][1-a(1+\theta)t_k]\)。后文用到的是组合
+
+\[
+Q(\gamma)\equiv B^*C(1)^{\gamma-1}=\frac{M_2}{1+\gamma M_2/(1+\chi)},
+\tag{A9}
+\]
+
+它把偏好在 NSS 上的曲率收成一个标量。
+
+对数线性化之后，式 (18)–(22) 在 NSS 附近收成二维系统
+
+\[
+\begin{pmatrix}\dot{\hat\Lambda}_t\\ \dot{\hat K}_t\end{pmatrix}
+=J
+\begin{pmatrix}\hat\Lambda_t\\ \hat K_t\end{pmatrix}.
+\tag{27}
+\]
+
+\(\hat\Lambda_t\)、\(\hat K_t\) 是对稳态的对数偏离。\(K\) 是预先决定变量，\(\Lambda\) 可以跳跃。连续时间里，局部不确定性要求两条特征根的实部都为负，等价于雅可比矩阵的行列式为正、迹为负。四元 \(J_{11},J_{12},J_{21},J_{22}\) 放在附录 A.2。脚注 8 说明数值上用 Matlab 符号工具箱计算雅可比，以免手算误差。
+
+## 识别或主要命题
+
+修改后的 JR 偏好在 NSS 上不一定局部凹，所以先要一个局部最优存在的条件。这是本文唯一的引理，证明在附录 A.1，作者写明它与 NSV (2013) 的引理 2 相同。
+
+**引理 1.** 修改后的 JR 偏好在 NSS 上局部凹，当且仅当
+
+\[
+\sigma\ge\max\{\sigma_1(\gamma),\sigma_2(\gamma)\}.
+\tag{26}
+\]
+
+其中
+
+\[
+\sigma_1(\gamma)=\frac{\gamma(\gamma+\chi)Q(\gamma)}{\gamma(1+\chi)Q(\gamma)+\dfrac{\gamma Q(\gamma)+\chi(1+\chi)}{(1+\chi)-Q(\gamma)}\bigl[(1+\chi)-\gamma Q(\gamma)\bigr]},
+\]
+
+\[
+\sigma_2(\gamma)=\frac{\gamma(1-\gamma)Q(\gamma)\bigl[(1+\chi)-Q(\gamma)\bigr]}{\bigl[(1+\chi)-\gamma Q(\gamma)\bigr]^2},
+\]
+
+\(Q(\gamma)\) 由 (A9) 定义。
+
+对象是效用 (8) 在正规化稳态上的海森。附录先加可行域条件：\(C>0\)，并且 \(0<N^{1+\chi}/(1+\chi)<C^{1-\gamma}/B\)。局部凹等价于 \(u_{CC}\le 0\)、\(u_{NN}\le 0\) 以及 \(u_{CC}u_{NN}-u_{CN}u_{NC}\ge 0\)。在该可行域里 \(u_{NN}\le 0\) 自动成立。把 (A3)–(A6) 的二阶导数放在 NSS 上，并用 (A9) 消去 \(B^*\)，两个不等式就变成 \(\sigma\ge\sigma_2(\gamma)\) 与 \(\sigma\ge\sigma_1(\gamma)\)。\(\phi\) 通过 \(Q(\gamma)\) 进入这两个下界：税则更累进会改变稳态的 \(M_2\)，从而改变局部凹所要求的最低 \(\sigma\)。命题 1 后面的文字强调，\(\phi\) 选得不合适时 \(\max\{\sigma_1,\sigma_2\}\) 可以大到使凹性失败，不确定性也就无从谈起。\(\gamma=1\) 时 \(\sigma_2(1)=0\)，凹性只剩 \(\sigma\ge\sigma_1\)；附录 A.3 把这个下界写成 \(\phi\) 的函数，见下文 KPR 情形。
+
+局部动态的判据是命题 1。临界值在印刷上用下划线与上划线区分，下面记成 \(\underline\gamma,\overline\gamma\) 等。
+
+**命题 1.** 设引理 1 成立。存在两个临界值 \(\underline\gamma\in(0,1)\) 与 \(\overline\gamma\in(\underline\gamma,1]\)。对任意 \(\gamma\in(\underline\gamma,\overline\gamma]\)，存在 \(\underline\phi\in[0,1)\)、\(\overline\phi\in(\underline\phi,1)\)、\(\bar\rho\in(0,+\infty)\) 与 \(\underline\theta\in(0,+\infty)\)，使得局部不确定性出现，当且仅当 \(\rho\in(0,\bar\rho)\)、\(\theta\in(\underline\theta,+\infty)\) 且 \(\phi\in(\underline\phi,\overline\phi)\)。
+
+假设是引理 1 的局部凹，以及第 2 节已经施加的 \(\phi\ge 0\)、\(a(1+\theta)<1\)、\(\eta_1>1\)。对象是系统 (27) 在 NSS 附近的两条特征根。结论是：不确定性只在收入效应的一个中间偏高区间里出现；在这个区间内，贴现率必须够小，外部性必须够大，累进程度必须落在一个既不贴着 0 的最左端、也不接近 1 的开区间里。也就是说，温和累进可以不稳定，过强的累进仍然把经济拉回鞍点。命题后面的正文先给出两个端点事实，显式条件在附录 A.3。
+
+GHH 端点 \(\gamma=0\)：局部不确定性不可能。KPR 端点 \(\gamma=1\)：若局部凹失败，不确定性也可以不出现。\(\phi\) 改变 \(\max\{\sigma_1(\gamma),\sigma_2(\gamma)\}\)，凹性本身就是不确定性的前提，而不是写完动态之后再检查的装饰。
+
+附录 A.3 从迹和行列式出发。迹是
+
+\[
+T=\frac{1}{\Delta}\Biggl\{-\rho(1-\phi)\beta\Delta_2+\alpha\Biggl[\frac{\rho+\delta}{a}-\delta(1-\phi)\Biggr]\Biggl(\Delta_1-\frac{1}{\mathrm{EIS}}+\frac{1}{\varepsilon_{CN}}\Biggr)\Biggr\},
+\tag{A15}
+\]
+
+其中 \(\Delta_1=\varepsilon_{CN}^{-1}\varepsilon_{NC}^{-1}-\varepsilon_{CC}^{-1}\varepsilon_{NN}^{-1}\)，\(\Delta_2=\varepsilon_{NC}^{-1}-\varepsilon_{CC}^{-1}\)，\(\Delta=-\varepsilon_{CC}^{-1}[1-(1-\phi)\beta]+\Delta_1\)。效用凹给出 \(\mathrm{EIS}\ge 0\) 与 \(\Delta_1\le 0\)；正常品条件给出 \(\Delta_2\le 0\) 以及 \(\varepsilon_{NN}^{-1}-\varepsilon_{CN}^{-1}\ge 0\)。行列式为正写成
+
+\begin{align}
+\frac{1}{\Delta}\Biggl\{\Biggl(\frac{1}{1-\phi}-\alpha\Biggr)\bigl[1-(1-\phi)\beta-\varepsilon_{CN}^{-1}+\varepsilon_{NN}^{-1}\bigr]\qquad& \nonumber\\
++\beta\frac{1}{\mathrm{EIS}}-\beta\frac{1}{\varepsilon_{NC}}-\alpha\beta(1-\phi)\Biggr\}&>0. \tag{A16}
+\end{align}
+
+弹性都在附录 A.1 末尾、在 NSS 上计算：\(\varepsilon_{NN}^{-1}=(u_{NN}/u_N)N\)，\(\varepsilon_{NC}^{-1}=-C(1)u_{NC}/u_N\)，\(\mathrm{EIS}\) 由 \(-u_{CC}C/u_C\) 定义，\(\varepsilon_{CN}^{-1}=Nu_{CN}/u_C\)。它们都是 \(Q(\gamma)\)、\(\sigma\) 和 \(\chi\) 的函数，所以收入效应只通过 \(Q\) 和这些弹性进入 \(T\) 与行列式。
+
+情形 (i)，\(\gamma=0\)，即 GHH。迹收成
+
+\[
+T=\frac{-\alpha\sigma}{\Delta}\Biggl[\frac{\rho+\delta}{a}-\delta(1-\phi)\Biggr](1+\chi).
+\]
+
+迹为负推出 \(\phi\in(\phi_0,\phi^0)\)，其中
+
+\[
+\phi_0=1-\frac{(1+\chi)(\rho+\delta)}{(1-a)(\rho+\delta)+a\delta(1+\chi)},
+\]
+
+\[
+\phi^0=1-\frac{(1+\chi)(\rho+\delta)}{\bigl[(1-a)(\rho+\delta)+a\delta(1+\chi)\bigr](1+\theta)}.
+\]
+
+\(\theta>0\) 时 \(\phi^0>\phi_0\)。这一端的局部凹退化为 \(\sigma\ge 0\)。行列式为正则要求
+
+\[
+\phi>1-\frac{(1+\chi)(\rho+\delta)}{(1-a)(1+\theta)(\rho+\delta)+a(1+\theta)(\rho+\delta)(1+\chi)},
+\]
+
+而这个下界严格大于 \(\phi^0\)。迹为负的 \(\phi\) 区间与行列式为正的 \(\phi\) 区间不相交，所以 GHH 下局部不确定性不存在。没有收入效应时，第 4 节的期内机制与跨期机制都不成立；附录把这件事落实成两条根不能同时稳定。
+
+情形 (ii)，\(\gamma=1\)，即 KPR。迹为
+
+\[
+T=\frac{1}{\Delta}\Biggl\{\rho(1-\phi)\beta+\alpha\Biggl[\frac{\rho+\delta}{a}-\delta(1-\phi)\Biggr]\Biggl[\frac{-\sigma(1+\chi)Q(1)}{\chi+1-Q(1)}-\sigma\chi-\sigma\Biggr]\Biggr\}.
+\]
+
+存在 \(\rho_1>0\)，使迹为负当且仅当 \(\rho\in(0,\rho_1)\) 且 \(\phi\in\bigl(\max(0,\phi_1),\min(\phi^1,1)\bigr)\)。\(\phi_1\) 与 \(\phi^1\) 是多项式
+
+\[
+(1+\chi)C(\phi)^2-C(\phi)B+D=0
+\tag{A17}
+\]
+
+的两个根，\(C(\phi)=(\rho+\delta)/[\delta(1-\phi)]\)。系数是
+
+\begin{align*}
+B&=\Biggl\{(1+\chi)\bigl[a+a(1+\theta)\bigr]+(1-a)(1+\theta)\frac{\rho+\delta}{\delta}+\Biggl(\frac{1}{\sigma}-2\Biggr)(1-a)\frac{\rho+\delta}{\delta}\Biggr\},\\
+D&=\Biggl\{(1+\chi)a^2(1+\theta)+(1-a)a(1+\theta)\frac{\rho+\delta}{\delta}+\Biggl(\frac{1}{\sigma}-2\Biggr)(1-a)\frac{\rho+\delta}{\delta}\,a(1+\theta)\Biggr\}.
+\end{align*}
+
+\(B^2-4(1+\chi)D>0\) 才有 \(\phi^1>\phi_1\)。把它写成 \(\theta\) 的二次式，需要 \(\theta>\theta^1\ge 0\)，其中
+
+\begin{align*}
+A_1&=(1+\chi)a+(1-a)\frac{\rho+\delta}{\delta},\\
+B_1&=(1+\chi)a+\Biggl(\frac{1}{\sigma}-2\Biggr)(1-a)\frac{\rho+\delta}{\delta},\\
+D_1&=(1+\chi)a^2+(1-a)a\frac{\rho+\delta}{\delta}+\Biggl(\frac{1}{\sigma}-2\Biggr)(1-a)\frac{\rho+\delta}{\delta}\,a,
+\end{align*}
+
+并且 \(A_1^2\theta^2+[2A_1^2+2A_1 B_1-4(1+\chi)D_1]\theta+[(A_1+B_1)^2-4(1+\chi)D_1]>0\)。KPR 的局部凹是
+
+\[
+\sigma\ge\sigma_1(\phi)=\frac{(1+\chi)Q(1)}{(1+\chi)Q(1)+Q(1)+\chi(1+\chi)},
+\]
+
+\[
+Q(1)=\frac{(1+\chi)(1-a)(\rho+\delta)}{\bigl[(\rho+\delta)/(1-\phi)-\delta a\bigr](1+\chi)+(1-a)(\rho+\delta)}.
+\]
+
+\(\sigma_1(\phi)\) 对 \(\phi\) 递减，所以在迹为负的 \(\phi\) 区间上，\(\sigma_1\) 落在 \(\bigl(\sigma_1(\min(\phi^1,1)),\sigma_1(\max(0,\phi_1))\bigr)\) 里。行列式为正要求
+
+\[
+\phi>\frac{\rho+\delta}{\delta}\Biggl[1-\frac{1}{a(1+\theta)}\Biggr].
+\]
+
+在 \(a(1+\theta)<1\) 时右边为负，\(\phi\ge 0\) 自动满足。因此 KPR 下局部不确定性的充要条件是：\(\sigma\ge\sigma_1(\phi)\)，\(\rho\in(0,\rho_1)\)，\(\theta\in(\theta^1,+\infty)\)，以及 \(\phi\in\bigl(\max(0,\phi_1),\min(\phi^1,1)\bigr)\)。脚注说明 \(\rho\) 很小时 \(T<0\) 已经蕴涵 \(\Delta>0\)，同一论证见 Abad, Seegmuller and Venditti (2017)。
+
+中间的 \(\gamma\) 没有闭式。附录用连续性：存在 \(\underline\gamma\in(0,1)\) 与 \(\overline\gamma\in(\underline\gamma,1]\)，使得对 \(\gamma\in(\underline\gamma,\overline\gamma]\)，相应的 \(\underline\phi,\overline\phi,\bar\rho,\underline\theta\) 存在，不确定性当且仅当命题 1 的三个区间同时成立，并且引理 1 已经成立。命题 1 的「当且仅当」对中间 \(\gamma\) 是存在性陈述，不是 \(\underline\theta(\phi)\) 或 \(\underline\gamma(\phi)\) 的显式函数。脚注 17 明确说，和 Guo and Lansing (1998) 不同，本文不能把与不确定性相容的最低 \(\theta\) 和 \(\gamma\) 写成 \(\phi\) 的解析式。
+
+第 4 节把这个判据翻译成两条机制，对象仍是 NSS 附近的劳动、消费和影子价格，不是另一条定理。
+
+期内机制从均衡劳动供给 (30) 读。给定 \(C_t\) 与 \(K_t\)，只要 \(\phi\ge 0\)，\(W_t\) 对 \(N_t\) 为正：累进税下劳动供给在 \((N,W)\) 平面上向上倾斜。\(C\) 或 \(K\) 上升会使供给曲线左移，均衡劳动下降。设想行为人因为 \(\Lambda_t\) 上升而预期资本更高。期内替代效应使他少劳动，供给曲线左移；为了积累资本他还要少消费，期内收入效应再把供给曲线向右推。收入效应占优时，初始的乐观预期提高总劳动和产出。式 (21) 可以改写成
+
+\[
+\dot\Lambda_t=\Lambda_t\Biggl[\rho-\Biggl(1-\frac{1}{\eta_1}\Biggr)\eta(1-\phi)\Biggl(\frac{\bar Y}{Y_t}\Biggr)^\phi\frac{a Y_t}{K_t}\Biggr],
+\]
+
+方括号里后一项就是税后租金 \((1-\tau_{mt})R_t\)。它被代回利用率之后，与 \(K_t^{a(1-\phi)(1+\theta)t_k-1}N_t^{(1-a)(1-\phi)(1+\theta)t_n}\) 同向。资本是预先决定的。乐观预期若提高劳动，只要 \((1-a)(1-\phi)(1+\theta)t_n\) 足够大，税后租金就上升。为了使资本总报酬保持在 \(\rho+\delta_t\)，需要 \(\dot\Lambda_t<0\)，影子价格往稳态回落，局部不确定性才成立。递增报酬太小或税则太累进时，税后租金升不起来，这条回路断掉。脚注 2 补了一句：温和累进本身会削掉较高的资本边际报酬，所以它增加而不是降低得到不确定性的难度；能不确定，是因为收入效应和利用率把劳动反应放大得足够多。
+
+跨期机制从式 (4) 的对数微分出发。资本预先决定，所以
+
+\[
+\frac{\dot W_t}{W_t}=\bigl[(1-a)(1+\theta)t_n-1\bigr]\frac{\dot N_t}{N_t}.
+\]
+
+再用 (12) 和 (13)，得到
+
+\begin{align}
+\Biggl[1-(1-a)(1-\phi)(1+\theta)t_n+\frac{u_{NN}}{u_N}N\Biggr]\frac{\dot N_t}{N_t}\qquad& \nonumber\\
++\frac{C(1)u_{NC}}{u_N}\frac{\dot C_t}{C_t}&=\frac{\dot\Lambda_t}{\Lambda_t}. \tag{31}
+\end{align}
+
+预期资本上升会使 \(\dot\Lambda_t/\Lambda_t<0\)，同时消费下降、劳动上升。不确定性要求这三件事能同时放进 (31)。作者把劳动项的系数叫第一效应，把消费项里 \(-1/\varepsilon_{NC}\) 叫第二效应。按勘注，印刷上的减号与 (31) 的加号不一致；图 2 与正文的定性是：在例子 1 的参数下，第一效应为正并随 \(\gamma\) 下降，第二效应随 \(\gamma\) 上升，并在接近 \(0.513\) 处由负转正。第二效应为负被读成 \(\varepsilon_{NC}>0\)，即消费与劳动的埃奇沃思互补（Edgeworth complementarity）。互补时，少消费会把劳动往下拉，和「劳动必须上升」对着干，(31) 更难成立。
+
+最低外部性随收入效应下降而上升，是这两条机制的比较静态，仍然没有另编号。期内：\(\gamma\) 越大，收入效应越容易占优，总劳动越大，税后资本报酬越高，不确定性越容易；\(\theta\) 越大，资本边际报酬也越高。两者是替代的，所以 \(\gamma\) 变小时，要把不确定性维持住，最低的 \(\theta\) 必须升高。跨期：\(\gamma\) 越大，第二效应越大、第一效应越小，(31) 越容易在「劳动升、消费降、影子价格降」的方向上成立，与不确定性相容的 \(\theta\) 区间就越宽，其左端点因而更低。GHH 下两条机制都不成立，与情形 (i) 一致。KPR 的充要条件在情形 (ii)，但第 3 节的校准在 \(\gamma=1\) 上通不过凹性，所以数值例子到不了这个端点。
+
+## 估计与经验
+
+本文没有估计表，也不用微观数据去估 \(\gamma\)、\(\phi\) 或 \(\theta\)。第 3 节和第 5 节是校准例子，参数来自季度口径和别人已经发表的区间；图 1–3 只画局部动态的区域。
+
+季度基准是 \((a,\delta,\rho)=(0.3,0.025,0.01)\)。由 \(\eta_1=(\rho+\delta)/\delta\) 得 \(\eta_1=1.4\)。美国稳态政府支出与产出之比取 0.2，而稳态平均税率是 \(1-\eta\)，所以 \(\eta=0.8\)。其余参数按两条文献事实来选，不是本文的回归结果。
+
+跨期替代弹性（elasticity of intertemporal substitution, EIS）的经验估计多在 0 到 2 之间；作者采用的较新区间是 2 到 3，来自 Vissing-Jørgensen and Attanasio (2003)，NSV (2013) 也用这一段。劳动的弗里希弹性（Frisch elasticity）方面：不少 RBC 文章把它设成无穷；Rogerson and Wallenius (2009) 的宏观值在 2.25 到 3 之间；Chetty, Guren, Manoli and Weber (2012) 建议集约边际 0.5、广延边际 0.25，两者之和 0.75 常被当成代表性行为人模型里的总工时弹性。Kimball and Shapiro (2003)、Pistaferri (2003)、Domeij and Floden (2006) 给出的男性弗里希弹性在 0.7 到 1 之间。脚注 10 补充 Keane and Rogerson (2012)：宏观常用的弗里希弹性在 1 到 2。本文的数值例子用的是总工时弹性这一档，而不是 2 以上的宏观校准。
+
+NSS 上的两个弹性定义为
+
+\begin{align}
+-\frac{1}{\mathrm{EIS}}&\equiv\frac{u_{CC}}{u_C}C(1)=\frac{\gamma(1-\gamma)Q(\gamma)}{(\chi+1)-\gamma Q(\gamma)}-\frac{(\chi+1)-\gamma Q(\gamma)}{(\chi+1)-Q(\gamma)}\,\sigma, \tag{28}\\
+\frac{1}{\mathrm{Frisch}}&=\frac{1}{\varepsilon_{NN}}-\frac{1}{\varepsilon_{CN}}. \tag{29}
+\end{align}
+
+式 (29) 在税率和收入边际效用保持不变时，从 \(C\) 与 \(N\) 的最优条件推出。例子取 \(\phi=0.042\)、\(\chi=0.54\)、\(\sigma=0.375\)。Dromel and Pintus (2008) 报告美国 1940–1993 年税率累进程度在 4% 到 11% 之间，平均大约 6%。\(\phi=0.042\) 落在这个区间的下半，低于 6% 的平均值，作者称之为温和累进。\(\sigma=0.375\) 使消费的 EIS 落在 \((2.6908,2.9693)\)，对上 Vissing-Jørgensen and Attanasio (2003) 的 2 到 3。\(\chi=0.54\) 使弗里希弹性落在 \((0.7271,0.8035)\)，靠近 Chetty et al. (2012) 的总工时弹性 0.75，也落在男性估计 0.7 到 1 里面。这两个区间是 \(\gamma\) 在后文扫描范围内 EIS 与弗里希弹性的取值范围，不是某一个 \(\gamma\) 上的单点。
+
+在这组 \((\phi,\chi,\sigma)\) 下，温和累进的所得税在 \(\gamma\in(0.8350,0.99)\) 上可以引出不确定性。脚注 12：\(\gamma=1\) 时局部凹不成立，所以 KPR 端点在这个校准里不确定不了，尽管附录 A.3 给出了 KPR 的解析条件。引致不确定性的最低外部性大约是 0.1480。Basu and Fernald (1997) 与 Burnside, Eichenbaum and Rebelo (1995) 对美国总量规模报酬的估计在 1.05 到 1.15，对应的外部性大约是 0.05 到 0.15。0.1480 贴着这个区间的上沿，作者只写「不确定性有可能出现」，并说明 \(\gamma\) 的现实取值尚未被确认。脚注 13 把这个未确认指向 Khan and Tsoukalas (2011) 与 Schmitt-Grohé and Uribe (2012)。
+
+图 1 的标题是 *Local dynamics*，图内标题是 *Indeterminacy Region*，参数标为 \(\phi=0.042\)、\(\chi=0.54\)、\(\sigma=0.375\)。横轴是外部性，大约从 0.1 画到 0.5；纵轴是 \(\gamma\)，大约从 0.82 画到 1。图例 “2 stable roots” 的加号区域就是两条稳定根，即连续时间下的汇。区域在一条向右下倾斜的边界右侧：\(\gamma\) 接近 0.835 时，只有很高的外部性还在区域内；\(\gamma\) 接近 0.99 时，左边界退到大约 0.15，与正文的最低值 0.1480 对应。\(\gamma=1\) 没有被涂上。这张图就是「最低外部性随收入效应上升而下降」的图像，样本是上述季度校准，不是估计的置信带。
+
+第 4 节在同一校准上解释图 1。平税是脚注 14 的对照：\(\phi=0\) 时，本文发现 \(\theta=0.098\) 即可不确定，这是 Jaimovich (2008) 讨论过的不变税率情形。没有产能利用率时，即便有收入效应，不确定性仍需要 Benhabib and Farmer (1994) 那种很大的递增报酬。脚注 15 指出 Jaimovich (2008) 能用很小的收入效应得到不确定性，是因为他的效用里还有状态变量 \(X_t\)，本文的 (8) 没有这一项。有累进税时，作者把「小而现实」的外部性写成 \(\theta=0.148\)。
+
+跨期例子把 \(\theta\) 固定在 0.2，其余仍是 \(\chi=0.54\)、\(\sigma=0.375\)、\(\phi=0.042\)。图 2 上图是第一效应，下图是第二效应，横轴都是 \(\gamma\in[0,1]\)。第一效应全程为正，从 \(\gamma=0\) 附近的约 1.15 平滑降到 \(\gamma=1\) 附近的约 0.78。第二效应从约 \(-0.85\) 升到约 \(0.6\)，在 \(\gamma_1\) 附近穿过 0，正文说 \(\gamma_1\) 接近 0.513。因此 \(\gamma\in[0,\gamma_1)\) 时第二效应为负，\(\gamma\in[\gamma_1,0.99)\) 时为正。在这组 \(\theta=0.2\) 上，\(\gamma\in[0,0.967)\) 时第一效应仍然太大、第二效应为负或只是小的正数，式 (31) 不能配合「劳动升、消费降、影子价格降」；\(\gamma\in[0.968,0.99)\) 时第一效应已经足够小、第二效应足够大，不确定性才可能。印刷上的 \([0,968,0.99)\) 按此读成 \([0.968,0.99)\)。这个 0.2 高于图 1 的最低外部性 0.148，所以不确定的 \(\gamma\) 区间比 \((0.8350,0.99)\) 更窄，只剩靠近上端的一段。
+
+把累进程度从 0.042 提高到 0.06，与不确定性相容的最低 \(\gamma\) 和最低 \(\theta\) 变成 0.85 和 0.1680，都高于 \(\phi=0.042\) 时的 0.8350 和 0.1480。期内的理由是：\(\phi\) 更大时，税后资本报酬更难被乐观预期推高，必须用更大的 \(\gamma\) 和 \(\theta\) 去补。跨期这边，\(\phi\) 如何进入第一效应难以定号，所以不能仅从 (31) 断定这两个最小值一定上升。脚注 17 把「可能上升」限制在数值结果上。
+
+第 4 节末尾留下两个作者自己标出的问题，都不是新的命题。其一，\(\gamma\) 的现实值还没有被确认：Khan and Tsoukalas (2011) 偏向大的 \(\gamma\)，Schmitt-Grohé and Uribe (2012) 得到接近 0 的 \(\gamma\)。Abad et al. (2017) 的图 2 在劳动税的预算平衡规则下也需要 \(\gamma\in(0.89,0.97)\)。本文的目标因此是理论性的：在局部不确定性上比较收入效应、税率累进程度和生产外部性三个量。其二，预算平衡规则（balanced-budget rule）本身可能是不确定性的来源。Schmitt-Grohé and Uribe (1997) 里，预算平衡下的累退劳动所得税可以导致不确定性；本文则是同一类规则下，温和累进加上温和递增报酬也可以。作者猜测单是这条规则就会让不确定性更容易，但没有把政府债务或非平衡预算放进模型去比。
+
+第 5 节把同一经济改成离散时间，检查连续时间的结论是否还在。NSV 对自己的模型不能断定离散时间比连续时间更容易或更难不确定。本文的结论相反：同一累进程度下，离散时间里引致不确定性所需的最低生产外部性更大，所以不确定性更不容易出现；与之相伴的 \(\gamma\) 区域也更小。这不是编号命题，是第 5 节的数值比较。
+
+离散时间的行为人问题是
+
+\[
+\max\sum_{t=0}^{+\infty}\beta_1^t u(C_t,N_t),
+\tag{32}
+\]
+
+\[
+K_{t+1}=(1-\tau_t)(R_t K_t+W_t N_t)-C_t+(1-\delta_t)K_t,
+\tag{33}
+\]
+
+\(\beta_1\in(0,1)\)，\(K_0\) 给定。其余符号与连续时间相同。动态系统是 (34)–(38)：消费与劳动的期内条件仍是 (34)、(35)，产出仍是 (36)，资本累积是 (38)。影子价格改成欧拉方程
+
+\[
+\Lambda_{d,t}=\beta_1\Lambda_{d,t+1}\Biggl[1-\delta_{t+1}+\eta(1-\phi)\Biggl(\frac{\bar Y}{Y_{t+1}}\Biggr)^\phi\frac{a Y_{t+1}}{K_{t+1}}\Biggr],
+\tag{37}
+\]
+
+\(\Lambda_{d,t}\) 是资本的影子价格。令 \(\rho_1=1/\beta_1-1\)，正规化稳态的构造与连续时间相同，只是把 \(\rho\) 换成 \(\rho_1\)：\(K_d(1)=M_{d0}\)，\(C_d(1)=M_{d1}\)，\(B_d^*\) 由 (39) 给出，结构与 (25) 一样。
+
+数值上取季度 \((a,\delta,\beta_1)=(0.3,0.025,0.99)\)，因而 \(\rho_1=1/0.99-1\)，与连续时间的 \(\rho=0.01\) 接近但并不相等。\(\chi\)、\(\sigma\)、\(\phi\) 仍是 0.54、0.375、0.042。最低生产外部性变成 0.174，大于连续时间的约 0.148；不确定的 \(\gamma\) 区域也更小。图 3 的标题是 *Local dynamics in the discrete-time model*，图内仍标 \(\phi=0.042\)、\(\chi=0.54\)、\(\sigma=0.375\)，图例同样是 “2 stable roots”。横轴外部性大约从 0.2 画到 0.5，纵轴 \(\gamma\) 大约从 0.84 画到 1.02。加号区域仍是一条向右下的边界右侧，但左端点整体右移，高 \(\gamma\) 处也到不了连续时间图 1 里接近 0.15 的位置，与正文的 0.174 一致。云点在 \(\gamma=1\) 之下停止。
+
+直觉引自 Anagnostopoulos and Giannitsarou (2013)。不确定性要求今天的投资被预期影响得足够强，初始预期才能自我实现。决策所覆盖的时期越短，预期对当期选择的作用越强，不确定性越容易。连续时间里投资决策是瞬时的，所以比离散时间更容易不确定。第 6 节把全文收成三句：收入效应大、生产外部性合理地高时，温和累进可以不稳定；累进程度现实地低时，收入效应与最低外部性负相关；离散时间里不确定性更不容易。这三句分别对应命题 1 加图 1、第 4 节的比较静态，以及第 5 节的 0.174 对 0.148。
+
+## 文献谱系
+
+不确定性由外部性产生的这一支，是模型的起点，不是被估计的对象。Benhabib and Farmer (1994) 给出单部门基准：正的闲暇收入效应之下，要有足够大的生产外部性才不确定。Benhabib and Farmer (1999) 只在脚注 1 里被当成综述，不进入公式。Wen (1998) 提供产能利用率、折旧函数 \(\delta=e^{\eta_1}/\eta_1\)，以及「有效规模报酬可以超过社会规模报酬、从而较小外部性即可不确定」这一技术事实；本文的 (1)、(14) 和有效报酬 \(\alpha,\beta\) 都从这里来。Jaimovich (2008) 是收入效应这一维的前驱：没有收入效应可以推翻 Benhabib and Farmer (1994)，很小的收入效应又可以恢复不确定性。本文脚注 14 在平税上得到 \(\theta=0.098\)，脚注 15 说明他的效用还含状态变量 \(X_t\)，所以不能把那个「很小的收入效应」直接搬到 (8)。
+
+偏好这一支决定 \(\gamma\) 的含义。Jaimovich and Rebelo (2009) 引入可变收入效应，使新闻冲击能驱动周期；本文只用偏好，不做新闻冲击。NSV (2013) 修改 JR 偏好，并证明修改式与原式稳态相同、局部动态等价。引理 1 就是他们的引理 2。他们在内生消费税和预算平衡下用期内、跨期机制解释不确定性；本文把同一对机制改写到所得税和产能利用率上。GHH 即 Greenwood, Hercowitz and Huffman (1988)，对应 \(\gamma=0\)，附录证明此时不确定性不存在。KPR 即 King, Plosser and Rebelo (1988)，对应 \(\gamma=1\)，附录给出充要条件，但校准例子因为凹性失败到不了这一点。
+
+税与稳定化这一支是被改写的对象。Guo and Lansing (1998) 在可加可分偏好下得到：税则越累退越容易不确定，越累进越容易确定，累进税因而能稳住带递增报酬的单部门经济。本文的税表 (10)–(11) 沿用他们，结论的方向在 \(\phi\ge 0\) 且 \(\gamma\) 较大时反过来。Chen and Guo (2013) 只提供家庭预算对 \((K,C,N)\) 联合凹、从而 \(\phi\ge 0\) 这一限制；他们文中的生产性政府支出不在本文，\(G_t\) 是纯漏出。Dromel and Pintus (2008) 的角色是提供美国 1940–1993 年累进程度 4%–11%、平均约 6% 这一校准目标，并在标题上问累进所得税是否稳定；本文用 \(\phi=0.042\) 与 \(0.06\) 回答「温和累进可以不稳定」。Schmitt-Grohé and Uribe (1997) 说明预算平衡下的累退劳动税可以不确定；本文第 4 节用它来怀疑预算平衡规则本身，而不是去复制他们的劳动税。Abad, Seegmuller and Venditti (2017) 在不可分偏好和预算平衡下同样需要很大的 \(\gamma\)（他们图 2 是 \((0.89,0.97)\)），附录还借用他们「\(\rho\) 很小时负迹蕴涵 \(\Delta>0\)」的论证。
+
+校准数字的来源各自只钉一个参数，不进入证明。Basu and Fernald (1997)、Burnside, Eichenbaum and Rebelo (1995) 给出美国总量规模报酬 1.05–1.15，用来判断 \(\theta\approx 0.148\) 是否还在经验范围的边缘。Vissing-Jørgensen and Attanasio (2003) 钉 EIS 的 2–3，从而钉 \(\sigma=0.375\)。Chetty et al. (2012)、Rogerson and Wallenius (2009)、Keane and Rogerson (2012)、Kimball and Shapiro (2003)、Pistaferri (2003)、Domeij and Floden (2006) 只用来选择弗里希弹性的目标区间，从而钉 \(\chi=0.54\)；本文没有采用其中较高的宏观弹性。Khan and Tsoukalas (2011) 与 Schmitt-Grohé and Uribe (2012) 的角色是互相冲突的 \(\gamma\) 证据：前者偏向大 \(\gamma\)，后者接近 0。本文不裁决，只说明自己要的 \(\gamma>0.835\) 尚未被确认。Anagnostopoulos and Giannitsarou (2013) 只解释第 5 节：决策期越短，预期越能支配当期投资，不确定性越容易，所以连续时间比离散时间更容易不确定。
+
+## 明确不覆盖
+
+本文不估计 \(\gamma\)、\(\phi\) 或 \(\theta\)，也不报告标准误。图 1–3 是确定性系统在校准网格上的稳定根区域，不是回归的拟合。
+
+没有太阳黑子的显式构造，没有脉冲响应，没有福利比较。局部不确定性只说明收敛到 NSS 的均衡路径不止一条；这些路径能否被外生的预期冲击选择，正文没有再做。
+
+政府支出不进入效用或生产函数。Chen and Guo (2013) 的生产性公共支出、以及政府债务、非平衡预算，都不在模型里。第 4 节对「预算平衡规则本身让不确定性更容易」的怀疑因此停在猜测。
+
+\(\phi\ge 0\) 把累退税排除在外。Guo and Lansing (1998) 关于累退税更容易不确定的那一支，不能在本文的二阶条件内重现，也不能被本文的数值反驳。
+
+中间 \(\gamma\) 的临界值 \(\underline\gamma,\overline\gamma,\underline\theta,\underline\phi,\overline\phi,\bar\rho\) 只有存在性。脚注 17 承认不能把最低 \(\theta\)、最低 \(\gamma\) 写成 \(\phi\) 的解析函数。\(\phi\) 从 0.042 升到 0.06 时最小值上升，只是两组校准的比较。
+
+离散时间没有单独的充要条件，只有 \(\beta_1=0.99\) 下最低外部性 0.174 大于连续时间约 0.148 这一次计算。两边的时间偏好也不完全相同：连续时间用 \(\rho=0.01\)，离散时间用 \(1/0.99-1\)。
+
+\(\gamma=1\) 在基准校准上违反引理 1，所以附录里 KPR 的解析窗口没有被图 1 实现。\(\gamma\) 靠近 0 的区域，包括 GHH，在命题 1 和图 1 里都不确定不了。单部门、代表性行为人、封闭经济、没有货币、没有随机技术冲击。
+
+## 阅读路径
+
+先读第 1 节的两句贡献，对照 Guo and Lansing (1998) 的方向，再读第 2 节的 (8)、(10)、(11) 和 \(\phi\ge 0\)。引理 1 与命题 1 是全文的解析核心；若只想看端点，直接读附录 A.3 的情形 (i) 与 (ii)，中间 \(\gamma\) 的临界值不要当成闭式。数值上先看第 3 节的参数来源和图 1 的向右下边界，再用第 4 节的 (31) 与图 2 理解为什么 \(\theta=0.2\) 时 \(\gamma\) 必须靠近 0.97。第 5 节只需要记住 0.174 对约 0.148，以及决策期长度的直觉。附录 A.2 的雅可比四元是 (27) 的系数，读命题时不必逐项展开。
+
+## 术语对照
+
+| 中文 | English |
+|---|---|
+| 局部不确定性 | local indeterminacy |
+| 实际经济周期 | real business cycle |
+| 产能利用率 | capacity utilization |
+| 生产外部性 | productive externality |
+| 递增报酬 | increasing returns |
+| 收入效应 | income effect |
+| 累进（累退）税则 | progressive (regressive) tax schedule |
+| 稳定化政策 | stabilization policy |
+| 正规化稳态 | normalized steady state |
+| 跨期替代弹性 | elasticity of intertemporal substitution |
+| 弗里希弹性 | Frisch elasticity |
+| 预算平衡规则 | balanced-budget rule |
+| 影子价格 | shadow price |
+| 期内机制 / 跨期机制 | intratemporal / intertemporal mechanism |
+| 第一效应 / 第二效应 | first effect / second effect |
+| 埃奇沃思互补 | Edgeworth complementarity |
+| 有效报酬 | effective returns（\(\alpha,\beta\)） |
+| 局部凹 | locally concave |
+| JR 偏好 | Jaimovich–Rebelo preferences |
+| KPR 偏好 | King–Plosser–Rebelo preferences |
+| GHH 偏好 | Greenwood–Hercowitz–Huffman preferences |
+
+术语表里没有上表各词。JR、KPR、GHH 后文用缩写。
+
+## 来源定位
+
+笔记依据 `papers/zhang-2021-income-effects-stabilization-policy-and.pdf`，共 25 页。生产与外部性是 (1)–(5)，折旧与效用是第 2 节 \(\delta_t=e_t^{\eta_1}/\eta_1\) 与 (8)，税表是 (10)–(11)，一阶条件是 (12)–(16)，约化均衡是 (18)–(22)，稳态与 \(B^*\) 是 (23)–(25)，局部系统是 (27)。引理 1 是 (26)，证明在附录 A.1，\(Q(\gamma)\) 是 (A9)。命题 1 在第 2 节末，迹与行列式是 (A15)–(A16)，GHH 与 KPR 是附录 A.3 的情形 (i)、(ii)，KPR 的 \(\phi\) 根来自 (A17)。校准与弹性定义是第 3 节的 (28)–(29) 与图 1。劳动供给、改写后的 (21)、跨期方程是第 4 节的 (30)、(31) 与图 2。离散时间是 (32)–(39) 与图 3。雅可比四元在附录 A.2，其中 \(J_{11}=-\rho(1-\phi)\beta v_5\)，\(J_{12}=-\rho[(1-\phi)(\alpha+\beta v_6)-1]\)，\(J_{21}\) 与 \(J_{22}\) 含因子 \((\rho+\delta)/a-\delta(1-\phi)\)。

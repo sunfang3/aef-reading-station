@@ -1,0 +1,414 @@
+---
+title: "短期与长期信息并存时的垄断知情交易"
+subtitle: "Noh、Choi, Annals of Economics and Finance (2009)"
+description: "同一名知情交易者同时垄断一期即公开的短期信息和直到最后一期才公开的长期信息。线性均衡的充要条件是定理 1 的差分方程组；四期、流动性指令方差为 1 的求解用来比较两类信息的交易强度、释放份额和剩余长期方差。"
+date: 2009-11-01
+categories: [AEF2009, 知情交易, Kyle模型, 长短信息]
+paper-id: noh-2009-strategic-trading-of-informed-trader-with
+lang: zh-CN
+---
+
+## 导览
+
+| 项目 | 内容 |
+|---|---|
+| 作者 | 两位，与目录一致。Chanwoo Noh 与 Sungsub Choi。首页没有汉字姓名。两人都是浦项工科大学数学系（Department of Mathematics, Pohang University of Science and Technology），地址都印成 San 31, Hyoja-dong, Namgu, Pohang, 790-784, S. Korea。只有 Noh 印了电邮 `field1@postech.ac.kr`。Choi 的首页地址块没有电邮 |
+| 星号 | 标题和两位作者名上都没有星号。全文没有星号脚注，也没有编号脚注 |
+| 出处 | *Annals of Economics and Finance*，第 10 卷第 2 期，期刊页 351–365。首页刊头印 `ANNALS OF ECONOMICS AND FINANCE 10-2, 351–365 (2009)`。刊头的 `10-2` 与官方第 10 卷第 2 期一致，没有卷期冲突。运行页眉是 *STRATEGIC TRADING OF INFORMED TRADER* 与 *CHANWOO NOH AND SUNGSUB CHOI* |
+| 书目题名 | 印出的英文标题在 *Short-* 后换行，下一行以 *and Long-Lived Information* 起句，连读是 *Strategic Trading of Informed Trader with Monopoly on Short- and Long-Lived Information*。关键词行印 *Short- and long-lived information*。目录字符串是 *Strategic Trading of Informed Trader with Monopoly on Short-and Long-Lived Information*，*Short-* 与 *and* 之间没有空格。笔记用印出标题。文件名在 *with* 处截断，笔记不改文件名 |
+| DOI | 官方记录未见 DOI。页 351 下方的 `1529-7373/2009` 是刊号片段，不是 DOI。原文 URL：<http://aeconf.com/Articles/Nov2009/aef100206.pdf> |
+| 日期 | 2009 年 11 月（YAML 记该月 1 日；日未知。URL 路径为 `Nov2009`。`pdfinfo` 的 CreationDate 是 2009-10-05，是排版日期，不是发行日） |
+| 页数 | 15（`pdfinfo`；与期刊页 351–365 一致） |
+| 分类号 | 关键词：Kyle model; Informed trader; Short- and long-lived information; Market equilibrium。JEL：G14, D82 |
+
+本文保留 Kyle（1985）的三类参与者：一名风险中性的垄断知情交易者（informed trader）、指令外生的流动性交易者（liquidity traders），以及按条件期望定价的做市商（market maker）。Kyle 只给这名交易者一则贯穿全部交易期的长期信息（long-lived information）。本文让同一人再垄断每一期新到、期末即公开的短期信息（short-lived information）。摘要说找到了市场均衡的充要条件，并写成差分方程组（difference equation system），还给出算法，用来看两类信息怎样互相改变交易强度。正文把充要条件收在线性均衡上，编号是定理 1，式 (6)–(14)；算法和存在性在附录 B、C，编号是命题 1 和命题 2。第 3 节不是估计，是 \(N=4\)、\(\eta^2=1\) 下对这个方程组的求解。Kyle 是被引用的模型，不是本文作者。本笔记不与其他 Kyle 模型或知情交易笔记合并。
+
+下面几处会改变差分系统能不能按页面上的一行来读。导览只作索引，论证放在对应小节。
+
+1. 摘要写的是市场均衡的充要条件。第 2 节和定理 1 写的是线性均衡。附录的逆命题也只回到式 (3)–(5) 这一类线性策略和线性定价。
+2. 式 (4)、式 (6)、式 (7) 把短期斜率记成 \(\lambda_{1n}\)、长期斜率记成 \(\lambda_{2n}\)。式 (5) 的价格和第 3 节的市场深度却印成 \(\lambda_{n1}+\lambda_{n2}\)，下标顺序对调。下文只使用 \(\lambda_{1n},\lambda_{2n}\)。
+3. 式 (8) 是由式 (7) 和式 (14) 推出的等价写法。附录 A 的最后一行是 \(\bar\tau_n^2=(\lambda_{2n}/\beta_{2n})(\beta_{1n}^2\sigma_n^2+\eta^2)\)。式 (A.5) 的印刷没有把 \((\varphi_n^2/\lambda_{1n}^2)\sigma_n^2+\eta^2\) 括在一起，按字面可以把 \(\eta^2\) 放在分数外面；能推出印出的式 (A.6) 的是带括号的读法。
+4. 附录 B 把 \(\lambda_{2n}\) 的根区间写成 \((0,1/(2\alpha_n))\)。终端条件是 \(\alpha_N=0\)，这个区间没有定义。
+5. 命题 1 把 \(f'(0)\) 的极限印成 \(3\alpha_n^2\sigma_n^2\varphi_n^2\)。把 \(\underline\varphi_n=\tfrac12-\bar\tau_n^2/\sigma_n^2\) 代入所印的导数，得到的是 \(3\alpha_n\sigma_n^2\varphi_n^2\)。命题 2 的证明引用 Remark 3.1，全文没有这条注。式 (A.12) 的根号排版断开，不能当成已核对的闭式。
+
+## 问题与模型
+
+### 第 1 节：参与者不动，信息从一则改成两则
+
+第 1 节没有模型。它先用 Kyle（1985）固定市场结构。离散多期里有三类人。知情交易者风险中性，在交易开始前收到关于未来资产价值的私人信息，并且整段交易期只有她知道；她每期交市价指令（market order），最大化总利润。流动性交易者的指令外生。做市商定出清价格。Kyle 得到线性均衡：知情交易者在早期压低指令，把信息留到后期换更大利润；价格随着私人信息被释放而逐渐有效。这段是本文要保留的基准行为，不是本文的定理。
+
+随后的文献按「本文不走的方向」分成四组，角色留到文献谱系。Holden and Subrahmanyam（1992）与 Foster and Viswanathan（1993，1994，1996）是多名、信息互不对称的交易者。Bernhardt and Miao（2004）、Foster and Viswanathan（1990）与 Back and Pedersen（1998）是长期信息每期或连续到达。Holden and Subrahmanyam（1994）与 Baruch（2002）是风险厌恶的知情交易者。Spiegel and Subrahmanyam（1992）与 Bernhardt and Massoud（1999）把外生流动性指令换成内生的、对价格敏感的风险厌恶交易者。正文把前一组 Kyle 流动性交易者称为非理性的，用来对照最后这一组；本文自己的模型仍用外生指令。
+
+和上述扩展对置的是 Admati and Pfleiderer（1988）：知情交易者对信息的垄断只维持一个交易期，该期结束后信息公开，因此没有动机把信息留到以后。这是本文短期信息的来源，但本文不引进他们那种可以挑选交易时段的流动性交易者。
+
+本文的改动只有一句：参与者与 Kyle 相同，信息分成短期和长期两类，并且假定由同一个人垄断。理由是「有信息优势的人很可能两类都有」，不是从谁观察到信号的机制推出来的。第 2 节给出线性均衡的差分条件和解法，第 3 节在不同的初始垄断信息量上算均衡，并和第 3 节所说的「只持有其中一类」比较市场有效性。第 4 节是结论。
+
+### 第 2 节：清算价值、谁在何时看见什么、价格怎样定
+
+一种证券交易 \(N\) 期。清算价值
+
+\[
+v=\sum_{n=1}^{N}s_n+l.
+\]
+
+\(s_n\) 相互独立，\(s_n\sim N(0,\sigma_n^2)\)，\(\sigma_n^2>0\)。\(l\sim N(0,\tau^2)\)，\(\tau^2>0\)，且与全部 \(s_n\) 独立。参与者的先验因此是均值为 0、方差为 \(\sum_{n=1}^{N}\sigma_n^2+\tau^2\) 的正态。先验均值被定成 0，后面的定价规则不必再写截距。
+
+知情交易者在第 1 期初同时收到 \(l\) 和 \(s_1\)，在以后每一期 \(n=2,\ldots,N\) 的期初收到 \(s_n\)。每一期交易结束时，当期的 \(s_n\) 向公众公开；\(l\) 一直隐瞒到最后一笔交易完成。因此她对 \(v\) 的信息逐期变精，到最后一期已经知道确切的 \(v\)：此前各期的 \(s_t\) 已经公开，当期的 \(s_N\) 刚到手，\(l\) 从第 1 期就在她手里。\(s_n\) 只在一期之内由她独占，称为短期信息；\(l\) 称为长期信息。她在第 \(n\) 期根据私人信息选择指令 \(x_n\)。
+
+流动性交易者提交 \(u_n\sim N(0,\eta^2)\)，各期独立，并且与模型里所有其他随机变量独立。从他们的指令里不能推断 \(v\)。做市商只看见总指令 \(y_n=x_n+u_n\)，看不见拆开的 \(x_n\) 和 \(u_n\)；定价之后才把 \(y_n\) 公开。
+
+市场有效性条件（market efficiency condition）是：价格等于给定当期总指令和当时公开信息后 \(v\) 的条件期望，从而使做市商的期望利润为零。公开信息是
+
+\[
+\Phi_n=\{s_1,\ldots,s_{n-1},y_1,\ldots,y_{n-1}\}.
+\]
+
+第 \(n\) 期价格是式 (1)：
+
+\[
+p_n=E[v\mid\Phi_n,y_n]
+=\sum_{t=1}^{n-1}s_t+E[s_n\mid y_n]+E[l\mid y_1,\ldots,y_n].
+\]
+
+前两项用了三件独立性：\(t<n\) 的 \(s_t\) 在定价时已经公开；\(s_{n+1},\ldots,s_N\) 与 \(y_1,\ldots,y_n\) 独立，条件期望是 0，所以不出现；\(s_n\) 与 \(y_1,\ldots,y_{n-1}\) 独立，因此对 \(s_n\) 的条件可以只保留 \(y_n\)。最后一项用 \(s_t\) 与 \(l\) 独立，更新 \(l\) 时不必再把已公开的 \(s\) 写进条件。这是半强式的条件期望定价，正文的用语是市场有效性条件，不另叫半强式。
+
+从第 \(n\) 期到第 \(N\) 期的利润是
+
+\[
+\pi_n=\sum_{t=n}^{N}(v-p_t)x_t.
+\]
+
+均衡中她选择 \(x_n,\ldots,x_N\)，以最大化 \(E[\pi_n\mid\Phi_n^I]\)。她的信息是 \(\Phi_n^I=\Phi_n\cup\{l,s_n\}\)。目标里没有风险厌恶系数，也没有跨期贴现。第 1 节说参与者与 Kyle 相同，Kyle 的知情交易者在那里被写成风险中性；本文的目标函数本身就是条件期望利润。
+
+### 线性猜想：价值函数带交叉项，指令是两则信号的线性组合
+
+线性均衡不是先证出来的，而是先写成带待定系数的形式，再求这些系数的充要关系。第 \(n\) 期价值函数（value function）\(V_n=\max E[\pi_n\mid\Phi_n^I]\) 被猜想成式 (2)：
+
+\[
+V_n=\xi_{n-1}s_n^2+\alpha_{n-1}(l-\bar l_{n-1})^2+\mu_{n-1}s_n(l-\bar l_{n-1})+\psi_{n-1}.
+\]
+
+\(\bar l_0=0\)，\(\bar l_{n-1}=E[l\mid y_1,\ldots,y_{n-1}]\)（\(n\ge 2\)）。系数 \(\xi,\alpha,\mu,\psi\) 的下标是 \(n-1\)，状态是第 \(n\) 期的 \(s_n\) 和长期信息的预测误差。交叉项 \(\mu_{n-1}s_n(l-\bar l_{n-1})\) 是两类信息在价值里的乘积，不是交易强度本身。常数项 \(\psi\) 吸收不依赖当期这两则信号的期望利润。
+
+指令被猜想成式 (3)：
+
+\[
+x_n=\beta_{1n}s_n+\beta_{2n}(l-\bar l_{n-1}).
+\]
+
+\(\beta_{1n},\beta_{2n}\) 是她对短期信息和长期信息的交易强度（trading intensity）：指令与「自己的信号减去市场预期」成比例。做市商的更新被猜想成式 (4)：
+
+\[
+E[s_n\mid y_n]=\lambda_{1n}y_n,\qquad \bar l_n=\bar l_{n-1}+\lambda_{2n}y_n.
+\]
+
+于是均衡价格是式 (5)，印刷下标写成 \(\lambda_{n1}+\lambda_{n2}\)：
+
+\[
+p_n=\sum_{t=1}^{n-1}s_t+\bar l_{n-1}+(\lambda_{1n}+\lambda_{2n})y_n.
+\]
+
+\(\lambda_{1n},\lambda_{2n}\) 是做市商对短期信息和长期信息的斜率。市场深度（market depth）是 \(1/(\lambda_{1n}+\lambda_{2n})\)：两个斜率越大，指令对价格的冲击越大，市场越不流动。深度用的是两则信息的斜率之和，因为价格对 \(y_n\) 只有一个系数。
+
+长期信息在第 \(n\) 次交易之后仍只属于她的数量是条件方差
+
+\[
+\bar\tau_n^2=\mathrm{Var}(l\mid y_1,\ldots,y_n)=\mathrm{Var}(l-\bar l_n).
+\]
+
+\(\bar\tau_{n-1}^2-\bar\tau_n^2\) 是通过 \(x_n\) 释放给市场的那一部分。短期信息也可以写成 \(\bar\sigma_n^2=\mathrm{Var}(s_n\mid y_n)\)，但正文接着说这个读法没有意义：价格定出之后 \(s_n\) 就成为公开信息，不会被带到下一期。第 3 节仍然把 \(\bar\sigma_n^2/\sigma_n^2\) 画成「剩余短期信息的比例」，指的是指令没有揭示的那一份额，不是跨期存货。
+
+## 识别或主要命题
+
+### 定理 1：线性均衡的充要条件是一套向后的差分方程
+
+定理 1（第 2 节；证明在附录 A）。给定 \(\sigma_t^2\)（\(t=1,\ldots,N\)）、\(\tau^2\) 和 \(\eta^2\)，终端值 \(\alpha_N=\xi_N=\mu_N=\psi_N=0\)。在这个终端条件下，线性均衡的充要条件是：对 \(n=1,\ldots,N\)，
+
+\begin{align}
+\beta_{1n}&=\frac{1}{2\gamma_n},&
+\beta_{2n}&=\frac{1-2\alpha_n\lambda_{2n}}{2\gamma_n}, \tag{6}\\[4pt]
+\lambda_{1n}&=\frac{\beta_{1n}\sigma_n^2}{\beta_{1n}^2\sigma_n^2+\beta_{2n}^2\bar\tau_{n-1}^2+\eta^2},&
+\lambda_{2n}&=\frac{\beta_{2n}\bar\tau_{n-1}^2}{\beta_{1n}^2\sigma_n^2+\beta_{2n}^2\bar\tau_{n-1}^2+\eta^2}, \tag{7}
+\end{align}
+
+以及
+
+\[
+\bar\tau_n^2=\beta_{2n}^{-1}\lambda_{2n}(\beta_{1n}^2\sigma_n^2+\eta^2), \tag{8}
+\]
+
+二阶条件是
+
+\[
+\gamma_n=\lambda_{1n}+\lambda_{2n}(1-\alpha_n\lambda_{2n})>0.
+\]
+
+价值函数系数的递推是
+
+\begin{align}
+\alpha_{n-1}&=\alpha_n+\beta_{2n}(1-2\alpha_n\lambda_{2n})-\beta_{2n}^2\gamma_n, \tag{9}\\
+\xi_{n-1}&=\beta_{1n}\bigl\{1-\lambda_{1n}\beta_{1n}-\beta_{1n}\lambda_{2n}(1-\alpha_n\lambda_{2n})\bigr\}, \tag{10}\\
+\mu_{n-1}&=\beta_{2n}+\beta_{1n}(1-2\alpha_n\lambda_{2n})-2\beta_{1n}\beta_{2n}\gamma_n, \tag{11}\\
+\psi_{n-1}&=\psi_n+\alpha_n\lambda_{2n}^2\eta^2+\xi_n\sigma_{n+1}^2. \tag{12}
+\end{align}
+
+条件方差是
+
+\begin{align}
+\bar\sigma_n^2&=(1-\beta_{1n}\lambda_{1n})\sigma_n^2, \tag{13}\\
+\bar\tau_n^2&=(1-\beta_{2n}\lambda_{2n})\bar\tau_{n-1}^2,\qquad \bar\tau_0^2=\tau^2. \tag{14}
+\end{align}
+
+对象是式 (2)–(5) 里的全部系数，不是任意策略空间里的均衡。结论是：这些等式同时成立，当且仅当式 (3) 的指令和式 (5) 的价格构成线性均衡。式 (8) 与式 (14) 不是两条独立的方差定律。附录 A 在式 (14) 和式 (7) 之下把剩余长期方差改写成式 (8)。
+
+证明按归纳，不把差分系统再拆成口号。假设式 (2) 在 \(n+1\) 成立，则
+
+\[
+V_n=\max_{x_n}E[(v-p_n)x_n+V_{n+1}\mid\Phi_n^I].
+\]
+
+\(V_{n+1}\) 里有 \(\xi_n s_{n+1}^2\)、\(\alpha_n(l-\bar l_n)^2\) 和交叉项 \(\mu_n s_{n+1}(l-\bar l_n)\)。\(s_{n+1}\) 均值为 0，且与 \(\Phi_n^I\) 和 \(l\) 独立，所以交叉项的条件期望是 0，\(\xi_n s_{n+1}^2\) 只留下 \(\xi_n\sigma_{n+1}^2\)。把式 (4)、式 (5) 代进当期利润，并记 \(\delta_n=l-\bar l_{n-1}\)，条件期望后的目标是式 (A.2)：
+
+\begin{align*}
+V_n=\max_{x_n}\;&\{s_n+\delta_n-(\lambda_{1n}+\lambda_{2n})x_n\}x_n\\
+&+\alpha_n(\delta_n-\lambda_{2n}x_n)^2+\alpha_n\lambda_{2n}^2\eta^2+\xi_n\sigma_{n+1}^2+\psi_n.
+\end{align*}
+
+知情交易者把 \(\lambda\) 和 \(\alpha_n\) 当成给定的定价规则与延续价值系数，选择的是标量 \(x_n\)，不是直接选择函数 \(\beta\)。这是 Kyle 式的均衡：先对给定的线性定价做最优指令，再要求这个指令的线性系数与做市商的投影一致。
+
+延续价值只通过 \(\alpha_n(\delta_n-\lambda_{2n}x_n)^2\) 进入一阶条件。多交易一单位会以斜率 \(\lambda_{2n}\) 推动 \(\bar l_n\)，从而吃掉未来还能从长期信息上赚到的二次价值。短期信息在期末公开，\(s_n\) 没有被带进 \(V_{n+1}\) 的状态，所以 \(\xi_n\) 和 \(\mu_n\) 不出现在当期的一阶条件里。交互先发生在这一层：长期信息的未来价值改变当期指令；短期信息要影响未来，只能通过把 \(y_n\) 弄noisy、从而改变市场对 \(l\) 的学习。
+
+一阶条件是
+
+\[
+2\{\lambda_{1n}+\lambda_{2n}(1-\alpha_n\lambda_{2n})\}x_n=s_n+(1-2\alpha_n\lambda_{2n})\delta_n,
+\]
+
+二阶条件是式 (A.3)，也就是 \(\gamma_n>0\)。由此得到式 (6)。\(\beta_{2n}/\beta_{1n}=1-2\alpha_n\lambda_{2n}\)：只要 \(\alpha_n>0\) 且 \(\lambda_{2n}>0\)，长期信息上的强度就严格小于短期信息上的强度。期末 \(\alpha_N=0\)，两则强度相等，\(\beta_{1N}=\beta_{2N}=1/(2(\lambda_{1N}+\lambda_{2N}))\)。第 3 节的句子是，除最后一期外她在短期信息上交易得更猛，最后一期不再有保存信息的理由。式 (6) 把「最后一期」说成两则强度相等，不是长期强度超过短期强度。
+
+正态变量的投影定理给出式 (7)、式 (13) 和式 (14)。式 (7) 是同一个分母上的两个回归系数：\(y_n\) 的方差是 \(\beta_{1n}^2\sigma_n^2+\beta_{2n}^2\bar\tau_{n-1}^2+\eta^2\)，\(s_n\) 与 \(y_n\) 的协方差是 \(\beta_{1n}\sigma_n^2\)，\(\delta_n\) 与 \(y_n\) 的协方差是 \(\beta_{2n}\bar\tau_{n-1}^2\)。两类信息共用这个分母，所以加大其中一则的强度会同时抬高两个价格斜率。这是差分系统不能拆成两个互不相关的 Kyle 问题的原因。
+
+把最优 \(x_n=\beta_{1n}s_n+\beta_{2n}\delta_n\) 代回式 (A.2)，对照 \(s_n^2\)、\(\delta_n^2\)、\(s_n\delta_n\) 和常数，得到式 (9)–(12)。逆命题是：系数若满足这些条件，则 \(x_n\) 是她的均衡指令，\(p_n\) 是做市商的均衡价格。充要性止于这个线性类。定理 1 之前的句子印成 *Proof the theorem*，少了 *of*。
+
+在式 (6) 已经使 \(\beta_{1n}\gamma_n=1/2\)、并且 \(\beta_{2n}=\beta_{1n}(1-2\alpha_n\lambda_{2n})\) 之后，式 (9)–(11) 可以收短。最优目标等于 \(\gamma_n x_n^2+\alpha_n\delta_n^2\) 再加上不依赖 \(x_n\) 的项。展开 \(x_n\)：\(s_n^2\) 的系数是 \(\gamma_n\beta_{1n}^2=\beta_{1n}/2\)，\(s_n\delta_n\) 的系数是 \(2\gamma_n\beta_{1n}\beta_{2n}=\beta_{2n}\)，\(\delta_n^2\) 的系数是 \(\alpha_n+\gamma_n\beta_{2n}^2\)。因此
+
+\[
+\xi_{n-1}=\frac{\beta_{1n}}{2},\qquad
+\mu_{n-1}=\beta_{2n},\qquad
+\alpha_{n-1}=\alpha_n+\gamma_n\beta_{2n}^2.
+\]
+
+这三式与印出的式 (9)–(11) 在同一组一阶条件之下相同，不是另一套均衡。正文没有写这步。交叉系数 \(\mu_{n-1}\) 等于下一期的长期强度 \(\beta_{2n}\)，它记录两类信号同号时价值里的乘积，但不回到当期的一阶条件。式 (12) 不再缩短：常数项收集下一则短期冲击的期望价值 \(\xi_n\sigma_{n+1}^2\)，以及本期更新 \(\bar l\) 时被 \(u_n\) 注入的噪声 \(\alpha_n\lambda_{2n}^2\eta^2\)。
+
+### 附录 B：从期末剩余方差向后射击，每一期再搜索一个揭示份额
+
+附录 B 给出的算法不是闭式。终端 \(\alpha_N=\xi_N=\mu_N=\psi_N=0\)。任取一个期末剩余方差 \(\bar\tau_N^2\)，先解出第 \(N\) 期的 \(\beta_{1N},\beta_{2N},\lambda_{1N},\lambda_{2N}\)，再用式 (9)–(12) 和式 (14) 得到 \(\bar\tau_{N-1}^2\) 以及 \(\alpha_{N-1},\xi_{N-1},\mu_{N-1},\psi_{N-1}\)。逐期向后，直到推出 \(\bar\tau_0^2\)。\(\bar\tau_0^2\) 被看成 \(\bar\tau_N^2\) 的函数。选一个 \(\bar\tau_N^2\) 使这个函数等于给定的 \(\tau^2\)，就得到一个均衡。
+
+正文写：因为 \(\bar\tau_{n-1}^2>\bar\tau_n^2\)，其他参数固定时，诱导出来的 \(\bar\tau_0^2\) 随 \(\bar\tau_N^2\) 严格上升，所以存在 \(\bar\tau_N^2\in(0,\tau^2)\) 使 \(\bar\tau_0^2=\tau^2\)。严格上升被当成这一句的推论，没有再给导数。它依赖每一期都真有信息释放，也就是 \(\beta_{2n}\lambda_{2n}\in(0,1)\)。这是期末方差这个标量上的打靶，不是已经证明整条均衡路径唯一。
+
+每一期内部还要把 \(\beta\) 消掉。给定 \(\bar\tau_n^2,\alpha_n,\xi_n,\mu_n,\psi_n\)，令
+
+\[
+\varphi_n=\beta_{1n}\lambda_{1n},
+\]
+
+则式 (13) 写成 \(\bar\sigma_n^2=(1-\varphi_n)\sigma_n^2\)。\(\varphi_n\) 越大，指令向做市商揭示的 \(s_n\) 越多。单期 Kyle 模型里，垄断者的信息只有 \(s_n\) 时，\(\varphi_n=1/2\)。本文有长期信息，做市商会把 \(y_n\) 的一部分当成关于 \(l\) 的消息，于是从同一笔指令里学到的 \(s_n\) 更少。附录据此把搜索限制在 \(0<\varphi_n<1/2\)。这是在解之前写下的区间，不是定理 1 的一个推论式。
+
+由式 (6)，
+
+\[
+\beta_{1n}=\frac{\varphi_n}{\lambda_{1n}},\qquad
+\beta_{2n}=\frac{\varphi_n}{\lambda_{1n}}(1-2\alpha_n\lambda_{2n}). \tag{A.4}
+\]
+
+与式 (8) 联立，应有
+
+\[
+\frac{\lambda_{2n}}{\bar\tau_n^2}\left(\frac{\varphi_n^2}{\lambda_{1n}^2}\sigma_n^2+\eta^2\right)
+=\frac{\varphi_n}{\lambda_{1n}}(1-2\alpha_n\lambda_{2n}). \tag{A.5}
+\]
+
+印刷的式 (A.5) 没有括号。消去 \(\beta\) 之后的式 (A.6) 是清楚的：
+
+\begin{align*}
+(1-2\varphi_n)\lambda_{1n}&=2\varphi_n\lambda_{2n}(1-\alpha_n\lambda_{2n}),\\
+\lambda_{2n}\varphi_n^2\sigma_n^2+\lambda_{2n}\lambda_{1n}^2\eta^2
+&=\bar\tau_n^2\varphi_n\lambda_{1n}(1-2\alpha_n\lambda_{2n}).
+\end{align*}
+
+再消去 \(\lambda_{1n}\)，并令 \(\tilde\varphi_n=2\varphi_n/(1-2\varphi_n)\)，得到关于 \(\lambda_{2n}\) 的四次方程 \(f(\lambda_{2n})=0\)，式 (A.7)：
+
+\begin{align*}
+f(\lambda_{2n})
+&=\tilde\varphi_n^2\eta^2\lambda_{2n}^2(1-\alpha_n\lambda_{2n})^2\\
+&\quad-\bar\tau_n^2\varphi_n\tilde\varphi_n(1-\alpha_n\lambda_{2n})(1-2\alpha_n\lambda_{2n})
++\varphi_n^2\sigma_n^2.
+\end{align*}
+
+若
+
+\[
+\underline\varphi_n<\varphi_n<\frac12,\qquad
+\underline\varphi_n=\max\left(\frac12-\frac{\bar\tau_n^2}{\sigma_n^2},\,0\right), \tag{A.8}
+\]
+
+则 \(f(0)<0\)、\(f(1/(2\alpha_n))>0\)。附录由此声称：式 (A.7) 在 \((0,1/(2\alpha_n))\) 内有唯一根，并且这是唯一满足二阶条件式 (A.3) 的根。印刷出来的论证只是端点变号。四次多项式可以有多于一个正根；「唯一」没有另给 \(f\) 在这个区间上的单调性。\(1/(2\alpha_n)\) 还要求 \(\alpha_n>0\)。终端 \(\alpha_N=0\)，这个上界不存在。第 \(N\) 期不能照抄这段根区间，要回到 \(\alpha_N=0\) 时的式 (6)：两则强度相等，再与式 (7)、式 (14) 一起解。附录 B 只写「对任意终端方差可以找到第 \(N\) 期的 \(\beta\) 和 \(\lambda\)」，没有把 \(\alpha_N=0\) 的特例写出来。
+
+对选定的 \(\varphi_n\) 和相应的根 \(\lambda_{2n}\)，用式 (A.6) 得到一个 \(\lambda_{1n}\)，再用式 (6)、式 (14) 得到 \(\beta\) 和 \(\bar\tau_{n-1}^2\)。式 (7) 又可以从这组 \(\beta\) 和 \(\bar\tau_{n-1}^2\) 算出另一个 \(\lambda_{1n}\)。均衡的 \(\varphi_n\) 是这两个 \(\lambda_{1n}\) 相等的那个点。附录把前一个记成 \(g_{1n}(\varphi_n)\)，式 (A.9)，后一个记成 \(g_{2n}(\varphi_n)\)，式 (A.10)，比值
+
+\[
+r_n(\varphi_n)=\frac{g_{1n}(\varphi_n)}{g_{2n}(\varphi_n)}=\varphi_n\Gamma_n(\varphi_n),
+\]
+
+其中式 (A.11)
+
+\[
+\Gamma_n(\varphi_n)
+=1+(1-2\alpha_n\lambda_{2n})^2\frac{\bar\tau_{n-1}^2}{\sigma_n^2}
++\frac{4\lambda_{2n}^2(1-\alpha_n\lambda_{2n})^2\eta^2}{(1-2\varphi_n)^2\sigma_n^2}.
+\]
+
+均衡是 \(r_n(\varphi_n)=1\)。他们用搜索算法找这个 \(\varphi_n\)，存在性推到附录 C。
+
+### 命题 1 和命题 2：每一期的揭示份额有根，不保证根唯一
+
+命题 1（附录 C）。当 \(0<\bar\tau_n^2/\sigma_n^2<1/2\) 时，
+
+\[
+\lim_{\varphi_n\downarrow\underline\varphi_n}\lambda_{2n}(\varphi_n)=0.
+\]
+
+另外，
+
+\[
+\lim_{\varphi_n\uparrow 1/2}\frac{\lambda_{2n}(\varphi_n)}{1-2\varphi_n}=\infty.
+\]
+
+对象是式 (A.7) 在 \((0,1/(2\alpha_n))\) 内的那个根，作为 \(\varphi_n\) 的函数。前半只用 \(f(0)\) 在下端点趋于 0。印刷的导数是
+
+\[
+f'(0)=\frac{6\alpha_n\varphi_n^2\bar\tau_n^2}{1-2\varphi_n},
+\]
+
+并写成趋于 \(3\alpha_n^2\sigma_n^2\varphi_n^2>0\)。把下端点 \(1-2\underline\varphi_n=2\bar\tau_n^2/\sigma_n^2\) 代入这个分数，极限是 \(3\alpha_n\sigma_n^2\varphi_n^2\)，少一个 \(\alpha_n\) 才对。符号在 \(\alpha_n>0\) 时仍然为正，所以这处排印不推翻 \(\lambda_{2n}\downarrow 0\)。后半令 \(T_n=\lambda_{2n}/(1-2\varphi_n)\)，把 \(f(\lambda_{2n})=0\) 收成 \(T_n\) 的二次方程。式 (A.12) 的根号在页面上断开，读不出一条闭式。证明实际用到的是 \(A=3\bar\tau_n^2\alpha_n\)、\(B=\eta^2(1-\alpha_n\lambda_{2n})^2-\bar\tau_n^2(1-2\varphi_n)\)，以及在 \(\varphi_n\in(0,1/2)\)、\(\lambda_{2n}\in(0,1/(2\alpha_n))\) 时 \(T_n>0\)，从而 \(\varphi_n\to 1/2\) 时这个比趋于无穷。
+
+命题 2（附录 C）。存在 \(\varphi_n^L,\varphi_n^R\in(\underline\varphi_n,1/2)\)，使 \(r_n(\varphi_n^L)<1\)、\(r_n(\varphi_n^R)>1\)。因此 \(r_n(\varphi_n)=1\) 在 \((\underline\varphi_n,1/2)\) 内必有一根。
+
+证明分三段，都只产生变号，不产生唯一性，也没有先写 \(r_n\) 连续。序列 \(\{\varepsilon_m>0\}\) 单调降到 0，并且 \(\varepsilon_1<\min(\bar\tau_n^2/\sigma_n^2,1/4)\)。
+
+若 \(\bar\tau_n^2/\sigma_n^2\ge 1/2\)，则 \(\underline\varphi_n=0\)。此时 \(\lambda_{2n}\in(0,1/(2\alpha_n))\)、\(\alpha_n>0\)、\(\bar\tau_{n-1}^2<\bar\tau_0^2<\infty\)，所以 \(\Gamma_n(\varepsilon_m)\) 有界，\(r_n(\varepsilon_m)=\varepsilon_m\Gamma_n(\varepsilon_m)\to 0\)。于是靠近 0 处有 \(\varphi_n^L\) 使 \(r_n<1\)。
+
+若 \(0<\bar\tau_n^2/\sigma_n^2<1/2\)，则 \(\underline\varphi_n=1/2-\bar\tau_n^2/\sigma_n^2\)。令 \(\varphi_{nm}=\underline\varphi_n+\varepsilon_m\)。这里用到
+
+\[
+\bar\tau_{n-1}^2
+=\frac{\bar\tau_n^2}{1-\beta_{2n}\lambda_{2n}}
+=\frac{2(1-\alpha_n\lambda_{2n})}{1+2\varphi_{nm}(1-2\alpha_n\lambda_{2n})}\,\bar\tau_n^2.
+\]
+
+由命题 1，\(\lambda_{2n}\to 0\)，于是
+
+\[
+\lim_{m\to\infty}\varphi_{nm}\Gamma_n(\varphi_{nm})
+=\underline\varphi_n+\frac{(1-2\underline\varphi_n)\underline\varphi_n}{1+2\underline\varphi_n}
+=\frac{2\underline\varphi_n}{1+2\underline\varphi_n}<1.
+\]
+
+证明把这个极限记成引用 Remark 3.1。全文没有 Remark 3.1；被用到的极限是命题 1 的第一句，而且那一句的前提正是这个方差比小于 \(1/2\) 的分支。
+
+最后令 \(\varphi_{nm}=1/2-\varepsilon_m\)。命题 1 的第二句使 \(\Gamma_n\to\infty\)，因此存在 \(\varphi_n^R\) 使 \(r_n(\varphi_n^R)>1\)。
+
+命题 2 因此保证每一期的搜索区间里至少有一个使两个 \(\lambda_{1n}\) 相等的 \(\varphi_n\)。它不排除 \(r_n=1\) 有多根，也不代替附录 B 那句「诱导的 \(\bar\tau_0^2\) 对 \(\bar\tau_N^2\) 严格上升」。第 3 节的图是这个算法在一组数字上的输出，不是存在性命题的例外。
+
+## 估计与经验
+
+本文没有市场数据，没有估计表，也没有标准误。第 3 节把定理 1 的差分系统在有限组方差上解出来。交易期数 \(N=4\)。流动性指令的方差固定在 \(\eta^2=1\)。各期 \(\sigma_n^2\) 相同。一组计算固定 \(\sigma_n^2=1\)，令 \(\tau^2\) 取 \(0,0.5,1,2\)；另一组固定 \(\tau^2=1\)，令 \(\sigma_n^2\) 取 \(0,0.5,1,2\)。图上没有系数表。下面只记正文写出的方向和三个价值数字，不从图上读坐标。
+
+先有一个不依赖这组数字的齐性。检查差分系统可见：若 \(\eta\) 乘以 \(a>0\)，则 \(\lambda_{1n},\lambda_{2n}\) 除以 \(a\)，\(\beta_{1n},\beta_{2n}\) 乘以 \(a\)，\(\bar\tau_n^2\) 不变。因此非知情指令的标准差变大时，交易强度同比变大。正文没有同时写价值函数系数。式 (9)–(12) 要和这个缩放一起成立，\(\alpha,\xi,\mu,\psi\) 必须随 \(a\) 同比放大：\(\lambda\beta\) 这些揭示份额不变，而利润 \((v-p)x\) 随指令规模放大。只把 \(\alpha\) 留在原数值上，式 (9) 的量纲对不上。\(\eta^2=1\) 是在这个齐性之下的规范化，不是从数据估来的。
+
+\(\tau^2=0\) 时没有长期信息，模型是一期 Kyle 模型重复 \(N\) 次。在 \(\sigma_n^2=\eta^2=1\) 下，正文给出每一期 \(\beta_{1n}=1\)、\(\lambda_{1n}=0.5\)。这与单期公式 \(\lambda=\sigma_n/(2\eta)\)、\(\beta=\eta/\sigma_n\) 一致，并且 \(\varphi_n=\beta\lambda=1/2\)，落在附录那个开区间的右端点上，而不是落在 \(0<\varphi_n<1/2\) 里面。\(\sigma_n^2=0\) 时没有短期信息，模型就是 \(N\) 期 Kyle 模型。这两句是第 3 节用来对照图的基准，不是新的定理。
+
+### 图 1：强度几乎分开，释放份额互相挤压
+
+图 1 的参数写在图注里。(A)、(C) 是 \(\sigma_n^2=1\)，\(\tau^2=0,0.5,1,2\)；(B)、(D) 是 \(\tau^2=1\)，\(\sigma_n^2=0,0.5,1,2\)。(A)、(B) 画 \(\beta_{1n},\beta_{2n}\)，(C)、(D) 画剩余比例 \(\bar\sigma_n^2/\sigma_n^2\) 和 \(\bar\tau_n^2/\tau^2\)。
+
+正文对图的读法是四句，都没有再编号。第一，短期强度 \(\beta_{1n}\) 几乎不随 \(n\) 变，但随 \(n\) 略降；长期强度 \(\beta_{2n}\) 随 \(n\) 明显上升。后一句是 Kyle 已经有的行为：早期保存长期信息，后期更猛。第二，除最后一期外，短期强度高于长期强度；最后一期没有保存任何信息的理由。这与上面由式 (6) 得到的 \(\beta_{1N}=\beta_{2N}\) 相容，图本身没有列出最后一期的两个数。第三，长期信息越多，短期强度越低。图 1(A) 里的虚线被正文指成一期 Kyle 的常数强度，也就是 \(\tau^2=0\) 时的 \(\beta_{1n}=1\)。第四，短期信息越少，长期强度越高，而且后期把强度抬上去的倾向越明显。
+
+释放的方向与强度相反着写。图 1(C)：随着交易进行，每期释放出去的短期信息比例略降；长期信息越多，她越少揭示短期信息，这种保留随 \(n\) 和长期信息的数量一起变强。图 1(D)：每一期释放的长期信息比例随 \(n\) 上升；短期信息越少，早期保存下来、留到后期再释放的长期信息比例越大。附录里的 \(\varphi_n=\beta_{1n}\lambda_{1n}\) 就是 \(1-\bar\sigma_n^2/\sigma_n^2\)。图 1(C) 画的是 \(1-\varphi_n\) 这一类剩余份额，不是 \(\beta_{1n}\) 本身。
+
+这些方向就是摘要所说的两类信息的交互，但它们是 \(N=4\) 且方差取上面那四档时的解，不是从定理 1 推出的一般不等式。定理 1 只保证交互进入同一个分母和同一个 \(\gamma_n\)。
+
+### 图 2：两类都垄断时，长期信息释放得更少；价值小于两个单独价值之和
+
+图 2 比较三种信息结构下长期信息的条件方差，参数是每一期 \(\sigma_n^2=1\)、\(\tau^2=1\)。正文的读法是：只持有短期信息时，她只赚短期利润，不提高市场对 \(l\) 的有效性；只持有长期信息时，她把 \(l\) 释放出去，从而对市场有效性有贡献；两类都持有时，这个贡献变小，因为她在保留长期信息。图注的标题是 *Remaining Long-Lived Information*。条件方差越高，剩余的垄断长期信息越多，释放越少。
+
+紧接着这张图，正文给出总信息的价值 \(V=2.65\)，小于两个单独价值之和。按句子里的 *respectively*，只给短期信息时价值是 2，只给长期信息时是 1.46。没有表格，也没有写出 \(V\) 是 \(E[V_1]\) 还是式 (2) 在某一期的实现。在已经给出的基准 \(\beta_{1n}=1\)、\(\lambda_{1n}=0.5\)、\(\sigma_n^2=\eta^2=1\) 下，单期期望利润是 \(\beta(1-\lambda\beta)\sigma^2=1/2\)，四期互不关联的短期信息加总是 2。这个 2 与正文的短期单独价值一致，但正文没有写下 \(1/2\) 这一步。1.46 和 2.65 没有闭式。2.65 小于 \(2+1.46\)，是这一个参数点上的计算结果。正文用 *much smaller* 描述这个差距，没有给出标准误或其他 \((\sigma^2,\tau^2)\) 上的 \(V\)。
+
+### 图 3：深度随交易进行变厚，对短期方差更敏感
+
+市场深度 \(1/(\lambda_{1n}+\lambda_{2n})\) 画在图 3。图注：(A) 固定 \(\tau^2=1\)，\(\sigma_n^2=0,0.5,1,2\)；(B) 固定 \(\sigma_n^2=1\)，\(\tau^2=0,0.5,1,2\)。正文只写两句。随着交易进行、私人信息变少，市场变深。深度对短期信息更敏感。没有弹性数字。
+
+对照句指向 Admati and Pfleiderer：在那篇里，市场在知情交易者和相机抉择的流动性交易者把成交量集中到某一期时最深。本文没有相机抉择的流动性交易者，图 3 也不被说成中间某一期最深，而是逐期变深。
+
+### 第 4 节把「贡献变小」写成「没有作用」
+
+第 4 节重复差分系统是线性均衡的充要条件，然后用四句概括第 3 节。一则信息变多，会降低另一则上的交易强度。随着交易进行，短期信息被揭示的比例变小，长期信息被揭示的比例变大。某一则越少，另一则被释放的比例越大。这三句是图 1 的压缩。图 1(D) 的原句还有时间结构：短期信息越少时，长期信息是早期多保存、后期多释放，不是每一期都均匀地多释放。第 4 节把这个时间结构收成「释放比例更大」。
+
+第四句是：同时持有两类信息的交易者，相对于只持有长期信息的交易者，对提高市场有效性没有作用。第 3 节对图 2 的原句是贡献变小，因为她在保留信息，不是剩余条件方差完全不下降。第 4 节这句比图 2 的文字更强。笔记以第 3 节和定理 1 为准。
+
+第 4 节随后说的扩展都没有做：多名知情交易者，信息可以相同也可以不对称；以及信息不完全、存续期还可以变化。本文只处理完美信息。
+
+## 文献谱系
+
+**被保留的市场结构。** Kyle（1985）提供三类参与者、离散多期、外生流动性指令、做市商把价格定在条件期望，以及垄断者保存长期信息、早期少交易。定理 1 在 \(\tau^2=0\) 时被第 3 节收成这个模型的 \(N\) 次重复，在 \(\sigma_n^2=0\) 时被收成它的 \(N\) 期版本。本文不重推 Kyle 的连续时间极限，也不把连续时间里「信息匀速进入价格、深度不变」拿来跟图 3 对照。
+
+**短期垄断的对照。** Admati and Pfleiderer（1988）提供「垄断只维持一期、期末公开、因而不必保存」的短期信息。本文的 \(s_n\) 是这个时间结构。他们关于成交量集中在哪一期、市场在那一期最深的结论，只在第 3 节解释图 3 时出现一次。本文没有他们的相机抉择流动性交易者，所以不用那一套日内成交集中。参考文献把 *pattern* 印成 *pettern*，题名也与常用著录不完全一致；正文引用的角色不受这处拼写影响。
+
+**点名但没有进入差分系统的四组扩展。** Holden and Subrahmanyam（1992）与 Foster and Viswanathan（1993，1994，1996）代表多名、信息不对称的知情交易者。第 4 节把「多人、信息相同或不对称」留成以后的工作，这五篇的均衡都不在式 (6)–(14) 里。Foster and Viswanathan（1994）的题目已经同时有长期信息和非对称知情者，本文与它的差别是仍然只有一名垄断者。Bernhardt and Miao（2004）、Foster and Viswanathan（1990）、Back and Pedersen（1998）代表长期信息每期或连续补充。本文的 \(l\) 只在第 1 期给一次，以后新到的是活过当期就作废的 \(s_n\)，不是又一则长期信息。Holden and Subrahmanyam（1994）与 Baruch（2002）代表风险厌恶；本文最大化条件期望利润，没有风险厌恶参数。Spiegel and Subrahmanyam（1992）与 Bernhardt and Massoud（1999）代表内生的价格敏感流动性；本文的 \(u_n\) 仍是外生正态。
+
+正文和参考文献的人名拼写不一致。正文把 Subrahmanyam 印成 *Subrahmanyan*，把 Pedersen 印成 *Pederson*，把 Spiegel 印成 *Spigel*。参考文献把 Back and Pedersen（1998）拆成两条，把 Holden and Subrahmanyam（1992）也拆成 Holden 单独一条再接 Subrahmanyam。Foster and Viswanathan（1990）的 *Securities* 印成 *Securties*，1994 年那篇的 *Asymmetrically* 印成 *Asymmertically*。上述角色按这些论文在第 1 节里被分到的那一组来记，不按拼写另找一篇。
+
+## 明确不覆盖
+
+定理 1 不排除线性类之外的均衡。命题 2 只保证每一期 \(r_n=1\) 至少有一根，不保证这根唯一，也没有证明 \(r_n\) 连续；附录 B 对 \(\bar\tau_N^2\) 的严格单调只写了一句。因此「算法找得到解」不等于「差分系统的解已被证明唯一」。四次方程的唯一根也只由端点变号来声称。
+
+\(\alpha_n>0\) 被用来写下根区间 \((0,1/(2\alpha_n))\)，但递推没有单独证明 \(\alpha_n\) 在 \(n<N\) 时为正。终端 \(\alpha_N=0\) 的解法与这个区间不是同一段文字。
+
+第 3 节的方向依赖 \(N=4\)、\(\eta^2=1\) 和那两组方差。没有对任意 \(N\) 或任意 \((\sigma_n^2,\tau^2)\) 的比较静态定理。图 1 到图 3 不能读出每一期的 \(\beta\) 或 \(\lambda\)。\(V=2.65\)、\(2\) 和 \(1.46\) 只是图 2 那段文字里的三个数。齐性讨论不包含风险厌恶、内生流动性或做市商有存货成本的情形。
+
+不做多名知情交易者，不做风险厌恶，不做内生流动性指令，不做连续时间，也不做带噪声的信号。第 4 节把这些写成可以继续做的题目。市场有效性在这里是价格等于条件期望，不是配置效率，也没有福利比较。两类信息的价值不可加只在上述一个参数点上报告。
+
+不与本站其他 Kyle 笔记合并。那些笔记或者改定价锚、加共享信息和外部人，或者用成交量和波动做经验判别。本文的对象是同一名垄断者手里两则存续期不同的完美信息，以及定理 1 这组差分方程。
+
+## 阅读路径
+
+先读第 1 节最后一段，确认改动只是「同一个人垄断两则信息」，参与者仍是 Kyle 的三类。第 2 节保留式 (1) 的三项分解和 \(\Phi_n^I=\Phi_n\cup\{l,s_n\}\) 的时点：\(s_n\) 期末公开，\(l\) 留到最后。式 (2) 的交叉项要留着，但它不进入当期一阶条件。
+
+定理 1 按式 (6)、式 (7)、二阶条件 \(\gamma_n>0\)、式 (14) 这个顺序读。式 (8) 是式 (7) 与式 (14) 的改写。式 (5) 的下标顺序以式 (4) 为准。在式 (6) 之下，价值系数收成 \(\xi_{n-1}=\beta_{1n}/2\)、\(\mu_{n-1}=\beta_{2n}\)、\(\alpha_{n-1}=\alpha_n+\gamma_n\beta_{2n}^2\)；期末 \(\alpha_N=0\) 因而 \(\beta_{1N}=\beta_{2N}\)。
+
+附录 B 是算法：先在给定 \(\varphi_n\in(\underline\varphi_n,1/2)\) 上解式 (A.7)，再用 \(r_n(\varphi_n)=1\) 把式 (A.6) 的 \(\lambda_{1n}\) 和式 (7) 的 \(\lambda_{1n}\) 对上，然后从 \(\bar\tau_N^2\) 向后打到 \(\bar\tau_0^2=\tau^2\)。命题 1 只负责这个搜索区间两端的 \(\lambda_{2n}\)，命题 2 只负责 \(r_n-1\) 变号。Remark 3.1 不存在，对应的极限在命题 1。式 (A.12) 不要当成可用的闭式。\(\alpha_N=0\) 时不要使用 \(1/(2\alpha_N)\)。
+
+第 3 节先用 \(\eta\) 的齐性理解为何可以令 \(\eta^2=1\)，再用 \(\tau^2=0\) 时的 \(\beta_{1n}=1\)、\(\lambda_{1n}=0.5\) 和 \(\sigma_n^2=0\) 时的多期 Kyle 模型当图的两端。图 1 读强度和剩余比例的方向，图 2 读「两类都有则长期信息释放更少」以及 \(2.65\) 对 \(2\) 与 \(1.46\)，图 3 只读深度变厚、对短期方差更敏感。第 4 节里「对市场有效性没有作用」不要替换图 2 的「贡献变小」。
+
+## 术语对照
+
+| 中文 | English | 备注 |
+|---|---|---|
+| 知情交易者 | informed trader | 一名，垄断两则信息。本站另有笔记把 Kyle 垄断者记为内幕交易者；本文不称 insider |
+| 长期信息 | long-lived information | \(l\)，第 1 期给到，最后一期交易完成后才公开 |
+| 短期信息 | short-lived information | \(s_n\)，期初给到，该期结束后公开 |
+| 流动性交易者 | liquidity traders | 指令 \(u_n\sim N(0,\eta^2)\) 外生；不是内生的流动性需求 |
+| 做市商 | market maker | 只看见 \(y_n=x_n+u_n\) |
+| 市场指令 | market order | \(x_n\)，提交时看不见 \(u_n\) |
+| 市场有效性条件 | market efficiency condition | \(p_n=E[v\mid\Phi_n,y_n]\)，做市商期望利润为零 |
+| 线性均衡 | linear equilibrium | 式 (3)–(5)；定理 1 的对象 |
+| 价值函数 | value function | 式 (2) 的 \(V_n\) |
+| 交易强度 | trading intensity | \(\beta_{1n}\) 对 \(s_n\)，\(\beta_{2n}\) 对 \(l-\bar l_{n-1}\) |
+| 市场深度 | market depth | \(1/(\lambda_{1n}+\lambda_{2n})\) |
+| 剩余长期方差 | conditional variance of long-lived information | \(\bar\tau_n^2=\mathrm{Var}(l\mid y_1,\ldots,y_n)\) |
+| 短期方差揭示份额 | fraction of short-lived variance revealed | \(\varphi_n=\beta_{1n}\lambda_{1n}\)；单期 Kyle 基准是 \(1/2\) |
+| 差分方程组 | difference equation system | 式 (6)–(14)，向后递推 |
+
+## 来源定位
+
+PDF 为 `papers/noh-2009-strategic-trading-of-informed-trader-with.pdf`。清算价值、参与者和式 (1) 的定价在第 2 节前半。价值函数、线性指令和线性价格是式 (2)–(5)。定理 1 是式 (6)–(14)，证明在附录 A 的式 (A.1)–(A.3) 及随后的投影和系数对照。解法在附录 B，式 (A.4)–(A.11)；存在性在附录 C 的命题 1、命题 2 和式 (A.12)。第 3 节的四期计算对应图 1、图 2、图 3；\(V=2.65\)、\(2\) 和 \(1.46\) 在图 2 后面的正文里，没有表号。第 4 节不增加方程。

@@ -1,0 +1,609 @@
+---
+title: "工资—任期合同下的歧视"
+subtitle: "Fang、Sakellariou, Annals of Economics and Finance (2013)"
+description: "把 Burdett–Coles（2003）的工资—任期合同放进两类工人、两类厂商的随机搜寻。少数群体失业率更高，非歧视厂商总利润更高；平均工资谁高并不总是确定，只在无限风险厌恶的常工资特例和一组自选参数的数值里比较。"
+date: 2013-11-01
+categories: [AEF2013, 劳动市场歧视, 均衡搜寻, 工资任期合同]
+paper-id: fang-2013-discrimination-in-the-equilibrium-search-model
+lang: zh-CN
+---
+
+## 导览
+
+| 项目 | 内容 |
+|---|---|
+| 作者 | Zheng Fang，Nanyang Technological University, Singapore，电邮 fang0031@e.ntu.edu.sg；Chris Sakellariou，同一单位，电邮 acsake@ntu.edu.sg。两位作者都印在标题页上。标题星号的脚注写明通讯作者是 Dr. Zheng Fang，并写本文曾在 2010 Econometric Society World Congress 与 3rd EALE/SOLE joint conference 报告 |
+| 出处 | *Annals of Economics and Finance*，第 14 卷第 2 期。刊头印 `ANNALS OF ECONOMICS AND FINANCE 14-2(A), 453–482 (2013)`。期刊页 453–482。(A) 是该期分部标记，不是第二卷。刊头的 14-2 与官方第 14 卷第 2 期一致，没有卷期冲突。书目字符串没有期刊页；此处用 PDF 印出的页码 |
+| DOI | 官方记录未见 DOI。页脚 `1529-7373/2013` 是刊号片段，不是 DOI。原文 URL：<http://aeconf.com/Articles/Nov2013/aef140207.pdf> |
+| 日期 | 2013 年 11 月（YAML 记该月 1 日；日未知。URL 路径为 `Nov2013`。PDF 的 TeX 创建时间是 2013-10-24） |
+| 页数 | 30（`pdfinfo`；与期刊页 453–482 的页数一致） |
+| 分类号 | JEL：J31、J41、J71。关键词：Discrimination；Search model；Wage-tenure contract |
+| 标题 | PDF 标题页印出的英文标题是 *Discrimination in the Equilibrium Search Model with Wage-Tenure Contracts*，Wage 与 Tenure 之间是连字符，标题后有星号。星号不进入题名，指向上一行的会议与通讯作者脚注。书目字符串是 *Discrimination in the Equilibrium Search Model with Wage Tenure Contracts*，Wage 与 Tenure 之间没有连字符。词序相同，连字符不同。全文用印出的连字符。文件名停在 `search-model`，不改 |
+
+Zheng Fang 不是 `notes/fang-2018-country-size-and-strategic-trade-policy-a-model.qmd` 的 Jing Fang。2018 年那篇首页只印一位作者：Jing Fang，School of Economics, Huazhong University of Science and Technology，武汉珞喻路 1037 号，电邮 jing fang@hust.edu.cn。本文是 Zheng Fang 与 Chris Sakellariou，单位都是新加坡南洋理工大学，电邮是 `fang0031@e.ntu.edu.sg`。名、单位、电邮和题目都不同，两篇不合并。
+
+本文没有估计样本。正文七节加附录。第 1 节用种族与性别的工资、失业事实引出模型，并说明歧视由三个外生参数描述。第 2 节写环境、工人的贝尔曼方程和厂商的两步利润问题。第 3 节是命题 1、命题 2，以及收入分布、失业率和利润差。第 4 节给平均工资的闭式和命题 3。第 5 节是常数相对风险厌恶系数趋于无穷的命题 4 和图 1。第 6 节是自选参数的数值例、表 1 和图 2。第 7 节收束四条预测并写局限。证明都在附录 A.1–A.5。没有引理，没有另编的定理。
+
+几处口径和排印先集中写出，后文按编号引用。
+
+1. 第 3 节引入命题 1 之前写 “proposition 3.2”，脚注 8 也把报价排序称为 “proposition 3.2”。正文编号的是 Proposition 1。后文以印出的命题 1 为准，并保留 3.2 这个旧编号。
+2. 第 2.1 节效用假设印成 “where? \(u'>0\), \(u''<0\)”。问号按印出保留，读作严格递增且严格凹。
+3. 式 (11) 积分号内印的是 \(u(x)\)，式 (16)、式 (17) 积分号内是 \(u'(x)\)。式 (11) 和式 (16) 的分母有平方根，式 (17) 的分母印成 \((P-\overline{w}_B^N)(P-x)\)，没有根号。附录 (A.8) 来自对边际效用一阶条件求导。后文按印出的样子抄这三式，不把式 (17) 补成与式 (16) 同形。
+4. 引言把第 5 节说成相对风险厌恶系数趋于零。第 5 节和命题 4 印的是 \(\gamma\to\infty\)，并解释为无限风险厌恶、最优合同变成常工资。后文以第 5 节为准，并保留引言的 “approaching zero”。
+5. 式 (25) 把就业者平均工资写成下界加两项闭式。只要工资支撑不是单点，该闭式严格低于 \(\underline{w}_A\)，不可能是 \([\underline{w}_A,\overline{w}_A)\) 上的均值。对式 (18) 直接积分得到 \(Ew_A=P-\frac{\delta}{\delta+\lambda}(P-\underline{w}_A)\)。用第 6 节的 \(P=300\)、\(b=100\)、\(\lambda=0.03\)、\(\delta=0.003\) 和式 (9)、式 (10)，\(\gamma=0.9\) 时这个积分均值是 273.3307，与正文报的 A 类平均工资逐位相同；式 (25) 的闭式给出的是负数。\(\sigma=1\)、\(k=0.2\)、\(d=80\)、\(\gamma=0.9\) 时，把 B 类当成生产率 \(P-d\)、到达率 \((1-k)\lambda\) 的单一市场再积分，得到 196.9306，与表 1 第一栏 \(\sigma=1\) 的第一列逐位相同。第 6 节写 “equation (25) gives” 那些数字，数字来自收入分布的期望，不来自印出的闭式。附录 A.4 把 \(k=1\) 时的均值改写成 \(P-(k^3+k^2+k)(P-\underline{w})\)，其中 \(k\triangleq\delta/(\delta+(1-\sigma)\lambda)\)，也不是上述积分均值。
+6. 命题 3 的条件印成 \(u'(\overline{w}_B^D)/u'(\underline{w}_B^D)>\eta/(\eta+2)\)。附录 A.4 的括号是 \(u'(\overline{w}_B^D)(\eta_1+2)-u'(\underline{w}_B^D)\eta_1\)，与命题 3 的比值同向；紧接着的 “when” 句把比值印成下界边际效用除以上界边际效用。后文的条件以命题 3 的印法和括号为准。
+7. 附录证明 \(\overline{w}_B^D>b\) 时，由 \(b\le\frac34(P-d)\) 推出 \(\underline{w}_B^D>4b-3(p-d)\)。这里的生产率印成小写 \(p\)。同页其他地方是 \(P\)。
+8. 第 5 节图 1 之后写 “the larger \((\delta,k,d)\)”。下一句以及命题 4(4) 用的是 \((\sigma,k,d)\)。\(\delta\) 是出生–死亡率，不在这三项比较静态里。后文以 \((\sigma,k,d)\) 为准，并保留印出的 \(\delta\)。
+
+## 问题与模型
+
+### 第 1 节：要解释的是持久差距，工具是带任期合同的搜寻
+
+第 1 节先列事实，不进均衡。黑白工资差距自 1970 年代中期以来大约维持在 20%（Altonji and Blank，1999）；控制人力资本和其他因素之后，黑人平均仍大约低 10%（Lang and Lehmann，2010）。脚注 1：Neal and Johnson（1996）发现控制 AFQT 之后无法解释的差距显著变窄，在某些子群体里甚至消失；Rodgers and Spriggs（1996）发现再控制受教育年限后差距重新出现。黑人的失业率和失业持续期历史上也更高（Fairlie and Sundstrom，1999）。性别方面，Blau and Kahn（2000，2003，2006）写美国性别工资差距自 1990 年代中期大约停在 25%；1985–1994 年他们考察的 22 国平均有 0.3 个对数点的差距。Azmat, Guell and Manning（2006）记录许多经合组织国家的失业率性别差距。脚注 2 同时记下 Altonji and Blank（1999）：1980 年代初以后女性失业率已经不高于男性，但女性参与率更低，所以不就业率仍然更高。Du and Dong（2009）写改制后中国城市女性失业持续期更长，Ollikainen（2003）写芬兰男性持续期更长。这些数字都是引言转述，本文没有自己的样本。
+
+作者要的模型同时产生失业率、失业持续期和工资动态上的群体差异。脚注 3 说明任期对工资的正向作用已有证据（Altonji and Shakotko，1987；Topel，1991；Altonji and Williams，2005），但性别之间任期或经验回报谁更陡，经验文献方向相反；种族之间任期回报的差别在 Bratsberg and Terrell（1998）里不显著，实际经验的回报则对黑人更低。歧视理论里很少去预测工资—任期剖面。
+
+工人除外表外相同。厂商分两类：对少数群体有厌恶的歧视性厂商，以及没有这种厌恶的非歧视厂商。对多数群体，两类厂商一样；对少数群体，厂商异质。歧视不从均衡里内生出来，而由三个外生参数代表：歧视性厂商的比例、招募歧视的程度、雇佣少数群体时的厌恶。模型属于随机搜寻（random search）。厂商为两类工人分别张贴任期合同，按合同付工资。在业者和失业者都随机搜寻，报价按外生速率到达，当且仅当新报价的终身期望价值高于当前价值时接受。厂商不能解雇，也不能对外部报价还价。
+
+引言预告后文的方向，这些句子还不是编号命题。非歧视厂商给少数群体的最优合同一致地优于歧视性厂商。非歧视厂商从每个少数群体工人身上抽取的利润更低，但雇得更多、留得更久，总利润更高；两类厂商从多数群体身上赚得一样，所以非歧视厂商的总利润也更高。歧视性厂商越少，少数群体在歧视性厂商处的最低工资越高、最高工资越低；招募歧视或厌恶越重，歧视性工资区间同样从两端收窄。非歧视厂商的最高工资对三个参数都是负向的。多数群体愿意接受的最低工资低于少数群体，两者都低于失业救济，因为多数群体的工资升得更快、收到新报价的概率更大，而在业者有失业者没有的加薪。平均工资差距的符号不确定：歧视性厂商完全不雇少数群体时，多数群体的平均工资更高；一般情形要歧视性厂商足够多、厌恶足够强，才会出现文献里的平均工资差距。相对风险厌恶趋于极端时，模型退化成 Bowlus and Eckstein（2002）的一个简化版本。数值例里工资随任期上升，并且多数情形下多数群体更陡。
+
+理论位置也在第 1 节说完。Becker（1971）的口味歧视（taste-based discrimination）和 Aigner and Cain（1977）的统计性歧视（statistical discrimination）常被批评为长期不能维持。脚注 5 把 Cain（1986）当作经典理论的综述，把 Lang and Lehmann（2010）与 Charles and Guryan（2011）当作理论和经验的近作。作者认为放进搜寻框架的口味歧视可以解释持久工资差（Altonji and Blank，1999）。Black（1995）在均衡搜寻里让歧视性厂商只雇多数群体，并在搜寻过程中引入成本；少数群体工资更低，差距随少数群体比例上升。Bowlus and Eckstein（2002）允许在职搜寻（on-the-job search），在生产率相同的工人之间产生工资分散，并试图把技能差别和歧视分开；其常数工资来自 Burdett and Mortensen（1998）。本文保留在职搜寻，用 Burdett and Coles（2003）的工资—任期合同（wage-tenure contract）换掉常数工资，以便讨论工资—任期剖面的群体差别。
+
+第 1 节末的路线图：第 2 节是模型与最优决策，第 3 节刻画均衡，第 4 节是均衡性质，第 5 节是常工资特例，第 6 节是数值，第 7 节结论。证明在附录。
+
+### 第 2.1 节：两类工人、两类厂商、三个外生歧视参数
+
+劳动力总数 \(n\)。多数群体工人（majority workers）记为 A，人数 \((1-\theta)n\)；少数群体工人（minority workers）记为 B，人数 \(\theta n\)。脚注 4：在性别语境里可以把 A、B 想成男和女，在种族语境里想成白和黑。这只是读法，模型里没有家庭、生育或职业隔离。厂商中比例 \(\sigma\) 厌恶少数群体，记为 D；比例 \(1-\sigma\) 是非歧视厂商，记为 N。两类工人生产率同为 \(P\)。效用 \(u(w)\) 满足 \(u'>0\)、\(u''<0\)。工人生命有限，死亡率为 \(\delta\)。出生率等于死亡率，新生儿立刻作为失业者进入劳动力。失业者每瞬时得到失业救济（unemployment insurance compensation）\(b\)。在业者和失业者都搜寻，以最大化期望终身效用。
+
+厂商张贴工资—任期合同 \(w(t)\)，\(t\) 是工人留在该厂商的任期（tenure），并靠这个合同雇人、最大化利润。A 的报价到达率是 \(\lambda\)，在业和失业相同。B 的到达率取决于报价来自谁：来自 N 仍是 \(\lambda\) 的相应份额，来自 D 是 \((1-k)\lambda\)，\(k\in(0,1)\) 是招募歧视（recruiting discrimination）的程度，\(k\) 越大越严重。脚注 6：\(k\) 也可以读成搜寻强度的差别；只有在两类工人搜寻努力相同的假定下，它才只表示招募歧视。脚注引用的现场证据是 Goldin and Rouse（2000）、Bertrand and Mullainathan（2004）、Pager, Western and Bonikowski（2009），本文不重新估计这些实验。D 雇佣 B 时承受厌恶 \(d\)，直接进入利润。B 在 D 厂商任期为 \(t\) 时的瞬时利润是 \(P-w_B^D(t)-d\)。厂商不能解雇；工人可以为更好的工作辞职，原雇主不施加惩罚。工人和厂商的时间偏好都是零，搜寻过程没有召回（recall）。死亡因而承担了折现的角色：后文贝尔曼方程里与 \(\delta\) 相乘的是终身价值，不是一个另外的折现率。
+
+三个歧视参数 \((\sigma,k,d)\) 都外生。模型不解释歧视性厂商为什么不退出，尽管后文会证明它们的总利润更低。
+
+### 第 2.2 节：工人按终身价值决定去留
+
+\(V_i(t\mid w_{ij})\) 是类型 \(i\in\{A,B\}\) 的工人在厂商类型 \(j\in\{D,N\}\) 的合同 \(w_{ij}\) 下、任期为 \(t\)、此后用最优辞职策略时的期望终身效用。\(F_A(V_0)\)、\(F_B^N(V_0)\)、\(F_B^D(V_0)\) 是起始终身价值不超过 \(V_0\) 的报价分布（offer distribution）。因为所有厂商对 A 一视同仁，A 没有按厂商类型分开的报价分布。\(\underline{V}_A\)、\(\overline{V}_A\) 是 \(F_A\) 支撑的下确界和上确界；\(\underline{V}_B^j\)、\(\overline{V}_B^j\) 是 \(F_B^j\) 的相应边界，\(j=N,D\)。
+
+在业者的贝尔曼方程（Bellman equation）是
+
+\[
+\begin{aligned}
+0&=u(w_A(t))-\delta V_A(t\mid w^A)\\
+&\quad+\lambda\int_{V_A(t\mid w^A)}^{\overline{V}_A}\bigl[V_0-V_A(t\mid w^A)\bigr]\,dF_A(V_0)+\frac{dV_A(t\mid w^A)}{dt},
+\end{aligned}
+\tag{1a}
+\]
+
+\[
+\begin{aligned}
+0&=u(w_B^j(t))-\delta V_B^j(t\mid w_B^j)\\
+&\quad+(1-\sigma)\lambda\int_{V_B^j(t)}^{\overline{V}_B^N}\max\bigl\{0,\,V_0-V_B^j(t)\bigr\}\,dF_B^N(V_0)\\
+&\quad+\sigma(1-k)\lambda\int_{V_B^j(t)}^{\overline{V}_B^D}\max\bigl\{0,\,V_0-V_B^j(t)\bigr\}\,dF_B^D(V_0)\\
+&\quad+\frac{dV_B^j(t\mid w_B^j)}{dt}.
+\end{aligned}
+\tag{1b}
+\]
+
+A 的报价以速率 \(\lambda\) 到达。B 以来自 N 的速率 \((1-\sigma)\lambda\) 和来自 D 的速率 \(\sigma(1-k)\lambda\) 收到报价，总到达率是 \((1-\sigma k)\lambda\)。最优辞职策略是：新报价的起始价值高于当前价值才接受。脚注 7 解释式 (1b) 里的 \(\max\{0,\cdot\}\)：和 N 的上确界相比，当前价值应当更低，所以对 N 的最大值是多余的；和 D 的上确界相比则未必，所以对 D 的最大值要留着。式 (1a)、式 (1b) 最后一项是终身价值的瞬时变化。时间偏好为零，所以方程左边是 0，而不是 \(\rho V\)。
+
+失业者是
+
+\[
+0=u(b)-\delta V_A^U+\lambda\int_{V_A^U}^{\overline{V}_A}\bigl[V_0-V_A^U\bigr]\,dF_A(V_0),
+\tag{2a}
+\]
+
+\[
+\begin{aligned}
+0&=u(b)-\delta V_B^U+(1-\sigma)\lambda\int_{V_B^U}^{\overline{V}_B^N}\bigl[V_0-V_B^U\bigr]\,dF_B^N(V_0)\\
+&\quad+\sigma(1-k)\lambda\int_{V_B^U}^{\overline{V}_B^D}\bigl[V_0-V_B^U\bigr]\,dF_B^D(V_0).
+\end{aligned}
+\tag{2b}
+\]
+
+厂商报价的终身价值不能低于失业价值，否则雇不到人，所以 \(\underline{V}_A\ge V_A^U\)，\(\underline{V}_B^j\ge V_B^U\)。后文均衡里最低报价的终身价值等于失业价值，最低可接受工资却可以低于 \(b\)，因为合同从入职起就加薪。
+
+### 第 2.3 节：厂商先选合同路径，再选报价价值
+
+任期 \(t\) 的 A 工人离职率是 \(\lambda\bigl(1-F_A(V_A(t\mid w^A))\bigr)\)，生存概率（survival probability）是
+
+\[
+\psi_A(t\mid w^A)=\exp\left(-\int_0^t\Bigl[\delta+\lambda\bigl(1-F_A(V_A(s\mid w^A))\bigr)\Bigr]ds\right).
+\tag{3a}
+\]
+
+B 的生存概率把两类报价都算进离职风险：
+
+\[
+\begin{aligned}
+&\psi_B(t\mid w_B^j)=\exp\Bigg(-\int_0^t\Big\{\delta+(1-\sigma)\lambda\bigl[1-F_B^N(V_B^j(s))\bigr]\\
+&\qquad+\sigma(1-k)\lambda\bigl[1-F_B^D(V_B^j(s))\bigr]\Big\}ds\Bigg).
+\end{aligned}
+\tag{3b}
+\]
+
+\(G_A(V)\) 是稳态下终身效用不超过 \(V\) 的 A 工人比例，含失业者；\(G_B(V)\) 是 B 的相应比例。张贴报价 \(V\) 的厂商，稳态招募到的 A 人数是 \(\lambda G_A(V)(1-\theta)n\)。N 厂商招募到的 B 人数是 \(\lambda G_B(V)\theta n\)，D 厂商是 \(\lambda(1-k)G_B(V)\theta n\)。稳态利润是
+
+\[
+\begin{aligned}
+\Omega^N(V_0^A,V_0^B)&=\lambda G_A(V_0^A)(1-\theta)n\int_0^\infty\psi_A(t\mid w^A)\bigl[P-w_A(t)\bigr]dt\\
+&\quad+\lambda G_B(V_0^B)\theta n\int_0^\infty\psi_B(t\mid w_B^N)\bigl[P-w_B^N(t)\bigr]dt,
+\end{aligned}
+\tag{4a}
+\]
+
+\[
+\begin{aligned}
+\Omega^D(V_0^A,V_0^B)&=\lambda G_A(V_0^A)(1-\theta)n\int_0^\infty\psi_A(t\mid w^A)\bigl[P-w_A(t)\bigr]dt\\
+&\quad+\lambda(1-k)G_B(V_0^B)\theta n\int_0^\infty\psi_B(t\mid w_B^D)\bigl[P-w_B^D(t)-d\bigr]dt.
+\end{aligned}
+\tag{4b}
+\]
+
+积分是一名工人带来的期望利润，积分前的因子是该报价下的稳态雇用人数。均衡里两类厂商从 A 身上赚得相同，因为它们对 A 的处理相同。利润对 A、对 N 厂商的 B、对 D 厂商的 B 可加，所以三个子问题分开解。每个子问题分两步。第一步，报价价值 \(V_0^{ij}\) 给定时，选择工资路径最大化该工人的期望利润，约束是生存概率满足式 (3)、终身价值满足式 (1)，以及 \(\psi_i(0)=1\)、\(V_i(0)=V_0^{ij}\)。第二步，在这个最优路径上选择 \(V_0^{ij}\) 最大化 \(G_i(V_0^{ij})\) 乘以单人期望利润。对 D 厂商的 B，瞬时利润再减去 \(d\)。\(i=A,B\)，\(j=N,D\)。
+
+这一步还没有均衡。报价分布、\(G\) 和工资路径互相依赖，要到第 3 节才同时定下来。
+
+## 识别或主要命题
+
+### 命题 1：非歧视厂商给 B 的最优报价不低于歧视性厂商
+
+命题 1 的对象是两类厂商为 B 选择的最优起始报价。在稳态利润最大化的前提下，\(\overline{V}\) 的记号按正文：\(V_{0N}^B\) 是 N 的最优报价，\(V_{0D}^B\) 是 D 的最优报价，结论是
+
+\[
+V_{0N}^B\ge V_{0D}^B.
+\]
+
+证明在附录 A.1，是显示偏好，不是对工资路径逐点比较。N 选择 \(V_{0N}^B\) 而不选择 \(V_{0D}^B\)，所以在不减 \(d\) 的利润流上，前者不低于后者。D 在减去 \(d\) 的利润流上作相反的选择。两式相减得到一个只含 \(d\) 的差：把
+
+\[
+\Psi(V_0^B)\equiv dG_B(V_0^B)\int_0^\infty\psi_B(t\mid w^B)\,dt
+\]
+
+定义出来之后，不等式就是 \(\Psi(V_{0N}^B)\ge\Psi(V_{0D}^B)\)。正文写 \(\Psi'(V_0^B)>0\)，因为 \(G_B\) 对报价递增，生存概率也对更高的报价递增。因此报价本身排序：\(V_{0N}^B\ge V_{0D}^B\)。这里的导数把已经由 \(V_0\) 决定的最优合同再对 \(V_0\) 微分，附录没有把包络写细。命题用到的经济内容是：更高的起始价值既扩大可招募的工人比例，也提高留下的概率，所以 \(\Psi\) 递增，两家厂商的利润比较可以转成报价比较。
+
+脚注 8：Burdett and Coles（2010）证明报价价值可以按厂商生产率排序。若只看 B 的市场，把 D 的边际生产率想成 \(P-d\)、把 N 想成 \(P\)，则本文的排序是他们那条结果的特例。脚注把本命题又写成 proposition 3.2，见勘注 1。
+
+命题 1 的用处是把 B 的问题拆开。因为 N 的报价价值一律不低于 D，式 (1b) 和式 (3b) 可以按工人现在受雇于谁分开写。受雇于 N 时，贝尔曼方程收成
+
+\[
+\begin{aligned}
+0&=u(w_B^N(t))-\delta V_B^N(t\mid w_B^N)\\
+&\quad+(1-\sigma)\lambda\int_{V_B^N(t)}^{\overline{V}_B^N}\bigl[V_0-V_B^N(t)\bigr]\,dF_B^N(V_0)+\frac{dV_B^N}{dt}.
+\end{aligned}
+\tag{5}
+\]
+
+D 的报价价值更低，所以 N 的工人不会接受 D 的报价，式 (5) 里没有 D 的积分。受雇于 D 时，
+
+\[
+\begin{aligned}
+0&=u(w_B^D(t))-\delta V_B^D(t\mid w_B^D)+(1-\sigma)\lambda\bigl[EV_B^N-V_B^D(t)\bigr]\\
+&\quad+\sigma(1-k)\lambda\int_{V_B^D(t)}^{\overline{V}_B^D}\bigl[V_0-V_B^D(t)\bigr]\,dF_B^D(V_0)+\frac{dV_B^D}{dt}.
+\end{aligned}
+\tag{6}
+\]
+
+任何 N 的报价都优于当前的 D 合同，所以来自 N 的项写成期望价值 \(EV_B^N\) 减去当前价值，不再保留分布积分。生存概率相应地变成式 (7) 和式 (8)：N 的工人只因死亡和更好的 N 报价离开，风险是 \(\delta+(1-\sigma)\lambda(1-F_B^N)\)；D 的工人面对全部 N 报价，外加更好的 D 报价，风险是 \(\delta+(1-\sigma)\lambda+\sigma(1-k)\lambda(1-F_B^D)\)。
+
+### 命题 2：唯一稳态均衡，三类基准工资刻度
+
+命题 2 的假设是 \(\underline{w}_A,\underline{w}_B>0\)，并且 \(F_A\)、\(F_B^N\)、\(F_B^D\) 递增且连续可微。对象是整个市场的稳态均衡。结论是均衡存在且唯一。A 的结果与 Burdett and Coles（2003）相同。B 的结果用基准工资刻度（baseline salary scale）一次写出。
+
+A 的基准刻度满足
+
+\[
+\frac{P-\overline{w}_A}{P-\underline{w}_A}=\left(\frac{\delta}{\delta+\lambda}\right)^2,
+\tag{9}
+\]
+
+\[
+u(\underline{w}_A)=u(b)-\frac{\sqrt{P-\underline{w}_A}}{2}\int_{\underline{w}_A}^{\overline{w}_A}\frac{u'(x)}{\sqrt{P-x}}\,dx.
+\tag{10}
+\]
+
+最优工资—任期路径是
+
+\[
+\frac{dw_A}{dt}=\frac{\delta(P-w_A)}{u'(w_A)}\int_{w_A}^{\overline{w}_A}\frac{u(x)}{\sqrt{(P-\overline{w}_A)(P-x)}}\,dx.
+\tag{11}
+\]
+
+式 (11) 积分号内印的是 \(u(x)\)，不是 \(u'(x)\)，见勘注 3。式 (9) 把最高工资处的利润边际对最低工资处的利润边际，绑在死亡率和到达率的比上：最高工资没有更好的外部报价，离职只来自死亡；最低工资面对全部外部报价。平方来自「招募规模乘单人利润在所有报价上相等」这件稳态事实，附录对 B 的推导把同一逻辑写全，A 则明确指向 Burdett and Coles（2003）。式 (10) 是最低合同与失业无差异：左边是最低工资的效用，右边从 \(u(b)\) 里扣除一段今后加薪的价值，所以 \(\underline{w}_A\) 可以低于 \(b\)。
+
+B 的基准刻度是
+
+\[
+\frac{P-\overline{w}_B^D-d}{P-\underline{w}_B^D-d}=\left(\frac{\delta+(1-\sigma)\lambda}{\delta+(1-\sigma k)\lambda}\right)^2,
+\tag{12}
+\]
+
+\[
+u(\underline{w}_B^D)=u(b)-\frac{\sqrt{P-\underline{w}_B^D-d}}{2}\int_{\underline{w}_B^D}^{\overline{w}_B^D}\frac{u'(x)}{\sqrt{P-x-d}}\,dx,
+\tag{13}
+\]
+
+\[
+\underline{w}_B^N=\overline{w}_B^D,
+\tag{14}
+\]
+
+\[
+\frac{P-\overline{w}_B^N}{P-\underline{w}_B^N}=\left(\frac{\delta}{\delta+(1-\sigma)\lambda}\right)^2.
+\tag{15}
+\]
+
+动态是
+
+\[
+\frac{dw_B^D}{dt}=\frac{\bigl(\delta+(1-\sigma)\lambda\bigr)(P-w_B^D-d)}{u'(w_B^D)}\int_{w_B^D}^{\overline{w}_B^D}\frac{u'(x)}{\sqrt{(P-\overline{w}_B^D-d)(P-x-d)}}\,dx,
+\tag{16}
+\]
+
+\[
+\frac{dw_B^N}{dt}=\frac{\delta(P-w_B^N)}{u'(w_B^N)}\int_{w_B^N}^{\overline{w}_B^N}\frac{u'(x)}{(P-\overline{w}_B^N)(P-x)}\,dx.
+\tag{17}
+\]
+
+式 (12) 相对式 (9) 有两处改动。生产率边际换成 \(P-w-d\)，因为厌恶进利润。最低 D 合同的外部到达率是 \((1-\sigma k)\lambda\)：全部 N 报价加上全部其他 D 报价。最高 D 合同不再接受其他 D 报价，但仍然接受全部 N 报价，所以分子里的风险是 \(\delta+(1-\sigma)\lambda\)，不是 \(\delta\)。式 (15) 里 N 的相关到达率只有其他 N 厂商的 \((1-\sigma)\lambda\)，因为 D 的报价价值更低，N 的工人不接受。式 (14) 是两条刻度的接头：N 的起始工资下界等于 D 的工资上界。
+
+基准刻度是在压缩均衡合同。对报价分布支撑里的任一 \(V_0\)，存在 \(t_0\) 使 \(V_0=V_s(t_0)\)。起始价值为 \(V_0\) 的合同就是基准刻度从 \(t_0\) 起的一段：\(w(t\mid V_0)=w_s(t+t_0)\)。正文为书写省去下标 \(s\)。因此厂商不必为每个 \(V_0\) 另造一条工资路径。A 的厂商可以把 \([\underline{w}_A,\overline{w}_A)\) 里的任一点当作起薪，再按式 (11) 后置（backload）；无论选哪一点，从 A 身上得到的总利润相同。\(dw_A/dt>0\)，工资随任期上升，上升的上界是 \(\overline{w}_A\)。支撑由式 (9) 和式 (10) 共同决定。D 厂商对 B 在 \([\underline{w}_B^D,\overline{w}_B^D)\) 里选起薪，按式 (16) 后置，各家 D 厂商从 B 身上的利润相同。N 厂商在 \([\underline{w}_B^N,\overline{w}_B^N)\) 里选起薪，按式 (17) 后置。
+
+工资接头不等于价值接头。虽然 \(\underline{w}_B^N=\overline{w}_B^D\)，正文写 \(V_B^N\neq\overline{V}_B^D\)，并且 \(V_B^N>\overline{V}_B^D\)。拿着 \(\underline{w}_B^N\) 的 N 工人预期工资立刻继续上升；工资已经接近 \(\overline{w}_B^D\) 的 D 工人没有这个预期。所以同一工资可以对应更高的终身价值，只要它所在的合同还在后置。
+
+附录 A.2 把上述刻度从动态优化里推出来，对象先是 D 给 B 的合同。给定 \(V_0\)，厂商最大化 \(\int_0^\infty\psi_B[P-w_B^D(t)-d]\,dt\)。状态是生存概率和终身价值：
+
+\[
+\dot\psi_B=-\bigl[\delta+(1-\sigma)\lambda+\sigma(1-k)\lambda(1-F_B^D(V_B^D))\bigr]\psi_B,
+\tag{A.1}
+\]
+
+价值的运动写成死亡、工资效用、来自 N 的期望收益和来自更好 D 报价的积分，即正文的 (A.2)。哈密顿函数对工资的一阶条件是 \(-\psi_B-\Lambda_V u'(w_B^D)=0\)。对生存概率的共态给出从任期 \(t\) 起的期望未来利润 \(\Pi_B^D(t\mid w_B^D)\)。问题是自主的，最优哈密顿为零，由此积分常数必须是零，否则未来利润无界。于是
+
+\[
+\frac{dV_B^D}{dt}=-u'(w_B^D)\,\frac{d\Pi_B^D}{dt}.
+\tag{A.7}
+\]
+
+再把共态代回一阶条件并对 \(t\) 求导，得到
+
+\[
+-\frac{u''(w_B^D)}{u'(w_B^D)^2}\frac{dw_B^D}{dt}=\sigma(1-k)\lambda F_B^{D\prime}(V_B^D)\,\Pi_B^D.
+\tag{A.8}
+\]
+
+横截条件是终身价值随任期趋于 D 报价的上确界。把 \(V_0=\underline{V}_B^D\) 的解当作基准之后，任一更低的起始价值都只是这条基准上的一个时点。由 (A.2) 在上端得到 \(\overline{V}_B^D=\bigl(u(\overline{w}_B^D)+(1-\sigma)\lambda EV_B^N\bigr)/(\delta+(1-\sigma)\lambda)\)。由未来利润的稳态得到 \(\Pi_B^D=(P-\overline{w}_B^D-d)/(\delta+(1-\sigma)\lambda)\)。最高工资处没有更好的 D 报价，但 N 的报价仍以 \((1-\sigma)\lambda\) 到达，所以分母不是 \(\delta\)。
+
+失业率来自流量平衡，不是来自工资一阶条件。记 \(u_B\) 为 B 的失业率，\(d_B\) 为受雇于 D 的 B 占全部 B 的比例，\(n_B\) 为受雇于 N 的比例。附录写
+
+\[
+\delta=u_B\bigl(\delta+(1-\sigma)\lambda+\sigma(1-k)\lambda\bigr),
+\]
+
+\[
+u_B\sigma(1-k)\lambda=d_B\bigl(\delta+(1-\sigma)\lambda\bigr),
+\]
+
+\[
+(1-n_B)(1-\sigma)\lambda=n_B\delta.
+\]
+
+第一条是失业池：死亡流出 \(\delta\) 必须由失业者的退出补上，退出风险是死亡加上两类报价。因此
+
+\[
+u_B=\frac{\delta}{\delta+(1-\sigma k)\lambda}.
+\]
+
+后两条给出
+
+\[
+d_B=\frac{\delta\lambda\sigma(1-k)}{\bigl[\delta+(1-\sigma k)\lambda\bigr]\bigl[\delta+(1-\sigma)\lambda\bigr]},\qquad
+n_B=\frac{(1-\sigma)\lambda}{\delta+(1-\sigma)\lambda}.
+\]
+
+三者相加为 1。\(d\) 不进入这些流量。厌恶改变工资和单人利润，不改变 B 收到报价的速率；失业率只跟到达率有关。
+
+\(G_B^D(V_0)\) 是在全体 B 中剔除 N 的雇员之后，终身价值不超过 \(V_0\) 的比例，\(V_0\) 跑在 D 的支撑上。基准下它在最低处等于 \(u_B/(u_B+d_B)=(\delta+(1-\sigma)\lambda)/(\delta+(1-\sigma k)\lambda)\)。D 厂商从 B 身上的利润在均衡中彼此相等，且 \(G\to 1\) 时未来利润趋于最高工资处的 \(\Pi\)，所以 \(G_s^{BD}(t)\Pi_s^{BD}(t)\) 是常数 \((P-\overline{w}_B^D-d)/(\delta+(1-\sigma)\lambda)\)。把它和流量方程联立，得到以工资表示的分布
+
+\[
+G_w^{BD}=\sqrt{\frac{P-\overline{w}_B^D-d}{P-w-d}},
+\]
+
+再放回最低处的质量，就得到式 (12)。最低合同与失业的价值变化同为 \(u(b)-u(\underline{w}_B^D)\)，另一条用利润边际表示的变化给出式 (13)。式 (16) 来自 (A.8)、报价分布和 \(\Pi_w^{BD}\)。
+
+N 的一侧按同一程序得到式 (17)。差别在支撑怎么接。\(G_B^N(V_0)\) 是全体 B（含失业者）中终身价值不超过 \(V_0\) 的比例，\(V_0\) 跑在 N 的支撑上。基准下 \(G_w^{BN}=\sqrt{(P-\overline{w}_B^N)/(P-w)}\)。把 D 段和 N 段拼成全体 B 的工资分布，单调性加上两段在接头处质量相等，迫使 \(\overline{w}_B^D=\underline{w}_B^N\)。N 段最低处的质量是 \(\delta/(\delta+(1-\sigma)\lambda)\)，这正是失业者加上全部 D 雇员的比例，于是得到式 (15)。
+
+正文在命题 2 之前说明：若 \(F_B^j\) 不可微，极端报价处会有质量点，报价排序仍在时，N 的工资可以低于 D 的工资（Burdett and Coles，2010）。连续可微是为了排除这种质量点，从而保住式 (14) 那种工资接头。
+
+就业者的收入分布（earnings distribution）由上述 \(G\) 去掉失业质量得到。A 是
+
+\[
+K_w^A(w)=\frac{\delta}{\lambda}\left[\sqrt{\frac{P-\underline{w}_A}{P-w}}-1\right].
+\tag{18}
+\]
+
+在 \(w=\underline{w}_A\) 处它是 0。在 \(w=\overline{w}_A\) 处，式 (9) 使平方根等于 \((\delta+\lambda)/\delta\)，于是 \(K_w^A=1\)。B 分成两段：
+
+\[
+K_w^B(w)=
+\begin{cases}
+\dfrac{\delta}{(1-\sigma k)\lambda}\left[\sqrt{\dfrac{P-\underline{w}_B^D-d}{P-w-d}}-1\right], & w\in[\underline{w}_B^D,\overline{w}_B^D],\\[1.2em]
+\dfrac{\delta+(1-\sigma k)\lambda}{(1-\sigma k)\lambda}\sqrt{\dfrac{P-\overline{w}_B^N}{P-w}}-\dfrac{\delta}{(1-\sigma k)\lambda}, & w\in[\underline{w}_B^N,\overline{w}_B^N].
+\end{cases}
+\tag{19}
+\]
+
+第一段在下界为 0，在 \(\overline{w}_B^D\) 处等于 D 雇员占 B 的就业者的比例。第二段在 \(\underline{w}_B^N=\overline{w}_B^D\) 处接到这个比例，在 \(\overline{w}_B^N\) 处等于 1。两段根号里的工资边界不一样：D 段用的是工资下界，N 段用的是工资上界。这是分布 \(G\) 的两种等价写法，不是笔误。
+
+失业率是
+
+\[
+u_A=\frac{\delta}{\lambda+\delta},
+\tag{20}
+\]
+
+\[
+u_B=\frac{\delta}{\delta+(1-\sigma k)\lambda}.
+\tag{21}
+\]
+
+\(d\) 不影响 \(u_B\)。只要 \(\sigma k\neq 0\)，B 的到达率严格小于 \(\lambda\)，因而 \(u_B>u_A\)。失业持续期在正文没有另写公式。退出失业的风险是死亡加上报价到达，而支撑从保留价值开始，所以期望失业持续期是到达率加死亡率的倒数。结论里「少数群体失业更久」就是 \(\delta+(1-\sigma k)\lambda<\delta+\lambda\) 的同义反复，不是另一条命题。
+
+最大总利润是
+
+\[
+\Omega^D=\lambda(1-\theta)n\frac{P-\overline{w}_A}{\delta}+\lambda(1-k)\theta n\delta\frac{P-\overline{w}_B^D-d}{\bigl[\delta+(1-\sigma)\lambda\bigr]^2},
+\tag{22}
+\]
+
+\[
+\Omega^N=\lambda(1-\theta)n\frac{P-\overline{w}_A}{\delta}+\lambda\theta n\frac{P-\overline{w}_B^N}{\delta}.
+\tag{23}
+\]
+
+A 的利润在两式里相同。利润差只来自 B：
+
+\[
+\Omega^N-\Omega^D=\lambda\theta n\,\delta\,\frac{k(P-\overline{w}_B^D)+(1-k)d}{\bigl[\delta+(1-\sigma)\lambda\bigr]^2}>0.
+\tag{24}
+\]
+
+附录 A.3 的算法是：D 从 B 得到的利润等于招募速率、剔除 N 雇员之后的工人池、以及常数化了的 \(G\Pi\)。\(1-n_B=\delta/(\delta+(1-\sigma)\lambda)\)，乘上 \(\Pi=(P-\overline{w}_B^D-d)/(\delta+(1-\sigma)\lambda)\)，得到式 (22) 的第二项。N 的第二项用最高 N 工资处的未来利润 \((P-\overline{w}_B^N)/\delta\)。式 (15) 把 \(P-\overline{w}_B^N\) 写成 \((P-\overline{w}_B^D)\) 乘 \([\delta/(\delta+(1-\sigma)\lambda)]^2\)，相减就得到式 (24)。分子里的 \(k(P-\overline{w}_B^D)\) 是招募歧视造成的雇用损失，\((1-k)d\) 是厌恶本身。
+
+正文的读法：D 厂商对单个 B 工人付更低的工资，单人利润更高，但雇用更少、离职更高，总利润仍更低；厌恶把利润差进一步拉大。\(\theta\)、\(n\)、\(k\)、\(d\) 越大，差距越大。脚注 9：\(k\) 和 \(d\) 也会改变 \(\overline{w}_B^D\)；第 4 节将证明它们与这条上界负相关，所以对利润差的正向作用只会被加强，不会被工资内生性抵消。少数群体越多，歧视性厂商的处境越差；偏见越重，它们承担的损失越大。\(\sigma\) 本身出现在分母里，正文没有把利润差对 \(\sigma\) 的符号单独列成命题。
+
+### 命题 3：工资边界对 \((\sigma,k,d)\) 的三条比较静态，以及和 \(b\) 的排序
+
+平均工资先写成式 (18)、式 (19) 的期望。印出的闭式是
+
+\[
+Ew_A=\int_{\underline{w}_A}^{\overline{w}_A}w\,dK_w^A(w)
+=\underline{w}_A+\frac{\delta}{\lambda}(\overline{w}_A-\underline{w}_A)-\frac{2\delta}{\delta+\lambda}(P-\underline{w}_A),
+\tag{25}
+\]
+
+\[
+\begin{aligned}
+Ew_B&=\int_{\underline{w}_B^D}^{\overline{w}_B^N}w\,dK_w^B(w)\\
+&=\underline{w}_B^N+\frac{\delta}{(1-\sigma k)\lambda}\bigl(\overline{w}_B^N-\underline{w}_B^D\bigr)\\
+&\quad-\frac{2}{1-\sigma k}\Bigg[\frac{\delta\sigma(1-k)}{\delta+(1-\sigma k)\lambda}\bigl(P-\underline{w}_B^D-d\bigr)\\
+&\qquad+\frac{(1-\sigma)\bigl[\delta+(1-\sigma k)\lambda\bigr]}{\delta}\bigl(P-\overline{w}_B^N\bigr)\Bigg].
+\end{aligned}
+\tag{26}
+\]
+
+失业者不进这个平均。勘注 5：只要 \(\overline{w}_A>\underline{w}_A\)，式 (25) 等号右端的闭式严格小于 \(\underline{w}_A\)。对式 (18) 作变量替换 \(s=\sqrt{(P-w)/(P-\underline{w}_A)}\)，\(s\) 从下界的 1 降到上界的 \(\delta/(\delta+\lambda)\)，积分得到
+
+\[
+Ew_A=P-\frac{\delta}{\delta+\lambda}\bigl(P-\underline{w}_A\bigr).
+\]
+
+第 6 节的数字与这一积分一致，与印出的闭式不一致。式 (26) 的闭式属于同一写法。下面比较静态针对的是工资边界，不依赖这条闭式；平均工资的符号则要分开看。
+
+命题 3 的条件是 \(b\le\frac34(P-d)\)，
+
+\[
+\frac{u'(\overline{w}_B^D)}{u'(\underline{w}_B^D)}>\frac{\eta}{\eta+2},\qquad
+\frac{\partial\overline{w}_B^D}{\partial\sigma}<\frac{2\lambda(P-\overline{w}_B^D)}{\delta+(1-\sigma)\lambda},
+\]
+
+其中相对风险率（relative hazard rate）
+
+\[
+\eta=\frac{\delta+(1-\sigma k)\lambda}{\delta+(1-\sigma)\lambda}.
+\]
+
+\(\eta>1\) 当且仅当 \(\sigma(1-k)>0\)。在这些条件下，均衡有五条性质。
+
+(1) \(\partial\underline{w}_B^D/\partial\sigma<0\)，\(\partial\overline{w}_B^D/\partial\sigma>0\)，\(\partial\overline{w}_B^N/\partial\sigma<0\)。
+
+(2) \(\partial\underline{w}_B^D/\partial k>0\)，\(\partial\overline{w}_B^D/\partial k<0\)，\(\partial\overline{w}_B^N/\partial k<0\)。
+
+(3) \(\partial\underline{w}_B^D/\partial d>0\)，\(\partial\overline{w}_B^D/\partial d<0\)，\(\partial\overline{w}_B^N/\partial d<0\)。
+
+(4) \(\underline{w}_A<\underline{w}_B^D\le b<\overline{w}_B^D<\overline{w}_A\)。
+
+(5) 若歧视性厂商只雇 A，即 \(k=1\) 且 \(\sigma\neq 0\)，则 \(Ew_A>Ew_B\)。
+
+工资边界由 \(P\)、\(b\)、\(\delta\)、\(\lambda\) 和 \((\sigma,k,d)\) 决定。性质 (1) 说 D 厂商的比例越高，歧视性工资的区间越宽，上下两端一起拉开；非歧视厂商的最高工资下降。性质 (2) 相反：招募歧视越重，歧视性工资区间越窄，并向失业救济收拢。性质 (3) 对厌恶 \(d\) 与对 \(k\) 同向。性质 (4) 的前一半是本文相对常数工资搜寻的特殊之处。Burdett and Mortensen（1998）里厂商定常数工资，在业者与失业者的到达率相同时，最低可接受工资就是 \(b\)。工资—任期合同下，工人接受低于 \(b\) 的起薪，只是因为预期工资立刻上升；最低起薪的终身价值仍然等于失业价值。A 的最低起薪低于 B，是因为 A 的工资随任期升得更快，而且 A 更可能收到更好的新报价。\(\overline{w}_A>\overline{w}_B^D\) 被作者归因于 D 厂商有厌恶，不会把工资定得太高。
+
+性质 (4) 没有比较 \(\overline{w}_B^N\) 和 \(\overline{w}_A\)。少数群体能够期望的最高工资是 N 刻度的上界，不是 D 刻度的上界。第 7 节第 3 点写「少数群体可期望的最高工资更低」。这句比性质 (4) 强。它在命题 4 的常工资情形被证明；一般效用下正文没有对应的编号不等式。
+
+性质 (5) 对应 Black（1995）的「面对歧视的工人拿到更低的工资」，但只在 D 完全不雇 B 时成立。此时 B 只从 N 收到报价，到达率是 \((1-\sigma)\lambda\)。作者明确说这条不能推广：第 6 节将给出 \(0\le k<1\) 时 B 的平均工资略高于 A 的情形。
+
+附录 A.4 对 (1)–(3) 的算法是对式 (12)、式 (13) 用隐函数定理。式 (13) 对 \((\sigma,k,d)\) 的偏导排成 \(A\,\partial\underline{w}/\partial\cdot+B\,\partial\overline{w}/\partial\cdot\) 等于 0 或 \(C/4\)，其中
+
+\[
+A=\frac{u'(\underline{w}_B^D)}{2}-\frac{1}{4\sqrt{P-\underline{w}_B^D-d}}\int_{\underline{w}_B^D}^{\overline{w}_B^D}\frac{u'(x)}{\sqrt{P-x-d}}\,dx>0,
+\]
+
+\(B>0\)，而 \(d\) 的那一条右端 \(C<0\)。式 (12) 则把下界的偏导写成上界偏导的 \(\eta_1^2\) 倍，再加上一项只含 \((P-\overline{w}_B^D-d)\) 的校正。附录的三个系数是
+
+\[
+\eta_1=\frac{\delta+(1-\sigma k)\lambda}{\delta+(1-\sigma)\lambda},\quad
+\eta_2=\frac{2\lambda(\delta+\lambda)(1-k)}{[\delta+(1-\sigma)\lambda][\delta+(1-\sigma k)\lambda]},\quad
+\eta_3=\frac{2\sigma\lambda}{\delta+(1-\sigma k)\lambda}.
+\]
+
+\(\eta_1\) 就是命题里的 \(\eta\)。代回之后得到 \(\partial\underline{w}_B^D/\partial\sigma<0\)、\(\partial\overline{w}_B^D/\partial\sigma>0\)、\(\partial\underline{w}_B^D/\partial k>0\)、\(\partial\overline{w}_B^D/\partial k<0\)、\(\partial\overline{w}_B^D/\partial d<0\)。下界对 \(d\) 的符号还要用边际效用之比：附录把
+
+\[
+(A\eta_1^2+B)\frac{\partial\underline{w}_B^D}{\partial d}
+\]
+
+写成与 \(\bigl[u'(\overline{w}_B^D)(\eta_1+2)-u'(\underline{w}_B^D)\eta_1\bigr]\) 同号的量。命题 3 的比值条件使这个括号为正，从而 \(\partial\underline{w}_B^D/\partial d>0\)。勘注 6：紧随该括号的英文句子把比值上下颠倒。因为 \(u''<0\)，下界的边际效用高于上界，那个颠倒后的比值大于 1，而 \(\eta/(\eta+2)<1\)，所以颠倒后的条件是自动成立的；命题 3 印出的、与括号同向的条件才是限制性的。
+
+N 的上界由式 (14)、式 (15) 对 D 的上界求导。对 \(k\) 和 \(d\)，\(\partial\overline{w}_B^N\) 与 \(\partial\overline{w}_B^D\) 同号。对 \(\sigma\)，还多一项负的 \(-2\delta^2\lambda(P-\overline{w}_B^D)/[\delta+(1-\sigma)\lambda]^3\)。命题 3 里对 \(\partial\overline{w}_B^D/\partial\sigma\) 的上界，就是用来保证这一项不会把 \(\partial\overline{w}_B^N/\partial\sigma\) 推成正的。
+
+性质 (4) 的 \(\underline{w}_B^D\le b\) 直接来自式 (13)：积分项非负，\(u\) 递增。反方向 \(\overline{w}_B^D>b\) 用反证。若上界不超过 \(b\)，则式 (13) 的积分变量落在 \(\underline{w}_B^D\) 与 \(b\) 之间，积分可以被放大到从下界积到 \(b\)。条件 \(b\le\frac34(P-d)\) 使这个放大与式 (13) 矛盾。勘注 7 的小写 \(p\) 出现在这一步的中间不等式里。A 的边界被说成 B 在 \(d=0\)、\(k=0\)、\(\sigma=1\) 时的特例：此时 B 的总到达率是 \(\lambda\)，利润边际里没有 \(d\)，市场和 A 一样。再沿性质 (1)–(3) 的方向挪开这个点，得到 \(\underline{w}_A<\underline{w}_B^D\) 和 \(\overline{w}_A>\overline{w}_B^D\)。这是把三维参数的比较收成「从该特例出发」的一句话，附录没有给一条同时移动 \((\sigma,k,d)\) 的路径。
+
+性质 (5) 在 \(k=1\) 时把式 (26) 收成只含 N 段的平均，到达率是 \((1-\sigma)\lambda\)。A 与 B 的方程只差这个到达率。附录令 \(k\triangleq\delta/(\delta+(1-\sigma)\lambda)\)，把均值写成 \(Ew=P-(k^3+k^2+k)(P-\underline{w})\)，再算 \(\partial Ew/\partial k<0\)，并由这个 \(k\) 随 \(\sigma\) 上升得到 \(\partial Ew/\partial\sigma<0\)。勘注 5：这个三次式不是式 (18) 的积分均值 \(P-k(P-\underline{w})\)。因此附录 A.4 后半没有从收入分布本身推出性质 (5)。\(k=1\) 的比较也没有出现在第 6 节的表里。性质 (5) 作为命题陈述保留；它的印刷证明依赖那条错误的闭式。
+
+### 命题 4：无限风险厌恶时合同变成常工资
+
+第 5 节取常数相对风险厌恶（CRRA）效用 \(u(w)=w^{1-\gamma}/(1-\gamma)\)，\(\gamma\to\infty\)。引言把同一极限说成系数趋于零，见勘注 4。命题 4 假定两类工人有同一个这样的效用。四条结论是：
+
+(1) 厂商的最优策略是定常数工资，而不是工资—任期合同。
+
+(2) 工资边界是 \(\underline{w}_A=b\)，
+
+\[
+\overline{w}_A=P-\left(\frac{\delta}{\lambda+\delta}\right)^2(P-b),
+\]
+
+\(\underline{w}_B^D=b\)，
+
+\[
+\overline{w}_B^D=\underline{w}_B^N=P-d-\left(\frac{\delta+(1-\sigma)\lambda}{\delta+(1-\sigma k)\lambda}\right)^2(P-b-d),
+\]
+
+\[
+\overline{w}_B^N=P-\left(\frac{\delta}{\delta+(1-\sigma)\lambda}\right)^2 d-\left(\frac{\delta}{\delta+(1-\sigma k)\lambda}\right)^2(P-b-d),
+\]
+
+并且 \(\underline{w}_A=\underline{w}_B^D=b<\overline{w}_B^D<\overline{w}_B^N<\overline{w}_A\)。
+
+(3) A 的收入分布一阶随机占优（first order stochastic dominance）于 B：对一切 \(w\)，\(K_w^A(w)<K_w^B(w)\)。
+
+(4) \(Ew_A>Ew_B\)，平均工资差距随 \((\sigma,k,d)\) 增大。
+
+\(\gamma\to\infty\) 被读成无限风险厌恶，工人不肯承担先低后高的工资路径，所以最优合同是常数工资。此时工资—任期模型退化成 Burdett and Mortensen（1998），带歧视的版本退化成 Bowlus and Eckstein（2002）的简化形式。脚注 10：Bowlus and Eckstein（2002）允许在业者与失业者的到达率不同，因此他们的保留工资高于失业补偿；本文这个特例里两类状态的到达率相同，保留工资才等于 \(b\)。这解释了性质 (2) 里 \(\underline{w}_A=\underline{w}_B^D=b\)，也解释了它为什么和命题 3(4) 的 \(\underline{w}<b\) 不矛盾：低于 \(b\) 的起薪靠的是今后加薪，常工资把这笔期权拿掉了。
+
+\(\overline{w}_B^N<\overline{w}_A\) 在附录 A.5 里写成两项。第一项是 \((P-b)\) 乘 \(\bigl[(\delta/(\delta+(1-\sigma k)\lambda))^2-(\delta/(\lambda+\delta))^2\bigr]\)，只要 \(\sigma k\neq 0\) 就为正。第二项是 \(d\) 乘一个正的系数。所以三个歧视参数不全为零时，B 的最高工资严格低于 A。图 1 画两条累积收入分布，A 用虚线，B 用实线；横轴标 \(b\)、\(\overline{w}_B^D\)、\(\overline{w}_B^N\)、\(\overline{w}_A\)，纵轴到 1。B 的曲线在 A 的上方，即性质 (3) 的 \(K_w^A<K_w^B\)。一阶占优直接给出 \(Ew_A>Ew_B\)，也给出任意分位数上 A 更高。A 的工资不含 \((\sigma,k,d)\)，所以差距随这三个参数上升。勘注 8：图后第一句把 \(\sigma\) 印成 \(\delta\)。Charles and Guryan（2008）被用来对照这一比较静态：他们把黑白工资差距对偏见态度作图，在更多人拒绝投票给黑人总统候选人或反对异族通婚的地区，差距更宽。这是方向上的引用，不是用本文的 \((\sigma,k,d)\) 去拟合那张图。
+
+常工资特例把命题 3 里不确定的平均工资符号定成「A 更高」。代价是工资—任期剖面消失，第 1 节想解释的斜率差别在这个特例里恒为零。
+
+### 第 7 节的四条预测，相对于编号命题的范围
+
+第 7 节把模型的预测收成四句。第一，少数群体失业率更高、失业持续期更长。这是式 (20)、式 (21) 以及更小的退出风险，条件是 \(\sigma k\neq 0\)，与 \(d\) 和效用函数无关。第二，非歧视厂商利润更高。这是式 (24)，不需要命题 3 的条件。第三，少数群体的最低可接受工资更高，可期望的最高工资更低。前半句是命题 3(4) 的 \(\underline{w}_A<\underline{w}_B^D\)；后半句在一般效用下只证明了 \(\overline{w}_B^D<\overline{w}_A\)，\(\overline{w}_B^N<\overline{w}_A\) 出现在命题 4。第四，一般而言少数群体平均工资更低、工资上升更慢。平均工资更低并不是一般定理：命题 3(5) 只覆盖 \(k=1\)，命题 4 只覆盖 \(\gamma\to\infty\)，第 6 节还有 B 略高的格子。上升更慢是图 2 的读法，不是编号命题。三个参数如何移动工资区间和平均工资，第 7 节指向第 4 节和第 6 节，没有新的公式。
+
+## 估计与经验
+
+本文没有估计，没有微观样本，没有标准误。第 6 节是一组作者选定的参数，用来看平均工资和工资动态。全体工人有同一个 CRRA 效用。生产率 \(P=300\)，失业救济 \(b=100\)，到达率 \(\lambda=0.03\)，出生–死亡率 \(\delta=0.003\)。这些数不是从数据里估出的。正文只在一个格子上把算出来的平均工资和 Bowlus and Eckstein（2002）报告的两个平均数放在一起，见下。
+
+相对风险厌恶系数取 0.9、1.4、1.9 时，正文写式 (25) 给出 A 的平均工资 273.3307、275.3025、276.8115。勘注 5：这三个数与式 (18) 在式 (9)、式 (10) 下的期望一致。\(\gamma=0.9\) 时积分均值就是 273.3307。\(\gamma=1.4\) 的积分均值约 275.3028，与印出的 275.3025 只在第四位小数上分开。\(\gamma=1.9\) 的积分约 276.82，与印出的 276.8115 差大约 0.009，量级仍是数值积分的差别，不是闭式 (25) 的差别。闭式 (25) 在这组参数和 \(\gamma=0.9\) 下给出的是负数。风险厌恶越强，A 的平均工资越高。这是这三列的方向，不是一条对 \(\gamma\) 的一般比较静态。
+
+由式 (20) 和上述参数，\(u_A=\delta/(\delta+\lambda)=0.003/0.033=1/11\)。正文没有列出这个失业率。
+
+B 的平均工资随 \((\sigma,k,d)\) 变化，结果是表 1。列是 \(\gamma=0.9\)、\(1.4\)、\(1.9\)。失业者不在平均里。表中的数是模型在这些参数下的均值，不是抽样估计。
+
+表 1 第一栏固定 \(d=80\)、\(k=0.2\)，只变 \(\sigma\)：
+
+| \(\sigma\) | \(\gamma=0.9\) | \(\gamma=1.4\) | \(\gamma=1.9\) |
+|---|---:|---:|---:|
+| 0.2 | 276.6618 | 276.7661 | 276.8648 |
+| 0.4 | 269.3880 | 269.9290 | 270.3657 |
+| 0.6 | 258.4842 | 259.7430 | 260.6239 |
+| 0.8 | 238.7852 | 240.6891 | 241.9693 |
+| 1.0 | 196.9306 | 199.2000 | 200.7968 |
+
+第二栏固定 \(d=80\)、\(\sigma=0.5\)，只变 \(k\)：
+
+| \(k\) | \(\gamma=0.9\) | \(\gamma=1.4\) | \(\gamma=1.9\) |
+|---|---:|---:|---:|
+| 0.0 | 264.9373 | 265.9374 | 266.6517 |
+| 0.3 | 264.4216 | 265.2213 | 265.8328 |
+| 0.6 | 264.4312 | 264.8563 | 265.2231 |
+| 0.9 | 265.7274 | 265.7662 | 265.8044 |
+
+第三栏固定 \(\sigma=0.5\)、\(k=0.5\)，只变 \(d\)：
+
+| \(d\) | \(\gamma=0.9\) | \(\gamma=1.4\) | \(\gamma=1.9\) |
+|---|---:|---:|---:|
+| 10 | 269.3757 | 270.4330 | 271.2300 |
+| 80 | 264.3334 | 264.9009 | 265.3683 |
+| 150 | 259.9760 | 260.1040 | 260.2230 |
+
+正文对表的读法有五层。第一，B 的平均工资随 \(\sigma\) 和 \(d\) 下降，随 \(\gamma\) 上升，与 \(k\) 的关系不确定。第二栏里 \(\gamma=0.9\) 时，\(k\) 从 0 到 0.3 下降，到 0.6 略回升，到 0.9 再升到 265.7274，高于 \(k=0\) 的 264.9373。第二，歧视性厂商的比例对平均工资起主要作用；\(k\)、\(d\) 和 \(\gamma\) 有影响，但幅度有限。第一栏从 \(\sigma=0.2\) 到 \(\sigma=1\)，\(\gamma=0.9\) 的均值从 276.6618 降到 196.9306；第三栏把 \(d\) 从 10 加到 150，只从 269.3757 降到 259.9760。第三，市场上只有 D 厂商时（第一栏 \(\sigma=1\)）差距很大；一旦有 N 厂商，差距大幅缩小。\(\sigma=1\)、\(k=0.2\)、\(d=80\)、\(\gamma=0.9\) 的 196.9306 与「生产率 \(P-d=220\)、到达率 \((1-k)\lambda=0.024\)」的单一市场收入分布均值逐位相同，见勘注 5。第四，第二栏即使 \(k=0\)，即 D 厂商在招募上不许歧视，工资差距相对 A 的 273.3307 仍然大约是 8；而 \(k=0.9\) 时 B 的平均工资反而更高、差距更小。作者强调这不表示 B 更好：此时只有很少的 B 被雇到，B 的总体福利仍然受损。表 1 没有把失业率或就业人数乘回去，所以「福利受损」是定性判断，不是表里的另一列。第五，相对 A 的三列，表 1 几乎都更低。脚注 11 的例外是第一栏 \(\sigma=0.2\)：三列 \(\gamma\) 下 B 都略高于对应的 A。\(\gamma=0.9\) 时是 276.6618 对 273.3307。作者由此说，要得到少数群体平均工资更低，歧视性厂商的比例必须足够大。脚注把这和 Becker（1971）在竞争性市场里 \(\sigma\) 必须满足的条件，以及 Aigner and Cain（1977）在均值生产率相同、方差不同时被歧视群体平均工资可以更高的结果并列。本文的例外来自表 1 的一个格子，不是从那两篇的条件推导出来的。
+
+图 2 画工资动态，纵轴是 \(dw/dt\)，横轴是工资，不是任期。刻度大约从 0 到 5，工资大约画到 250 或 300；曲线上的点正文没有列表，这里不读数。作者选的「最现实」格子是 \(\gamma=0.9\)、\(k=0.8\)、\(\sigma=0.8\)、\(d=80\)。脚注 12：该格下 A 和 B 的模拟平均工资是 273.3307 和 229.4995，接近 Bowlus and Eckstein（2002）从实际数据得到的 273.9 和 230.96。273.3307 就是上文 A 在 \(\gamma=0.9\) 时的均值，它不依赖 \((\sigma,k,d)\)。229.4995 是这个格子上 B 的均值，不在表 1 的网格上。另一幅是 B 的平均工资超过 A 的极端情形，正文没有给出该幅的 \((\sigma,k,d)\)。由式 (21)，现实格子的 \(u_B=\delta/(\delta+(1-0.64)\lambda)=0.003/0.0138=5/23\)。正文没有印这个数。它大约是 \(u_A=1/11\) 的 2.4 倍，只说明在这组自选参数下模型会把失业率拉开，不是经验估计。
+
+图 2 的文字结论是：工资—任期斜率处处为正，工资随任期上升。A 的升速先加快再减慢；B 的升速从一开始就下降。A 的斜率通常大于 B，在 D 厂商里尤其如此。N 厂商对 B 没有厌恶，但 B 的外部机会更少，所以 N 也没有动机把工资后置得和给 A 时一样快。若只有很少厂商歧视 B，使 B 仍能从 N 得到许多报价，则 N 为 B 设计的合同斜率可以非常接近、甚至超过 A，这是图 2(b)。「大多数情形下 A 更陡」是对这两幅图的概括，不是在 \((\sigma,k,d,\gamma)\) 的网格上逐点比较斜率。
+
+第 7 节说经验应用上的局限是：作者沿用 Bowlus and Eckstein（2002）的识别策略会更好，如果能从本模型推出计量方法并做稳健性检验。正文没有写出那个识别策略在本模型里的哪一个映射，也没有做检验。建议的后续工作是把模型用到数据上，把歧视估计与 Bowlus and Eckstein（2002）和 Flabbi（2010）比较。这些都还没做。
+
+## 文献谱系
+
+事实与经验争议，只负责第 1 节的动机。Altonji and Blank（1999）提供黑白工资差距大约 20%、以及女性失业率后来并不更高的转述。Lang and Lehmann（2010）提供控制人力资本后仍约 10% 的差距，并在脚注 5 里和 Charles and Guryan（2011）一起充当近作综述。Neal and Johnson（1996）与 Rodgers and Spriggs（1996）被用来说明 AFQT 能否消化差距取决于是否再控制教育，本文的工人却被假定生产率完全相同，所以这两篇不进入均衡。Fairlie and Sundstrom（1999）提供黑人失业率更高、持续期更长。Blau and Kahn（2000，2003，2006）提供美国性别差距大约 25% 和 22 国 0.3 对数点。Azmat, Guell and Manning（2006）、Du and Dong（2009）、Ollikainen（2003）提供失业率或持续期的性别事实，包括方向相反的中国与芬兰。任期实证分成三小簇：Altonji and Shakotko（1987）、Topel（1991）、Altonji and Williams（2005）说明任期提高工资，这是模型要能生成正斜率的理由；Light and Ureta（1995）、Munasinghe, Reif and Henriques（2008）发现女性的任期或经验回报更低，Becker and Lindsay（1994）、Hersch and Reagan（1997）发现女性的工资—任期剖面更陡；Bratsberg and Terrell（1998）发现种族间任期回报差别不显著、黑人的实际经验回报更低。本文数值例站在「多数群体更陡」一边，不裁决这组相反的证据。
+
+歧视理论的批评对象。Becker（1971）是口味歧视的来源；第 6 节脚注又用它的竞争性市场条件来对照「\(\sigma\) 必须够大」。Aigner and Cain（1977）是统计性歧视；同一脚注用它来对照「被歧视群体平均工资可以更高」。Cain（1986）是经典综述。作者把这两类理论共同的弱点说成长期不能维持，然后不在竞争市场里做歧视，而把口味放进搜寻。本文没有统计性歧视：生产率没有噪声信号，\(d\) 是厌恶，\(k\) 是招募速率。
+
+搜寻与歧视，是模型的直接前驱。Black（1995）在均衡搜寻中让歧视性厂商只雇多数群体，少数群体工资更低，差距随少数群体比例上升。本文的命题 3(5) 在 \(k=1\) 时引用他的句子，但允许 \(k<1\)，并且用任期合同替换他的搜寻成本结构。Burdett and Mortensen（1998）给出常数工资、在职搜寻和工资分散；命题 3 用它作为「保留工资等于 \(b\)」的对照，命题 4 说明无限风险厌恶时本文退化到这一类。Bowlus and Eckstein（2002）加入技能差别和歧视，并允许在业与失业的到达率不同。本文的命题 4 是他们模型的简化：没有技能差，到达率不随就业状态改变，所以保留工资等于 \(b\)。第 6 节只用他们报告的 273.9 和 230.96 作数值靠近的参照，没有估计他们的参数。
+
+工资—任期合同这一支是技术骨架。Burdett and Coles（2003）的均衡被原样用于 A 的子市场；基准刻度、后置和「利润在整条刻度上相等」都来自那里。Burdett and Coles（2010）提供按生产率排序报价的结果，脚注 8 用它解释命题 1；正文又用它说明不可微的报价分布会在极端报价处产生质量点，使 N 的工资可以低于 D。Shi（2009）是定向搜寻（directed search）里的工资—任期合同，只出现在第 7 节的延伸建议里，没有进入均衡。
+
+招募歧视的经验文献只支撑脚注 6 的解释。Goldin and Rouse（2000）、Bertrand and Mullainathan（2004）、Pager, Western and Bonikowski（2009）说明黑人和女性面临招募歧视，因此 \(k\) 可以不读成搜寻努力的差别。本文没有把这些实验的回调率放进 \(\lambda\) 或 \(k\)。
+
+Charles and Guryan（2008）只在命题 4 之后提供偏见与黑白工资差距同向的经验图像。Flabbi（2010）是搜寻、匹配与议价里的性别歧视估计，Bowlus（1997）是女性更常退入非参与，Flabbi and Moro（2010）是工作灵活性偏好。三者都在第 7 节，角色是本文没有覆盖的边际，以及将来可以比较的估计，不是本模型的部件。
+
+## 明确不覆盖
+
+歧视参数 \((\sigma,k,d)\) 外生。式 (24) 已经表明 D 厂商总利润严格更低，但没有进入、退出或学习把 \(\sigma\) 降到零。引言用来批评 Becker 式口味歧视的「长期不能维持」，在本文里不是被均衡推翻的，而是被假定悬置的。持久差距来自参数不调整。
+
+没有技能差，也没有统计性歧视。两类工人生产率同为 \(P\)。模型不能像 Bowlus and Eckstein（2002）那样把剩余工资差距分成技能和歧视。\(k\) 若读成搜寻强度，就不再是歧视；脚注 6 把这种读法排除在「两类工人努力相同」的前提之外，但模型里没有努力选择。
+
+没有解雇、还价、召回，时间偏好为零，死亡是唯一的外生折现。在业者与失业者的到达率相同，这才使命题 4 的保留工资等于 \(b\)。到达率随就业状态变化的情形只在脚注 10 里作为别人的模型出现。
+
+不覆盖非参与，也不覆盖工资以外的岗位特征。第 7 节指出这对性别比较尤其重要：Bowlus（1997）写女性因家庭、怀孕或健康退出岗位进入非参与；Flabbi and Moro（2010）度量女性对工作灵活性的偏好及其对工资分布的影响。本文的 B 要么失业要么在业，效用只依赖工资。
+
+没有定向搜寻。工人随机遇到厂商。Shi（2009）被留作以后可以把口味歧视放进定向搜寻的工资—任期合同、再看预测有何不同。玻璃天花板（glass ceiling）和粘性地板（sticky floor）只在最后一句被提到，模型里没有职位层级。
+
+没有估计。表 1 和图 2 是 \(P=300\)、\(b=100\)、\(\lambda=0.03\)、\(\delta=0.003\) 下的计算。273.9 和 230.96 是 Bowlus and Eckstein（2002）的数据矩，本文没有把自身参数校准到这些矩上，只是在一个格子上发现 273.3307 和 229.4995 与之接近。\(\theta\) 和 \(n\) 影响利润，不影响工资分布；数值例没有设定它们。平均工资的闭式 (25)、式 (26) 不能当作第 6 节数字的来源，见勘注 5。性质 (5) 的印刷证明依赖同一类闭式。
+
+一般效用下，平均工资谁更高没有定理。命题 3(5) 要 \(k=1\)，命题 4 要无限风险厌恶。表 1 在 \(\sigma=0.2\)、\(k=0.2\)、\(d=80\) 时 B 的三列均值都略高于 A。\(\overline{w}_B^N<\overline{w}_A\) 也只在命题 4 里证明。
+
+## 阅读路径
+
+先读第 1 节最后四段和关键词，确认三个外生参数和「平均工资符号不确定」这句话，再读第 2.1 节的环境。命题 1 只看陈述和脚注 8 即可进入命题 2。命题 2 要对照式 (9)–式 (17) 和式 (18)–式 (24)：A 的刻度是 Burdett and Coles（2003），B 的刻度多了 \(d\) 和被拆开的到达率，式 (14) 是两条刻度的工资接头而不是价值接头。式 (20)、式 (21)、式 (24) 是不依赖效用曲率细节的三条定性结论。
+
+命题 3 先读五条性质和 \(b\le\frac34(P-d)\) 的条件，附录 A.4 只在需要核对 \(\partial\underline{w}_B^D/\partial d\) 的比值时再看，并记住勘注 6。命题 4 是把任期斜率关掉之后的对照，用来看常工资文献里的一阶占优从哪一个极限掉出来。第 6 节以表 1 的第一栏为主：\(\sigma\) 从 0.2 到 1 把 B 的均值从略高于 A 打到 196.93 附近。图 2 只说明斜率的形状，不要把纵轴 \(dw/dt\) 读成工资水平。
+
+若只核对排印，按导览里的八条勘注回看式 (11)、式 (25)、命题 3 的条件、第 5 节的 \((\delta,k,d)\) 和附录里的小写 \(p\)。证明的主干在 A.2 的流量和 \(G\Pi\) 常数，不在 A.1 的 \(\Psi\)。
+
+## 术语对照
+
+| 中文 | English | 备注 |
+|---|---|---|
+| 工资—任期合同 | wage-tenure contract | 标题中的连字符保留；正文亦作 tenure-based contract |
+| 随机搜寻 | random search | |
+| 在职搜寻 | on-the-job search | |
+| 多数群体工人 / 少数群体工人 | majority / minority workers | 类型 A / B |
+| 歧视性厂商 / 非歧视厂商 | discriminating / non-discriminating firms | 类型 D / N |
+| 招募歧视 | recruiting discrimination | 参数 \(k\in(0,1)\) |
+| 厌恶 | disutility, distaste | 参数 \(d\)；正文两词混用 |
+| 口味歧视 | taste-based discrimination | |
+| 统计性歧视 | statistical discrimination | 本文未建模 |
+| 失业救济 | unemployment insurance (compensation) | 参数 \(b\) |
+| 报价分布 | offer distribution | \(F_A,F_B^N,F_B^D\) |
+| 收入分布 | earnings distribution | \(K_w^A,K_w^B\)；不含失业者 |
+| 基准工资刻度 | baseline salary scale | 均衡合同是刻度上的一段 |
+| 后置 | backload | 工资随任期上升 |
+| 生存概率 | survival probability | \(\psi\) |
+| 相对风险率 | relative hazard rate | 命题 3 的 \(\eta\) |
+| 常数相对风险厌恶 | CRRA | \(u(w)=w^{1-\gamma}/(1-\gamma)\) |
+| 一阶随机占优 | first order stochastic dominance | 只在命题 4 |
+| 定向搜寻 | directed search | 只作为未做的延伸 |
+| 玻璃天花板 / 粘性地板 | glass ceiling / sticky floor | 只作为未做的延伸 |
+
+## 来源定位
+
+本地 PDF：`papers/fang-2013-discrimination-in-the-equilibrium-search-model.pdf`。刊头与页码在第 1 页。星号脚注、JEL 和关键词在标题页。环境与三个歧视参数在第 2.1 节。贝尔曼方程 (1a)–(2b) 在第 2.2 节，生存概率 (3a)(3b) 与利润 (4a)(4b) 在第 2.3 节。命题 1 在第 3 节开头，拆开后的 (5)–(8) 紧随其后。命题 2 与式 (9)–式 (21) 跨期刊页 462–463，利润 (22)–式 (24) 在期刊页 464。命题 3 与式 (25)、式 (26) 在第 4 节，期刊页 464–466。命题 4 与图 1 在第 5 节，期刊页 466–467。表 1 在期刊页 469，图 2 在期刊页 470，第 6 节的参数和 273.3307、229.4995、273.9、230.96 在期刊页 468–469 的正文与脚注 12。附录 A.1 证命题 1，A.2 证命题 2 并给出 \(u_B,d_B,n_B\) 与 (A.1)–(A.11)，A.3 证式 (22)、式 (23)，A.4 证命题 3，A.5 证命题 4。

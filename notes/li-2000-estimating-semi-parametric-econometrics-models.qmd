@@ -1,0 +1,335 @@
+---
+title: "局部线性法下的半参数估计"
+subtitle: "Li、Wooldridge, Annals of Economics and Finance (2000)"
+description: "在非参数回归上给出局部线性估计量水平值与一阶导数的联合渐近正态，并把它转到部分线性模型与平滑系数模型。跨国增长应用用 King–Levine 合并样本比较局部线性与局部常数。"
+date: 2000-11-01
+categories: [AEF2000, 半参数估计, 经济增长]
+paper-id: li-2000-estimating-semi-parametric-econometrics-models
+lang: zh-CN
+---
+
+## 导览
+
+| 项目 | 内容 |
+|---|---|
+| 作者 | Qi Li（Department of Economics, Texas A&M University, College Station, TX 77843, U.S.A.）；Jeffrey Wooldridge（Department of Economics, Michigan State University, East Lansing, MI 48824-1038, U.S.A.） |
+| 出处 | *Annals of Economics and Finance*，第 1 卷第 2 期，2000 年 11 月。PDF 首页印期刊页码 337–357；书目元数据无期刊页码，页码取自 PDF |
+| DOI | 官方记录未见 DOI。正文链接 <http://aeconf.com/Articles/Nov2000/aef010205.pdf> |
+| 日期 | 2000-11-01（发行月为 2000 年 11 月，日未知，取该月 1 日） |
+| 页数 | 21（`pdfinfo`） |
+
+本文把核加权的局部线性估计量（local linear estimator）从普通非参数回归推广到两类半参数模型，并给出水平值与一阶导数的联合渐近正态。经验部分用部分线性设定看初始人均产出是否线性进入跨国增长方程。首页英文题作 *Gross-Country*，第 3 节标题作 *Cross Country*；下文按第 3 节理解为跨国增长。勘注：首页题名多印了一个字母。
+
+## 问题与模型
+
+第 1 节的动机是边界效应（boundary effects）。多数核光滑在边界上收敛更慢，因为边界带里的观测更少。边界校正核要求事先知道边界的精确位置，多元情形也难构造。局部线性回归自动校正边界。作者引用 Fan and Gijbels（1995，第 91 页）：在线性光滑类里，局部线性在内部和边界都接近百分之百的渐近极小极大效率（minimax efficiency）；局部常数核估计量（local constant estimator）相对局部线性的极小极大效率为零，原因是边界附近偏差大。他们还引用同书第 69 页的有限样本算法：若带宽（bandwidth）$h$ 取数据极差的 25%，边界带大约占全部数据的一半，维数更高时更严重。渐近上边界带的长度趋于零，但样本量只有几百时边界带可以很大。本文因此主张在半参数模型里用局部线性，而不是只在纯非参数回归里用。
+
+### 非参数回归与局部线性估计量
+
+第 2.1 节从非参数回归出发。设
+
+$$
+y_i=g(x_i)+\epsilon_i,\qquad i=1,\ldots,n,
+$$
+
+$x_i$ 为 $d$ 维，$f$ 为其密度。对象是 $g(x)$ 以及梯度 $g^{(1)}(x)=\partial g(x)/\partial x$（$d\times 1$）。记 $\delta(x)=(g(x),(g^{(1)}(x))')'$，为 $(d+1)\times 1$。在密度为正的点 $x$ 上作逐点估计。把 $g(x_i)$ 在 $x$ 处泰勒展开到二阶：
+
+$$
+g(x_i)=g(x)+(x_i-x)'g^{(1)}(x)+\frac12(x_i-x)'g^{(2)}(x)(x_i-x)+R_m(x_i,x),
+$$
+
+$g^{(2)}(x)$ 是 $d\times d$ 海森矩阵，$R_m$ 是余项。代入回归得
+
+$$
+y_i=(1,(x_i-x)')\delta(x)+\frac12(x_i-x)'g^{(2)}(x)(x_i-x)+R_m(x_i,x)+\epsilon_i.
+$$
+
+局部线性估计量是用核权把 $y_i$ 对 $(1,(x_i-x)')$ 做加权最小二乘。记 $K_{i,x}=K((x_i-x)/h)$，$h=h_n$，则式 (3) 为
+
+$$
+\hat\delta(x)=\begin{pmatrix}\hat g(x)\\\hat g^{(1)}(x)\end{pmatrix}
+=\Biggl[\sum_i K_{i,x}\begin{pmatrix}1\\x_i-x\end{pmatrix}(1,(x_i-x)')\Biggr]^{-1}
+\sum_i K_{i,x}\begin{pmatrix}1\\x_i-x\end{pmatrix}y_i.
+$$
+
+$h\to 0$ 且 $nh^d\to\infty$ 时 $\hat\delta(x)$ 一致。联合渐近正态用更强的 (A1)–(A3)。
+
+**(A1)** $(x_i,y_i)$ 与 $(x_1,y_1)$ 独立同分布，$x_1$ 与 $y_1$ 有有限四阶矩。$g$ 与 $f$ 三次可微。对 $\theta=g$ 或 $\theta=f$，$\theta^{(1)}$ 为梯度，$\theta^{(2)}$ 为海森；$\theta$、$\theta^{(1)}$、$\theta^{(2)}$ 都被某个具有有限二阶矩的函数界住。条件方差 $\sigma^2(x)=E(\epsilon_1^2\mid x_1=x)$ 在 $x$ 处连续。
+
+**(A2)** $K:\mathbb{R}^d\to\mathbb{R}$ 为有界、对称、非负函数，且
+
+$$
+\int K(u)uu'\,du=c_k I_d,\qquad
+\int K^2(u)\,du=d_k,\qquad
+\int K^2(u)uu'\,du=\nu_k I_d,
+$$
+
+$c_k$、$d_k$、$\nu_k$ 为有限正常数。对称性用来消去核的奇阶矩。勘注：(A2) 没有单列 $\int K=1$，但附录引理 C.1 把分母的 $(1,1)$ 块当成 $f(x)$ 的核密度估计并写成 $f(x)+o_p(1)$，这一步按常规需要核积分为 1。下文把这一点视为省略，不另立条件。
+
+**(A3)** $n\to\infty$ 时 $nh^{d+2}\to\infty$ 且 $nh^{d+6}\to 0$。前一条件使导数分量的方差趋于零；后一条件用来压住泰勒余项以及分母非对角块对极限分布的污染（见附录引理 A.1 的速率：$(nh^d)^{1/2}h^4=h(nh^{d+6})^{1/2}\to 0$）。
+
+### 部分线性模型
+
+第 2.2 节的部分线性模型（partially linear model）为式 (4)：
+
+$$
+y_i=z_i'\gamma+g(x_i)+\epsilon_i,
+$$
+
+$z_i$ 为 $q\times 1$，$\gamma$ 为 $q\times 1$ 未知参数，$x_i$ 为 $d\times 1$。已知 $\gamma$ 可以用非参数方法得到 $\sqrt n$ 一致估计。本文沿 Robinson 的残差回归来做。对标量或列向量序列 $A_i$、$B_i$，
+
+$$
+S_{A,B}=n^{-1}\sum_i A_i B_i'I_i,\qquad S_A=S_{A,A},
+$$
+
+$I_i=I(\hat f_i>b)$，$b=b_n$ 为修剪参数（trimming parameter）。式 (5) 为
+
+$$
+\hat\gamma=S_{z-\hat z}^{-1}S_{z-\hat z,\,y-\hat y}.
+$$
+
+$\hat z_i$、$\hat y_i$ 是 $E(z_i\mid x_i)$、$E(y_i\mid x_i)$ 的留一核估计（leave-one-out kernel estimator），式 (6)–(8) 写成
+
+$$
+\hat z_i=\frac{1}{nh^d}\sum_j z_j K_{ij}/\hat f_i,\qquad
+\hat y_i=\frac{1}{nh^d}\sum_j y_j K_{ij}/\hat f_i,\qquad
+\hat f_i=\frac{1}{nh^d}\sum_j K_{ij}.
+$$
+
+正文称留一，求和指标写 $j$，公式本身未标明 $j\neq i$。勘注：正文把 $\hat f_i$ 说成 $f(z_i)$ 的估计，但 $K_{ij}$ 与 $nh^d$ 的维数 $d$ 属于非参数回归元 $x$；修剪作用在 $x$ 的密度上，与 Robinson（1988）的惯例一致，与 $f(z_i)$ 的字面不符。勘注：正文写 “Following Robinson (1998)”，参考文献只有 Robinson（1988）。
+
+得到 $\hat\gamma$ 后改写式 (9)：$y_i-z_i'\hat\gamma=g(x_i)+u_i$，$u_i=z_i'(\gamma-\hat\gamma)+\epsilon_i$。再把式 (3) 的因变量换成 $y_i-z_i'\hat\gamma$，得到 $\delta(x)$ 的局部线性估计，即式 (10)。
+
+### 平滑系数模型
+
+第 2.3 节处理平滑系数模型（smooth coefficient model），形式为式 (11)：$y_i=z_i'\alpha(x_i)+\epsilon_i$，$z_i$ 为 $q\times 1$，$x_i$ 为 $d\times 1$，$\alpha(\cdot)$ 未知且光滑。作者用 Li、Huang and Fu（1997）的生产前沿例子说明它为什么不是线性模型的无关紧要推广：若 $x$ 是研发支出与产出之比，$z=(1,z_1,z_2)'$ 为截距、劳动与资本，则 $\alpha(x)=(\alpha_0(x),\alpha_1(x),\alpha_2(x))'$ 允许研发比例改变劳动与资本的边际产品。令 $\alpha(x)=(\alpha_0+\alpha_1 x,\alpha_1,\alpha_2)'$ 就退回式 (12) 的线性回归，其中研发只进入截距。本节为记号简单只做 $d=1$。
+
+Li 等的估计量式 (13) 是
+
+$$
+\tilde\alpha(x)=\Biggl[\sum_i K\Bigl(\frac{x_i-x}{h}\Bigr)z_iz_i'\Biggr]^{-1}
+\sum_i K\Bigl(\frac{x_i-x}{h}\Bigr)z_i y_i.
+$$
+
+它看起来像局部线性，其实是局部常数：它解的是式 (14)，$\min_a\sum_i[y_i-z_i'a]^2 K((x_i-x)/h)$，把 $\alpha(x_i)$ 在局部当成常数 $a$。
+
+局部线性把常数换成 $a+b(x_i-x)$，即式 (15)：
+
+$$
+\min_{a,b}\sum_i\bigl\{y_i-z_i'[a+b(x_i-x)]\bigr\}^2 K\Bigl(\frac{x_i-x}{h}\Bigr).
+$$
+
+记 $2q\times 1$ 向量 $\mathcal Z_i=(z_i',z_i'(x_i-x))'$，$\beta(x)=(\alpha(x)',(\alpha^{(1)}(x))')'$。解为式 (16)：
+
+$$
+\hat\beta(x)=\begin{pmatrix}\hat\alpha(x)\\\hat\alpha^{(1)}(x)\end{pmatrix}
+=\Biggl\{\sum_i K\Bigl(\frac{x_i-x}{h}\Bigr)\mathcal Z_i\mathcal Z_i'\Biggr\}^{-1}
+\sum_i K\Bigl(\frac{x_i-x}{h}\Bigr)\mathcal Z_i y_i.
+$$
+
+## 识别或主要命题
+
+本节没有识别定理。主要命题是三条渐近分布：非参数回归的联合正态（定理 2.1），部分线性里 $g$ 的同一极限（推论 2.2，参数部分另有引理 2.1），以及平滑系数的联合正态（定理 2.2）。极小极大效率沿用 Fan 的结论，本文不重新证明。
+
+### 定理 2.1 与推论 2.1
+
+定义
+
+$$
+D(n)=\begin{pmatrix}(nh^d)^{1/2}&0\\0&(nh^{d+2})^{1/2}I_d\end{pmatrix},\qquad
+\mu_k(x)=\frac12 c_k\,\mathrm{tr}\{g^{(2)}(x)\}.
+$$
+
+**定理 2.1** 在 (A1)–(A3) 且 $f(x)>0$ 下，
+
+$$
+D(n)\Biggl(\hat\delta(x)-\delta(x)-\begin{pmatrix}h^2\mu_k(x)\\0\end{pmatrix}\Biggr)\to N(0,\Sigma_x),
+$$
+
+$$
+\Sigma_x=\begin{pmatrix}d_k\sigma^2(x)/f(x)&0\\0&\nu_k\sigma^2(x)I_d/(c_k^2 f(x))\end{pmatrix}.
+$$
+
+水平分量的速率是 $(nh^d)^{1/2}$，导数分量是 $(nh^{d+2})^{1/2}$；中心化只减水平分量的偏差 $h^2\mu_k(x)$，导数的极限中心是 0。极限协方差是对角的：在这一缩放下，水平值与导数的随机项渐近不相关。
+
+**推论 2.1** 只保留水平分量：
+
+$$
+(nh^d)^{1/2}\bigl(\hat g(x)-g(x)-h^2\mu_k(x)\bigr)\to N\bigl(0,\,d_k\sigma^2(x)/f(x)\bigr).
+$$
+
+**注 2.1** 据此写出 $\hat g(x)$ 的首阶偏差 $h^2\mu_k(x)$ 与首阶方差 $d_k\sigma^2(x)/(f(x)nh^d)$。局部常数估计量的方差首项与此相同，偏差更大，为
+
+$$
+h^2\Bigl\{\mu_k(x)+c_k\bigl[2(g^{(1)}(x))'f^{(1)}(x)\bigr]/f(x)\Bigr\}.
+$$
+
+多出来的一项含回归函数的梯度与密度的梯度，边界上 $f$ 的斜率不消失，所以有限样本偏差尤其大。勘注：注 2.1 两处都印成 “local linear”，并说局部线性估计量相对局部线性估计量的极小极大效率为零。按第 1 节和注 2.2 的平行表述，前一处应为局部常数；结论是局部常数相对局部线性的极小极大效率为零。
+
+$\hat g(x)$ 的边际渐近正态已见于 Fan、Heckman and Wand（1995）。本文多给出 $\hat g$ 与 $\hat g^{(1)}$ 的联合分布，证明路径也不同。
+
+附录 A 的简化在于把分子和分母拆开。式 (3) 的格拉姆矩阵若乘上任一非随机序列 $c(n)$，不会收敛到非奇异矩阵：截距列与 $(x_i-x)$ 列的阶不同。作者在式 (3) 中间插入 $I_{d+1}=G_n^{-1}G_n$，$G_n=\mathrm{diag}(h^2,I_d)$，回归元变成 $(h^2,(x_i-x)')$，再把分子分母同除 $nh^{d+2}$，得到式 (A.1)–(A.2)：
+
+$$
+\hat\delta(x)=\delta(x)+A_{1,x}^{-1}(A_{2,x}+A_{3,x})+(\text{更小阶}).
+$$
+
+$A_{1,x}$ 是缩放后的分母，$A_{2,x}$ 来自二阶泰勒项，$A_{3,x}$ 来自 $\epsilon_i$，余项 $R_m$ 的贡献小于 $A_{1,x}^{-1}A_{2,x}$。引理 C.1 给出
+
+$$
+A_{1,x}=M+o_p(1),\qquad
+M=\begin{pmatrix}f(x)&0\\c_k f^{(1)}(x)&c_k f(x)I_d\end{pmatrix},
+$$
+
+$\det(M)=c_k^d(f(x))^{d+1}>0$，故 $M$ 非奇异。右上角是 $o_p(1)$ 而不是对称地出现 $f^{(1)}$，因为截距列先被 $h^2$ 缩放过，$A_{12,x}=h^2(A_{21,x})'=O_p(h^2)$。
+
+记 $R=\mathrm{diag}(M^{-1})=\mathrm{diag}(1/f(x),\,I_d/(c_k f(x)))$，以及 $V=\mathrm{diag}(d_k f(x)\sigma^2(x),\,\nu_k f(x)\sigma^2(x)I_d)$。定理 2.1 归结为四步，即引理 A.1–A.4：
+
+1. $D(n)A_{1,x}^{-1}(A_2+A_3)=D(n)M^{-1}(A_2+A_3)+o_p(1)$。分块逆表明 $A_{1,x}^{-1}-M^{-1}$ 的右上块为 $O_p(h^2)$，乘上 $D(n)$ 后与 $A_2$、$A_3$ 的积是 $o_p(1)$。
+2. $M^{-1}$ 的非对角元（含 $f^{(1)}/f^2$）再乘 $D(n)(A_2+A_3)$ 仍是 $o_p(1)$，故可用对角阵 $R$ 代替 $M^{-1}$。
+3. 偏差只留在水平分量：$D(n)A_{2,x}=((nh^{d+4})^{1/2}\mu_k(x)f(x),\,0)'+o_p(1)$。除以 $f(x)$ 之后正好是中心化项 $h^2\mu_k(x)$。导数块的二阶贡献是 $O_p(h^2)$，乘 $(nh^{d+2})^{1/2}$ 后为 $O_p((nh^{d+6})^{1/2})=o_p(1)$。
+4. $D(n)A_{3,x}\to N(0,V)$。$A_3$ 均值为零；引理 C.3 给出两块方差以及协方差 $O(h)=o(1)$；三角阵列中心极限定理用 Serfling（1980，第 32 页）。
+
+于是 $D(n)(\hat\delta-\delta-(h^2\mu_k,0)')=RD(n)A_3+o_p(1)\to N(0,RVR)$，而 $RVR$ 就是定理里的 $\Sigma_x$。导数方差里的 $c_k^2$ 来自分母缩放：$R$ 的导数块含 $1/(c_k f)$，两边各乘一次。
+
+### 引理 2.1 与推论 2.2
+
+**引理 2.1** 在 Robinson（1988）的条件下，并允许条件异方差（conditional heteroskedasticity）$\sigma^2(x_i,z_i)=E(u_i^2\mid x_i,z_i)$，有
+
+$$
+\sqrt n\,(\hat\gamma-\gamma)\to N(0,\Sigma),\qquad
+\Sigma=\Phi^{-1}\Psi\Phi^{-1},
+$$
+
+$\Phi=E(v_iv_i')$，$\Psi=E[\sigma^2(x_i,z_i)v_iv_i']$，$v_i=z_i-E(z_i\mid x_i)$。这是部分线性模型里参数的 $\sqrt n$ 渐近正态，不是本文证明的重点；正文写 “under the same conditions as in Robinson (1988)”，没有重列那组条件。引理把结构误差的条件方差写成 $u_i$，与式 (4) 的 $\epsilon_i$ 不是同一记号。
+
+**推论 2.2** 在定理 2.1 与引理 2.1 的条件下，式 (10) 的 $\hat\delta(x)$ 满足与定理 2.1 相同的极限：$D(n)$、$\mu_k(x)$、$\Sigma_x$ 都不改。理由是额外误差 $z_i'(\gamma-\hat\gamma)$ 可忽略：$\hat\gamma-\gamma=O_p(n^{-1/2})$，而 $D(n)n^{-1/2}=o(1)$。水平块给出 $(h^d)^{1/2}\to 0$；导数块给出 $h^{(d+2)/2}\to 0$。因此先 $\sqrt n$ 估计 $\gamma$、再对残差做局部线性，不改变 $g$ 与 $g^{(1)}$ 的首阶分布。推论同时意味着式 (10) 的水平分量仍满足推论 2.1 的一元正态，方差里的 $\sigma^2(x)$ 与定理 2.1 相同，即按 $E(\epsilon^2\mid x)$ 理解，而不再保留对 $z$ 的条件方差。
+
+### 定理 2.2 与推论 2.3
+
+**定理 2.2** 设 $\alpha(\cdot)$ 满足定理 2.1 里 $\delta(x)$ 的光滑条件，$(x_i,z_i)$ 的联合分布满足 Li et al.（1997）的条件，且 $x$ 的边际密度 $f_x(x)>0$。定义
+
+$$
+\mathcal D(n)=\begin{pmatrix}(nh)^{1/2}I_q&0\\0&(nh^3)^{1/2}I_q\end{pmatrix}.
+$$
+
+则
+
+$$
+\mathcal D(n)\Biggl(\hat\beta(x)-\beta(x)-\begin{pmatrix}h^2\eta_k(x)\\0\end{pmatrix}\Biggr)\to N(0,\Omega_x),
+$$
+
+$$
+\Omega_x=\begin{pmatrix}
+d_k m(x)^{-1}\xi(x)m(x)^{-1}/f_x(x)&0\\
+0&\nu_k m(x)^{-1}\xi(x)m(x)^{-1}/(c_k^2 f_x(x))
+\end{pmatrix}.
+$$
+
+其中 $m(x)=E[z_iz_i'\mid x_i=x]$，$\xi(x)=E[z_iz_i'\sigma^2(x_i,z_i)\mid x_i=x]$，$c_k$、$d_k$、$\nu_k$ 仍来自 (A2)。定理印出的偏差函数是
+
+$$
+\eta_k(x)=\frac12 c_k E(z_i\mid x_i=x)\,f(x)\,g^{(2)}(x).
+$$
+
+**推论 2.3** 在同一定理条件下，
+
+$$
+(nh)^{1/2}\bigl(\hat\alpha(x)-\alpha(x)-h^2\eta_k(x)\bigr)
+\to N\bigl(0,\,d_k m(x)^{-1}\xi(x)m(x)^{-1}/f_x(x)\bigr).
+$$
+
+正文写 $\hat\alpha(x)$ 是式 (16) 中 $\beta(x)$ 的前 $p$ 个元素。勘注：本节维数是 $q$，$\beta(x)$ 为 $2q\times 1$，前 $q$ 个分量才是 $\alpha(x)$；$p$ 在本节没有定义。
+
+**注 2.2** 称 $\hat\alpha(x)$ 的首阶偏差为 $\eta_k(x)h^2$，首阶方差为 $c_k m^{-1}\xi m^{-1}/f_x$。局部常数 $\tilde\alpha(x)$ 的方差与 $\hat\alpha$ 相同，偏差为
+
+$$
+h^2\Bigl\{\eta_k(x)+E(z_i\mid x_i=x)\bigl[2(g^{(1)}(x))'f_x^{(1)}(x)\bigr]/f_x(x)\Bigr\},
+$$
+
+因而 $\tilde\alpha$ 相对 $\hat\alpha$ 的极小极大效率为零，与注 2.1 平行。勘注：推论 2.3 的方差常数是 $d_k=\int K^2$，注 2.2 印成 $c_k$。与定理 2.1 的结构对照，方差常数应是 $d_k$，$c_k$ 是 $\int uu'K$ 的矩，出现在导数方差的分母里。
+
+附录 B 把式 (16) 用 $G_n=\mathrm{diag}(h^2 I_q,I_q)$ 改写，泰勒展开后得到 $\hat\beta(x)=\beta(x)+B_{1,x}^{-1}(B_{2,x}+B_{3,x})$。引理 B.1 给出分母极限
+
+$$
+M=\begin{pmatrix}f_x(x)m(x)&0\\c_k m(x)f_x^{(1)}(x)&c_k f_x(x)m(x)\end{pmatrix},
+$$
+
+四块都是 $q\times q$。引理 B.3 给出 $B_3$ 的方差 $V=\mathrm{diag}(d_k f_x\xi,\,\nu_k f_x\xi)$，再用 $R=\mathrm{diag}(M^{-1})$ 得 $\Omega_x=RVR$。这一段与定理陈述的方差一致：$(f_x m)^{-1}(d_k f_x\xi)(f_x m)^{-1}=d_k m^{-1}\xi m^{-1}/f_x$。
+
+偏差的记号和相消步骤对不齐，需要单独看。引理 B.2 把分子项写成 $B_{12,x}=h^2[\eta_k(x)+o_p(1)]$，而 $\eta_k$ 的定义里已经含 $f(x)$，并且二阶导印成 $g^{(2)}$ 而不是 $\alpha^{(2)}$。证明末段却把 $RD(n)B_2$ 直接与 $((nh^5)^{1/2}\eta_k,0)'$ 相消，没有再左乘 $(f_x m)^{-1}$。若严格沿用引理 B.1 的 $M$，相消之后水平偏差还应乘 $(f_x(x)m(x))^{-1}$。另外，二阶余项若是 $z_i'\alpha^{(2)}(x)(x_i-x)^2/2$，正态方程的首阶偏差应含 $E[z_iz_i'\alpha^{(2)}(x)\mid x]$，而不是 $E(z_i\mid x)$ 乘一个标量 $g^{(2)}(x)$。勘注：定理 2.2、注 2.2 与引理 B.2 把未知函数的导数写成第 2.1 节的 $g^{(1)}$、$g^{(2)}$；附录 B 的泰勒展开用的是系数函数本身。偏差公式应按 $\alpha$ 的导数来读，但原文没有改符号，证明里的相消也没有把 $M^{-1}$ 乘回去。本文不改写 $\Omega_x$。附录 B 还有一处把 “定理 2.2 的证明” 印成 “Theorem 2.5”。
+
+## 估计与经验
+
+第 3 节只用部分线性模型，不用第 2.3 节的平滑系数。问题是初始产出是否支持所谓收敛假说（convergence hypothesis）。文中的收敛是：各国人均产出的对数，不论贫富，都从不同初始条件趋向某个稳态。传统做法是索洛型增长模型加共同的柯布–道格拉斯技术，得到人均产出变化对物质资本、人力资本、初始条件与人口变动的对数线性关系。线性函数形式很强。Durlauf and Johnson（1995）、Hansen（1996）、Liu and Stengos（1998）在多元回归里引入非线性，以允许不同国家组有不同的均衡增长路径。
+
+式 (17) 为 $y_i=z_i'\gamma+g(x_i)+u_i$。$z_i$ 为 $7\times 1$：人口增长 POP、投资占 GDP 之比 INV、以中学入学率衡量的人力资本 SEC，三者取对数；另有四个 0–1 虚拟变量：1960 年代、1970 年代、拉丁美洲 LAAM、非洲。$x_i$ 是 1960 年 GDP 的对数（GDP60）。数据来自 King and Levine（1993），为跨国合并数据，按 1960、1970、1980 三个十年平均，总观测 $n=313$。作者关心初始条件是否线性进入增长，所以把 GDP60 放进非参数部分。勘注：正文有一处把 GDP 印成 DGP。
+
+对照样本来自 Liu and Stengos（1998）：类似但更小，258 个观测；他们把教育变量放进可加部分线性模型的非参数分量。本文转述他们的结果：教育的最小二乘直线落在半参数估计 95% 置信带内，因而教育更像线性进入。正文同时说明，部分线性对可加部分线性的正式检验当时文献里还没有。因此本文不把教育放进 $g$，而把 GDP60 放进 $g$。
+
+线性基准是式 (18)：$y_i=z_i'\gamma+x_i\beta+u_i$。参数部分见 **表 1**（Cross Country Growth Regression）。半参数列没有常数项，也没有 $\ln(\mathrm{GDP60})$，二者进入 $g$。表中 $t$ 比率如下。
+
+| 变量 | OLS（$t$） | 半参数（$t$） |
+|---|---|---|
+| 常数 | 0.0329（1.40） | — |
+| $\ln(\mathrm{POP})$ | $-0.0137$（$-1.25$） | $-0.0089$（$-0.94$） |
+| $\ln(\mathrm{INV})$ | 0.0227（5.50） | 0.0216（5.90） |
+| $\ln(\mathrm{SEC})$ | $-0.0004$（$-0.20$） | $-0.0012$（$-0.65$） |
+| 1960 年代虚拟变量 | 0.0249（7.61） | 0.0243（7.25） |
+| 1970 年代虚拟变量 | 0.0182（6.30） | 0.0196（6.71） |
+| LAAM | $-0.0168$（$-5.46$） | $-0.0206$（$-6.16$） |
+| 非洲 | $-0.0193$（$-4.06$） | $-0.0171$（$-4.19$） |
+| $\ln(\mathrm{GDP60})$ | $-0.0022$（$-0.91$） | — |
+
+OLS 与半参数在参数分量上接近。投资、两个年代虚拟变量、拉美与非洲虚拟变量在两种估计下都显著，符号相同；人口增长与中学入学率都不显著。$\ln(\mathrm{GDP60})$ 的 OLS 系数为负，但 $t=-0.91$，不显著。作者把这一点仅看成线性模型下对收敛的弱证据。正文没有说明半参数列的标准误是用引理 2.1 的 $\Sigma$ 还是用别的估计，也没有报告修剪常数 $b$ 或带宽数值。
+
+$g(x)$ 的局部线性估计 $\hat g_L(x)$ 与局部常数估计 $\hat g_C(x)$ 画在 **图 1**。核为标准正态，带宽用交叉验证（cross validation）选取。两条曲线都表明初始 GDP 对增长的作用是非线性的，作者认为这与 Durlauf and Johnson（1995）、Lee、Pesaran and Smith（1997）、Bianchi（1997）、Hansen（1996）、Liu and Stengos（1998）一致，并支持增长路径随时间的聚类与分层，而不是收敛。图 1 没有在正文中给出坐标读数，本文不从图形臆测函数值。正文给出的数量比较只有一句：两条曲线在边界区域分叉，该区域约占全部区域的 40%；$\hat g_L$ 的非线性比 $\hat g_C$ 更明显。作者据此认为 $\hat g_C$ 在边界上偏差大、不可靠。这一判断与第 1 节的边界计算、Fan（1992，1993）的偏差展开，以及 Racine（1997）的蒙特卡洛方向一致，但本文自己没有再做模拟。
+
+第 4 节的结论回到方法：局部常数在有限样本里的边界带可以大到半个数据区域，因此半参数模型应使用局部线性。经验上，允许非线性之后，不同初始财富的国家对应不同的均衡增长路径。
+
+## 文献谱系
+
+边界与局部多项式这一支是方法的直接来源，不是增长文献。Fan（1992）提供局部线性的设计自适应性质与极小极大效率，第 1 节用它说明局部线性优于局部常数。Fan（1993）同样被引来支持极小极大效率与边界偏差。Fan and Gijbels（1995）提供边界带占数据比例的算法，以及线性光滑类中接近百分之百极小极大效率的陈述；本文的有限样本动机几乎整段来自这里。Ruppert and Wand（1994）是多元加权最小二乘局部多项式的渐近背景。Fan、Heckman and Wand（1995）已经给出局部多项式（含广义线性与拟似然）下 $\hat g(x)$ 的渐近正态；定理 2.1 的增量是联合分布和另一套分子分母分开的证明。Serfling（1980，第 32 页）只在引理 A.4 与 B.3 里充当三角阵列中心极限定理的出处。
+
+部分线性这一支决定第 2.2 节的参数估计。Engle et al.（1986）与 Stock（1989）在式 (4) 处被并列为部分线性模型的已有框架；参考文献里 Engle 条目只印 “Engle JASA”，没有篇名、卷期和页码，正文则写 Engle et al.（1986）。Robinson（1988）给出半参数 $\sqrt n$ 一致估计；引理 2.1 直接调用其条件，式 (5) 是其残差回归。脚注还提到 Robinson（1989）用核加权最小二乘估计 $y_t=x_t'\beta(t)+\epsilon_t$，只说明加权回归这一想法此前有过，不进入定理。
+
+平滑系数这一支只有一篇工作论文。Li、Huang and Fu（1997）提出式 (11) 并用局部最小二乘（即本文式 (13) 的局部常数）估计 $\alpha(x)$。定理 2.2 的 $(x_i,z_i)$ 条件原样引用该文；本文增加的是局部线性展开式 (15)–(16) 及其渐近分布。Racine（1997）是未发表的偏差校正核回归，第 3 节只用它的蒙特卡洛结论：局部常数在边界上有可观的有限样本偏差。
+
+增长应用是另一支，用来说明非线性，不提供估计理论。King and Levine（1993）是数据来源。Durlauf and Johnson（1995）讨论跨国增长的多机制，Hansen（1996）讨论样本分割与门限，二者被用来反对单一对数线性技术。Lee、Pesaran and Smith（1997）被引为索洛型对数线性关系的综述，同时被列入与图 1 的非线性 “一致” 的文献；该文本身强调的是多国随机索洛模型里的异质斜率，本文没有复述其估计量。Bianchi（1997）用非参数多峰检验讨论收敛，只出现在图 1 的对照句里。Liu and Stengos（1998）是最接近的半参数增长论文：可加部分线性、教育进入非参数部分、258 个观测；本文用他们 “教育看起来线性” 的置信带结果，为自己把 GDP60 而非教育放进 $g(x)$ 提供理由。
+
+## 明确不覆盖
+
+本文不证明局部线性的极小极大效率，只引用 Fan（1992）与 Fan and Gijbels（1995）。不给出边界校正核的估计量，也不把局部二次或更高阶局部多项式写进定理。
+
+平滑系数只做到 $x$ 为标量的渐近分布，没有多元 $x$ 的定理，也没有数值例子。定理 2.2 的偏差项在陈述、注与附录之间不一致，见上节勘注；本文不把那一公式当成可以原样用于标准误的结果。
+
+经验部分没有 $g(x)$ 的置信带、没有 $\hat g^{(1)}$、没有报告交叉验证选出的 $h$，也没有检验 $g$ 是否线性。部分线性对可加部分线性的检验，作者明确说文献中当时没有。表 1 的半参数 $t$ 比率没有写出方差估计公式。样本是三个十年的平均值合并成 $n=313$，不是年度面板，也没有国家固定效应；1980 年代是年代虚拟变量的基期。图 1 的纵轴与横轴刻度未在正文中读出，不能把 “非线性更明显” 换成某个弹性或拐点。
+
+引理 2.1 的条件没有在正文中列出。条件异方差被允许进入 $\gamma$ 的方差，但经验部分看不出是否使用了这一方差。
+
+## 阅读路径
+
+先读第 1 节对边界带的计算，再读式 (3) 与 (A1)–(A3)，然后直接看定理 2.1。若只关心证明为何比 Fan、Heckman and Wand（1995）短，读附录 A 中 $G_n$ 的插入以及引理 A.1–A.4 的四步分工，引理 C.1–C.3 只是这些步骤用到的概率阶。部分线性不必重读证明：推论 2.2 的关键只是 $D(n)n^{-1/2}=o(1)$。平滑系数读式 (14) 与 (15) 的对比即可看到局部常数和局部线性差在哪里；使用定理 2.2 的偏差前先看附录 B 的勘注。经验部分读式 (17)、表 1 和图 1 的文字，不必为了数值回去推导 $\Sigma_x$。
+
+## 术语对照
+
+| 中文 | English |
+|---|---|
+| 局部线性估计量 | local linear estimator |
+| 局部常数估计量 | local constant estimator |
+| 核函数 | kernel |
+| 带宽 | bandwidth; smoothing parameter |
+| 边界效应 | boundary effects |
+| 极小极大效率 | minimax efficiency |
+| 部分线性模型 | partially linear model |
+| 平滑系数模型 | smooth coefficient model |
+| 留一核估计 | leave-one-out kernel estimator |
+| 修剪参数 | trimming parameter |
+| 条件异方差 | conditional heteroskedasticity |
+| 渐近正态性 | asymptotic normality |
+| 交叉验证 | cross validation |
+| 收敛假说 | convergence hypothesis |
+
+## 来源定位
+
+PDF 为 `papers/li-2000-estimating-semi-parametric-econometrics-models.pdf`，共 21 页，期刊页码 337–357。非参数模型为式 (1)，局部线性估计量为式 (3)，假设 (A1)–(A3) 与定理 2.1、推论 2.1、注 2.1 在第 2.1 节。部分线性模型为式 (4)–(10)，引理 2.1 与推论 2.2 在第 2.2 节。平滑系数模型为式 (11)–(16)，定理 2.2、推论 2.3 与注 2.2 在第 2.3 节。增长设定为式 (17)–(18)，系数与 $t$ 比率在表 1，曲线比较在图 1，样本量为正文中的 $n=313$。联合渐近正态的证明在附录 A（引理 A.1–A.4）与附录 C（引理 C.1–C.3）；平滑系数的证明在附录 B（引理 B.1–B.3）。

@@ -1,0 +1,587 @@
+---
+title: "有限期界模型中的宏观政策与外国资产"
+subtitle: "Cui, Gong, Zhuang, Annals of Economics and Finance (2008)"
+description: "在带实际余额的 Yaari–Blanchard 小型开放经济里，比较货币增长、政府支出和央行储备对外国资产与消费的长期稳态和即期跳跃。干预和政府支出的资产效应不再像 Obstfeld（1981）那样确定。"
+date: 2008-11-01
+categories: [AEF2008, 开放经济, 有限期界, 宏观政策]
+paper-id: cui-2008-macroeconomic-policies-and-foreign-asset
+lang: zh-CN
+---
+
+## 导览
+
+| 项目 | 内容 |
+|---|---|
+| 作者 | 崔小勇（Xiaoyong Cui），中央财经大学中国经济与管理研究院（CEMA, Central University of Finance and Economics, Beijing, 100081, China）；龚六堂（Liutang Gong），北京大学光华管理学院（Guanghua School of Management, Peking University, Beijing, 100871, China），首页电邮 ltgong@gsm.pku.edu.cn；庄子罐（Ziguan Zhuang），武汉大学经济与管理学院（Economics and Management School, Wuhan University, Wuhan, 430072, China）。单位以 PDF 首页英文为准。中文姓名不是首页所印，据作者后来列有本文的履历对应 |
+| 出处 | *Annals of Economics and Finance*，第 9 卷第 2 期，期刊页 293–313。运行刊头印 `9-2, 293–313 (2008)`。官方期次即第 9 卷第 2 期；刊头的 `9-2` 是卷—期，不是另一卷号 |
+| DOI | 官方记录未见 DOI。原文 URL：<http://aeconf.com/Articles/Nov2008/aef090205.pdf>。首页印有 `1529-7373/2008`，是刊号片段，不是 DOI |
+| 日期 | 2008 年 11 月（YAML 记该月 1 日；日未知。URL 路径为 `Nov2008`。PDF 创建信息为 2008-11-22） |
+| 页数 | 21（`pdfinfo`） |
+| 分类号 | JEL E21、H54、O41。关键词 Foreign asset; Finite-horizon model; Macroeconomic policies |
+
+PDF 标题为 *Macroeconomic Policies and Foreign Asset Accumulation in a Finite-Horizon Model*，与书目一致。本文不是龚六堂、Smith 与邹恒甫 2007 年的资产价格与双曲贴现笔记，也不是龚六堂更早的援助、公共投资或财政联邦制论文。脚注说明由国家杰出青年科学基金 70725006 资助。
+
+全文是纯理论，没有估计表、样本、校准或图。第 2 节把 Yaari–Blanchard 的常数死亡概率放进带实际余额和外国资产的小型开放经济；第 3 节在购买力平价和政府预算下消掉通胀，得到人均实际余额、私人外国资产和消费的三维系统；第 4 节做长期比较静态（命题 1–4）；第 5 节用拉普拉斯变换写即期跳跃（命题 5–7）；附录只给出鞍点稳定所要求的迹与行列式条件。摘要和引言把三条长期结论都说成与 Obstfeld（1981）尖锐相反。正文里真正反转的是外汇干预和政府支出：通胀（货币增长）提高长期消费和外国资产，方向与 Obstfeld 相同，只是实际余额的符号不确定。摘要还写干预会在长期带来更多外国资产持有，又写外国资产积累的效应不确定；命题 4 和结论只支持后一句，并且上升的是实际余额与消费，不是私人外国资产。命题 5 的开场句、同页不等式、直觉段、引言和结论对即期消费与实际余额的方向也不一致，见下文勘注。
+
+## 问题与模型
+
+### 要换掉的不是开放经济本身，而是 Uzawa 贴现
+
+第 1 节。问题是小型开放经济里，宏观政策怎样改变外国资产积累。Obstfeld（1981）在货币与外国债券并存的跨期模型里得到三条常被引用的结论：官方储备的利息若一次总付发还公众，则外汇干预没有实际效应；通胀提高长期消费和对外债权；政府支出在短期造成经常账户盈余，在长期提高外国资产。Obstfeld（1982，1990）沿用同一跨期框架。
+
+作者认为，把 Uzawa（1968）的内生时间偏好（endogenous time preference）放进含货币的模型是错的。Obstfeld 使用 Uzawa 的降维，但他的问题非自治，降维条件不成立。Kompas 与 Francis（2001）以及 Mendoza（1995）修补之后，定性仍与 Obstfeld（1981）相近。作者不走这条修补，而换偏好结构。理由引自 Blanchard 与 Fischer（1989，第 72–75 页）：Uzawa 设定下，稳态消费越高，时间偏好率越高，等于说富人更不耐心，既难先验辩护，也不宜一般使用。
+
+替代框架是 Yaari（1965）与 Blanchard（1985）的连续时间有限期界（finite horizon）：寿命随机、期望寿命有限，而不是日历上的固定终点。引言把它写成 Yarri，脚注和参考文献作 Yaari。Weil（1989，1993；第 2 节又作 1989、1991）用该框架说明货币增长非中性；Buiter（1988）重做债务中性；Saint-Paul（1992）讨论内生增长里的宏观政策；Heijdra 与 Ward（2005）在小型开放经济的世代交叠模型里放入更细的死亡过程。本文的政策命题要更接近蒙代尔–弗莱明框架（Mundell–Fleming；正文多次印成 Mundell-Flemming，结论一处作 Fleming）。这里的「接近」不是解出 IS–LM，而是：政府支出会挤出私人消费，央行用本币购买外国债权不再是实际中性。
+
+短期部分不用相图，而用 Judd（1982）和 Cui 与 Gong（2006）的拉普拉斯变换（Laplace transform），把暂时或永久、当前或未来冲击对经常账户的即期效应写成显式。真正算完并写成命题的，只是从 \(t=0\) 起永久改变的那一种，见第 5 节。
+
+### 消费者：死亡概率只是把贴现率从 \(\theta\) 抬到 \(\theta+\lambda\)
+
+第 2.1 节。任意时点上有以出生日期 \(s\) 标记的连续同期群。人可以活到任意大，但单位时间死亡概率（probability of death）为常数 \(\lambda\)。剩余寿命的期望是
+
+\[
+\int_0^\infty t\lambda e^{-\lambda t}\,dt = 1/\lambda.
+\]
+
+\(\lambda\to 0\) 时期望寿命趋于无穷，模型退回无限期界。\(c(s,t)\)、\(y(s,t)\)、\(w(s,t)\)、\(h(s,t)\)、\(m(s,t)\) 分别是出生于 \(s\)、在 \(t\) 时的消费、非利息收入、非人力财富（nonhuman wealth）、人力财富（human wealth）和实际余额（real balances）。目标是
+
+\[
+E_t\int_t^\infty u\bigl(c(s,v),m(s,v)\bigr)e^{\theta(t-v)}\,dv,
+\tag{1}
+\]
+
+\(\theta>0\) 是贴现率，期望对随机寿命取。瞬时效用取对数，
+
+\[
+u(c,m)=\log c+\mu\log m,\qquad \mu>0.
+\]
+
+常数死亡概率下，(1) 等价于把有效贴现率换成 \(\theta+\lambda\) 的确定性问题
+
+\[
+\max\int_t^\infty u\bigl(c(s,v),m(s,v)\bigr)e^{(\theta+\lambda)(t-v)}\,dv.
+\tag{2}
+\]
+
+即便 \(\theta=0\)，只要 \(\lambda>0\)，未来效用仍被贴现。效用对消费和实际余额可分且为对数，后面的边际消费倾向和货币需求都靠这个函数形式，正文没有把 \(\mu\) 或对数换成一般 CRRA。
+
+流量预算。实际产出 \(y(s,t)\) 外生且对个人给定。外国资产的世界报酬 \(r\) 由世界资本市场给定，是常数。活着的人还从保险公司收到 \(\lambda w(s,t)\)：按 Yaari（1965）与 Blanchard（1985），个人签约以避免意外遗赠，公司对在世者支付保费，并在其死亡时取得遗产；自由进入使单位时间保费恰为 \(\lambda\)。另有政府实际转移 \(\tau(s,t)\)，以及实际余额上的预期资本损失 \(-\pi(t)m(s,t)\)。动态约束是
+
+\[
+\frac{da(s,t)}{dt}=(r+\lambda)w(s,t)-\pi(t)m(s,t)+y(s,t)+\tau(s,t)-c(s,t),
+\tag{3}
+\]
+
+总资产
+
+\[
+a(s,t)=w(s,t)+m(s,t).
+\tag{4}
+\]
+
+\(\pi(t)\) 是预期通胀率。横截性条件（transversality condition）排除靠买人寿保险无限借债：
+
+\[
+\lim_{v\to\infty}a(s,v)e^{-(r+\lambda)(v-s)}=0.
+\tag{5}
+\]
+
+哈密顿函数把 (4) 当作约束，共态 \(\omega\) 对应 \(a\)，乘子 \(\gamma\) 对应 \(w+m=a\)。勘注：正文写 \(\gamma\) 关联的是财富约束 (5)，但 (5) 是横截条件，\(\gamma\) 乘的是 (4)。
+
+一阶条件为
+
+\begin{align}
+1/c&=\omega, \tag{7a}\\
+\mu/m&=\omega\pi-\gamma, \tag{7b}\\
+-\gamma&=\omega(r+\lambda), \tag{7c}\\
+\dot\omega&=(\theta+\lambda)\omega+\gamma, \tag{7d}
+\end{align}
+
+以及
+
+\[
+\lim_{v\to\infty}\omega\,a(s,v)e^{-(\theta+\lambda)(v-s)}=0.
+\tag{7e}
+\]
+
+由 (7a)–(7c)，实际余额与消费的边际条件是
+
+\[
+m(s,t)=\mu\frac{c(s,t)}{i(t)},\qquad i(t)=r+\lambda+\pi(t).
+\tag{8}
+\]
+
+持有货币的机会成本不只是 \(r+\pi\)，还要加上年金保费 \(\lambda\)：外国资产对在世者的有效报酬是 \(r+\lambda\)，货币没有这项。由 (7a)、(7c)、(7d)，\(\dot\omega=\omega(\theta-r)\)，故个人消费
+
+\[
+\frac{dc(s,t)}{dt}=xc(s,t),\qquad x=r-\theta.
+\tag{9}
+\]
+
+个人消费增长率是 \(r-\theta\)，不直接含 \(\lambda\)。\(\lambda\) 进入的是有效贴现、资产有效报酬和货币的机会成本，三者在欧拉方程里抵消。把 (8) 代回 (3)，个人资产积累变成
+
+\[
+\frac{da(s,t)}{dt}=(r+\lambda)a(s,t)+y(s,t)+\tau(s,t)-c(s,t)(1+\mu).
+\tag{10}
+\]
+
+\((1+\mu)c\) 是因为 \((r+\lambda+\pi)m=\mu c\)：广义消费包含货币服务，商品消费只是其中 \(1/(1+\mu)\)。为简单起见，假定全体个人的收入和转移相同，
+
+\[
+y(s,t)=y(t),\qquad \tau(s,t)=\tau(t).
+\tag{11}
+\]
+
+在 (5) 下，消费是总财富的线性函数
+
+\[
+c(s,t)=\frac{\Delta}{1+\mu}\bigl(a(s,t)+h(s,t)\bigr),
+\tag{12}
+\]
+
+边际消费倾向（marginal propensity to consume）
+
+\[
+\Delta=\Biggl(\int_t^\infty\exp\Biggl(\int_t^v(x-r-\lambda)\,dv'\Biggr)dv\Biggr)^{-1}=\theta+\lambda,
+\tag{13}
+\]
+
+人力财富
+
+\[
+h(s,t)=\int_t^\infty\bigl(y(v)+\tau(s,v)\bigr)e^{-(r+\lambda)(v-t)}\,dv.
+\tag{14}
+\]
+
+因为 \(x-r-\lambda=-(\theta+\lambda)\)，(13) 的积分等于 \(1/(\theta+\lambda)\)，倒数就是 \(\theta+\lambda\)。商品消费对总财富的倾向是 \((\theta+\lambda)/(1+\mu)\)，不是 \(\theta+\lambda\)。
+
+### 加总：保险在人口内部抵消，新生儿把人均欧拉方程拉开
+
+第 2.2–2.3 节。记 \(N(t)\) 为 \(t\) 时人口，出生率（birth rate）\(n\) 为常数，\(t\) 时出生的同期群规模为 \(nN(t)\)。\(s\le t\) 出生、仍存活的规模为 \(nN(s)e^{-\lambda(t-s)}\)。若 \(N(s)=e^{\beta s}\)，则
+
+\[
+N(t)=e^{\beta t}=ne^{-\lambda t}\int_{-\infty}^t e^{ns}\,ds=e^{(n-\lambda)t},
+\]
+
+有效人口增长率（effective population growth rate）\(\beta=n-\lambda\)。加总变量用大写，
+
+\[
+X(t)=ne^{-\lambda t}\int_{-\infty}^t x(s,t)e^{ns}\,ds.
+\]
+
+非人力财富与人力财富的加总动态是
+
+\begin{align}
+\dot A&=rA+Y+T-(1+\mu)C, \tag{15}\\
+\dot H&=(r+n)H-Y-T. \tag{16}
+\end{align}
+
+(15) 的报酬是 \(r\) 而不是个人预算里的 \(r+\lambda\)：年金保费是在世者与死者之间的内部转移，加总时 \(\lambda A\) 抵消。消费仍满足
+
+\[
+C=\frac{\Delta}{1+\mu}(A+H).
+\tag{17}
+\]
+
+人均变量定义为 \(x(t)=X(t)e^{-\beta t}\)。人均资产与人力财富为
+
+\begin{align}
+\dot a&=(r-\beta)a+y+\tau-(1+\mu)c, \tag{15'}\\
+\dot h&=(r+n-\beta)h-y-\tau, \tag{16'}
+\end{align}
+
+而 \(r+n-\beta=r+\lambda\)，所以人力财富仍按个人有效利率贴现。(8) 变成 \(m=\mu c/i\)。人均消费
+
+\[
+c=\frac{\Delta}{1+\mu}(a+h),\qquad \Delta=\theta+\lambda,
+\tag{17'}
+\]
+
+动态为
+
+\[
+\dot c=(r-\theta)c-n\frac{\theta+\lambda}{1+\mu}a.
+\tag{18}
+\]
+
+(18) 第二项是同期群更替：新生儿没有金融财富，只带人力财富。\(n=0\) 时它消失，消费按 \(r-\theta\) 增长。小型开放经济里 \(r\) 外生，无限期界代表行为人要有正的稳态消费，通常要把 \(r=\theta\) 当成刀刃条件。这里内部稳态靠 \(n>0\)。稳态条件 (24c) 把这一点写明：\((r-\theta)c\) 必须被新生儿项 \([n/(1+\mu)](\theta+\lambda)(b+m)\) 抵消。正文假定 \(r>\theta\) 且 \(r>\beta\)，见附录。
+
+### 政府、购买力平价，以及私人外国资产 \(b\)
+
+第 3 节。国内价格 \(p\)，世界价格 \(p^*\)。购买力平价（purchasing power parity）
+
+\[
+p=Ep^*,
+\tag{19}
+\]
+
+\(E\) 为汇率，\(p^*\) 规范化为 1，故通胀率等于汇率贬值率。
+
+政府收入来自铸币和央行储备 \(R\) 的利息 \(rR\)，支出为政府消费 \(g\) 和转移 \(\tau\)。流量预算
+
+\[
+g+\tau=\dot M/p+rR.
+\tag{20}
+\]
+
+货币增长率 \(\dot M/M=\sigma\) 取正常数，则
+
+\[
+g+\tau=\sigma m+rR.
+\tag{21}
+\]
+
+对 \(g\) 的比较静态保持 \(\sigma\) 与 \(R\) 不变，所以 \(dg=-d\tau\)：支出增加靠削减一次总付转移，不是靠发行国内公债。模型里没有独立的政府债券状态变量。\(R\) 是央行持有的外国储备，利息退还给公众，这一点与 Obstfeld 的干预实验相同。
+
+人均实际余额 \(m=M/(pe^{\beta t})\) 满足 \(\dot m=(\dot M/M-\beta-\dot p/p)m\)。完全预见（perfect foresight）下预期通胀等于实际通胀，\(\dot p/p=\dot e/e=\pi(t)\)，故
+
+\[
+\dot m=(\sigma-\beta-\pi)m.
+\tag{23}
+\]
+
+宏观均衡由 (8')、(15')、(16')、(17')、(18)、(21)、(23) 和横截条件组成。正文把人均外国资产记为 \(b\)，并写出
+
+\begin{align*}
+\dot m&=(\sigma-\beta-\pi)m,\\
+\dot b&=(r-\beta)b+(r+\pi)m+y+rR-g-(1+\mu)c,\\
+\dot c&=(r-\theta)c-n\frac{\Delta}{1+\mu}a,\\
+m&=\mu\frac{c}{r+\lambda+\pi},
+\end{align*}
+
+\(\Delta=\theta+\lambda\)。这里 \(a=b+m\)：\(b\) 是私人外国资产，不含央行储备 \(R\)。把 \(\tau=\sigma m+rR-g\) 代进 (15')，再用 \(\dot b=\dot a-\dot m\)，就得到上面的 \(\dot b\)。用货币需求消去 \(\pi\)，\(\pi=\mu c/m-(r+\lambda)\)，则 \((r+\pi)m=\mu c-\lambda m\)，\(\dot b\) 简化为
+
+\[
+\dot b=(r-\beta)b-\lambda m-c+y+rR-g.
+\]
+
+稳态和雅可比都用的是这个已消去 \(\pi\) 的系统。未知量是 \(m\)、\(c\)、\(b\) 和 \(\pi\)。国内没有资本积累，\(y\) 外生，汇率只通过通胀进入，没有单独的汇率水平动态。
+
+## 识别或主要命题
+
+本节没有计量识别。命题是完全预见路径上的比较静态。共同前提是：对数效用、\(r\) 与 \(y\) 外生、PPP、转移一次总付且人人相同、死亡概率与出生率为常数，以及下文的鞍点条件。对象都是人均稳态 \((m^*,c^*,b^*)\)，或 \(t=0\) 已在稳态时政策冲击的即期导数。
+
+### 稳态与附录里的鞍点条件
+
+第 4.1 节。\(\dot m=\dot b=\dot c=0\) 时
+
+\begin{align}
+\sigma-\beta-\pi&=0, \tag{24a}\\
+(r-\beta)b+(r+\pi)m+y+rR-g-(1+\mu)c&=0, \tag{24b}\\
+(r-\theta)c-\frac{n}{1+\mu}(\theta+\lambda)(b+m)&=0, \tag{24c}\\
+m&=\mu\frac{c}{r+\lambda+\pi}. \tag{24d}
+\end{align}
+
+(24a) 说稳态通胀等于货币增长减去人口增长。因此在 \(\beta\) 不变时，提高 \(\sigma\) 与提高稳态 \(\pi\) 是同一次实验。命题 1 的文字说「通胀」，导数是对 \(\sigma\) 取的。
+
+正文称完全预见路径上稳态是鞍点稳定的，条件放在附录。线性化后的系数矩阵就是第 5 节的雅可比 \(J\)。附录把系统写成
+
+\[
+\begin{pmatrix}\dot m\\ \dot b\\ \dot c\end{pmatrix}
+=
+\begin{pmatrix}
+r+\lambda+\pi&0&-\mu\\
+-\lambda&r-\beta&-1\\
+-\dfrac{n}{1+\mu}(\theta+\lambda)&-\dfrac{n}{1+\mu}(\theta+\lambda)&r-\theta
+\end{pmatrix}
+\begin{pmatrix}m-m^*\\ b-b^*\\ c-c^*\end{pmatrix}.
+\]
+
+鞍点要求两个正特征根、一个负特征根。迹
+
+\[
+\operatorname{tr}(J)=r+\lambda+\sigma-\beta+r-\beta+r-\theta.
+\]
+
+在稳态 \(\pi=\sigma-\beta\)，故 \(r+\lambda+\pi=r+\lambda+\sigma-\beta\)，迹与矩阵对角元之和一致。\(r>\theta\) 且 \(r>\beta\) 时迹为正。这只排除三个根都为负，并不单独保证「两正一负」。
+
+勘注：附录和第 302、307 页把行列式印成
+
+\[
+D=\sigma\Biggl((r-\beta)(r-\theta)-\frac{n}{1+\mu}(\theta+\lambda)\Biggr)
++\bigl[(r-\beta)(r-\theta)-n(\theta+\lambda)\bigr](\lambda+r-\beta),
+\]
+
+并说鞍点稳定要求 \(D<0\)。对上面印出的 \(J\) 按第一行展开，记 \(\kappa=n(\theta+\lambda)/(1+\mu)\)、\(a=r+\lambda+\pi\)，行列式是
+
+\[
+a\bigl[(r-\beta)(r-\theta)-\kappa\bigr]-\mu\kappa(r-\beta+\lambda),
+\]
+
+不是印出的多项式。稳态替换只能把 \(a\) 换成 \(r+\lambda+\sigma-\beta\)，不能换成 \(\sigma\)。第 307 页的二阶主子式之和
+
+\[
+b(J)=(r-\beta)(r-\theta)-n(\theta+\lambda)+(r-\beta+r-\theta)(\sigma+\lambda+r-\beta)
+\]
+
+与稳态替换后的 \(J\) 一致，\(n(1+\mu)\) 在主子式里会消掉，所以那里不带 \(1+\mu\) 是对的；错的是 \(D\) 的展开。命题 1–4 的分子与对所印 \(J\) 使用克拉默法则一致，分母都写成这个 \(D\)。符号命题的内容是「在 \(D<0\) 下如何」，不是「参数使 \(D\) 恒为负」。下文沿用正文的 \(D<0\)，不把印出的多项式当作已经核对的 \(\det J\)。
+
+全微分 (25) 的左端就是这个 \(J\) 乘 \((dm^*,db^*,dc^*)\)。右端含 \(d\sigma\)、\(dy\)、\(dg\)、\(dR\)，也含 \(dn\) 与 \(d\lambda\)。后两项没有被收成命题。
+
+### 命题 1–4：长期
+
+货币增长。对 (25) 只留 \(d\sigma\)，正文给出
+
+\begin{align*}
+\frac{dm^*}{d\sigma}
+&=\frac{-m^*\bigl((r-\beta)(r-\theta)-\frac{n}{1+\mu}(\theta+\lambda)\bigr)}{D},\\[4pt]
+\frac{db^*}{d\sigma}
+&=\frac{m^*\bigl(-\lambda(r-\theta)-\frac{n}{1+\mu}(\theta+\lambda)\bigr)}{D}>0,\\[4pt]
+\frac{dc^*}{d\sigma}
+&=\frac{-m^*\frac{n}{1+\mu}(\theta+\lambda)(\lambda+r-\beta)}{D}>0.
+\end{align*}
+
+**命题 1**（第 4.2 节）. 假设 \(D<0\)，且 \(m^*>0\)、\(r>\beta\)。对象是稳态对货币增长率的导数。结论：外国资产与消费上升；实际余额的符号取决于 \((r-\beta)(r-\theta)\) 是否大于 \(\kappa=n(\theta+\lambda)/(1+\mu)\)。若大于，分子为负、分母为负，\(dm^*/d\sigma>0\)；若小于，则 \(dm^*/d\sigma<0\)。
+
+机制写在命题之后，不是另一次求导。通胀提高持有实际余额的成本，人们先少持有实际余额。由 (24d)，这使消费的边际效用下降，短期少消费、多买外国资产，经常账户出现盈余。长期外国资产更多，利息收入更高，消费更高。实际余额一边被更高的持有成本压低，一边被更高的收入抬高，故不确定。作者把外国资产和长期消费的正效应对照 Tobin（1965）的封闭经济，而不是说它反转了 Obstfeld。Obstfeld 的通胀结论同样是长期消费和对外债权上升。
+
+政府支出。保持 \(\sigma\) 不变，则
+
+\begin{align*}
+\frac{dm^*}{dg}
+&=\frac{\frac{n\mu}{1+\mu}(\theta+\lambda)}{D}<0,\\[4pt]
+\frac{db^*}{dg}
+&=\frac{(r+\lambda+\pi)(r-\theta)-\frac{n\mu}{1+\mu}(\theta+\lambda)}{D},\\[4pt]
+\frac{dc^*}{dg}
+&=\frac{\frac{n}{1+\mu}(\theta+\lambda)(\lambda+r+\pi)}{D}<0.
+\end{align*}
+
+**命题 2**（第 4.2 节）. 假设同命题 1，且 \(\pi\) 由 (24a) 给出。对象是稳态对 \(g\) 的导数。结论：长期实际余额和私人消费下降；外国资产的符号取决于 \((r+\lambda+\pi)(r-\theta)\) 与 \(\mu\kappa\) 孰大，不确定。
+
+因为 \(dg=-d\tau\)，人力财富 (14) 下降，消费倾向为正，私人消费下降；(24d) 再把实际余额拉下来。实际余额下降本身会把财富推向外国资产，与转移下降的直接效应相反，所以 \(b^*\) 不确定。正文有一句「随着外国资产增加，私人消费却下降」，容易读成 \(b^*\) 已经上升。可靠的陈述是上面三个导数，不是这句叙事。Obstfeld（1981）在支出不影响私人偏好时让资产持有不变，在影响偏好时让长期资产增加，并让短期经常账户盈余。命题 2 把长期资产改成不确定，并把消费明确挤出。这是相对 Obstfeld 的第一条实质反差。结论说这与传统蒙代尔–弗莱明模型一致，指的是支出挤出私人消费；本文没有导出蒙代尔–弗莱明的产出或汇率乘数。
+
+产出。\(y\) 的三个导数与 \(g\) 反号：
+
+\begin{align*}
+\frac{dm^*}{dy}
+&=-\frac{\frac{n\mu}{1+\mu}(\theta+\lambda)}{D}>0,\\[4pt]
+\frac{db^*}{dy}
+&=-\frac{(r+\lambda+\pi)(r-\theta)-\frac{n\mu}{1+\mu}(\theta+\lambda)}{D},\\[4pt]
+\frac{dc^*}{dy}
+&=-\frac{\frac{n}{1+\mu}(\theta+\lambda)(\lambda+r+\pi)}{D}>0.
+\end{align*}
+
+**命题 3**（第 4.2 节）. 假设同命题 2。对象是稳态对人均产出 \(y\) 的导数。结论：长期实际余额和消费上升；外国资产的效应不确定，且与命题 2 的 \(db^*/dg\) 反号。
+
+外汇干预。央行用本币向公众购买外国债权，实验是提高 \(R\)。Obstfeld 的中性来自一种对称：储备的利息退还公众，私人少持有的外国债券被官方持有一比一替换，总实际资产、实际收入和财富不变，只有价格水平与货币量同比例上升。本文里私人外国资产还多一项保险公司的报酬 \(\lambda\)，官方储备没有这项，(3) 与政府预算不再对称。导数是政府支出导数乘上 \(-r\)：
+
+\begin{align*}
+\frac{dm^*}{dR}
+&=-r\frac{\frac{n\mu}{1+\mu}(\theta+\lambda)}{D}>0,\\[4pt]
+\frac{db^*}{dR}
+&=-r\frac{(r+\lambda+\pi)(r-\theta)-\frac{n\mu}{1+\mu}(\theta+\lambda)}{D},\\[4pt]
+\frac{dc^*}{dR}
+&=-r\frac{\frac{n}{1+\mu}(\theta+\lambda)(\lambda+r+\pi)}{D}>0.
+\end{align*}
+
+**命题 4**（第 4.2 节）. 假设同命题 2，且 \(r>0\)。对象是稳态对央行储备 \(R\) 的导数。结论：实际余额和消费上升；私人外国资产积累的符号不确定。
+
+同页的叙事比命题强：干预刚发生时，政府发行的实际余额和私人外国债券下降，实际余额下降抬高私人消费；为回到均衡，行为人提高消费，再按 (24c) 提高实际余额和外国资产。最后又说，新均衡里私人资产与央行资产之和不确定，私人消费和实际余额上升。命题本身只固定 \(m^*\) 与 \(c^*\)，\(b^*\) 和总资产 \(b^*+R\) 都没有被证明上升。摘要和引言写「长期更多外国资产持有，同时外国资产积累的效应不确定」，把 \(b^*\) 的方向说了两次且相反。结论第 310 页与命题 4 一致：更多实际余额和消费，外国资产积累不确定。读长期干预，以命题 4 的三个导数为准。
+
+### 命题 5–7：永久冲击的即期跳跃
+
+第 5 节。\(t=0\) 经济已在稳态 \((c^*,m^*,b^*)\)，政策为 \(y,\sigma,g,R,\tau\)。政府宣布 \(\sigma\)、\(g\)、\(R\) 从 \(t\ge 0\) 起分别增加 \(\epsilon z_\sigma(t)\)、\(\epsilon z_g(t)\)、\(\epsilon z_R(t)\)，\(z\) 最终为常数，\(\epsilon\) 衡量规模。动态在原系统中把 \(\sigma\)、\(R\)、\(g\) 换成这些路径，边界是 \(|\lim_{t\to\infty}b(t)|<\infty\) 且 \(b(0)=b_0\)。\(b\) 是状态变量，不能在 0 点跳跃；\(c\) 和 \(m\) 可以跳。
+
+在 \(\epsilon=0\) 附近微分，记 \(k_\epsilon=\partial k/\partial\epsilon|_{0}\)，
+
+\[
+\begin{pmatrix}\dot m_\epsilon\\ \dot b_\epsilon\\ \dot c_\epsilon\end{pmatrix}
+=J
+\begin{pmatrix}m_\epsilon\\ b_\epsilon\\ c_\epsilon\end{pmatrix}
++
+\begin{pmatrix}m^*z_\sigma(t)\\ r z_R(t)-z_g(t)\\ 0\end{pmatrix}.
+\tag{26}
+\]
+
+\(J\) 与附录相同。初始稳态使系统线性、系数恒定，故可作拉普拉斯变换。记大写为变换。\(b_\epsilon(0)=0\)，变换后
+
+\[
+\begin{pmatrix}sM_\epsilon(s)\\ sB_\epsilon(s)\\ sC_\epsilon(s)\end{pmatrix}
+=J
+\begin{pmatrix}M_\epsilon\\ B_\epsilon\\ C_\epsilon\end{pmatrix}
++
+\begin{pmatrix}m^*Z_\sigma(s)+m_\epsilon(0)\\ rZ_R(s)-Z_g(s)\\ c_\epsilon(0)\end{pmatrix}.
+\tag{27}
+\]
+
+正文写 \(J=P^{-1}\Phi P\)，\(P\) 的行是左特征向量，\(\Phi\) 的对角元是特征根，特征多项式为 \(\varphi^3-\operatorname{tr}(J)\varphi^2+b(J)\varphi-\det(J)=0\)。在 \(\det J<0\)、\(\operatorname{tr} J>0\) 下，一根为负、两根实部为正。把两个正根记为实数 \(\varphi_1<\varphi_2\)，并断言
+
+\[
+r-\beta<\varphi_1<r-\beta+\sqrt{\frac{n(\theta+\lambda)}{1+\mu}}<\varphi_2.
+\]
+
+正实部根处变换必须有界，故 \(s=\varphi_i\) 时 (29) 右端对应分量为零，由此解出 \(c_\epsilon(0)\) 与 \(m_\epsilon(0)\)。印出的解是
+
+\begin{align}
+c_\epsilon(0)
+&=\frac{1}{P_{11}-P_{21}}
+\Bigl\{
+P_{11}P_{21}\bigl[Z_\sigma(\varphi_1)-Z_\sigma(\varphi_2)\bigr]
++P_{12}P_{21}r Z_R(\varphi_1)
+-P_{11}P_{22}r Z_R(\varphi_2)
+-\bigl[P_{12}P_{21}Z_g(\varphi_1)-P_{11}P_{22}Z_g(\varphi_2)\bigr]
+\Bigr\},
+\tag{30}\\[6pt]
+m_\epsilon(0)
+&=\frac{1}{P_{11}-P_{21}}
+\Bigl\{
+P_{21}Z_\sigma(\varphi_2)-P_{11}Z_\sigma(\varphi_1)
++P_{22}r Z_R(\varphi_2)
+-P_{12}r Z_R(\varphi_1)
++P_{12}Z_g(\varphi_1)-P_{22}Z_g(\varphi_2)
+\Bigr\}.
+\tag{31}
+\end{align}
+
+代回 (26)，并利用 \(b_\epsilon(0)=0\)，
+
+\[
+\dot b_\epsilon(0)=-\lambda m_\epsilon(0)-c_\epsilon(0)+r z_R(0)-z_g(0).
+\tag{32}
+\]
+
+(32) 是 \(t=0\) 的外国资产积累速度，不是 \(b\) 的水平跳跃。\(-z_g(0)\) 与 \(+r z_R(0)\) 只是流量里的直接项。正文据此说：\(t=0\) 政府支出脉冲 \(z_g(0)\) 使当期外国资产积累一对一下降；当期干预 \(z_R(0)\) 使它增加 \(r z_R(0)\)，因为储备利息一次总付退回，平滑消费仍把收入一对一存进外国资产。这两句都把 \(m_\epsilon(0)\) 与 \(c_\epsilon(0)\) 当成另算的项。它们依赖整条 \(z(\cdot)\) 的变换，不能从 (32) 的直接项单独读出总效应。
+
+左特征向量印成
+
+\[
+(P_{i1},P_{i2},P_{i3})
+=
+\Biggl(
+\frac{n(\theta+\lambda)}{\mu(1+\mu)(\varphi_i-(r-\beta))}
+-\frac{\varphi_i-(r-\beta)}{\mu},\;
+-\frac{n(\theta+\lambda)}{(1+\mu)(\varphi_i-(r-\beta))},\;
+1
+\Biggr).
+\]
+
+勘注：在 \(\varphi_i>r-\beta\) 时，第二分量确实是 \(P_{i2}=-\kappa/(\varphi_i-(r-\beta))<0\)，与 \(vJ=\varphi v\)、\(v_3=1\) 的第二行一致。第一分量则否。由第三行，\(v_1=[(r-\theta)-\varphi_i-v_2]/\mu\)，与印出的 \(P_{i1}\) 只在 \(\theta=\beta\) 时重合。命题 5 用这个 \(P_{i1}\) 和根的排序断言 \(P_{11}>0\)、\(P_{21}<0\)，该步不成立。另外，(27) 的货币冲击项带 \(m^*\)，(30) 和 (31) 没有 \(m^*\)。若 \(m^*>0\)，纯货币冲击的符号不受漏乘影响，水平差一个正的因子。
+
+永久冲击定义为 \(z_i(t)=1\)（\(i=\sigma,R,g\)，\(t\ge 0\)），变换
+
+\[
+Z_i(\varphi_j)=1/\varphi_j.
+\tag{33}
+\]
+
+这是从当前起永久改变，不是 Judd 意义上延迟到未来才实施的冲击。延迟冲击的变换应带 \(e^{-\varphi_j T}\)。命题标题里的 future 与 (33) 不符。引言说方法能处理暂时或永久、当前或未来，正文没有再算暂时冲击或 \(T>0\) 的延迟冲击。
+
+**命题 5**（第 5 节，\(i=\sigma\)）. 对象是货币增长率从 \(t=0\) 起永久提高一单位（\(\epsilon\) 的导数）对 \(c_\epsilon(0)\)、\(m_\epsilon(0)\) 和 \(\dot b_\epsilon(0)\) 的影响。印出的不等式是
+
+\begin{align*}
+c_\epsilon(0)
+&=\frac{1}{P_{11}-P_{21}}P_{11}P_{21}\Biggl(\frac{1}{\varphi_1}-\frac{1}{\varphi_2}\Biggr)<0,\\
+m_\epsilon(0)
+&=\frac{1}{P_{11}-P_{21}}\Biggl(-\frac{P_{11}}{\varphi_1}+\frac{P_{21}}{\varphi_2}\Biggr)<0,\\
+\dot b_\epsilon(0)
+&=-\lambda m_\epsilon(0)-c_\epsilon(0)>0.
+\end{align*}
+
+开场句却写：当期消费和当期实际余额都增加，外国资产积累为正。证明只把 (33) 代入 (31) 和 (32)，并用 \(P_{11}>0\)、\(P_{21}<0\) 结束，没有处理开场句。在所印特征向量符号下，前两个括号为负、\(P_{11}-P_{21}>0\)，不等式方向与开场句相反；一旦 \(c_\epsilon(0)\) 与 \(m_\epsilon(0)\) 都为负，(32) 的确给出 \(\dot b_\epsilon(0)>0\)。紧接着的蒙代尔–托宾（Mundell–Tobin）解释与不等式一致，而与开场句不一致：货币增长提高通胀、提高持有实际余额的成本；实际余额若是正常品，需求下降；短期少消费、多投资外国资产，经常账户盈余，长期资产存量更高。引言第 295 页是第三种说法：当期消费增加、当期实际余额下降、外国资产积累为正。结论第 311 页回到开场句：消费和实际余额都增加。三处不能同时成立。不等式、(32) 和蒙代尔–托宾段彼此兼容；开场句、结论与它们不兼容。又因 \(P_{i1}\) 印错，连 \(P_{11}>0\)、\(P_{21}<0\) 都未被证明，所以不等式本身也只是「若特征向量符号如作者所断言」。
+
+**命题 6**（第 5 节，\(i=g\)）. 对象是政府支出从 \(t=0\) 起永久提高。结论的文字是：当期实际余额上升，当期消费下降，外国资产积累不确定。印出的式子是
+
+\begin{align*}
+c_\epsilon(0)
+&=-\frac{1}{P_{11}-P_{21}}
+\Biggl(\frac{P_{12}P_{21}}{\varphi_1}-\frac{P_{11}P_{22}}{\varphi_2}\Biggr)<0,\\
+m_\epsilon(0)
+&=-\frac{1}{P_{11}-P_{21}}
+\Biggl(\frac{P_{22}}{\varphi_2}-\frac{P_{12}}{\varphi_1}\Biggr)>0.
+\end{align*}
+
+没有给出 \(\dot b_\epsilon(0)\) 的符号。直觉是：未来 \(g\) 上升而 \(\sigma\) 不升，(3) 意味着未来可支配收入下降，而且持有实际余额的当期相对价格上升；人们今天少消费、多持有实际余额。Judd（1985）在带所得税和政府借债的新古典增长模型里得到：未来支出增加使今天消费下降、投资上升。Zou（1994）在有限期界开放经济里得到：未来支出增加使今天消费下降、经常账户改善。本文多了消费与实际余额的替代，所以政府支出对外国资产积累不确定。这句话依赖 \(m_\epsilon(0)>0\)。
+
+勘注：把印出的 \(P_{i2}<0\) 代回 (31) 与 (33)，\(|P_{12}|>|P_{22}|\) 且 \(\varphi_1<\varphi_2\)，政府支出的 \(m_\epsilon(0)\) 为负，与命题 6 的 \(>0\) 和「多持有实际余额」相反。消费式与 (30) 的 \(g\) 项一致，但其 \(<0\) 用了不可靠的 \(P_{11}\)、\(P_{21}\)。因此命题 6 的消费下降可以当作作者的断言，实际余额上升不能从印出的特征向量推出。
+
+**命题 7**（第 5 节，\(i=R\)）. 对象是央行储备从 \(t=0\) 起永久提高。文字结论：当期实际余额下降，当期消费上升，外国资产积累不确定。印出的式子是
+
+\begin{align*}
+c_\epsilon(0)
+&=\frac{r}{P_{11}-P_{21}}
+\Biggl(\frac{P_{12}P_{21}}{\varphi_1}-\frac{P_{11}P_{22}}{\varphi_2}\Biggr)>0,\\
+m_\epsilon(0)
+&=\frac{r}{P_{11}-P_{21}}
+\Biggl(\frac{P_{22}}{\varphi_2}-\frac{P_{12}}{\varphi_1}\Biggr)<0.
+\end{align*}
+
+(26) 里 \(R\) 与 \(g\) 的非齐次项符号相反、\(R\) 还乘 \(r\)，所以在同一套 \(P_{ij}\) 下，命题 7 应大约是命题 6 乘 \(-r\)。文字上两者的消费、实际余额方向确实相反。但用印出的 \(P_{i2}\) 代入，储备冲击的 \(m_\epsilon(0)\) 为正，又与命题 7 的 \(<0\) 相反。命题 7 后面的段落改口谈长期：储备增加使政府发行的实际余额下降、初始消费上升；长期由 (24c) 使消费和实际余额上升。这是命题 4 的内容，不是 (33) 的即期导数，也不能为 \(m_\epsilon(0)<0\) 提供证明。
+
+第 5 节因此只稳妥地提供三件东西：状态变量 \(b\) 不跳跃；即期积累速度的分解 (32)；以及作者希望主张的方向——永久货币增长造成短期经常账户盈余，永久政府支出压低当期消费，永久增加储备提高当期消费，后两者对 \(\dot b(0)\) 不确定。消费与实际余额的显式符号，受阻于 \(P_{i1}\) 印错，以及 \(P_{i2}\) 与命题 6、7 的不等号冲突。
+
+## 估计与经验
+
+本文没有数据、样本期、估计量或校准。也没有相图、数值特征根或拉普拉斯逆变换的数值。第 5 节说拉普拉斯变换给出「精确的定量表达式」，指的是 (30)–(33) 这些符号式，不是算出消费或经常账户变动多少。命题 1–4 的不等式全部挂在未数值化的 \(D<0\) 和若干没有赋值的参数组合上。不能从本文读出任何国家的外国资产、通胀或政府支出弹性。
+
+## 文献谱系
+
+对照并被替换的政策结论。Obstfeld（1981）是全文的靶子：干预实际中性、通胀提高长期消费和对外债权、政府支出造成短期经常账户盈余和长期资产增加。Obstfeld（1982，1990）说明该跨期框架的后续影响，不进入求导。Uzawa（1968）提供被放弃的内生时间偏好和降维。Blanchard 与 Fischer（1989）只被用来拒绝「富人更不耐心」。Kompas 与 Francis（2001）和 Mendoza（1995）说明：即便修好非自治问题，Obstfeld 式的定性仍会留下来，所以本文必须换期界结构，而不是再修 Uzawa。Turnovsky（1985，1987）在引言里与 Obstfeld 并列，作为既有开放经济政策文献；正文没有复述他们的命题。
+
+有限期界的构造来源。Yaari（1965）提供人寿年金、无遗赠和横截条件 (5)。Blanchard（1985）提供常数死亡概率、消费对总财富线性、以及加总后的人均欧拉方程；(9)、(12)、(18) 都是这一结构加上货币。Buiter（1988）同时被用作债务中性的先例，和第 2.2 节出生率与死亡率并存时的加总写法；本文 \(\beta=n-\lambda\)，比 Blanchard 常设的 \(n=\lambda\) 多一个人口增长。Weil 在正文以 1989、1991、1993 三种年份出现，参考文献只列 1991 年 *Is money net wealth?*。角色是货币增长在有限期界下非中性，以及加总记号。Saint-Paul（1992）和 Heijdra 与 Ward（2005）只说明有限期界已被用于增长和小型开放经济，本文没有使用他们的生产或死亡过程设定。
+
+货币与资产渠道。Tobin（1965）只支撑命题 1 的叙事：通胀使财富从实际余额转向其他资产。正文的蒙代尔–托宾效应指命题 5 之后那段短期少消费、多积累外国资产，不是一个另编的定理。Zou（1994）是最接近的短期对照：有限期界开放经济里，未来政府支出压低今天的消费并改善经常账户；本文加上实际余额后，把经常账户改成不确定。
+
+短期算法。Judd（1982）给出用拉普拉斯变换代替相图、读取即期跳跃的方法。Cui 与 Gong（2006）把该方法写到多维线性系统，本文直接调用，用来解 (27)–(31)。Judd（1985）提供封闭经济里「未来支出增加、今天消费下降、投资上升」的对照，不提供开放经济资产公式。
+
+参考文献在列、正文推导未使用的有：Botman、Laxton、Muir 与 Romanov（2006），Buiter（1981），Calvo（1980），Kompas 与 Abdel-Razeq（2001），Matsuyama（1987），Schmitt-Grohé 与 Uribe（2003），Sidrauski（1967），Yi（2003）。其中 Matsuyama（1987）和 Sidrauski（1967）与本文题目相邻，前者是有限期界经常账户，后者是货币进入效用，但都没有进入 (8)、(18) 或命题 1–7。Buiter（1988）的参考文献把 *birth* 印成 *borth*。
+
+## 明确不覆盖
+
+出生率 \(n\) 和死亡概率 \(\lambda\) 出现在 (25) 的右端，正文没有给出符号。\(\lambda\to 0\) 或 \(n\to 0\) 的极限只在引言和 (18)、(24c) 的结构里隐含，没有写成比较静态。
+
+没有福利标准、最优货币增长或最优政府支出。\(\sigma\)、\(g\)、\(R\) 都是任意永久变动，不是对某个损失函数的最优反应。
+
+没有国内资本、投资、粘性价格或名义刚性。汇率只经 PPP 进入通胀，没有汇率水平、跳跃后的贬值路径或汇率超调。\(y\) 与 \(r\) 外生，没有贸易条件、非贸易品或大国对世界利率的反馈。
+
+政府支出在 \(\sigma\) 与 \(R\) 不变时完全靠削减转移融资。本文不讨论公债融资、扭曲税，也不检验李嘉图等价。结论里的「更接近蒙代尔–弗莱明」没有对应的 IS–LM 推导。
+
+效用固定为 \(\log c+\mu\log m\)。收入效应与替代效应的划分、边际消费倾向 \(\Delta=\theta+\lambda\)、以及 \((1+\mu)\) 进入资产积累，都依赖这个函数形式。没有不确定性下的风险溢价；唯一的不确定是寿命，而且在 (2) 里已被换成确定的有效贴现。
+
+短期只算了 \(z_i(t)=1\)、\(t\ge 0\) 的即期导数。暂时冲击、延迟实施的永久冲击，以及 \(t>0\) 的整条转移路径，都没有算。命题 5–7 的显式符号还受第 5 节勘注限制，不能当作已闭合的定量结果。没有数值例子。
+
+## 阅读路径
+
+先读第 1 节对 Obstfeld 三条结论的转述，再读命题 4、2、1 的导数，最后用第 6 节收束。这样可以避开摘要里「干预增加外国资产持有」和「资产效应不确定」并列的句子。第 2.1 节只需跟到 (8)、(9)、(12)：机会成本 \(r+\lambda+\pi\)，个人消费增长率 \(r-\theta\)，倾向 \((\theta+\lambda)/(1+\mu)\)。第 2.3 节的 (18) 是有限期界真正进入人均动态的地方，重点看 \(n>0\) 如何使 \(r>\theta\) 仍能有内部稳态。
+
+第 3 节确认 \(b\) 不含 \(R\)、\(dg=-d\tau\)，再看第 4.2 节。附录的迹可以信；印出的 \(D\) 多项式不要直接拿来计算，只把 \(D<0\) 理解为作者施加的鞍点条件。
+
+第 5 节先读 (26)、(32) 和 (33) 的定义，分清直接项与跳跃项，再读命题 5 的不等式和其后的蒙代尔–托宾段，不要以命题 5 的开场句或结论的第一点为准。命题 6、7 的文字方向与 \(P_{i2}\) 冲突，适合作附录式的核对，不宜单独引用。
+
+若只关心本文相对 Obstfeld 留下了什么：长期上，干预不再实际中性，但私人外国资产方向不确定（命题 4）；政府支出挤出消费和实际余额，资产方向不确定（命题 2）；货币增长仍提高长期消费和外国资产（命题 1）。短期上，只有「货币增长造成资产积累速度上升」这一方向，在命题 5 的不等式版本里是自洽的。
+
+## 术语对照
+
+| 中文 | English | 备注 |
+|---|---|---|
+| 有限期界 | finite horizon | 本文指 Yaari–Blanchard 的常数死亡概率，不是日历上的固定终点 |
+| 外国资产 | foreign asset | 私人持有记为 \(b\)，不含央行储备 \(R\) |
+| 实际余额 | real balances | \(m=M/(pe^{\beta t})\) |
+| 内生时间偏好 | endogenous time preference | 被放弃的 Uzawa 设定 |
+| 贴现率 | discounted rate | 正文对 \(\theta\) 的用语；有效贴现率为 \(\theta+\lambda\) |
+| 死亡概率 | probability of death | 常数 \(\lambda\)；期望剩余寿命 \(1/\lambda\) |
+| 出生率 | birth rate | 常数 \(n\) |
+| 有效人口增长率 | effective population growth rate | \(\beta=n-\lambda\) |
+| 非人力财富 | nonhuman wealth | \(w\) 或加总 \(A\) |
+| 人力财富 | human wealth | \(h\)，按 \(r+\lambda\) 贴现的 \(y+\tau\) |
+| 年金保费 | insurance premium | 单位时间 \(\lambda\)；加总时内部抵消 |
+| 边际消费倾向 | marginal propensity to consume | \(\Delta=\theta+\lambda\)；商品消费对总财富的倾向还要除以 \(1+\mu\) |
+| 购买力平价 | purchasing power parity | \(p=Ep^*\)，\(p^*=1\) |
+| 一次总付转移 | lump-sum transfer | \(\tau\)；\(g\) 的比较静态靠削减 \(\tau\) |
+| 外汇干预 | foreign exchange intervention | 提高央行储备 \(R\)，用本币购买外国债权 |
+| 拉普拉斯变换 | Laplace transform | 第 5 节；只用于即期跳跃 |
+| 鞍点稳定 | saddle-point stability | 附录要求两正一负特征根，并施加 \(D<0\) |
+| 蒙代尔–弗莱明框架 | Mundell–Fleming framework | 正文常印 Mundell-Flemming |
+| 蒙代尔–托宾效应 | Mundell–Tobin effect | 命题 5 之后的短期叙事，不是独立编号的定理 |
+| 经常账户 | current account | 短期外国资产积累 \(\dot b\)；无单独的核算表 |
+| 横截性条件 | transversality condition | (5) 与 (7e) |
+| 完全预见 | perfect foresight | 预期通胀等于实际通胀 |
+
+全站术语表已有的词，本文没有用到，也不另造。
+
+## 来源定位
+
+笔记依据 `papers/cui-2008-macroeconomic-policies-and-foreign-asset.pdf`，共 21 页，期刊页 293–313。
+
+模型：效用与预算在第 2.1 节，式 (1)–(14)；加总与人均在第 2.2–2.3 节，式 (15)–(18)；均衡在第 3 节，式 (19)–(23) 及随后的 \(m,b,c\) 系统。稳态是第 4.1 节式 (24a)–(24d)，全微分是 (25)。长期导数与命题 1–4 在第 4.2 节，无表号。短期系统是第 5 节式 (26)–(33)，命题 5–7 同节。鞍点条件在附录，不是编号定理。结论在第 6 节，只复述，其中短期第 (1) 点与命题 5 的不等式不一致。
+
+无表、无图。引用 Obstfeld 三条结论的段落在第 294 页；Blanchard 与 Fischer 的页码 72–75 是作者对原书的引用，不是本 PDF 的页码。

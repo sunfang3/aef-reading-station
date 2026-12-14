@@ -1,0 +1,270 @@
+---
+title: "收入不平等与增长的理论综合"
+subtitle: "Chen、Guo, Annals of Economics and Finance (2005)"
+description: "私人消费与公共消费都取常相对风险厌恶时，AK 模型里资本份额对拉姆齐资本税率的影响符号不能先验定下来，中位选民财富份额对增长率的影响因而可以是零、正或负。校准把偏好参数平面分成与 Li、Zou 同号和与 Alesina、Rodrik 同号的两块区域。"
+date: 2005-11-01
+categories: [AEF2005, 不平等与增长, 最优税收]
+paper-id: chen-2005-income-inequality-and-economic-growth-a-simple
+lang: zh-CN
+---
+
+## 导览
+
+| 项目 | 内容 |
+|---|---|
+| 作者 | Been-Lon Chen（中央研究院经济研究所，Institute of Economics, Academia Sinica，128 Academic Road, Section 2, Taipei 11529, Taiwan；bchen@ieas.econ.sinica.edu.tw）；Jang-Ting Guo（加州大学河滨分校经济学系，Department of Economics, 4128 Sproul Hall, University of California, Riverside, CA 92521, USA；guojt@ucr.edu）。单位与地址以 PDF 首页为准。星号脚注：感谢 Dustin Chambers、Sharon Harrison、Daniel Henderson、Robert Russell、Tao Zha、Heng-Fu Zou 的评论，以及 Yong Bao 的研究协助；文中部分工作完成于 Guo 在中央研究院经济研究所任访问副研究员期间 |
+| 出处 | *Annals of Economics and Finance*，刊头印 “6, 319–329 (2005)”，未单印期号；期次按十一月号网址 `aef060207` 作第 6 卷第 2 期。期刊页 319–329 印于 PDF |
+| DOI | 官方记录未见 DOI。首页印有 1529-7373/2005，这是刊号而不是 DOI。原文：<http://aeconf.com/Articles/Nov2005/aef060207.pdf> |
+| 日期 | 2005-11-01（期次为 2005 年 11 月，日未知，取该月 1 日） |
+| 页数 | 11（`pdfinfo`；与期刊页 319–329 一致） |
+| 分类 | 首页印 JEL H21、O41、P16。关键词：Income inequality; Economic growth; Optimal taxation |
+| 篇名核对 | PDF 标题为 *Income Inequality and Economic Growth: A Simple Theoretical Synthesis*，与指定的 2005 年 11 月 Chen、Guo 不平等论文一致，不是 Songnian Chen、Yahong Zhou 的样本选择论文，也不是 Guo 同年 5 月的税收政策论文 |
+
+Chen 与 Guo 要收束的是两条已经写死、符号相反的理论。Li and Zou（1998）在公共消费为对数、私人消费的相对风险厌恶大于 1 的 AK 模型里得到：更平等会通过多数票抬高资本税率、压低增长，所以收入不平等可以加快增长。Alesina and Rodrik（1994）在政府支出全部进入生产的内生增长模型里得到相反的负号；Persson and Tabellini（1994）在两期世代交叠里得到同一负号。跨国回归的符号也不收敛。本文不重做这些回归，而是把 Li、Zou 的效用改成私人消费与公共消费都是常相对风险厌恶（constant relative risk aversion, CRRA）。这一改动使资本份额对最优资本税率的偏导符号不能先验确定，链式法则下不平等对增长率的影响可以是零、正或负。第 4 节在一组校准参数上把 \((\theta_1,\theta_2)\) 平面划成两块：一块复现 Li、Zou 的正关系，一块复现 Alesina、Rodrik 的负关系。全文没有编号的定理、命题或引理；结论写在第 3.1–3.3 节的式 (8)(9)(14)(16) 和第 4 节的三个情形里。数值结果只有图 1、图 2 上导数的符号区域，没有估计表，也没有报告增长率的水平。
+
+## 问题与模型
+
+### 导言里要综合的两条线
+
+第 1 节先把因果方向和 Kuznets（1955）对上。脚注 1：Kuznets 假说是发展过程中不平等先升后降，因果从增长指向分配；本文以及所引文献的问题是分配如何影响 GDP 增长率，方向相反。
+
+理论的一极是 Li and Zou（1998）。他们在 AK 内生增长（endogenous growth）里写行为人之间的分配冲突。当家庭效用对公共消费是对数、对私人消费的风险厌恶程度高于 1 时，更平等的收入分配经多数票产生更高的资本税率和更低的增长率。也就是说，不平等有助于加快增长。另一极是 Alesina and Rodrik（1994）：政治经济的内生增长框架相近，但政府支出全部用于生产，不平等与增长负相关。脚注 2：Persson and Tabellini（1994）在两期世代交叠经济里得到与 Alesina、Rodrik 相同的负号。
+
+经验上，脚注 3 把跨国证据收成「混合」，不在正文里逐篇报告系数。点名的文献是 Alesina and Rodrik（1994）、Persson and Tabellini（1994）、Clarke（1995）、Bénabou（1996）、Deininger and Squire（1996, 1998）、Li and Zou（1998）、Li, Squire and Zou（1998）、Aghion, Caroli and Garcia-Peñalosa（1999）、Barro（2000）、Savvides and Stengos（2000）、Forbes（2000）、Li, Xu and Zou（2000）、Banerjee and Duflo（2000）、Li, Xie and Zou（2000）、Chen（2003）。本文的任务不是再估一条回归，而是找出模型里哪一个特征、哪一组参数在管不平等与增长的符号。
+
+具体改动是：即期效用里私人消费和公共消费都写成 CRRA。作者说这一形式取自 McGrattan, Rogerson and Wright（1997）对战后美国数据的估计，但后文没有把那篇文章的点估计代进模型。相对 Li、Zou，改动带来两则理论结论。第一，解完动态拉姆齐问题之后，收入不平等与最优资本税率的相关符号不再确定，原因是效用多了一层曲率；Li、Zou 里不平等与资本税率负相关。第二，不平等对增长率的影响也不确定。直觉从完全平等出发：每户初始资本份额相同；分配变不平等之后，中位选民可以选择与原来相同的税率，也可以更高或更低，税后资本回报从而可以不变、更低或更高。勘注：期刊页 321 把这句话印成 “income equality and economic growth”，按上下文应是 inequality。
+
+因为理论符号不定，第 4 节做校准。参数空间可以划成正关系区域（如 Li、Zou）和负关系区域（如 Alesina、Rodrik）。正关系区域里，财富与收入更不平等时，拉姆齐政策降低资本税率：家庭为了拉平私人消费与公共消费的边际效用，少向政府消费配置资源；税后资本回报上升，增长率上升。负关系区域里，更不平等使政治均衡中的资本税率上升，因为家庭增加公共品消费；增长率下降。全文五节：第 2 节是改写后的 Li–Zou 经济；第 3 节是政治均衡里增长、税收与资本所有权分布的理论关系；第 4 节是数量结果；第 5 节是结论。
+
+### 家庭、技术与政府
+
+第 2 节沿用 Li、Zou 的记号。经济里有有限个无限期存活的异质家庭，\(i=1,\ldots,N\)。家庭 \(i\) 极大化
+
+\[
+U_i=\int_0^\infty\left(\frac{c_i^{1-\theta_1}}{1-\theta_1}+\frac{g^{1-\theta_2}}{1-\theta_2}\right)e^{-\rho t}\,dt,
+\qquad \rho,\theta_1,\theta_2>0. \tag{1}
+\]
+
+\(c_i\) 是私人消费，\(\rho\) 是贴现率。\(g\) 是公共劳务上的政府总支出，家庭把它看成自己不能控制的量。\(\theta_1\)、\(\theta_2\) 分别是私人消费和政府消费的相对风险厌恶系数。\(\theta_1=1\) 或 \(\theta_2=1\) 时，相应一项退化为对数。本文包含 Li、Zou 的情形 \(\theta_1\ge 1\)、\(\theta_2=1\)。脚注 4：变量的时间自变量大多省略，\(c_i\) 即 \(c_i(t)\)。
+
+家庭预算是
+
+\[
+\dot k_i=(1-\tau)y_i-c_i,\qquad k_i(0)>0, \tag{2}
+\]
+
+资本不折旧，与 Li、Zou 相同。产出是 AK 技术
+
+\[
+y_i=Ak_i,\qquad A>0. \tag{3}
+\]
+
+\(\tau\) 是对资本收入的比例税，家庭视为给定。初始财富份额是
+
+\[
+\sigma_i\equiv\frac{k_i(0)}{k(0)},\qquad 0<\sigma_i<1, \tag{4}
+\]
+
+\(k(0)=\sum_{i=1}^N k_i(0)\)。家庭只在初始资本禀赋上不同。\(\sigma\) 高的是资本富有者，\(\sigma\) 低的是资本贫困者。
+
+家庭问题的一阶条件是
+
+\[
+\frac{\dot c_i}{c_i}=\frac{1}{\theta_1}\bigl[(1-\tau)A-\rho\bigr], \tag{5}
+\]
+
+\[
+\lim_{t\to\infty}e^{-\rho t}\frac{k_i}{c_i^{\theta_1}}=0. \tag{6}
+\]
+
+(5) 说消费增长率由税后资本回报与贴现率之差决定，(6) 是横截性条件（transversality condition）。因为 \(\tau\) 对家庭是给定的，\(A\) 和 \(\rho\) 又是参数，(5) 意味着每一户的消费都以同一速率增长，与初始相对资本禀赋 \(\sigma_i\) 无关。
+
+政府选择 \(\tau\)，并在每一时点平衡预算：
+
+\[
+g=\tau y=\tau A\sum_{i=1}^N k_i=\tau Ak. \tag{7}
+\]
+
+\(y\) 是总产出，\(k\) 是总资本。脚注 5：因此家庭的收入份额 \(y_i/y\) 恒等于其财富份额 \(k_i/k\)。公共支出在这个模型里是消费，不进入生产函数；这是后文与 Alesina、Rodrik 只能在结论的符号上对照、不能在机制上嵌套的原因。
+
+## 识别或主要命题
+
+全文没有编号的定理、命题或引理。第 3 节按 Li、Zou 的三步写政治均衡（political equilibrium）。对象是上面的 \(N\) 个家庭、AK 技术和只对资本收入征收的比例税。作者预先说明：Li–Zou 模型里不平等与增长的正关系，经不起这里的广义 CRRA 效用。
+
+**第 3.1 节：增长率与税率，式 (8)(9)。** 假设 \(\tau\) 不随时间改变。由家庭预算 (2) 和横截条件 (6)，\(k_i\) 与 \(c_i\) 在每一时刻以同一常数速率增长。再由 \(k=\sum_i k_i\)、\(y=Ak\)，稳态增长路径是
+
+\[
+\frac{\dot k_i}{k_i}=\frac{\dot c_i}{c_i}=\frac{\dot k}{k}=\frac{\dot y}{y}\equiv\gamma
+=\frac{1}{\theta_1}\bigl[(1-\tau)A-\rho\bigr]. \tag{8}
+\]
+
+全经济共同的增长率 \(\gamma\) 不直接依赖初始资本分布，所以沿平衡增长路径（balanced growth path），\(\sigma_i\) 不随时间改变。分配若要影响增长，只能先影响政治过程选出来的 \(\tau\)。由 (8)，
+
+\[
+\frac{\partial\gamma}{\partial\tau}<0. \tag{9}
+\]
+
+资本税率越高，税后回报越低，增长率越低。这一步的符号是确定的；后面的不定性全部来自 \(\tau\) 如何随财富份额变化。
+
+**第 3.2 节：拉姆齐税率与财富份额，式 (10)–(14)。** 家庭 \(i\) 偏好的税率记为 \(\tau_i^\*\)。动态拉姆齐问题（dynamic Ramsey problem）里，仁慈政府选择公共支出路径 \(g\) 和扭曲性资本所得税 \(\tau\)，以极大化家庭 \(i\) 的贴现效用。计算时政府把私人部门的理性反应算进去，这些反应概括为 (2)(3)、(5)(6)、(8)，再加上政府预算 (7)。代入 (1) 得到
+
+\begin{align}
+U_i
+&=\frac{[k_i(0)]^{1-\theta_1}}{1-\theta_1}
+\left(\frac{\rho-(1-\tau_i^\*)(1-\theta_1)A}{\theta_1}\right)^{-\theta_1} \nonumber\\
+&\quad+\frac{\theta_1\bigl[Ak(0)\tau_i^\*\bigr]^{1-\theta_2}}
+{(1-\theta_2)\bigl\{\rho\theta_1-\bigl[(1-\tau_i^\*)A-\rho\bigr](1-\theta_2)\bigr\}}. \tag{10}
+\end{align}
+
+第一项是私人消费沿 (8) 积分后的现值，第二项是公共消费的现值。为使效用有界，还要
+
+\[
+\theta_1>1-\frac{\rho}{(1-\tau_i^\*)A}\equiv\theta_1^\*, \tag{11}
+\]
+
+\[
+\theta_2>1-\frac{\rho\theta_1}{(1-\tau_i^\*)A-\rho}\equiv\theta_2^\*. \tag{12}
+\]
+
+(11) 管的是私人消费积分收敛，并且初始消费相对资本为正；(12) 管的是公共消费积分收敛。两式都把 \(\tau_i^\*\) 写在下界里面，所以下界是政策的函数，不是一个与解无关的外生常数。
+
+用 (4) 把 \(k_i(0)=\sigma_i k(0)\) 代入后，政府对 \(\tau_i^\*\) 的一阶条件是
+
+\begin{align}
+&A\bigl[k(0)\sigma_i\bigr]^{1-\theta_1}
+\left(\frac{\rho-(1-\tau_i^\*)(1-\theta_1)A}{\theta_1}\right)^{-\theta_1-1} \nonumber\\
+&\quad+\frac{\theta_1 A^{2-\theta_2}\bigl[\tau_i^\* k(0)\bigr]^{1-\theta_2}}
+{\bigl\{\rho\theta_1-\bigl[(1-\tau_i^\*)A-\rho\bigr](1-\theta_2)\bigr\}^2} \nonumber\\
+&=\frac{\theta_1(\tau_i^\*)^{-\theta_2}\bigl[Ak(0)\bigr]^{1-\theta_2}}
+{\rho\theta_1-\bigl[(1-\tau_i^\*)A-\rho\bigr](1-\theta_2)}. \tag{13}
+\end{align}
+
+因为讨论限制在 \(\sigma_i\) 不变的稳态增长路径上，(13) 给出的最优拉姆齐资本税率也不随时间改变。因此第 3.1 节「\(\tau\) 为常数」的算法与均衡结果一致，不是额外的近似。
+
+对 (13) 作全微分，
+
+\[
+\frac{\partial\tau_i^\*}{\partial\sigma_i}=\frac{\text{Numerator}}{\text{Denominator}}. \tag{14}
+\]
+
+分子只来自 (13) 左边第一项对 \(\sigma_i\) 的导数：
+
+\[
+\text{Numerator}
+=Ak(0)\,(1-\theta_1)\,[k(0)\sigma_i]^{-\theta_1}
+\left(\frac{\rho-(1-\tau_i^\*)(1-\theta_1)A}{\theta_1}\right)^{-\theta_1-1}.
+\]
+
+在 (11) 保证括号内为正、且 \(\theta_1>0\) 时，分子的符号就是 \((1-\theta_1)\) 的符号：\(\theta_1>1\) 时分子为负，\(\theta_1<1\) 时分子为正。分母是期刊页 325 上的四项，\(\theta_1\) 和 \(\theta_2\) 以不能事先定号的方式进入。照原文抄下，记 \(\Delta_i=\rho\theta_1-[(1-\tau_i^\*)A-\rho](1-\theta_2)\)，
+
+\begin{align*}
+\text{Denominator}
+&=\frac{A^2(1-\theta_1^2)[k(0)\sigma_i]^{1-\theta_1}}{\theta_1}
+\left(\frac{\rho-(1-\tau_i^\*)(1-\theta_1)A}{\theta_1}\right)^{-\theta_1-2}\\
+&\quad-\frac{\theta_1\theta_2 A^{1-\theta_2}(\tau_i^\*)^{-\theta_2-1}[k(0)]^{1-\theta_2}}{\Delta_i}\\
+&\quad-\frac{2\theta_1(1-\theta_2)A^{2-\theta_2}(\tau_i^\*)^{-\theta_2}[k(0)]^{1-\theta_2}}{\Delta_i^2}\\
+&\quad+\frac{2\theta_1(1-\theta_2)A^{3-\theta_2}(\tau_i^\*)^{1-\theta_2}[k(0)]^{1-\theta_2}}{\Delta_i^3}.
+\end{align*}
+
+于是：若私人消费为对数，即 \(\theta_1=1\)，则对一切 \(\theta_2>\theta_2^\*\) 有 \(\partial\tau_i^\*/\partial\sigma_i=0\)。除此之外，分子的符号虽由 \(\theta_1\gtrless 1\) 决定，分母的符号仍依赖 \((\theta_1,\theta_2)\)，所以 \(\partial\tau_i^\*/\partial\sigma_i\) 一般不确定。对照：Li、Zou 把 \(\theta_2\) 固定为 1，只要 \(\theta_1>1\)，家庭偏好的资本税率就是其资本禀赋份额的增函数，\(\partial\tau_i^\*/\partial\sigma_i>0\)。本文多出来的 \(\theta_2\neq 1\) 把这个单调性打掉了。
+
+**第 3.3 节：多数票与增长率，式 (15)(16)。** 假设资本所得税率由多数票决定。投票只有一个议题，家庭偏好单峰，所以中位选民定理适用。多数规则选出的税率等于中位选民的选择 \(\tau_m\)，它解
+
+\begin{align}
+&A\bigl[k(0)\sigma_m\bigr]^{1-\theta_1}
+\left(\frac{\rho-(1-\tau_m)(1-\theta_1)A}{\theta_1}\right)^{-\theta_1-1} \nonumber\\
+&\quad+\frac{\theta_1 A^{2-\theta_2}\bigl[\tau_m k(0)\bigr]^{1-\theta_2}}
+{\bigl\{\rho\theta_1-\bigl[(1-\tau_m)A-\rho\bigr](1-\theta_2)\bigr\}^2} \nonumber\\
+&=\frac{\theta_1(\tau_m)^{-\theta_2}\bigl[Ak(0)\bigr]^{1-\theta_2}}
+{\rho\theta_1-\bigl[(1-\tau_m)A-\rho\bigr](1-\theta_2)}, \tag{15}
+\end{align}
+
+其中 \(\sigma_m\) 是中位选民的资本禀赋份额。(15) 就是把 (13) 的下标 \(i\) 换成 \(m\)。投票何时举行、举行多少次都不影响结果：最优税率在时间上是常数，资本分布在平衡增长路径上也是常数。沿用第 3.2 节，\(\partial\tau_m/\partial\sigma_m\) 可以是零、正或负。
+
+用 (9)、(14) 和链式法则，
+
+\[
+\frac{\partial\gamma}{\partial\sigma_m}
+=\frac{\partial\gamma}{\partial\tau}\cdot\frac{\partial\tau_m}{\partial\sigma_m}. \tag{16}
+\]
+
+第一因子为负，第二因子为零、正或负，乘积的符号不定。完全平等的基准是每户资本份额相同，\(\sigma_m=\sigma_i=1/N\)。财富和收入变不平等是指 \(\sigma_m<1/N\)：中位选民比平等基准更穷。此时中位选民可以选择相同的资本税率（\(\theta_1=1\)），也可以更高或更低（\(\theta_1\neq 1\)）。税后回报 \((1-\tau_m)A\) 相对 \(\sigma_m=1/N\) 处的取值就可以不变、更低或更高。再分配税因此可能不动、压低或抬高资本积累的净回报，收入不平等对增长率的影响是不确定的。
+
+(16) 的读法要和「不平等上升」的方向对齐。\(\sigma_m\) 下降才是通常所说的更不平等。所以：
+
+- \(\partial\tau_m/\partial\sigma_m>0\) 时，更穷的中位选民要更低的税率，\(\partial\gamma/\partial\sigma_m<0\)，不平等提高增长；
+- \(\partial\tau_m/\partial\sigma_m<0\) 时，更穷的中位选民要更高的税率，\(\partial\gamma/\partial\sigma_m>0\)，不平等降低增长；
+- \(\partial\tau_m/\partial\sigma_m=0\) 时，不平等不进入增长。
+
+图 1、图 2 里印的 “Positive” 和 “Negative” 是 \(\partial\tau_m/\partial\sigma_m\) 的符号，不是不平等—增长相关的符号。两者因为 (9) 而相反。
+
+## 估计与经验
+
+本文没有估计表，也没有回归样本。第 4 节只在校准的模型里考察 \(\partial\tau_m/\partial\sigma_m\) 的符号，并问 Li、Zou 的正关系在效用多了一层曲率之后是否还在。基准设定如下，都写在第 4 节正文，不是从某张表读出的。
+
+初始总资本规范化为 \(k(0)=1\)，并且在家庭之间平均分配，所以 \(k_m(0)=k_i(0)=1/N\)。贴现率 \(\rho=0.025\)，技术参数 \(A=0.5\)，家庭数 \(N=5\)。资本税率取 \(\tau_m=0.5\)，作者说这等于朝鲜战争之后美国经济里观察到的平均水平，出处是 Cooley and Hansen（1992）。脚注 6：换用别的 \(N\)，以及仍能保证 (8) 中增长率为正的其他 \((\rho,A,\tau_m)\) 组合，定性结果类似；这些组合的数值没有另表报告。
+
+在选定的 \(\rho\)、\(A\)、\(\tau_m\) 下，(11) 的下界是 \(\theta_1^\*=0.9\)。这可以由 \(1-\rho/[(1-\tau_m)A]=1-0.025/(0.5\times 0.5)=0.9\) 直接核对。数量结果分三种情形。
+
+**(i) \(\theta_1=1\)。** 对一切 \(\theta_2>\theta_2^\*\)，\(\partial\tau_m/\partial\sigma_m=0\)，从而 \(\partial\gamma/\partial\sigma_m=0\)。私人消费为对数时，收入不平等不影响增长。这是 (14) 里分子含有 \((1-\theta_1)\) 的直接结果，不需要图。
+
+**(ii) \(\theta_1>1\)。** Li、Zou 在 \(\theta_1>1\) 且 \(\theta_2=1\) 时得到 \(\partial\tau_m/\partial\sigma_m>0\)。图 1 表明，本文里当 \(1<\theta_1\le 9\)、且 \(\theta_2\) 落在 \(\theta_2^\*\)（不含）与一条向下倾斜的分界（含该曲线）之间时，\(\partial\tau_m/\partial\sigma_m<0\)。这个 “Negative” 区域里一切可行的 \(\theta_2\) 都小于 1。\(\theta_2\) 位于分界之上时，Li、Zou 的正号仍然成立；\(\theta_2=1\) 落在这一侧，所以他们的特例被保留，而不是被推翻。脚注 7：把 \(\theta_1\) 的上端取成 9，是为了让 (12) 的下界 \(\theta_2^\*=0\)。在本校准下，\(\theta_2^\*=1-\theta_1/9\)，\(\theta_1=9\) 时下界恰好为 0；这个闭式是 (12) 代入基准参数后的核对，原文只陈述两个端点。
+
+**(iii) \(\theta_1^\*<\theta_1<1\)。** 这是 Li、Zou 没有讨论的区间。图 2 同样由一条分界决定符号：分界之上及分界上 \(\partial\tau_m/\partial\sigma_m<0\)，“Positive” 区域里 \(\partial\tau_m/\partial\sigma_m>0\)。与情形 (ii) 相反，图 2 的 “Negative” 区域里一切可行的 \(\theta_2\) 都大于 1。
+
+图中没有印出分界的坐标或拟合式，正文也没有报告 \(\gamma\) 或 \(U_i\) 的水平。能从正文读出的只有符号分区：图 1、图 2 的 “Positive” 区域里 \(\partial\tau_m/\partial\sigma_m>0\)。此时与 Li、Zou 一样，不平等有助于增长，因为 (16) 给出 \(\partial\gamma/\partial\sigma_m<0\)。直觉是：\(\sigma_m\) 降到 \(1/N\) 以下，中位选民的资本更少；多数票给出更低的资本税率，家庭把更少的资源配给政府消费，以便拉平私人消费与公共消费的边际效用。税后资本回报上升，增长率上升。这个正关系并不稳健。“Negative” 区域（含分界）里 \(\partial\tau_m/\partial\sigma_m<0\)：更不平等的财富与收入分布使政治均衡中的资本税率更高，因为家庭增加公共品消费。此时与 Alesina、Rodrik 一样，不平等有害于增长，\(\partial\gamma/\partial\sigma_m>0\)。
+
+第 5 节把两层结论并列。理论上，更一般的效用使不平等对增长的影响可以是零、正或负。数量上，可以明确指出哪些 \((\theta_1,\theta_2)\) 组合产生正关系、哪些产生负关系。作者称这是对已有文献里不平等—增长关系的一个综合。这里的「综合」是指同一个政治均衡可以按偏好曲率落到已有的两极，不是指把生产性公共支出、世代交叠或信贷约束写进了同一个模型。
+
+## 文献谱系
+
+**被改写的基准。** Li and Zou（1998）提供 AK 技术、资本份额异质、多数票资本税和「公共支出是消费」这套结构，也提供 \(\theta_2=1\)、\(\theta_1>1\) 时 \(\partial\tau_i^\*/\partial\sigma_i>0\)、从而不平等提高增长的命题。本文的 (1) 把他们的对数公共消费收成 \(\theta_2=1\) 的特例，第 3.2 节用这个特例当符号可以定下来的对照，第 4 节则问这个正号在 \(\theta_2\neq 1\) 时还占参数空间的哪一块。
+
+**符号相反的理论极。** Alesina and Rodrik（1994）在相近的政治经济内生增长模型里得到不平等与增长负相关，但政府支出全部进入生产。本文不复制他们的生产性公共资本，只在第 4 节把校准图上 \(\partial\tau_m/\partial\sigma_m<0\) 的区域说成与他们同号。Persson and Tabellini（1994）在脚注 2 里被用来说明同一负号也能在两期世代交叠中出现；本文的家庭是无限期的，没有把那套世代交叠写进来。
+
+**因果方向的对照。** Kuznets（1955）只在脚注 1 出现，作用是标出相反的因果：不平等随发展先升后降。本文的比较静态是 \(\sigma_m\) 改变 \(\gamma\)，不是 \(\gamma\) 改变分配。
+
+**效用形式与税率水平的出处。** McGrattan, Rogerson and Wright（1997）被用来支持「私人消费和公共消费都用 CRRA」，样本是战后美国；他们的估计值没有进入第 4 节。资本税率 \(\tau_m=0.5\) 的口径来自 Cooley and Hansen（1992）所记的朝鲜战争后美国平均资本所得税，不是从 McGrattan 等人的估计里反解出来的。
+
+**混合的跨国证据。** 脚注 3 的那一串经验论文在本文中只有一个角色：说明不平等对随后增长的跨国符号并不收敛，因此一个只能产出单一符号的模型覆盖不了已有结果。正文没有复述其中任何一篇的样本、基尼定义或系数。Chen（2003）是作者自己关于不平等与长期增长呈倒 U 的文章，同样只出现在这串列举里，不进入 (1)–(16)。勘注：参考文献里 Chen（2003）只印 “78, 205–212”，没有期刊名；Li, Xu and Zou（2000）的标题把 growth 印成 “grwoth”。
+
+## 明确不覆盖
+
+本文不估计不平等与增长的回归，也不使用 Deininger–Squire 或任何跨国面板。脚注 3 的文献只说明符号混合，不能从本文读出那些回归的系数。
+
+政府支出是纯公共消费。(7) 里 \(g=\tau Ak\)，\(g\) 不进入 (3)。因此图上与 Alesina、Rodrik 同号的区域并不是他们的生产性公共支出机制，只是 \(\partial\gamma/\partial\sigma_m\) 的符号相同。
+
+模型里没有劳动、人力资本、信贷约束、个体风险、社会冲突或占有。家庭只在初始资本份额上不同，收入份额因 AK 技术而永远等于财富份额。资本不折旧。没有转移动态；税率和 \(\sigma_i\) 都在平衡增长路径上是常数，投票时点因此无关。
+
+政治过程是单议题、单峰偏好下的中位选民。没有概率投票、游说、多维政策或竞选。拉姆齐问题是政府替某一个家庭 \(i\) 做最优，再由多数票挑出中位家庭；这不是一个对全体家庭加权的社会规划者。
+
+第 4 节在一个基准点 \((\rho,A,\tau_m,N,k(0))=(0.025,0.5,0.5,5,1)\) 上画 \(\partial\tau_m/\partial\sigma_m\) 的符号，而且是在平等分配 \(\sigma_i=1/N\)、税率固定为 0.5 处求的导数。它不估计 \(\theta_1\)、\(\theta_2\)，不报告 \(\gamma\) 或福利的数值，也不判断战后美国落在图 1 或图 2 的哪一侧。McGrattan、Rogerson and Wright 的点估计没有被放进这两张图。脚注 6 说其他参数组合定性类似，但没有给出那些组合。
+
+\(\theta_1\le\theta_1^\*\) 或 \(\theta_2\le\theta_2^\*\) 使 (10) 无界，被排除在三张情形之外。\(\theta_1>9\) 也没有画：那只是为了让图 1 的纵轴下界落到 0 而截断的作图范围，不是一条新的理论边界。
+
+## 阅读路径
+
+先读第 1 节，把 Li、Zou 的正号和 Alesina、Rodrik 的负号当成后文要同时容纳的两个端点，并注意页 321 把 inequality 印成了 equality。第 2 节只需跟住 (1) 的两个曲率、(4) 的财富份额和 (7) 的「公共支出不进入生产」。
+
+第 3.1 节的 (8)(9) 是后面所有符号的第一因子：分配不直接进入 \(\gamma\)，税率则一定压低 \(\gamma\)。第 3.2 节的关键是 (14) 的分子含 \((1-\theta_1)\)，而分母在 \(\theta_2\) 自由之后不能定号；\(\theta_1=1\) 是零效应的刀刃，\(\theta_2=1\) 且 \(\theta_1>1\) 才回到 Li、Zou。分母的四项不必逐项重推，除非要核对符号分区的数值。第 3.3 节用 (15) 把税率交给中位选民，用 (16) 做链式法则；读图之前先把「Positive 是 \(\partial\tau_m/\partial\sigma_m>0\)、对应不平等促进增长」这层相反关系固定下来。
+
+第 4 节按 (i)(ii)(iii) 看即可。图 1 是 \(\theta_1>1\)，负号区域夹在 \(\theta_2^\*\) 和向下的分界之间，且 \(\theta_2<1\)；图 2 是 \(0.9<\theta_1<1\)，负号区域在分界及其上方，且 \(\theta_2>1\)。第 5 节不增加新命题。
+
+## 术语对照
+
+| 中文 | English | 备注 |
+|---|---|---|
+| 常相对风险厌恶 | constant relative risk aversion (CRRA) | \(\theta_1\)、\(\theta_2\) 分别对私人消费和政府消费 |
+| 资本禀赋份额 | capital endowment share | 文中 \(\sigma_i=k_i(0)/k(0)\)，亦称财富份额 |
+| 动态拉姆齐问题 | dynamic Ramsey problem | 政府内化 (2)–(8) 后替家庭 \(i\) 选 \(\tau\) |
+| 中位选民 | median voter | 单议题、单峰偏好下多数票的决定者 |
+| 平衡增长路径 | balanced growth path | 文中亦称 steady-state growth path；\(\sigma_i\) 在其上不变 |
+| 横截性条件 | transversality condition | 式 (6) |
+| 资本所得税 | capital income tax | 比例税率 \(\tau\)，税基是 \(y_i=Ak_i\) |
+| 政治均衡 | political equilibrium | 第 3 节：拉姆齐税率再经多数票 |
+
+术语表里已有的词，本篇没有用到。上表各词留在本篇，不改术语表。
+
+## 来源定位
+
+本地 PDF 为 `papers/chen-2005-income-inequality-and-economic-growth-a-simple.pdf`，11 页，对应期刊页 319–329。效用、预算、技术与财富份额是 (1)–(4)，在期刊页 321–322；消费欧拉方程与横截条件是 (5)(6)，政府预算是 (7)，在页 322–323。共同增长率 (8) 与 \(\partial\gamma/\partial\tau<0\) 的 (9) 在第 3.1 节，页 323。代入约束后的终身效用 (10)、有界性条件 (11)(12)、一阶条件 (13) 和全微分 (14) 在第 3.2 节，页 324–325；分子的闭式紧接在 (14) 之后，分母的四项在页 325 上方。中位选民条件 (15) 在页 325，链式法则 (16) 在页 326。校准参数 \(\rho=0.025\)、\(A=0.5\)、\(N=5\)、\(\tau_m=0.5\)、\(k(0)=1\) 以及 \(\theta_1^\*=0.9\) 在第 4 节正文，页 326；三种情形和图 1、图 2 在页 327–328。图注分别是 “FIG. 1. \(\partial\tau_m/\partial\sigma_m\) when \(\theta_1>1\)” 和 “FIG. 2. \(\partial\tau_m/\partial\sigma_m\) when \(\theta_1^\*<\theta_1<1\)”。参考文献在页 329。

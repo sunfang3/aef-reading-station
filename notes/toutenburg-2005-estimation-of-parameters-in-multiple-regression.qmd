@@ -1,0 +1,365 @@
+---
+title: "缺失协变量的修正一阶回归估计"
+subtitle: "Toutenburg 等, Annals of Economics and Finance (2005)"
+description: "最后一个解释变量整块缺失时，把研究变量放进辅助回归得到随机填补，再对修复后的样本做最小二乘。完整观测与缺失观测都趋于无穷时，该估计到 O(m^{-1/2}) 的偏倚为零，且在 O(m^{-1}) 上均方误差矩阵小于只用完整观测的最小二乘。"
+date: 2005-11-01
+categories: [AEF2005, 缺失数据, 线性回归]
+paper-id: toutenburg-2005-estimation-of-parameters-in-multiple-regression
+lang: zh-CN
+---
+
+## 导览
+
+| 项目 | 内容 |
+|---|---|
+| 作者 | H. Toutenburg（Institute of Statistics, University of Munich, 80799 Munich, Germany；电邮 H.Toutenburg@stat.uni-muenchen.de）；V. K. Srivastava（Department of Statistics, Lucknow University, Lucknow 226007, India；脚注写明这项工作完成于他 2001 年去世之前）；Shalabh（Department of Mathematics and Statistics, Indian Institute of Technology, Kanpur 208016, India；PDF 只印单一姓名，无姓与名的拆分；电邮 shalab@iitk.ac.in 与 shalabh1@yahoo.com）；C. Heumann（Institute of Statistics, University of Munich, 80799 Munich, Germany） |
+| 出处 | *Annals of Economics and Finance*，第 6 卷，期刊页码 289–301。首页印 “6, 289–301 (2005)”，未印期号；官方链接路径作 2005 年 11 月、第 6 卷第 2 篇 |
+| DOI | 官方记录未见 DOI。正文链接 <http://aeconf.com/Articles/Nov2005/aef060205.pdf>。首页版权行印 1529-7373/2005，这是期刊编号，不是 DOI |
+| 日期 | 2005-11-01（发行月为 2005 年 11 月，日未知，取该月 1 日） |
+| 页数 | 13（`pdfinfo`） |
+
+本文比较线性回归在解释变量缺失时的三个系数估计：只用完整观测的最小二乘、用常规一阶回归做非随机填补后再最小二乘，以及把研究变量放进辅助回归、从而用随机填补值的修正程序。关键词印为 Missing data、Regression model、Least squares estimator。JEL 分类为 C20。版权行为北京大学出版社，2005。全文无数据、无模拟、无表。PDF 标题与书目一致。
+
+## 问题与模型
+
+### 第 1 节要处理的效率问题
+
+应用里某些解释变量（explanatory variable；标题用协变量 covariate）的一部分取值不可得。丢掉这些行、只保留完整观测，统计上常常代价很大。另一条路是先填补（imputation）缺失值，再做回归。填补值若非随机，对系数做最小二乘（least squares）一般有偏且不一致；Toutenburg、Heumann、Fieger 与 Park（1995）曾相对「只用完整观测、因而无偏」的程序比较过这类方法的效率。本文问的是：填补值本身随机时，系数估计的效率会怎样。
+
+所取的填补是一阶回归法（first order regression method）。它在完整观测上，把有缺失的解释变量对没有缺失的解释变量做辅助回归，再用拟合方程预测缺失位置。Buck（1960）、Afifi 与 Elashoff（1966）、Dagenais（1973）讨论过这一方法及其修改。因为研究变量（study variable）全部观测得到，辅助回归里还可以把它当作额外的解释变量。这样得到的预测值不再是非随机的。作者把这一做法称为修正一阶回归（modified first order regression），目标是看这些随机填补值如何影响回归系数的估计。
+
+安排：第 2 节给出模型与三个估计量，第 3 节讨论渐近性质，第 4 节收束，定理证明放在附录。
+
+### 第 2 节的模型与缺失方式
+
+线性模型写成 $y=X\beta+\sigma\varepsilon$，并按完整与不完整两块切开：
+
+$$
+y_c=X_c\beta+\sigma\varepsilon_c, \tag{1}
+$$
+
+$$
+y_\ast=X_\ast\beta+\sigma\varepsilon_\ast. \tag{2}
+$$
+
+$y_c$、$y_\ast$ 分别是研究变量的 $m_c\times 1$ 与 $m_\ast\times 1$ 观测，$X_c$、$X_\ast$ 是 $m_c\times K$ 与 $m_\ast\times K$ 的解释变量矩阵，$\beta$ 为 $K\times 1$。$\varepsilon_c$、$\varepsilon_\ast$ 的元素独立同分布，均值 0、方差 1，故方程误差的方差是 $\sigma^2$。分布不必正态。解释变量在后文的偏倚与均方误差里按非随机处理：$x_R$ 被明确称为固定向量。
+
+为把写法收短且不失一般性，假定缺失只发生在 $X_\ast$ 的最后一列，且该列全部缺失。记 $X_\ast=[Z_\ast,\,x_\ast]$，$Z_\ast$ 为 $m_\ast\times(K-1)$、没有缺失，$x_\ast$ 为缺失列。相应地 $X_c=[Z_c,\,x_c]$，$\beta=(\gamma',\alpha)'$，$\gamma$ 为前 $K-1$ 个系数，$\alpha$ 为最后一个系数。模型改写为
+
+$$
+y_c=Z_c\gamma+\alpha x_c+\sigma\varepsilon_c, \tag{3}
+$$
+
+$$
+y_\ast=Z_\ast\gamma+\alpha x_\ast+\sigma\varepsilon_\ast. \tag{4}
+$$
+
+后文的 $\Omega$、$\theta$ 与附录展开都含 $1/\alpha$ 或 $1/\alpha^2$。$\alpha=0$ 时这些式子没有定义，论文没有讨论这一边界。
+
+缺失机制的假设写在第 2 节：缺失只依赖全部解释变量的取值，不依赖研究变量 $y$，作者把这一过程称为「非随机缺失（missing not at random）」。缺失指示矩阵 $R$（Rubin，1976）的元素 $r_{ij}$ 在 $x_{ij}$ 被观测到时为 1，否则为 0。在上述分块下，$R$ 的结构是上块全为 1、下块前 $K-1$ 列为 1 而最后一列为 0，对应 $\begin{pmatrix}Z_c&x_c\\ Z_\ast&x_\ast\end{pmatrix}$。由 $f(R\mid y,X)=f(R\mid X)$ 得到
+
+$$
+f(y\mid R,X)=\frac{f(y,R\mid X)}{f(R\mid X)}=f(y\mid X). \tag{5}
+$$
+
+也就是 $y$ 对 $X$ 的回归不依赖 $R$。若 (5) 不成立、缺失还可以依赖 $y$，则 $f(y\mid X)\neq f(y\mid R,X)$，估计程序将依赖缺失过程。本文的代数没有估计这个过程，而是把 $R$ 的块结构当作给定。
+
+勘注：Rubin（1976）的标准三分里，给定已观测数据之后若缺失概率仍依赖未观测值，才称为非随机缺失。本文把「只依赖全部解释变量、不依赖 $y$」直接标成这个短语，没有再区分缺失概率是否依赖尚未观测的 $x_\ast$ 本身。(5) 所保证的只是条件回归 $f(y\mid X)$ 不随 $R$ 改变。
+
+因为 $x_\ast$ 不可得，对 (3)(4) 整式做最小二乘虽然给出最佳线性无偏估计，但没有操作意义。
+
+### 三个估计量
+
+最简单的做法是丢掉 (4)，只对 (3) 做最小二乘：
+
+$$
+b_c=(X_c'X_c)^{-1}X_c'y_c. \tag{6}
+$$
+
+$b_c$ 没有使用不完整块上的 $m_\ast$ 个研究变量观测，也没有使用其中 $K-1$ 个无缺失的解释变量。
+
+常规一阶回归只在完整观测上把 $x_c$ 对 $Z_c$ 回归，缺失位置的预测是
+
+$$
+x_R=Z_\ast(Z_c'Z_c)^{-1}Z_c'x_c. \tag{7}
+$$
+
+用 $x_R$ 替换 (4) 里的 $x_\ast$，再对修复模型（repaired model）做最小二乘：
+
+$$
+b_R=(X_c'X_c+X_R'X_R)^{-1}(X_c'y_c+X_R'y_\ast), \tag{8}
+$$
+
+其中 $X_R$ 与 $X_\ast$ 只差在最后一列：$x_\ast$ 换成 $x_R$。$x_R$ 只依赖于解释变量，在本文的处理下是非随机的。
+
+修正程序把研究变量也放进辅助回归，即在完整观测上做 $x_c$ 对 $(Z_c,y_c)$ 的回归，再用 $(Z_\ast,y_\ast)$ 预测。记 $M=I-Z_c(Z_c'Z_c)^{-1}Z_c'$ 为对 $Z_c$ 的残差生成矩阵。分块逆的三个块是
+
+$$
+\begin{aligned}
+A&=(Z_c'Z_c)^{-1}+\frac{1}{y_c'My_c}(Z_c'Z_c)^{-1}Z_c'y_cy_c'Z_c(Z_c'Z_c)^{-1},\\
+b&=-\frac{1}{y_c'My_c}(Z_c'Z_c)^{-1}Z_c'y_c,\\
+c&=\frac{1}{y_c'My_c}.
+\end{aligned}
+$$
+
+预测可以收成
+
+$$
+\hat x_\ast=x_R+\frac{x_c'My_c}{y_c'My_c}\bigl(y_\ast-Z_\ast(Z_c'Z_c)^{-1}Z_c'y_c\bigr). \tag{9}
+$$
+
+用 $\hat x_\ast$ 替换 $x_\ast$ 后再做最小二乘：
+
+$$
+\hat\beta=(X_c'X_c+\hat X_\ast'\hat X_\ast)^{-1}(X_c'y_c+\hat X_\ast'y_\ast), \tag{10}
+$$
+
+$\hat X_\ast$ 与 $X_\ast$ 只差最后一列。$\hat x_\ast$ 依赖 $y_c$ 与 $y_\ast$，是随机向量。这是常规一阶回归与修正程序的差别所在：前者填进固定数，后者填进随机数。
+
+## 识别或主要命题
+
+本文没有结构参数的识别定理。比较对象是 $\beta$ 的三个估计，准则是偏倚向量与均方误差矩阵（mean squared error matrix）。精确分布只对 $b_c$ 与 $b_R$ 有闭式；$\hat\beta$ 的精确分布作者认为过于繁复（正文把 exercise 印成 excercise），转而做两种渐近。第三种只让 $m_\ast\to\infty$ 而完整观测很少的框架，被明确排除，理由是实际兴趣不大。
+
+### 精确矩：$b_c$ 无偏，$b_R$ 的偏倚来自填补残差
+
+$b_c$ 对 $\beta$ 无偏，方差协方差矩阵是
+
+$$
+V(b_c)=\sigma^2(X_c'X_c)^{-1}. \tag{11}
+$$
+
+$b_R$ 有偏。记 $Q_R=(X_c'X_c+X_R'X_R)^{-1}$，
+
+$$
+B(b_R)=\alpha Q_R X_R'\theta, \tag{12}
+$$
+
+$$
+M(b_R)=\sigma^2 Q_R+\alpha^2 Q_R X_R'\theta\theta'X_R Q_R, \tag{13}
+$$
+
+$$
+\theta=x_\ast-x_R=\frac1\alpha(X_\ast-X_R)\beta. \tag{14}
+$$
+
+(14) 的第二式是因为 $(X_\ast-X_R)\beta=(x_\ast-x_R)\alpha$。偏倚的来源可以读成：不完整块的条件均值是 $X_\ast\beta$，回归却把设计矩阵写成 $X_R$，二者之差全部落在最后一列，等于 $\alpha\theta$。误差仍是方差 $\sigma^2$ 的独立同分布，所以均方误差是 $\sigma^2 Q_R$ 加上该偏倚的外积。(12)(13) 是精确式，不是渐近展开。$b_R$ 何时在弱均方误差或强均方误差意义下优于 $b_c$，本文不重推，指向 Toutenburg 等（1995）。
+
+### 两种渐近框架
+
+大样本需要 $m_\ast\to\infty$、或 $m_c\to\infty$、或二者同时。只让缺失个数趋于无穷、完整观测停留在少数几条上，作者认为没有兴趣，不加讨论。第二种是缺失条数不大、完整观测增多，缺失信息的相对权重下降。第三种是两块都可以变大，速度不必相同。第 3 节只做后两种。
+
+### 第 3.1 节与定理 1：两块都趋于无穷
+
+令
+
+$$
+m=\min\{m_c,m_\ast\}, \tag{15}
+$$
+
+则 $m\to\infty$ 等价于 $m_c$ 与 $m_\ast$ 同时趋于无穷。解释变量的渐近协作性（asymptotic cooperativeness）是指 $m_c^{-1}X_c'X_c$ 与 $m_\ast^{-1}X_\ast'X_\ast$ 都趋于有限非奇异矩阵。
+
+在这一设定下，由 (12)，$b_R$ 有偏并且不一致。它到 $O(m^{-1})$ 的均方误差矩阵仍是精确式 (13)，不会因为 $m$ 变大而回到 $\beta$。不一致的原因是：即使用总体投影替换 $x_\ast$，$x_\ast-x_R$ 仍是辅助回归的残差，按条并不消失，$\alpha Q_R X_R'\theta$ 也不随样本量缩成零。
+
+**定理 1**（第 3.1 节；证明在附录）。对象是 (10) 的 $\hat\beta$。假设是上述两块同时变大以及解释变量的渐近协作性，扰动独立同分布、均值 0、方差 1。结论：$\hat\beta$ 的偏倚向量到 $O(m^{-1/2})$ 为零；均方误差矩阵到 $O(m^{-1})$ 为
+
+$$
+M(\hat\beta)=\sigma^2\Omega X_c'X_c\Omega, \tag{16}
+$$
+
+其中
+
+$$
+\Omega=\Bigl(X_c'X_c+X_\ast'X_\ast+\frac{\sigma^2}{\alpha^2}m_\ast ee'\Bigr)^{-1},
+$$
+
+$e$ 为 $K\times 1$，前 $K-1$ 个元素为 0，最后一个元素为 1。
+
+附录把 (9) 展到这一框架下的领先项。先有
+
+$$
+y_\ast-Z_\ast(Z_c'Z_c)^{-1}Z_c'y_c=\alpha(x_\ast-x_R)+\sigma\varepsilon_\ast-\sigma Z_\ast(Z_c'Z_c)^{-1}Z_c'\varepsilon_c, \tag{A.1}
+$$
+
+右端最后一项是 $O_p(m_c^{-1/2})$，其余是 $O_p(1)$。比值 $x_c'My_c/y_c'My_c$ 展成
+
+$$
+\frac{x_c'My_c}{y_c'My_c}=\frac1\alpha-\frac{\sigma\alpha}{m_c\lambda}x_c'M\varepsilon_c+O_p(m_c^{-1}), \tag{A.2}
+$$
+
+其中 $\lambda=\sigma^2+(\alpha^2/m_c)x_c'Mx_c$。代回 (9) 得到矩阵形式
+
+$$
+\hat X_\ast=\Bigl(X_\ast+\frac\sigma\alpha U_0\Bigr)-\frac\sigma{m_c}U+O_p(m_c^{-1}), \tag{A.3}
+$$
+
+$U_0=[0,\,\varepsilon_\ast]$，零矩阵的阶是 $m_\ast\times(K-1)$。因此填补列的领先随机误差是 $(\sigma/\alpha)\varepsilon_\ast$：研究变量把缺失的 $x_\ast$ 带进预测，同时按 $1/\alpha$ 把方程误差放大后留在最后一列。于是
+
+$$
+(X_c'X_c+\hat X_\ast'\hat X_\ast)^{-1}=\Omega+O_p(m^{-1/2}),
+$$
+
+并且
+
+$$
+\hat\beta-\beta=\sigma\Omega X_c'\varepsilon_c+O_p(m^{-1}).
+$$
+
+$\Omega$ 里的 $X_\ast'X_\ast$ 是真设计的交叉乘积，$(\sigma^2/\alpha^2)m_\ast ee'$ 只加在最后一个系数的方向上，对应上述填补噪声的方差。领先项 $\sigma\Omega X_c'\varepsilon_c$ 的期望为零，所以到 $O(m^{-1/2})$ 的偏倚向量是零；外积的期望给出 (16)。不完整块自身的扰动 $\varepsilon_\ast$ 没有进入这一领先项。
+
+正文对三个估计的比较是：$b_c$ 无偏且一致，但完全不用那 $m_\ast$ 条。$b_R$ 既无偏也无一致，它只用到不完整块上 $K-1$ 个解释变量。$\hat\beta$ 还用到这 $m_\ast$ 个研究变量。正文接着写：「因此所提出的估计量一致但有偏。」定理 1 本身只把 $O(m^{-1/2})$ 以内的偏倚证成零，两块都变大的框架下没有再给出 $O(m^{-1})$ 的偏倚项。第 4 节重复「一致且有偏」，仍然没有显式的偏倚公式。有偏若成立，只能是比 $m^{-1/2}$ 更高阶的项，不是 (12) 那种不随样本量消失的偏倚。
+
+到 $O(m^{-1})$ 的均方误差只在两个一致估计之间比较。由 (11) 与 (16)，
+
+$$
+V(b_c)-M(\hat\beta)=\sigma^2\Omega\Bigl[\Omega^{-1}(X_c'X_c)^{-1}\Omega^{-1}-X_c'X_c\Bigr]\Omega. \tag{17}
+$$
+
+把 $\Omega^{-1}$ 代进方括号后，作者断言这个矩阵差正定，因此有偏的 $\hat\beta$ 在这一阶上比无偏的 $b_c$ 更有效。正定来自 $\Omega^{-1}$ 比 $X_c'X_c$ 多出的 $X_\ast'X_\ast+(\sigma^2/\alpha^2)m_\ast ee'$。本文没有把 (17) 的方括号逐项乘开。
+
+$b_R$ 与 $b_c$、$\hat\beta$ 的渐近偏倚和渐近均方误差不被放在一起比。作者认为，拿一个不一致估计的渐近近似去比一致估计并不恰当。Toutenburg 等（1995）对 $b_c$ 与 $b_R$ 的比较仍然有效，因为那里用的是精确表达式，不是渐近式。
+
+### 第 3.2 节与定理 2：只让完整观测趋于无穷
+
+此时假定 (1) 或 (3) 里的解释变量渐近协作：$V_c=(m_c^{-1}X_c'X_c)^{-1}$ 在 $m_c\to\infty$ 时趋于有限非奇异矩阵。$m_\ast$ 固定，故 $X_\ast$、$X_R$、$\theta$ 都不随 $m_c$ 放大。由 (3)(4)(9)(10) 得到
+
+$$
+m_c^{1/2}(\hat\beta-\beta)=\sigma m_c^{-1/2}V_c X_c'\varepsilon_c+O_p(m_c^{-1/2}). \tag{18}
+$$
+
+因此 $m_c^{1/2}(\hat\beta-\beta)$ 的渐近分布是均值 0、方差协方差 $\sigma^2 V_c$ 的多元正态，与 $m_c^{1/2}(b_c-\beta)$ 和 $m_c^{1/2}(b_R-\beta)$ 相同。三个估计在一阶渐近分布的意义上等价，不能据此取舍。正态性是由 (18) 的线性项直接写出的，除独立同分布、均值 0、方差 1 和 $V_c$ 的极限存在之外，没有再列矩条件或 Lindeberg 条件。
+
+更高阶从 (12)(13) 读出。$b_R$ 到 $O(m_c^{-1})$ 的偏倚是
+
+$$
+B(b_R)=\frac{\alpha}{m_c}V_c X_R'\theta. \tag{19}
+$$
+
+除非 $x_\ast$ 与 $x_R$ 在数值上相同，否则这一项不是零。到 $O(m_c^{-2})$ 的均方误差，正文印为
+
+$$
+\begin{aligned}
+M(b_R)&=\frac{\sigma^2}{m_c}V_c+\frac1{m_c^2}V_c\bigl(\sigma^2 X_R'X_R+\alpha^2 X_R'\theta\theta'X_R\bigr)V_c\\
+&=\frac{\sigma^2}{m_c}V_c+\frac1{m_c^2}V_c\Bigl(\sigma^2 X_R'X_R+X_R'(X_\ast-X_R)\beta\beta'(X_\ast-X_R)'X_R\Bigr)V_c.
+\end{aligned} \tag{20}
+$$
+
+第二式用 (14)：$\alpha\theta=(X_\ast-X_R)\beta$，故 $\alpha^2\theta\theta'$ 换成 $(X_\ast-X_R)\beta\beta'(X_\ast-X_R)'$。
+
+勘注：(20) 声称是精确式 (13) 在 $m_c\to\infty$、$m_\ast$ 固定时的展开。记 $A=X_c'X_c=m_c V_c^{-1}$，$G=X_R'X_R$，则
+
+$$
+(A+G)^{-1}=\frac1{m_c}V_c-\frac1{m_c^2}V_cGV_c+O(m_c^{-3}).
+$$
+
+$\sigma^2(A+G)^{-1}$ 因此贡献 $-\sigma^2 V_c X_R'X_R V_c/m_c^2$，而 $\alpha^2$ 那一项的领先阶才是正的 $(\alpha^2/m_c^2)V_c X_R'\theta\theta'X_R V_c$。括号里 $\sigma^2 X_R'X_R$ 的印刷符号是正号，与这一展开相反。$\alpha^2$ 项的符号与 (13) 一致。下文引用 (20) 时保留印刷式，但 $\sigma^2 X_R'X_R$ 的符号不能当作已经核对过的展开系数。
+
+**定理 2**（第 3.2 节；证明在附录）。对象仍是 $\hat\beta$。假设是 $m_c\to\infty$、$m_\ast$ 固定，以及 $V_c$ 趋于有限非奇异矩阵。结论：$\hat\beta$ 到 $O(m_c^{-1})$ 无偏；均方误差矩阵到 $O(m_c^{-2})$ 的近似是
+
+$$
+M(\hat\beta)=\frac{\sigma^2}{m_c}V_c+\frac{\sigma^2}{m_c^2}V_c\left(\frac{2\sigma^2 m_\ast(\lambda-\sigma^2)}{\lambda\alpha}ee'+W+W'\right)V_c, \tag{21}
+$$
+
+$$
+\begin{aligned}
+W&=X_\ast'Z_\ast V_c\Bigl(\frac1{m_c}Z_c'X_c\Bigr)+\frac{\alpha(\lambda-\sigma^2)}{\lambda}X_\ast'\theta e'\\
+&=X_\ast'X_R+\frac{\lambda-\sigma^2}{\lambda}X_\ast'(X_\ast-X_R)\beta e',
+\end{aligned} \tag{22}
+$$
+
+其中 $\lambda=\sigma^2+(\alpha^2/m_c)x_c'Mx_c$，$e$ 与定理 1 相同。
+
+勘注：(22) 第一行把 $m_\ast\times(K-1)$ 的 $Z_\ast$ 与 $K\times K$ 的 $V_c$ 相乘，行列不匹配。第二行的 $X_\ast'X_R$ 是 $K\times K$，才能放进 (21) 里被 $V_c$ 左右相乘的位置。笔记在引用 $W$ 的可用形式时用第二行；第一行很可能是把 $(Z_c'Z_c)^{-1}$ 误排成 $V_c$。同一处记号冲突也出现在附录：$\eta_{-1/2}$ 里的 $V_c$ 必须是 $K\times K$，而填补展开里的 $Z_\ast V_c Z_c'$ 又要求中间那块是 $(K-1)\times(K-1)$。定理 2 的最终系数因此不能从附录的中间式逐项复核。附录里能够按定义核对的恒等式是 $MZ_c=0$，因而
+
+$$
+x_c'MX_c=(x_c'MZ_c,\,x_c'Mx_c)=x_c'Mx_c\,e'=\frac{(\lambda-\sigma^2)m_c}{\alpha^2}e'.
+$$
+
+作者说，把这个恒等式代进交叉项的期望就得到 (21)。
+
+附录在 $m_\ast$ 固定时把估计误差写成
+
+$$
+\hat\beta-\beta=\eta_{-1/2}+\eta_{-3/2}+O_p(m_c^{-2}), \tag{A.4}
+$$
+
+$$
+\eta_{-1/2}=\frac{\sigma}{m_c}V_c X_c'\varepsilon_c,
+$$
+
+$\eta$ 的下标表示概率阶。$E(\eta_{-1/2})=0$，所以到 $O(m_c^{-1})$ 的偏倚向量为零。到 $O(m_c^{-2})$ 的均方误差只保留
+
+$$
+M(\hat\beta)=E(\eta_{-1/2}\eta_{-1/2}')+E(\eta_{-3/2}\eta_{-1/2}'+\eta_{-1/2}\eta_{-3/2}'), \tag{A.5}
+$$
+
+因为 $\eta_{-3/2}\eta_{-3/2}'$ 是 $O_p(m_c^{-3})$，超出所保留的阶。第一项等于 $(\sigma^2/m_c)V_c$。第二项的计算依赖上面那些维度可疑的中间式，笔记不把 (21) 括号里 $2\sigma^2 m_\ast(\lambda-\sigma^2)/(\lambda\alpha)$ 的系数当作独立验算过的结果，只把它记为定理所印的结论。
+
+在 $O(m_c^{-1})$ 的偏倚准则上，$b_c$ 与 $\hat\beta$ 都是零，$b_R$ 不是，除非 $x_\ast=x_R$。把 (20) 与 (21) 并排放在均方误差矩阵上，作者认为看不出哪一个估计占优。第 4 节把这句话说完整：缺失条数固定时，三个程序一阶渐近等价；更高阶近似仍给不出优劣，需要模拟。
+
+### 第 4 节收束时实际声称了什么
+
+两块都大时：常规一阶回归给出不一致且有偏的系数估计；丢掉不完整数据则给出一致且无偏的估计；修正一阶回归给出一致估计，正文仍称它有偏，但在渐近均方误差上优于只用完整数据的方法，并且去掉了常规一阶回归的不一致性。
+
+只有 $m_c$ 变大、$m_\ast$ 固定时：三个估计渐近分布相同；更高阶近似不能排序。作者建议用较充分的模拟来看效率，并按 Hill 与 Ziemer（1983）的思路检查不同程度的多重共线性，以及把方法用到可能含离散变量的具体数据上。这些计算写明正在进行，留待以后的文章。多个解释变量同时缺失、缺失条数还可以彼此不同的情形，正文说「可以毫无困难地推广」，本文没有写出对应公式。
+
+## 估计与经验
+
+本文没有估计表，没有数值模拟，也没有应用到任何数据集。第 3 节的全部数量结论都是符号形式的偏倚与均方误差，样本是模型里的 $m_c$ 条完整观测与 $m_\ast$ 条不完整观测，不是实测样本。
+
+可以当作已给出的解析比较，只有下面几条，都不再依赖额外数据。
+
+- 精确地，$b_c$ 无偏，方差是 (11)。$b_R$ 的偏倚与均方误差是 (12)(13)，偏倚在 $x_\ast\neq x_R$ 时不为零。$\hat\beta$ 没有精确矩。
+- $m=\min\{m_c,m_\ast\}\to\infty$ 且解释变量渐近协作时，$b_R$ 不一致；$b_c$ 一致且无偏；$\hat\beta$ 的偏倚到 $O(m^{-1/2})$ 为零，均方误差到 $O(m^{-1})$ 为 (16)，并且 (17) 被断言为正定，故这一阶上 $\hat\beta$ 优于 $b_c$。不一致的 $b_R$ 不参加这场渐近比较。
+- $m_c\to\infty$ 而 $m_\ast$ 固定时，三者的 $m_c^{1/2}$ 倍估计误差都渐近 $N(0,\sigma^2 V_c)$。到 $O(m_c^{-1})$，$b_c$ 与 $\hat\beta$ 无偏，$b_R$ 的偏倚是 (19)。到 $O(m_c^{-2})$ 的均方误差是印刷式 (20) 与 (21)，作者的结论是无法排序。
+
+第 4 节与摘要都写明，效率增益尤其在离散解释变量上有多大、多重共线性的程度会怎样改变比较，都还没有数值证据。摘要还把「对若干具体数据集的应用」列为可能提供信息的工作，同样未在本文完成。因此不存在可以从表里摘出的估计值、标准误或效率比。
+
+## 文献谱系
+
+缺失数据的条件模型。Rubin（1976）提供指示矩阵 $R$ 以及「推断要不要为缺失过程建模」的分解。本文用它写出 (5)：缺失若不依赖 $y$，则 $y$ 对 $X$ 的回归不依赖 $R$；一旦还依赖 $y$，估计就要带上缺失过程。Little 与 Rubin 的专著在引言里被引为 1987 年，参考文献却只列 2002 年第二版（Wiley），页码与章节都没有给出。它在本文中的角色是缺失数据的基本考虑，不进入估计量的推导。Little（1992）是回归中缺失协变量的综述，引言用来说明填补之外还有一整套做法，后文没有再调用其中的具体估计量。
+
+一阶回归填补的来源。Buck（1960）给出适合电子计算机的多元缺失值回归填补，是常规一阶回归的方法来源；参考文献未印 Buck 的名。Afifi 与 Elashoff（1966）是多元统计中缺失观测的文献回顾（Part I，*JASA* 61，595–604），引言把它与 Buck、Dagenais 并列为该方法及其修改的讨论。Dagenais（1973）把不完整观测放进多元回归，并用广义最小二乘处理（*Journal of Econometrics* 1，317–328）；参考文献同样未印名。这三篇都只说明常规填补早已存在，证明里没有用到它们的公式。Rao 与 Toutenburg（1999，第 8 章）被引来概括填补方法以及按均方误差比较填补的既有结果，是本文估计菜单的直接手册，而不是某条定理的步骤。
+
+本文所承接的效率比较。Toutenburg、Heumann、Fieger 与 Park（1995）在第二次 Gauss 研讨会文集里比较了回归缺失值的混合估计与加权混合估计。文集条目印为 Mammitzsch 与 Schneeweiß 主编，de Gruyter，并在同一行印 “Munich 1983” 与页码 289–301。它在本文中的角色很具体：精确比较 $b_c$ 与 $b_R$，并给出弱、强均方误差准则下 $b_R$ 优于 $b_c$ 的条件。本文把这些条件当作已知，不再推导，并把自己的问题收窄为随机填补的 $\hat\beta$。第 3.1 节还特别说明，1995 年的比较用的是精确式，所以不因本文拒绝「用渐近式比较不一致估计」而失效。
+
+只作为以后工作的参照。Hill 与 Ziemer（1983）讨论多重共线性下缺失回归元（*Communications in Statistics, Part A* 12，2557–2573），参考文献未印名。它不进入定理 1 或定理 2，只在第 4 节被建议为检查多重共线性程度的参照。
+
+## 明确不覆盖
+
+本文不估计缺失概率，也不处理缺失依赖 $y$、从而使 (5) 失败的情形。多个解释变量同时缺失、缺失条数还可以不同的推广只被宣布为容易，没有公式。$\alpha=0$ 使 (14)、$\Omega$ 与 (21) 无定义，正文没有单列。
+
+只让 $m_\ast\to\infty$ 而 $m_c$ 保持很小的渐近被排除。$\hat\beta$ 的精确分布没有推导。$b_R$ 相对于 $b_c$ 的弱、强均方误差条件不在本文之内。不一致的 $b_R$ 不与 $b_c$、$\hat\beta$ 做渐近均方误差比较，这是作者主动放下的，不是证明了三者不可比。
+
+两块都趋于无穷时，正文称 $\hat\beta$ 有偏，但没有给出比 $O(m^{-1/2})$ 更细的偏倚项。$m_\ast$ 固定时，(20) 与 (21) 被承认不能排出优劣。没有模拟，没有离散解释变量的结果，没有多重共线性的数值比较，也没有任何实际数据。这些都被写明留待另一篇文章。
+
+## 阅读路径
+
+先读第 1 节最后两段与第 2 节到 (10)：三个估计的差别只在于填补列是丢掉、固定的 $x_R$，还是依赖 $y$ 的 $\hat x_\ast$。缺失机制只需看 (5) 及其反例，不必先进入 Rubin 的一般理论。
+
+效率结论集中在第 3 节。精确矩是 (11)–(14)。两块都大时读定理 1、(16) 与 (17)，并注意正文「一致但有偏」比定理多声称了什么。缺失条数固定时读 (18)、定理 2 与作者自己的「无法排序」。第 4 节是这两段结论的复述，加上未做的模拟与推广，不增加新的命题。
+
+附录 A 只在需要核对阶数时读。(A.1)–(A.3) 说明定理 1 里 $(\sigma^2/\alpha^2)m_\ast ee'$ 从何而来；(A.4)(A.5) 说明定理 2 为什么到 $O(m_c^{-1})$ 的偏倚为零、以及 $O(m_c^{-2})$ 的均方误差只留两项交叉。附录中间式与 $V_c$ 的维度冲突已在定理 2 下注明，不必把那些行当作可计算的定义。
+
+参考文献按上面四组使用即可。1995 年那篇是 $b_c$ 与 $b_R$ 的精确比较，不在本文重做；Hill 与 Ziemer（1983）尚未进入论证。
+
+## 术语对照
+
+| 中文 | English | 备注 |
+|---|---|---|
+| 解释变量 | explanatory variable | 标题用 covariate，正文用 explanatory variable；缺失的是其中最后一列 |
+| 研究变量 | study variable | 回归的因变量，观测完整 |
+| 填补 | imputation | |
+| 一阶回归法 | first order regression method | 用完整观测把缺失列对其余解释变量做辅助回归 |
+| 修正一阶回归 | modified first order regression | 辅助回归中加入研究变量，填补值随机 |
+| 修复模型 | repaired model | 用填补列替换缺失列之后的回归 |
+| 非随机缺失 | missing not at random | 本文加引号的用法：缺失依赖解释变量、不依赖 $y$；与 Rubin 三分的对应见正文勘注 |
+| 均方误差矩阵 | mean squared error matrix | 记为 $M(\cdot)$ |
+| 渐近协作性 | asymptotic cooperativeness | 解释变量交叉乘积的样本平均趋于有限非奇异矩阵 |
+| 完整观测估计量 | complete-case estimator | 正文的 $b_c$，只使用 (3) |
+| 偏倚向量 | bias vector | 记为 $B(\cdot)$ |
+
+术语表里已有的译名，本篇没有用到对应概念。上表各词都留在本篇，不写入术语表。
+
+## 来源定位
+
+笔记依据 `papers/toutenburg-2005-estimation-of-parameters-in-multiple-regression.pdf`，共 13 页，期刊页码 289–301。模型为 (1)–(4)，缺失分解为 (5)，三个估计为 (6)、(8)、(10)，一阶回归填补为 (7)，修正填补为 (9)。$b_c$ 的方差是 (11)，$b_R$ 的精确偏倚与均方误差是 (12)–(14)。两种渐近的分界是 (15) 以及第 3.2 节对 $V_c$ 的定义。定理 1 是 (16)，与 $b_c$ 的比较是 (17)。一阶等价性是 (18)，$b_R$ 的高阶偏倚与印刷中的高阶均方误差是 (19)(20)。定理 2 是 (21)(22)。附录公式为 (A.1)–(A.5)。文中没有表。定理编号只有 Theorem 1 与 Theorem 2，分别在第 3.1 节与第 3.2 节。

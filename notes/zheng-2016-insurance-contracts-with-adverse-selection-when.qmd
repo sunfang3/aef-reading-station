@@ -1,0 +1,374 @@
+---
+title: "保险人模糊消费者构成时的逆向选择合约"
+subtitle: "Zheng, Wang, and Li, Annals of Economics and Finance (2016)"
+description: "Mingli Zheng、Chong Wang 与 Chaozheng Li 考察垄断保险人用 ε-污染先验面对两类投保人比例的模糊时，最优菜单如何随模糊程度移动。模糊厌恶把低类型的无事故效用吸向两类利润相等的菜单；模糊追求把它推离该菜单。高类型仍获全额保险，两类时菜单保持分离。"
+date: 2016-05-01
+categories: [AEF2016, 逆向选择, 模糊性, 垄断保险]
+paper-id: zheng-2016-insurance-contracts-with-adverse-selection-when
+lang: zh-CN
+---
+
+## 导览
+
+| 项目 | 内容 |
+|---|---|
+| 作者 | Mingli Zheng（Department of Economics, University of Macau, Macau, China；通讯作者，邮箱 mlzheng@umac.mo；脚注写研究受澳门大学资助 MYRG2014-00032-FSS）、Chong Wang（Department of Economics, University of Macau, Macau, China）、Chaozheng Li（Department of Economics, University of Kansas, USA）。首页印出这三位，没有第四位作者。正文称 Chong Wang、Chaozheng Li，以与同姓的其他作者分开 |
+| 出处 | *Annals of Economics and Finance*，第 17 卷第 1 期，期刊页 179–206。刊头印 “ANNALS OF ECONOMICS AND FINANCE 17-1, 179–206 (2016)”。“17-1” 与官方第 17 卷第 1 期一致。正文页眉缩为 “INSURANCE CONTRACTS WITH ADVERSE SELECTION” |
+| DOI | 官方记录未见 DOI。首页版权行印 1529-7373/2016，这是刊号而不是 DOI。原文：<http://aeconf.com/Articles/May2016/aef170109.pdf> |
+| 日期 | 2016-05-01（期次为 2016 年 5 月，日未知，取该月 1 日）。PDF 元数据 CreationDate 为 2016-04-19，是排版日期，不是发行日 |
+| 页数 | 28（`pdfinfo`；与期刊页 179–206 一致） |
+| 分类 | 关键词：Adverse selection; Monopoly; Insurance; Ambiguity; ε-contaminated prior。JEL：D82, D42 |
+
+PDF 标题是 *Insurance Contracts with Adverse Selection When the Insurer Has Ambiguity about the Composition of the Consumers*，与指定篇名一致。本文是纯理论。编号结果是引理 1–7 与命题 1–4；定义 3.1 给出可行菜单；第 4.2 节对模糊追求保险人另有一组没有编号的比较静态。没有估计表。数量全部来自第 4.3 节的一个平方根效用算例，以及图 1、图 2。
+
+## 问题与模型
+
+### 第 1 节：模糊落在类型比例上，不落在损失分布上
+
+第 1 节把问题从标准逆向选择（adverse selection）里拆出来。Rothschild and Stiglitz（1976）与 Stiglitz（1977）已经说明：保险人不必观察每一个人的类型；只要类型比例已知，就可以提供一份合约菜单（menu of contracts），让消费者自选择，并在诚实申报（truth-telling）下提高利润。本文认为，设计这份菜单时，各类型的比例是关键信息。保险人进入新市场，或面对新移民这类新的客户池时，不能放心使用一个最佳猜测的主观先验，于是面对模糊（ambiguity）。短期或可再谈判的合约还有机会从选择中学习；不能在短期内再谈判的长期合约没有这个机会，事前合约的次优会有成本。即便以后可以学习，菜单里若出现聚集（bunching），学习也会受阻。作者声明本文在两类购买者时没有聚集，并把 Berg and Ehtamo（2009）当作企业为甄别类型而学习的一个参照，不是本文求解的动态模型。
+
+与保险文献里更常见的做法相反，本文假定风险本身已被充分理解：保险人与消费者都不对损失分布感到模糊。保险人可以汇聚风险，因此消费者风险厌恶、保险人风险中性。模糊只针对两类消费者的构成。决策者可以模糊厌恶（ambiguity averse）、模糊中性（ambiguity neutral）或模糊追求（ambiguity seeking）。Dimmock 等人（2013）用埃尔斯伯格瓮问题调查美国住户的代表性样本，约一半模糊厌恶、12% 模糊中性、37% 模糊追求。作者明确说，没有直接经验研究考察保险人在“客户类型比例”这种模糊上的态度；后文因此把模糊厌恶做成完整刻画，把模糊追求用同一方法简短处理。这些比例不是本文的样本。
+
+工具是关于容量（capacity）的肖凯期望效用（Choquet expected utility）。两类时，对容量的肖凯积分可以写成对某一概率先验的 ε-污染先验（ε-contaminated prior）的积分。ε 表示模糊程度。模糊厌恶者在信念可能错误时取最坏结果，模糊追求者取最好结果。垄断市场被单独拿出，是因为存在市场势力；并且带私人信息的垄断保险比 Maskin and Riley（1984）的标准委托人–代理人模型更复杂。复杂来自 Chade and Schlee（2012）归纳的三点，勘注见下：风险厌恶消费者的财富效应（wealth effects）；共同估值问题（common valuation problem），即消费者类型进入委托人的目标，因为利润含事故概率乘以赔付；以及类型依赖的保留效用（type-dependent reservation utilities）。
+
+预告的结果在第 1 节末已经说完方向，后文再给条件。无论保险人模糊厌恶还是模糊追求，最优处高类型获得全额保障，低类型获得低于全额的保障。模糊厌恶者的最优菜单随 ε 上升移向一个吸引菜单（attraction menu）：保险人从两类消费者赚到的利润相等；低类型的保障可以升也可以降；一旦到达吸引菜单，ε 再升菜单也不变。同一份吸引菜单可以对应一段先验，而不只对应一个先验。模糊追求者则随 ε 上升离开“两类利润相等”的那份菜单。机制被写成：不同菜单会让保险人改用不同的先验。由此得到的学习含义是：两类且可再谈判时，分离菜单使保险人仍能从选择中有效学到构成，模糊被解开，再谈判使用揭示出的比例；人口若不断更换，新的模糊会再进来；不能再谈判的长期合约则停留在依赖先验、ε 和模糊态度的事前最优上。作者称，就其所知，保险文献还没有讨论过消费者分布上的模糊。
+
+勘注：第 1 节把 Chade and Schlee 印成 “Chade and Schelee”。后文引理 2 与参考文献恢复为 Schlee。
+
+### 第 2 节：两状态下，肖凯期望效用总可以写成 ε-污染
+
+第 2 节用埃尔斯伯格瓮说明主观可加概率不够用。瓮中 100 个球，30 个红球，其余为黑或黄，比例未知。赌红色优于赌黑色，同时赌黑色或黄色优于赌红色或黄色，违反确凿性原则（sure-thing principle），因而不能用任何一个主观概率描述。多先验被用来解释资产收益之谜（Chen and Epstein, 2002）和稳健控制（Hansen and Sargent, 2001）。本文选用肖凯积分，理由是公理基础与可处理性（Gilboa, 1987；Gilboa and Schmeidler, 1989）。肖凯积分是对非可加概率的积分，可以写成秩依赖的加权和。
+
+广泛使用的特例是给定先验 \(P\) 的 ε-污染，Eichberger and Kelsey（1999）称之为简单容量。状态空间为 \(S\)。模糊厌恶的容量是：对任意可测集 \(A\neq S\)，\(\nu(A)=(1-\varepsilon)P(A)\)，且 \(\nu(S)=1\)。对应的肖凯期望效用是
+
+\[
+(1-\varepsilon)E_P u+\varepsilon\min_{s\in S}u(s).
+\]
+
+读法是：决策者持有主观先验 \(P\)，但认为该信念以概率 \(\varepsilon\) 错误，而正确信念可以是任意概率；信念错误时，她假定最坏结果发生。模糊追求要用另一个容量：对任意非空可测集 \(A\)，\(\nu(A)=(1-\varepsilon)P(A)+\varepsilon\)，且 \(\nu(\varnothing)=0\)。肖凯期望效用变为 \((1-\varepsilon)E_P u+\varepsilon\max_{s\in S}u(s)\)，信念错误时假定最好结果发生。\(\varepsilon=0\) 是模糊中性。作者同意：在 ε-污染里，模糊程度由 \(\varepsilon\) 表示，态度由取最小还是取最大表示。一般的肖凯期望效用则没有被普遍接受的“模糊程度与模糊态度分离”的度量；争论指向 Ghirardato、Maccheroni and Marinacci（2004）。脚注说明，ε-污染文献大多只讨论模糊厌恶。
+
+本文的状态只有两个：\(S=\{H,L\}\)，分别是高类型与低类型。引理 1 被放在这里，是为了说明两类时使用 ε-污染并不损失一般的肖凯表示；多于两个状态时，肖凯期望效用不再总能写成 ε-污染。引理的假设、对象与结论放在下一节。经验与实验被用来支持“多数人模糊厌恶、也有人模糊追求或中性”，因此后文以模糊厌恶为主、以同样方法略写模糊追求。第 2 节没有保险合约。
+
+### 第 3 节：无模糊时，四维菜单先收成一个无事故效用
+
+记号跟随 Chade and Schlee（2012）与 Szalay（2008）。市场上只有一个保险人，面对两类投保人。所有消费者的初始财富为 \(w>0\)，面临潜在损失 \(l\in(0,w)\)。消费者知道自己的类型。高类型发生损失的概率为 \(\bar\theta\)，低类型为 \(\theta\)，且 \(0<\theta<\bar\theta<1\)。对风险的偏好由严格递增、严格凹的冯·诺伊曼–摩根斯坦效用 \(u\) 表示。类型 \(\theta\) 不买保险时的期望效用是 \(\theta u(w-l)+(1-\theta)u(w)\)。
+
+保险人观察不到类型，提供菜单，消费者从中自选。合约写成 \((x,t)\)：\(t\) 是保费，\(x-t\) 是发生损失时的净赔付。类型 \(\theta\) 接受 \((x,t)\) 时，保险人的利润是 \(\pi(x,t,\theta)=t-\theta x\)。消费者的期望效用是
+
+\[
+U(x,t,\theta)=\theta u(w-l+x-t)+(1-\theta)u(w-t).
+\]
+
+假定 \(U\) 满足严格单交叉性质（strict single-crossing property）：若 \((x',t')\ge(x,t)\) 且 \(\theta'>\theta\)，则 \(U(x',t',\theta)\ge U(x,t,\theta)\) 蕴含 \(U(x',t',\theta')>U(x,t,\theta')\)。在 \(u\) 可微且严格递增时，这表示更高类型愿意为边际保险支付更多。
+
+由显示原理（revelation principle），只考虑消费者诚实申报类型的菜单。两类时菜单是 \((\underline{x},\underline{t},\bar{x},\bar{t})\)，下划线给低类型，上划线给高类型。低类型的激励约束与参与约束（participation constraint）是 \(U(\underline{x},\underline{t},\theta)\ge U(\bar{x},\bar{t},\theta)\) 且 \(U(\underline{x},\underline{t},\theta)\ge U(0,0,\theta)\)。高类型对称：偏好自己的合约胜过低类型的合约，也胜过不买保险。来自低类型的利润是 \(\pi_L=\underline{t}-\theta\underline{x}\)，来自高类型的利润是 \(\pi_H=\bar{t}-\bar\theta\bar{x}\)。
+
+效用变换把合约从保费–赔付改写成状态效用。下标 \(a\) 表示事故，\(na\) 表示无事故。不买保险时 \(u_a=u(w-l)\)、\(u_{na}=u(w)\)。低类型合约的状态效用是带下划线的 \(\underline{u}_a=u(w-l+\underline{x}-\underline{t})\)、\(\underline{u}_{na}=u(w-\underline{t})\)；高类型是 \(\bar{u}_a=u(w-l+\bar{x}-\bar{t})\)、\(\bar{u}_{na}=u(w-\bar{t})\)。因为 \(u\) 严格递增，菜单 \((\underline{x},\underline{t},\bar{x},\bar{t})\) 与 \((\underline{u}_a,\underline{u}_{na},\bar{u}_a,\bar{u}_{na})\) 一一对应。\(v\) 是 \(u\) 的反函数，严格凸且严格递增。利润写成方程 (1) 与方程 (2)：
+
+\[
+\pi_L=-\theta v(\underline{u}_a)-(1-\theta)v(\underline{u}_{na})+w-\theta l,
+\]
+
+\[
+\pi_H=-\bar\theta v(\bar{u}_a)-(1-\bar\theta)v(\bar{u}_{na})+w-\bar\theta l.
+\]
+
+勘注：期刊页 188 把方程 (2) 印成双等号，并且第一项是正的 \(\bar\theta v(\bar{u}_a)\)，减号只出现在 \((1-\bar\theta)v(\bar{u}_{na})\) 之前。由 \(\pi_H=\bar{t}-\bar\theta\bar{x}\) 以及 \(\bar{t}=w-v(\bar{u}_{na})\)、\(\bar{x}=v(\bar{u}_a)-v(\bar{u}_{na})+l\) 推出的式子，第一项应为 \(-\bar\theta v(\bar{u}_a)\)。附录在全额保险处使用的也是 \(-v(\bar{u}_{na})+w-\bar\theta l\)。下面凡是比较 \(\pi_L\) 与 \(\pi_H\)，都按这个与定义一致的符号，不按印出的正号。
+
+无模糊时，保险人有主观先验 \(P=(p,1-p)\)：消费者为低类型的概率是 \(p\)，或等价地，低类型的比例是 \(p\)。这可以是经验或市场研究给出的最佳猜测。期望利润是 \(\pi=p\pi_L+(1-p)\pi_H\)。最优菜单记为 \((u_a^\ast,u_{na}^\ast,\bar{u}_a^\ast,\bar{u}_{na}^\ast)\)。后文在不致混淆时省略星号。最优菜单的性质是引理 2 与命题 1，符号与约束的收紧放在下一节；这里先固定由它们得到的一维对象，否则第 4 节的信念切换没有定义域。
+
+命题 1 把最优菜单收成 \((s(\underline{u}_{na}),\underline{u}_{na},z(\underline{u}_{na}),z(\underline{u}_{na}))\)，其中 \(\underline{u}_{na}\) 落在区间 \([\theta u_a+(1-\theta)u_{na},\,u_{na}]\)。定义 3.1 把这种菜单称为可行合约菜单（feasible menu of contracts）。选择变量从四个降为一个：低类型的无事故效用 \(\underline{u}_{na}\)。由 \(\underline{u}_{na}=u(w-\underline{t})\) 得 \(\underline{t}=w-v(\underline{u}_{na})\)，所以选 \(\underline{u}_{na}\) 就是选低类型的保费。方程 (4)、方程 (5) 里，\(\underline{u}_a\) 与 \(\bar{u}_a\)（因而也有 \(\bar{u}_{na}\)）都是 \(\underline{u}_{na}\) 的减函数。净赔付 \(\underline{x}-\underline{t}=v(\underline{u}_a)-w+l\)。低类型保费上升，即 \(\underline{u}_{na}\) 下降时，低类型的净赔付上升。因此作者把“\(\underline{u}_{na}\) 下降”直接说成“低类型保障上升”。同时，低类型保费上升会使高类型保费下降，而高类型保持全额保险。
+
+区间的两个端点是两个极端可行菜单。若 \(\underline{u}_{na}=\theta u_a+(1-\theta)u_{na}\)，则四个状态效用都等于低类型的不投保期望效用：给低类型的合约是没有私人信息时的最优合约，所有消费者的效用相同。若 \(\underline{u}_{na}=u_{na}\)，则 \(\underline{t}=0\)、\(\underline{u}_a=u_a\)，低类型被排除出市场；高类型得到没有私人信息时的最优全额合约，\(\bar{u}_a=\bar{u}_{na}=\bar\theta u_a+(1-\bar\theta)u_{na}\)。若 \(\theta u_a+(1-\theta)u_{na}\le\underline{u}_{na}<u_{na}\)，两类都被服务。下一节会说明：左端点虽然可行，但在 \(p<1\) 时不是无模糊问题的最优，因为那里期望利润对 \(\underline{u}_{na}\) 的偏导为正。摘要写低风险消费者“只得到部分保险”，没有把 \(p\le p_0\) 时的排除写进去；排除是零保险，不是内部的部分保险。
+
+在可行菜单上，利润只通过 \(\underline{u}_{na}\) 进入，记为 \(\pi_L(\underline{u}_{na})\) 与 \(\pi_H(\underline{u}_{na})\)。前者随 \(\underline{u}_{na}\) 下降，后者随 \(\underline{u}_{na}\) 上升。引理 3 给出唯一的 \(\hat{u}\)，使两类利润在该点相等，并且 \(\hat{u}\) 不依赖 \(p\)。期望利润写成二元函数，方程 (6)：
+
+\[
+S(\underline{u}_{na},p):=p\pi_L(\underline{u}_{na})+(1-p)\pi_H(\underline{u}_{na}),
+\]
+
+定义域仍是上面的区间。给定 \(p\)，使 \(S\) 最大的 \(\underline{u}_{na}\) 记为 \(\tilde{u}_{na}(p)\)，最优利润记为 \(\tilde\pi(p)=S(\tilde{u}_{na}(p),p)\)。\(S\) 对 \(\underline{u}_{na}\) 严格凹，所以 \(\tilde{u}_{na}(p)\) 在 \([0,1]\) 上良定。方程 (7) 定义 \(\hat{p}\) 为满足 \(\tilde{u}_{na}(\hat{p})=\hat{u}\) 的先验权重。若先验恰好是 \((\hat{p},1-\hat{p})\)，无模糊的最优就是 \(\underline{u}_{na}^\ast=\hat{u}\)。
+
+## 识别或主要命题
+
+本节按编号写出引理与命题。对象若未另加说明，都是垄断保险人的最优菜单，或该菜单里的低类型无事故效用 \(\underline{u}_{na}^\ast\)。高类型全额保险意味着 \(\bar{x}=l\)，从而 \(\bar{u}_a=\bar{u}_{na}\)。
+
+### 引理 1：两状态肖凯积分等价于唯一的 \((P,\varepsilon)\)
+
+假设是状态空间只有 \(H\) 与 \(L\)，容量 \(\nu\) 由 \(\nu(H)\) 与 \(\nu(L)\) 决定，且 \(0\le\nu(H),\nu(L)\le 1\)，\(\nu(\varnothing)=0\)，\(\nu(S)=1\)。对象是该容量下的肖凯期望效用。结论分两支。若 \(\nu\) 为凸且 \(\nu(H)+\nu(L)<1\)，则存在唯一的 \((P,\varepsilon)\)，使积分等于 \((1-\varepsilon)E_P u+\varepsilon\min_s u(s)\)。若 \(\nu\) 为凹且 \(\nu(H)+\nu(L)>1\)，则存在唯一的 \((P,\varepsilon)\)，使积分等于 \((1-\varepsilon)E_P u+\varepsilon\max_s u(s)\)。因此两状态时，容量的凸对应模糊厌恶，凹对应模糊追求。附录用 Gilboa and Schmeidler（1994）把凸容量的积分写成两点加权再加 \((1-\nu(H)-\nu(L))\) 乘以两点效用的最小者，然后令 \(\varepsilon=1-\nu(H)-\nu(L)\)，\(P(H)=\nu(H)/(\nu(H)+\nu(L))\)。凹的情形先把负的余项改写成最大者，再令 \(\varepsilon=\nu(H)+\nu(L)-1\)。多于两个状态时，这个表示不再总成立；第 5 节把这一点当成不能直接外推的原因。
+
+### 引理 2 与命题 1：无模糊时高类型全额保险，菜单由 \(\underline{u}_{na}\) 一个数决定
+
+假设是第 3 节的环境，保险人没有构成上的模糊，先验为 \(P=(p,1-p)\)，目标是最大化 \(p\pi_L+(1-p)\pi_H\)，菜单满足两类的激励约束与参与约束，\(U\) 严格单交叉，\(u\) 严格递增且严格凹。对象是最优菜单 \((\underline{x}^\ast,\underline{t}^\ast,\bar{x}^\ast,\bar{t}^\ast)\) 及其效用形式。
+
+引理 2 的结论有两层。第一层是合约形式：(a) \(\bar{x}^\ast\ge\underline{x}^\ast\ge 0\)，\(\bar{t}^\ast\ge\underline{t}^\ast\ge 0\)，且净赔付 \(\bar{x}^\ast-\bar{t}^\ast\ge\underline{x}^\ast-\underline{t}^\ast\ge 0\)；(b) 高类型全额保险，\(\bar{x}=l\)；(c) 高类型的激励约束取等；(d) 低类型的参与约束取等。第二层是效用形式的链与两个函数。方程 (3) 是
+
+\[
+u_a\le\underline{u}_a^\ast\le\bar{u}_a^\ast=\bar{u}_{na}^\ast\le\underline{u}_{na}^\ast\le u_{na}.
+\]
+
+方程 (4)、方程 (5) 把另外三个效用写成 \(\underline{u}_{na}^\ast\) 的函数：
+
+\[
+\underline{u}_a^\ast=u_a+\frac{1-\theta}{\theta}u_{na}-\frac{1-\theta}{\theta}\underline{u}_{na}^\ast=:s(\underline{u}_{na}^\ast),
+\]
+
+\[
+\bar{u}_a^\ast=\bar{u}_{na}^\ast=\bar\theta\left(u_a+\frac{1-\theta}{\theta}u_{na}\right)-\frac{\bar\theta-\theta}{\theta}\underline{u}_{na}^\ast=:z(\underline{u}_{na}^\ast).
+\]
+
+方程 (4) 就是低类型参与约束取等后解出的事故效用。方程 (5) 是高类型激励约束取等，并且高类型两状态效用相等。\(s\) 与 \(z\) 的导数分别是 \(s'=-(1-\theta)/\theta<0\)、\(z'=-(\bar\theta-\theta)/\theta<0\)。
+
+作者不证明引理 2，而把它接到已有定理。Stiglitz（1977）在无模糊时对两类、以及对具有光滑正密度的连续类型，得到了 (b) 与 (d)。Chade and Schlee（2012）的引理 2 与定理 1 在任意类型分布、无模糊时证明了 (a)、(b) 与 (d)。本文的 (a)、(b)、(d) 被说成那两条结果的直接推论；(c) 包括在“证明是标准的、故省略”之中。
+
+命题 1 的假设就是引理 2。对象仍是最优菜单。结论是它必取 \((s(\underline{u}_{na}),\underline{u}_{na},z(\underline{u}_{na}),z(\underline{u}_{na}))\) 的形式，且
+
+\[
+\underline{u}_{na}\in[\theta u_a+(1-\theta)u_{na},\,u_{na}].
+\]
+
+附录的一步只使用方程 (3) 的 \(\underline{u}_{na}^\ast\ge\underline{u}_a^\ast\) 与方程 (4)：把 \(s(\underline{u}_{na}^\ast)\) 代回去，得到 \(\underline{u}_{na}^\ast\ge\theta u_a+(1-\theta)u_{na}\)。上界是不投保的无事故效用。定义 3.1 把这个集合命名为可行菜单，此后的最优都在这个一维区间上搜索。
+
+### 引理 3：存在不依赖先验的利润相等点 \(\hat{u}\)
+
+假设是菜单已经落在定义 3.1 的可行集上，\(v\) 严格递增且严格凸。对象是 \(\pi_L(\underline{u}_{na})\) 与 \(\pi_H(\underline{u}_{na})\) 的交点。结论是：存在唯一的 \(\hat{u}\)，满足 \(\theta u_a+(1-\theta)u_{na}<\hat{u}<u_{na}\)，并且 \(\underline{u}_{na}<\hat{u}\) 时 \(\pi_H<\pi_L\)，相等时两类利润相等，\(\underline{u}_{na}>\hat{u}\) 时 \(\pi_L<\pi_H\)。\(\hat{u}\) 不依赖 \(p\)，后文也不依赖 \(\varepsilon\)。
+
+附录先算导数。由 \(s'\) 与链式法则，
+
+\[
+\pi_L'(\underline{u}_{na})=(1-\theta)\bigl[v'(s(\underline{u}_{na}))-v'(\underline{u}_{na})\bigr]\le 0,
+\]
+
+因为 \(s(\underline{u}_{na})\le\underline{u}_{na}\) 且 \(v'\) 递增。高类型全额保险后，
+
+\[
+\pi_H'(\underline{u}_{na})=v'(z(\underline{u}_{na}))\frac{\bar\theta-\theta}{\theta}>0.
+\]
+
+所以低类型保障下降（\(\underline{u}_{na}\) 上升）会降低来自低类型的利润、提高来自高类型的利润。端点比较决定交点唯一且在开区间内。右端点 \(\underline{u}_{na}=u_{na}\) 是低类型被排除：\(\pi_L=0\)。高类型拿到的确定效用是 \(\bar\theta u_a+(1-\bar\theta)u_{na}\)。\(u\) 严格凹，所以这个效用低于损失与不损失的加权财富所对应的效用，反函数之后 \(\pi_H>0\)。左端点四个效用都等于 \(\theta u_a+(1-\theta)u_{na}\)，于是 \(\pi_L=-v(\cdot)+w-\theta l\)，\(\pi_H=-v(\cdot)+w-\bar\theta l\)，故 \(\pi_H<\pi_L\)。一减一增、左右端点的不等式相反，中间恰有一个相等点。
+
+直观是：\(\underline{u}_{na}\) 下降时，低类型保费上升、高类型保费下降，两类的净赔付都上升；当 \(\underline{u}_{na}<\hat{u}\) 时，来自高类型的利润低于来自低类型的利润。后文的“最坏类型”因此随菜单位置翻转，而不是固定为高类型或低类型。
+
+### 引理 4：无模糊的最优随低类型比例下降；期望利润在 \(\hat{p}\) 最低
+
+假设仍是无模糊、目标为 \(S(\underline{u}_{na},p)\)，可行集如定义 3.1。对象是 \(\underline{u}_{na}^\ast=\tilde{u}_{na}(p)\)，以及最优值 \(\tilde\pi(p)\)。结论有三句。最优菜单存在，且 \(\underline{u}_{na}^\ast=\tilde{u}_{na}(p)\)。存在 \(p_0\) 满足 \(0\le p_0\le 1\)，使得 \(p\le p_0\) 时低类型被排除，\(\tilde{u}_{na}(p)=u_{na}\)；在 \((p_0,1]\) 上 \(\tilde{u}_{na}(p)\) 是 \(p\) 的减函数。最优期望利润 \(\tilde\pi(p)\) 在 \(p=\hat{p}\) 达到最低。
+
+附录给出 \(p_0\) 的显式门槛，虽然正文引理没有把公式放进陈述。对 \(\underline{u}_{na}\) 的一阶偏导是
+
+\[
+\frac{\partial S}{\partial\underline{u}_{na}}=p(1-\theta)\bigl[v'(s)-v'(\underline{u}_{na})\bigr]+(1-p)v'(z)\frac{\bar\theta-\theta}{\theta}.
+\]
+
+二阶偏导为负，用到 \(s'<0\)、\(z'<0\) 与 \(v''>0\)，所以 \(S\) 对 \(\underline{u}_{na}\) 严格凹。左端点处，\(s=\underline{u}_{na}\)，于是 \(p<1\) 时偏导严格为正，\(p=1\) 时偏导为零。右端点处偏导写成 \(A-p\bigl[A+(1-\theta)(v'(u_{na})-v'(u_a))\bigr]\)，其中
+
+\[
+A=v'\bigl(\bar\theta u_a+(1-\bar\theta)u_{na}\bigr)\frac{\bar\theta-\theta}{\theta}>0.
+\]
+
+令
+
+\[
+p_0=\frac{A}{(1-\theta)\bigl[v'(u_{na})-v'(u_a)\bigr]+A}.
+\]
+
+因为 \(v\) 严格凸，\(v'(u_{na})>v'(u_a)\)，故 \(0<p_0<1\)。于是 \(p\le p_0\) 时右端点偏导非负，严格凹函数在整个区间上递增，最大值在排除点 \(\underline{u}_{na}=u_{na}\)。\(p>p_0\) 时右端点偏导为负，最大值是内部一阶条件的唯一解。对内部一阶条件关于 \(p\) 求导，并用 \(v''>0\)、\(s'<0\)、\(z'<0\)，得到 \(p>p_0\) 时 \(d\tilde{u}_{na}/dp<0\)。因为 \(\tilde{u}_{na}\) 从右端点的 \(u_{na}\) 严格降到更低的内部值，而 \(\hat{u}\) 严格小于 \(u_{na}\)，所以使 \(\tilde{u}_{na}(\hat{p})=\hat{u}\) 的 \(\hat{p}\) 唯一，且 \(\hat{p}\in(p_0,1)\)。后文写 \(\hat{p}>p_0\)，用的就是这个位置。
+
+\(\tilde\pi(p)\) 的形状用包络：\(\tilde\pi'(p)=\pi_L(\tilde{u}_{na}(p))-\pi_H(\tilde{u}_{na}(p))\)。\(p<\hat{p}\) 时 \(\tilde{u}_{na}(p)\ge\hat{u}\)，引理 3 给出 \(\pi_L-\pi_H\le 0\)，故 \(\tilde\pi\) 下降；\(p>\hat{p}\) 时上升。最小值在 \(p=\hat{p}\)。这是后文“模糊厌恶把信念往 \(\hat{p}\) 调、模糊追求往相反方向调”的利润依据：\(\hat{p}\) 是无模糊最优利润的最低点，不是最高点。
+
+引理 4 的文字结论因此是：低类型比例足够低时，低类型被排除，高类型得到没有私人信息时的最优全额合约；\(p>p_0\) 后两类都被服务；\(p\) 上升则 \(\underline{u}_{na}\) 下降，低类型保障上升，高类型仍全额但保费更低。不同先验下，最优期望利润在 \(P=(\hat{p},1-\hat{p})\) 最低。
+
+### 引理 5：模糊不改变全额保险、绑定约束和利润相等点
+
+第 4 节开始把构成上的模糊写成对先验 \(P\) 的 ε-污染。模糊厌恶保险人的期望利润是方程 (8)：
+
+\[
+\pi=(1-\varepsilon)\bigl[p\pi_L+(1-p)\pi_H\bigr]+\varepsilon\min[\pi_L,\pi_H].
+\]
+
+模糊追求是方程 (9)，把最小换成最大。最优菜单最大化这个 \(\pi\)。作者引用 Vierø（2012），说明模糊下显示原理仍然成立，因此仍只考虑诚实申报的菜单。勘注：正文作 Vierø，参考文献写成 “Vier, Marie-Louise”。
+
+引理 5 的假设是方程 (8) 或方程 (9)，保险人可以模糊厌恶或模糊追求，其余环境与第 3 节相同。对象是最优菜单的形状。结论是：引理 2、引理 3 与命题 1 仍然成立，\(\hat{u}\) 不依赖 \(\varepsilon\)。证明被说成标准而省略，但给出了非机械的一步：尽管 (8) 与 (9) 比线性期望复杂，只要一类的利润上升、另一类不变，保险人的目标就上升。因此，若一份满足激励与参与的菜单违反引理 2 的 (a)–(d)，就可以找到另一份仍满足约束、且严格提高某一类利润而不降低另一类利润的菜单。这与 Chade and Schlee（2012）证明其引理 2 和定理 1 的方法相同。引理 2 一旦在模糊下成立，引理 3 与命题 1 就直接跟着成立。此后“可行菜单”一词不变。
+
+这一步的含义是：模糊改变的是评价菜单时使用的类型权重，不改变“高类型全额、高类型激励取等、低类型参与取等”这组约束哪些会绑定。两类时也不会因为模糊而出现聚集。
+
+### 引理 6 与引理 7：厌恶者在 \(\hat{u}\) 处切换先验，最优落在三个位置之一
+
+模糊厌恶者认为，额外的 \(\varepsilon\) 比例来自给她利润最低的那一类。由引理 5 与引理 3，这一类是谁取决于菜单。\(\underline{u}_{na}<\hat{u}\) 时高类型利润更低，\(\varepsilon\) 加到高类型的比例上，低类型比例变成 \((1-\varepsilon)p\)。\(\underline{u}_{na}>\hat{u}\) 时低类型利润更低，低类型比例变成 \((1-\varepsilon)p+\varepsilon\)。方程 (10) 定义
+
+\[
+p_1=(1-\varepsilon)p,\qquad p_2=(1-\varepsilon)p+\varepsilon.
+\]
+
+\(P_1=(p_1,1-p_1)\) 的低类型比例低于原先验，\(P_2=(p_2,1-p_2)\) 高于原先验，且 \(p_2-p_1=\varepsilon\)。
+
+引理 6 的假设是模糊厌恶与方程 (8)，菜单为可行菜单。对象是作为 \(\underline{u}_{na}\) 的函数的期望利润。结论是方程 (11)：\(\underline{u}_{na}\le\hat{u}\) 时 \(\pi(\underline{u}_{na})=S(\underline{u}_{na},p_1)\)，\(\underline{u}_{na}\ge\hat{u}\) 时 \(\pi(\underline{u}_{na})=S(\underline{u}_{na},p_2)\)。无模糊时，任何可行菜单都用同一个 \(P\)。有模糊时，\(\hat{u}\) 左侧用更悲观的 \(P_1\)（低类型更少），右侧用 \(P_2\)（低类型更多，因为此时低类型才是利润更低的一类）。信念在 \(\underline{u}_{na}=\hat{u}\) 切换。函数连续，但在 \(\hat{u}\) 有折点，是两条严格凹曲线 \(S(\cdot,p_1)\) 与 \(S(\cdot,p_2)\) 的拼接。由引理 4，\(\tilde{u}_{na}\) 对概率递减，又 \(p_1\le p_2\)，故两条曲线的峰满足 \(\tilde{u}_{na}(p_1)\ge\tilde{u}_{na}(p_2)\)。
+
+引理 7 在引理 6 的假设下给出峰的位置。对象是 \(\underline{u}_{na}^\ast\)。结论是：若 \(p_2<\hat{p}\)，则 \(\underline{u}_{na}^\ast=\tilde{u}_{na}(p_2)\)；若 \(p_1>\hat{p}\)，则 \(\underline{u}_{na}^\ast=\tilde{u}_{na}(p_1)\)；若 \(p_1\le\hat{p}\le p_2\)，则 \(\underline{u}_{na}^\ast=\hat{u}\)。\(\varepsilon\) 越大，\(p_2-p_1\) 越大，第三种情形越容易出现。
+
+附录把三种情形对应到峰与 \(\hat{u}\) 的左右。情形 1：\(\hat{u}<\tilde{u}_{na}(p_2)<\tilde{u}_{na}(p_1)\)。左侧用 \(S(\cdot,p_1)\)，其峰还在 \(\hat{u}\) 的右边，所以在 \(\underline{u}_{na}\le\hat{u}\) 上利润随 \(\underline{u}_{na}\) 上升。右侧用 \(S(\cdot,p_2)\)，峰 \(\tilde{u}_{na}(p_2)\) 仍在 \(\hat{u}\) 右边，故整体最优就在这个峰上。情形 2：\(\tilde{u}_{na}(p_2)\le\hat{u}\le\tilde{u}_{na}(p_1)\)。左侧利润升到 \(\hat{u}\)，右侧利润在 \(\hat{u}\) 以右下降，最优是折点 \(\hat{u}\)。情形 3：两个峰都在 \(\hat{u}\) 左边，最优是左侧曲线的峰 \(\tilde{u}_{na}(p_1)\)。图 1 的三条实线就是厌恶者看到的利润：情形 1 最优在右峰，情形 2 最优在两曲线交点 \(\hat{u}\)，情形 3 最优在左峰。
+
+### 命题 2：厌恶者的最优是向 \(\hat{u}\) 截断后的无模糊解
+
+假设是模糊厌恶的垄断保险人，先验的 ε-污染为 \(P=(p,1-p)\)，\(\varepsilon\ge 0\)，\(p_1\)、\(p_2\)、\(\hat{p}\) 如方程 (10) 与方程 (7)。对象是最优菜单中的 \(\underline{u}_{na}^\ast\)。结论是：
+
+- 若 \(p<\hat{p}\)，则 \(\underline{u}_{na}^\ast=\max\bigl(\tilde{u}_{na}(p_2),\hat{u}\bigr)\)；
+- 若 \(p=\hat{p}\)，则对任何 \(\varepsilon\ge 0\) 都有 \(\underline{u}_{na}^\ast=\hat{u}\)；
+- 若 \(p>\hat{p}\)，则 \(\underline{u}_{na}^\ast=\min\bigl(\tilde{u}_{na}(p_1),\hat{u}\bigr)\)。
+
+附录把引理 7 翻译成这些截断。\(p=\hat{p}\) 时，任何 \(\varepsilon\ge 0\) 都有 \(p_1<\hat{p}<p_2\)，故停在 \(\hat{u}\)。\(p>\hat{p}\) 时，\(\varepsilon\le 1-\hat{p}/p\) 推出 \(p_1>\hat{p}\)，从而 \(\underline{u}_{na}^\ast=\tilde{u}_{na}(p_1)\)；\(\varepsilon\) 再大则进入 \(p_1\le\hat{p}<p_2\)，最优变成 \(\hat{u}\)。因为 \(\tilde{u}_{na}\) 递减、\(p_1\) 随 \(\varepsilon\) 下降，\(\tilde{u}_{na}(p_1)\) 随 \(\varepsilon\) 上升，与 \(\hat{u}\) 取最小正好是“先跟着 \(p_1\) 走、碰到 \(\hat{u}\) 就停住”。\(p<\hat{p}\) 时对称：\(\varepsilon\le(\hat{p}-p)/(1-p)\) 推出 \(p_2<\hat{p}\)，最优为 \(\tilde{u}_{na}(p_2)\)；\(\varepsilon\) 更大则停在 \(\hat{u}\)，写成与 \(\hat{u}\) 取最大。
+
+勘注：附录在 \(p<\hat{p}\) 的那一段，把第二个阈值条件印成 “For \(p>\hat{p}\)”。紧接着的结论仍是 \(\underline{u}_{na}^\ast=\max(\tilde{u}_{na}(p_2),\hat{u})\)，与命题陈述一致。应按 \(p<\hat{p}\) 读，阈值 \((\hat{p}-p)/(1-p)\) 也只在 \(p<\hat{p}\) 时有意义。
+
+图 1 把同一结论画成三条曲线的拼接。横轴是 \(\underline{u}_{na}\)，纵轴是期望利润。\(S_1\) 是 \(S(\cdot,p_1)\)，\(S_2\) 是 \(S(\cdot,p_2)\)。无模糊时 \(p_1=p_2\)，两条曲线重合。有模糊时 \(S_2\) 左移、\(S_1\) 右移，交于 \(\underline{u}_{na}=\hat{u}\)。厌恶者的利润是实线。正文对 \(p<\hat{p}\) 且模糊程度低（情形 1）的读法是：最优在 \(\tilde{u}_{na}(p_2)\)，保险人按 \(p_2\) 比例的低类型计算。模糊程度高到 \(p_1\le\hat{p}\le p_2\) 时，左右两侧的峰都落在对方区域里，拼接后的最大值只能在交点，\(\underline{u}_{na}^\ast=\hat{u}\)。\(p>\hat{p}\) 且模糊低是情形 3，模糊高回到情形 2。
+
+勘注：期刊页 195–196 在总结 \(p<\hat{p}\) 时写，模糊程度低则垄断者设 \(\underline{u}_{na}^\ast=\tilde{u}_{na}(p_2)\) 并使用先验 \(P_1\)。同页前一段写的是最优点上她假定低类型比例为 \(p_2\)。按引理 6，\(\tilde{u}_{na}(p_2)>\hat{u}\) 落在右侧，使用的是 \(P_2\)。后一句的 \(P_1\) 与引理 6、也与该段前一句冲突。
+
+### 命题 3：一段先验共用同一份利润相等菜单
+
+假设是模糊厌恶，且 \(\varepsilon>0\) 给定。对象是所有形如 \(P=(p,1-p)\) 的 ε-污染先验上的最优菜单。结论是：若
+
+\[
+p\in\left[\frac{\hat{p}-\varepsilon}{1-\varepsilon},\,\frac{\hat{p}}{1-\varepsilon}\right],
+\]
+
+则这些先验的最优菜单相同，都是 \(\underline{u}_{na}^\ast=\hat{u}\)。脚注：若 \(\hat{p}-\varepsilon<0\)，区间改为 \(\bigl[0,\,\hat{p}/(1-\varepsilon)\bigr]\)。附录只需验证这个区间蕴含 \(p_1<\hat{p}<p_2\)，再调用引理 7。下端保证 \(p_2>\hat{p}\)，上端保证 \(p_1<\hat{p}\)。这是无模糊时不会出现的结论：先验改变，最优菜单可以不变，而且这可以发生在两类都被服务的时候，不一定是排除。经济上，\(\varepsilon\) 已经大到使 \(\hat{p}\) 被夹在 \(p_1\) 与 \(p_2\) 之间，保险人放弃先验里的比例信息，只保留使两类利润相等的那份菜单。
+
+### 命题 4：厌恶者的 \(\underline{u}_{na}^\ast\) 被吸向 \(\hat{u}\) 后不再移动
+
+假设是模糊厌恶，先验 \(P=(p,1-p)\) 固定，变动的是 \(\varepsilon\)。把最优无事故效用写成 \(\underline{u}_{na}^\ast(\varepsilon)\)。对象是 \(\underline{u}_{na}^\ast(\varepsilon)\) 对 \(\varepsilon\) 的方向。结论是：模糊增加时，\(\underline{u}_{na}^\ast\) 向 \(\hat{u}\) 移动；一旦到达 \(\hat{u}\)，\(\varepsilon\) 再增加也停在那里。
+
+正文在命题之前先处理排除，并说明引理 7 已经包括排除。若 \(p<p_0\)，而 \(\varepsilon\) 小到 \(p_2\le p_0\)（因而 \(p_2<\hat{p}\)），则 \(\underline{u}_{na}^\ast=\tilde{u}_{na}(p_2)=u_{na}\)，低类型仍被排除，有无模糊的菜单相同。\(\varepsilon\) 升到使 \(p_2\in(p_0,\hat{p})\) 时，\(\underline{u}_{na}^\ast=\tilde{u}_{na}(p_2)<u_{na}\)，低类型开始得到正的保障。\(p_2\ge\hat{p}\) 以后，\(\underline{u}_{na}^\ast=\hat{u}\)。因此足够强的模糊厌恶可以把原先被排除的低类型拉回市场，但拉回到的是向 \(\hat{u}\) 靠拢的保障，不是左端点的统保。
+
+附录对两类都被服务、且无模糊时已在内部的情形给出导数。\(p>\hat{p}\) 且 \(\varepsilon<1-\hat{p}/p\) 时，\(\underline{u}_{na}^\ast=\tilde{u}_{na}(p_1)<\hat{u}\)，
+
+\[
+\frac{\partial\underline{u}_{na}^\ast}{\partial\varepsilon}=\frac{\partial\tilde{u}_{na}}{\partial p_1}\frac{\partial p_1}{\partial\varepsilon}>0,
+\]
+
+因为 \(\tilde{u}_{na}\) 对概率递减、\(p_1\) 对 \(\varepsilon\) 递减。越过阈值后导数为零。\(p<\hat{p}\) 且 \(\varepsilon<(\hat{p}-p)/(1-p)\) 时，\(\underline{u}_{na}^\ast=\tilde{u}_{na}(p_2)>\hat{u}\)，对 \(\varepsilon\) 的导数为负，因为 \(p_2\) 随 \(\varepsilon\) 上升。越过阈值后同样停住。
+
+用保障语言重写：\(p>\hat{p}\) 时无模糊的 \(\underline{u}_{na}^\ast<\hat{u}\)，低类型保障较高；模糊上升使 \(\underline{u}_{na}^\ast\) 上升、低类型保障下降，直到 \(\hat{u}\)。\(p<\hat{p}\) 时方向相反，模糊上升会提高低类型保障，直到 \(\hat{u}\)。吸引菜单的特征是两类利润相等。模糊程度高时，厌恶者变得保守：使用使两类利润相等的菜单，而不再使用先验中关于构成的信息。
+
+### 第 4.2 节：追求者把同一份菜单当成排斥中心
+
+第 4.2 节没有新的命题编号。假设是保险人模糊追求，目标为方程 (9)，引理 5 对她同样有效。对象仍是可行菜单上的 \(\underline{u}_{na}^\ast\)。与厌恶者相反的一步是：她把 \(\varepsilon\) 加到利润更高的那一类上。\(\underline{u}_{na}<\hat{u}\) 时低类型利润更高，低类型比例用 \(p_2\)；\(\underline{u}_{na}>\hat{u}\) 时低类型比例用 \(p_1\)。因此
+
+\[
+\pi(\underline{u}_{na})=
+\begin{cases}
+S(\underline{u}_{na},p_2), & \underline{u}_{na}\le\hat{u},\\
+S(\underline{u}_{na},p_1), & \underline{u}_{na}\ge\hat{u}.
+\end{cases}
+\]
+
+图 1 里追求者看到的是两条曲线的虚线，也就是外侧的那段，而不是厌恶者的实线。未编号的最优规则是：情形 1（\(p\) 低且 \(p_2<\hat{p}\)，模糊程度低）设 \(\underline{u}_{na}^\ast=\tilde{u}_{na}(p_1)\)，在最优点使用更低的低类型比例 \(p_1\)；情形 3（\(p\) 高且 \(p_1>\hat{p}\)）设 \(\underline{u}_{na}^\ast=\tilde{u}_{na}(p_2)\)，使用更高的比例 \(p_2\)；情形 2（\(p_1\le\hat{p}\le p_2\)）比较 \(S(\tilde{u}_{na}(p_2),p_2)\) 与 \(S(\tilde{u}_{na}(p_1),p_1)\)，取利润更高的那个峰。脚注 4 指出，模糊继续增加时，\(\underline{u}_{na}^\ast\) 在理论上可以从一个峰跳到另一个峰。正文印有 “\(p_1\le\hat{p}\le p_2\)” 的不等号粘连，意思仍是这个夹住关系。
+
+比较静态同样没有编号，但是第 4.2 节的主要主张。固定 \(P=(p,1-p)\)，把追求者的最优写成 \(\underline{u}_{na}^\ast(\varepsilon)\)。\(p=\hat{p}\) 时，无模糊的解是 \(\hat{u}\)；模糊出现后，\(\underline{u}_{na}^\ast(\varepsilon)\) 可以是 \(\tilde{u}_{na}(p_2)\) 或 \(\tilde{u}_{na}(p_1)\)，两者都离开 \(\hat{u}\)。\(p<\hat{p}\) 且仍有 \(p_2<\hat{p}\) 时，\(\underline{u}_{na}^\ast(\varepsilon)=\tilde{u}_{na}(p_1)\)，并随 \(\varepsilon\) 进一步上升，低类型保障进一步下降。\(p_2\ge\hat{p}\) 以后，在两个峰之间按利润挑选。\(p>\hat{p}\) 且 \(p_1>\hat{p}\) 时，\(\underline{u}_{na}^\ast(\varepsilon)=\tilde{u}_{na}(p_2)\)，随 \(\varepsilon\) 下降，低类型保障进一步上升；模糊很高、进入夹住区域后，同样二选一。脚注 5：若无模糊时低类型已被排除，模糊追求下他们继续被排除。这与命题 4 之前厌恶者可能把低类型拉回市场相反，因为追求者在 \(p\le p_0\) 时会把权重推向更小的 \(p_1\)，而 \(p_1\le p_0\) 仍对应排除。
+
+另一句未编号的界是：给定 \(\varepsilon>0\)，对任何先验，要么 \(\underline{u}_{na}^\ast\ge\underline{u}_{na}^\ast\bigl(\hat{p}(1-\varepsilon)\bigr)\)，要么 \(\underline{u}_{na}^\ast\le\underline{u}_{na}^\ast\bigl(\hat{p}(1-\varepsilon)+\varepsilon\bigr)\)。这里括号里的函数是无模糊问题把概率当作自变量时的 \(\tilde{u}_{na}\)。由于 \(\tilde{u}_{na}\) 递减，\(\hat{p}(1-\varepsilon)\) 比 \(\hat{p}(1-\varepsilon)+\varepsilon\) 更小，对应的无事故效用更高。这句是说最优落在这两个无模糊解的外侧或端点上，不落进开区间。脚注 6 说明 \(p=\hat{p}\) 时，\(\varepsilon>0\) 的解正好是二者之一。因此随模糊增加，追求者的 \(\underline{u}_{na}^\ast\) 离开 \(\hat{u}\)。\(\underline{u}_{na}^\ast=\hat{u}\) 对厌恶者是吸引中心，对追求者是排斥中心；后文又称为驱逐中心（expulsion center）。
+
+理由被收成信念调整的方向，而不是另一套约束。厌恶者按悲观方式改先验，追求者按乐观方式改。引理 4 已经说明 \(\tilde\pi(p)\) 在 \(p=\hat{p}\) 最小，所以厌恶者的最坏情形把权重往 \(p=\hat{p}\)（也就是 \(\underline{u}_{na}^\ast=\hat{u}\)）拉，追求者的最好情形则躲开 \(p=\hat{p}\)，使用极端的 \(p_1\) 或 \(p_2\)，\(\underline{u}_{na}^\ast\) 取 \(\tilde{u}_{na}(p_1)\) 或 \(\tilde{u}_{na}(p_2)\)。
+
+### 第 5 节把分离菜单翻译成能学或不能学，但不增加命题
+
+第 5 节不引入新的引理。它重述：最优处高类型全额、低类型低于全额，合约是分离的；模糊使保险人按菜单调整先验；低类型保障可升可降；厌恶者的菜单朝两类利润相等的方向移动，追求者朝相反方向移动。不能短期再谈判的长期合约，或面对不断更换的人口时，设计阶段没有学习机会，选择取决于先验、模糊程度和模糊态度。事后观察到的构成可以与先验或经过模糊调整的先验差得很远，但保险人不能在事前做得更好。人口固定且合约短期或可再谈判时，分离意味着观察选择就能完全学到构成，即便一开始有模糊；错误先验可以在再谈判中被纠正。
+
+边界也写在第 5 节：以上结果限于两类。多于两类时可以用类似想法，但多于两个状态的肖凯积分不能总写成 ε-污染，而且模糊与模糊态度能否分离并没有共识。即便仍用 ε-污染，一份菜单上各类利润的排序、激励约束和参与约束都会更复杂。作者把两类情形称为进一步研究的起点，包括没有学习机会时保险人如何选择，以及有学习机会时能学到什么程度。这些延伸没有在本文求解。
+
+## 估计与经验
+
+本文没有数据，也没有估计表。唯一的数量是第 4.3 节的算例，用来核对命题 2、命题 4 和第 4.2 节的方向，不是对某个保险市场的拟合。效用为 \(u(x)=\sqrt{x}\)，因而反函数 \(v(u)=u^2\)。参数是 \(w=10\)、\(l=9\)、\(\theta=0.4\)、\(\bar\theta=0.6\)。不投保的状态效用是 \(u_a=1\)、\(u_{na}=3.16\)（\(\sqrt{10}\) 的三位小数）。作者给出 \(p_0=0.418\)、\(\hat{p}=0.530\)、\(\hat{u}=2.890\)。\(p<0.418\) 时低类型在无模糊下被排除。\(p=\hat{p}=0.530\) 且无模糊时，两类利润相等，\(\underline{u}_{na}^\ast\) 停在 \(\hat{u}=2.890\)。作者写这对应 \(\underline{t}=2.132\)、\(\underline{x}=3.488\)、\(\bar{t}=5.826\)，且 \(\bar{x}=9\)，期望利润 \(\pi=0.596\)。
+
+按第 3 节的变换与附录的一阶条件，用上述函数和参数复核：引理 4 的 \(p_0\) 公式给出约 \(0.418\)，与印出的 \(0.418\) 一致；使两类利润相等的 \(\hat{u}\) 约 \(2.890\)，该点两类利润都约 \(0.596\)，与印出的利润一致；\(p=0.53\) 的内部最优无事故效用约 \(2.889\)。因此 \(p_0\)、\(\hat{p}\)、\(\hat{u}\) 与 \(\pi=0.596\) 是同一套一阶条件的结果。
+
+勘注：同一句里的保费和赔付对不上这个 \(\hat{u}\)。由 \(\underline{t}=w-v(\underline{u}_{na})\)，\(\underline{u}_{na}=2.890\) 给出的低类型保费约 \(1.649\)，不是 \(2.132\)；相应的低类型赔付约 \(2.633\)，高类型保费约 \(5.996\)，都不是 \(3.488\) 与 \(5.826\)。若反过来从 \(\underline{t}=2.132\) 解无事故效用，得到的效用约 \(2.805\)，赔付与高类型保费才接近 \(3.491\) 与 \(5.824\)。那个点上两类利润并不相等（低类型利润高于高类型）。阅读算例时，效用水平 \(2.890\)、\(2.757\)、\(2.811\) 与利润 \(0.596\) 可以当作命题的数值说明；\((\underline{t},\underline{x},\bar{t})=(2.132,\,3.488,\,5.826)\) 不能当作 \(\hat{u}=2.890\) 的合约。
+
+图 2 画的是无模糊时最优期望利润作为低类型比例 \(p\) 的函数。正文只给出一个坐标含义上的数：在相等利润的先验处利润为 \(0.596\)。图的形状是先降后升，最低点落在作者标出的 \(\hat{p}\) 附近，与引理 4 “\(\tilde\pi(p)\) 在 \(\hat{p}\) 最低”一致。图上其余刻度没有被正文读成数字，这里不另报。
+
+模糊厌恶的算例与命题 2、命题 4 同向。\(p=0.530\) 时，任何 \(\varepsilon>0\) 都使用 \(\underline{u}_{na}^\ast=\hat{u}=2.890\)。\(p=0.6>0.530\) 时，\(\varepsilon=0\) 给出 \(\underline{u}_{na}^\ast=2.757\)，\(\varepsilon=0.05\) 给出 \(\tilde{u}_{na}(p_1)=2.811\)，\(\varepsilon=0.15\) 给出 \(\hat{u}=2.890\)。无事故效用上升、向 \(\hat{u}\) 移动，低类型保障下降。用命题 2 的阈值核对：\(p=0.6\)、\(\hat{p}=0.530\) 时，\(1-\hat{p}/p\approx 0.117\)。\(\varepsilon=0.05\) 仍低于阈值，最优还在 \(\tilde{u}_{na}(p_1)\) 上；\(\varepsilon=0.15\) 已超过阈值，最优应停在 \(\hat{u}\)。一阶条件在 \(p_1=(1-0.05)\times 0.6=0.57\) 处的解约 \(2.811\)，与印出的 \(2.811\) 一致。
+
+模糊追求的算例没有给出新的效用水平，只报告利润比较的胜者。追求者比较 \(\tilde\pi(p_1)\) 与 \(\tilde\pi(p_2)\)，其中 \(\tilde\pi(p)=S(\tilde{u}_{na}(p),p)\) 是 \(\varepsilon=0\) 时以 \(p\) 为先验的最优利润，也就是图 2 的高度。\(p=\hat{p}=0.530\) 时，作者检查 \(0<\varepsilon<1\) 都有 \(\tilde\pi(p_1)>\tilde\pi(p_2)\)，因此 \(\underline{u}_{na}^\ast=\tilde{u}_{na}(p_1)\)，随模糊增加而上升、离开 \(\hat{u}\)，直到 \(\underline{u}_{na}=u_{na}\)、低类型被排除。\(p=0.6>\hat{p}\) 时，在 \(\varepsilon=0.05,\,0.1,\,0.5,\,0.7\) 上都有 \(\tilde\pi(p_2)>\tilde\pi(p_1)\)，保险人使用低类型比例更高的 \(P_2\)，\(\underline{u}_{na}^\ast\) 下降、离开 \(\hat{u}\)，低类型保障上升。\(p=0.48<\hat{p}\) 时，同样四个 \(\varepsilon\) 上都有 \(\tilde\pi(p_1)>\tilde\pi(p_2)\)，使用更低比例的 \(P_1\)，\(\underline{u}_{na}^\ast\) 上升直到排除，低类型保障下降、离开 \(\hat{u}\)。这些是第 4.2 节“离开 \(\hat{u}\)”在这个平方根例子里的方向，不是一组被估计的弹性。作者没有报告这些 \(\varepsilon\) 上的 \(\underline{u}_{na}^\ast\) 数值，也没有报告跳跃是否在这个例子里发生。
+
+## 文献谱系
+
+文献按它们给本文的哪一块结构来分。同一篇若只提供动机、不进入引理，就写在动机那一簇，不写成最优菜单的依据。
+
+第一簇是无模糊的保险甄别，决定引理 2 里哪些性质可以引用、哪些必须在模糊下重做。Stiglitz（1977）是垄断、非线性定价与不完美信息下的保险市场，本文用它支撑无模糊时高类型全额保险与低类型参与约束取等，包括两类和光滑正密度的连续类型。Chade and Schlee（2012）把任意类型分布下的 (a)、(b)、(d) 做成引理 2 与定理 1；本文把自己的引理 2 对应到那两条，并把财富效应、共同估值和类型依赖保留效用这三件使垄断保险难于标准甄别的特征记在他们名下。Szalay（2008）是 Warwick 工作论文，角色是与 Chade and Schlee 一起提供第 3 节的记号，不是被改写的定理。Rothschild and Stiglitz（1976）只说明竞争市场上私人信息下的自选择菜单何以可能；本文不构造竞争均衡。Maskin and Riley（1984）是垄断与不完备信息的标准委托人–代理人基准，角色是反衬：保险问题比他们的模型多出上述三点，因此构成上的模糊不会只是把他们的虚拟估值平移一下。
+
+第二簇是模糊偏好的表示，服务第 2 节和引理 1，不直接给出保险菜单。Knight（1921）提供风险与不确定的区分。勘注：参考文献把书名印成 “Risk, uncertainty and prot”。Ellsberg（1961）提供不能用主观概率表示的选择，第 2 节的四注赌局是对这个悖论的复述。Gilboa（1987）为去掉确凿性原则之后的肖凯效用提供一致性条件。Gilboa and Schmeidler（1989）是多先验下的最大最小期望效用。Gilboa and Schmeidler（1994）被附录用来把两状态容量的肖凯积分写成加权和加最小或最大项，是引理 1 证明里唯一被点名的表示定理。Eichberger and Kelsey（1999）提供 ε-容量与埃尔斯伯格悖论的联系，本文据此把 ε-污染称为文献中的简单容量。Quiggin（1982）的预期效用变换被用来描述另一类容量：概率的一个变换，而不是 ε-污染。Ghirardato、Maccheroni and Marinacci（2004）的角色是否定句：一般肖凯积分里，模糊与对模糊的态度如何分离仍有争议，所以本文不声称 \(\varepsilon\) 是脱离 ε-污染形式的普遍模糊度量。Klibanoff、Marinacci and Mukerji（2005）的光滑模糊模型只出现在对 Gollier（2014）的转述里，本文自己的目标函数不是对二阶信念再取一个效用。Chen and Epstein（2002）、Hansen and Sargent（2001）说明多先验已被用于资产收益与稳健控制，不进入保险的一阶条件。
+
+第三簇是损失分布上的模糊，角色是本文明确不跟随的对照。Gollier（2014）在模糊厌恶的投保人与模糊中性的保险人之间设计保险，损失分布由参数 \(\theta\) 的若干可能值描述，用光滑模糊厌恶，并在某些条件下得到会消失的免赔额。Amarante、Ghossoub and Phelps（2015）讨论对损失持模糊信念的保险人与模糊中性的投保人。这两篇的模糊都在损失上，而且态度在市场两侧的分配与本文相反或不同。Anwar and Zheng 在正文是 2013 年、在参考文献是 2012 年，期刊为 *Insurance: Mathematics and Economics* 第 50 卷第 1 期。勘注：与 2012 年的发表记录一致的是参考文献年份。该文是竞争市场、保险人与客户都对损失概率有 ε-污染模糊，均衡里客户可以全额或不足额保险。它与本文共享 ε-污染，但不共享“模糊在类型比例上、市场是垄断、损失概率已知”。Koufopoulos and Kozhan（2015）在竞争、不对称信息与逆向选择中让消费者对损失模糊厌恶、保险人模糊中性，先验是事故概率的一个集合；均衡可以是统保或分离，模糊增加可以带来严格的帕累托改进。Huang、Snow and Tzeng（2015）同样把模糊放在消费者对一般损失的感知上，模糊降低模糊厌恶消费者承担财富风险的意愿，均衡里可以出现逆向选择或有利选择。参考文献没有给出 Huang 等人的期刊。Jeleva and Villeneuve（2004）是垄断：两类消费者知道类型，但对损失分布模糊，保险人模糊中性且看不到类型；模糊由 Quiggin 变换下的秩依赖期望效用描述。因为更好保障的边际价值在类型之间的排序可以与保险人的排序相反，单交叉成立时最优菜单仍可能在一段参数上统保。Vergote（2010）采用类似的单侧模糊，但把它解释成委托人信息质量更高的信号博弈；统保与分离均衡都存在，只有全额保险的统保合约是完美序贯均衡。本文与这两篇垄断论文的分界被写明：风险已被理解，模糊在客户构成上；结果不是统保，而是保险人按菜单调整关于构成的信念。Hogarth and Kunreuther（1989）与 Kunreuther、Hogarth and Meszaros（1993）支撑脚注里的经验句：损失分布模糊在保险市场上常见，市场参与者模糊厌恶，并且 “firms show greater aversion to ambiguity than consumers”。这句不被用来设定本文保险人的态度，因为本文的模糊对象不是损失。
+
+第四簇是类型分布上的模糊，但是拍卖、非线性定价或学习，不是保险合约。Salo and Weber（1995）讨论一级价格拍卖中投标者对其他投标者类型分布的模糊，使用 Quiggin 型容量的肖凯期望效用，结论是模糊厌恶使投标者低估获胜机会。本文引用它，是为了说明“类型分布的模糊”在其他领域已经出现，而不是为了搬用拍卖的报价。Zheng、Chong Wang and Chaozheng Li（2015）是同一三位作者在 *International Journal of Industrial Organization* 上的非线性定价论文：卖方对消费者分布有模糊，肖凯期望效用配 ε-污染，模糊使低估值消费者出现聚集。它是本文最近的前作。本文的角色划分是：保险问题保留 ε-污染和“最坏类型随菜单改变”，但两类保险的最优菜单不聚集，比较静态是向或离 \(\hat{u}\) 移动。不要把 2015 年的聚集结果当成 2016 年保险菜单的结论。Berg and Ehtamo（2009）是未知效用函数下非线性定价的学习模型，只说明聚集会妨碍从选择中学习类型分布。Cao and Sun（2007）出现在开篇，说明厂商为收集客户信息并据此调整策略付出资源；参考文献是 Tepper 工作论文式条目。这两篇都不提供本文的一阶条件。
+
+第五簇只有 Dimmock、Kouwenberg、Mitchell and Peijnenburg（2013）。角色是态度的异质性：美国住户代表性样本里，模糊厌恶、中性与追求分别约为二分之一、12% 与 37%。它解释为什么本文既写厌恶也写追求，同时被作者自己限定为不是保险人、也不是“类型比例模糊”的直接证据。参考文献把它列为国民经济研究局工作论文，没有给出卷期。
+
+显示原理在模糊环境中的可用性单独来自 Vierø（2012），*American Economic Journal: Microeconomics*。没有这篇，第 4 节不能直接沿用诚实申报菜单。参考文献中的 Koufopoulos and Kozhan（2014）讨论不对称信息保险市场里改善福利的模糊，正文没有引用，不进入上述任何一条证明。
+
+## 明确不覆盖
+
+不覆盖两类以上的消费者。引理 1 的表示在状态多于两个时失效。第 5 节写明，多于两类时利润排序和激励、参与约束都更复杂，本文没有给出相应的最优菜单，也没有给出那时是否出现聚集。
+
+不覆盖损失分布上的模糊。事故概率 \(\theta\) 与 \(\bar\theta\) 是已知常数。消费者不被设成模糊厌恶，保险人也不被设成对损失的模糊中性专家。脚注里公司比消费者更厌恶损失模糊的引文，不进入方程 (8) 或方程 (9)。
+
+不覆盖竞争市场。没有自由进入、没有零利润均衡，也没有 Rothschild–Stiglitz 意义上的统保或分离均衡存在性证明。市场势力被当作研究垄断菜单的理由，没有度量市场势力。
+
+不覆盖标准拟线性甄别。财富效应、共同估值和类型依赖的保留效用都被保留。本文没有给出一个把保险问题嵌回 Maskin and Riley（1984）之后再加 ε-污染的等价虚拟类型。
+
+不覆盖聚集的比较静态。作者声明两类购买者时没有聚集。2015 年非线性定价论文里的低端聚集不是本篇的命题。Berg and Ehtamo（2009）的学习过程没有被重新求解。
+
+不覆盖再谈判的合约序列。第 1 节和第 5 节只说：分离菜单使固定人口上的短期或可再谈判合约能够从选择中学到构成；长期不可再谈判合约则停在事前最优。没有学习速率，没有第二期菜单的公式，也没有“观察到的比例与模糊调整先验相差多少”的界。
+
+不覆盖光滑模糊、乘数偏好或最大最小期望效用的另一套参数化。多先验只在第 2 节作为平行的表示传统出现。本文的目标始终是 ε-污染下的最小或最大。一般容量上模糊与态度的分离被明确留给争论，没有新的度量。
+
+不覆盖保险人模糊态度的经验比例，也不覆盖任何保险组合、保费或赔付数据。Dimmock 等人的 50%、12%、37% 是住户瓮问题。第 4.3 节的 \(w=10\)、\(l=9\) 是算例，不是样本。图 1 是示意，图 2 是该算例的 \(\tilde\pi(p)\)。没有回归、没有标准误。
+
+不覆盖左端点统保作为最优。\(p<1\) 时 \(S\) 在左端点对 \(\underline{u}_{na}\) 的偏导为正，最优不会停在“所有人效用等于低类型保留效用”的那份全额合约上。摘要的“低风险者只得到部分保险”省略了 \(p\le p_0\) 的排除；排除是正文引理 4 的一部分。
+
+不覆盖参考文献里有、正文没有用的 2014 年 Koufopoulos and Kozhan 一文，也不把 Huang 等人那篇没有期刊信息的条目补成一条独立定理。
+
+## 阅读路径
+
+先读第 1 节对“模糊在构成上、不在损失上”的划分，以及长期合约不能学习、短期合约可能学习这两句。不要把吸引菜单的文字当成已经含有阈值。第 2 节只需留下两套容量：厌恶取最小，追求取最大；引理 1 说明两类时这并不比一般肖凯积分更窄。埃尔斯伯格瓮是动机，不是保险状态。
+
+第 3 节按合约、效用变换、方程 (1)(2)、定义 3.1 的顺序读。先分清不带下划线的 \(u_a,u_{na}\) 是不投保的保留效用，下划线是低类型合约，上划线是高类型合约。方程 (2) 以 \(\pi_H=\bar{t}-\bar\theta\bar{x}\) 为准，不使用印出的正号。读完再进入引理：引理 2 与命题 1 把菜单收成 \(\underline{u}_{na}\)；引理 3 的 \(\hat{u}\) 不依赖 \(p\)；引理 4 的 \(p_0\) 与 \(\hat{p}\) 决定排除、保障随 \(p\) 上升而增加，以及 \(\tilde\pi\) 在 \(\hat{p}\) 最低。附录里的 \(p_0\) 公式和包络只在需要核对符号时再看。
+
+第 4.1 节是本文的主体。先看方程 (8) 与引理 5：模糊不改绑定约束。再看方程 (10) 与引理 6：折点在 \(\hat{u}\)，左侧用 \(p_1\)，右侧用 \(p_2\)。引理 7 的三个位置直接对应图 1 的三个情形。命题 2 是这些位置对 \(p\) 与 \(\varepsilon\) 的截断，命题 3 是停在 \(\hat{u}\) 的那段先验，命题 4 是向 \(\hat{u}\) 移动并停住。页 196 那句“低模糊时使用 \(P_1\)”按引理 6 改读为 \(P_2\)。
+
+第 4.2 节不要寻找命题 5。追求者只是把方程 (11) 的 \(p_1\) 与 \(p_2\) 对调，最优改走图 1 的虚线。记住三件事：低模糊时走向更极端的比例，夹住区域可能在两个峰之间跳跃，排除不会因为追求模糊而被取消。第 4.3 节用来核对方向：厌恶且 \(p=0.6\) 时效用从 \(2.757\) 到 \(2.811\) 再到 \(2.890\)；追求且 \(p=0.48\) 或 \(p=0.6\) 时只看 \(\tilde\pi(p_1)\) 与 \(\tilde\pi(p_2)\) 谁更大。保费 \(2.132\) 与赔付 \(3.488\) 不要写进 \(\hat{u}=2.890\) 的合约。第 5 节只取学习含义和“多于两类尚未做”的边界。
+
+## 术语对照
+
+| 中文 | English | 备注 |
+|---|---|---|
+| 模糊 | ambiguity | 本文只针对类型构成，不针对损失分布 |
+| 模糊厌恶 | ambiguity aversion | ε-污染下取最小 |
+| 模糊追求 | ambiguity seeking | ε-污染下取最大 |
+| 模糊中性 | ambiguity neutral | \(\varepsilon=0\) |
+| ε-污染先验 | ε-contaminated prior | 两类时代表一般肖凯积分 |
+| 肖凯期望效用 | Choquet expected utility | |
+| 容量 | capacity | 非可加概率 |
+| 合约菜单 | menu of contracts | |
+| 可行合约菜单 | feasible menu of contracts | 定义 3.1 |
+| 高类型 | high-type | 损失概率 \(\bar\theta\)；摘要亦称 high-risk |
+| 低类型 | low-type | 损失概率 \(\theta\)；摘要亦称 low-risk |
+| 吸引菜单 | attraction menu | \(\underline{u}_{na}^\ast=\hat{u}\)，两类利润相等 |
+| 排斥中心 | repulsion center | 第 4.2 节；后文亦称 expulsion center，本篇统称排斥中心 |
+| 共同估值 | common valuation | 类型进入委托人利润 |
+| 财富效应 | wealth effects | 风险厌恶消费者，非拟线性 |
+| 类型依赖的保留效用 | type-dependent reservation utility | |
+| 单交叉性质 | single-crossing property | 正文为 strict single crossing |
+| 显示原理 | revelation principle | |
+| 参与约束 | participation constraint | 低类型在最优处取等 |
+| 激励约束 | incentive constraint | 高类型在最优处取等 |
+| 全额保险 | full insurance | 高类型 \(\bar{x}=l\) |
+| 部分保险 | partial insurance | 内部可行菜单上的低类型 |
+| 确凿性原则 | sure-thing principle | 埃尔斯伯格例子 |
+
+聚集（bunching）与诚实申报（truth-telling）用全站已固定的译名，不另造。
+
+## 来源定位
+
+本地 PDF：`papers/zheng-2016-insurance-contracts-with-adverse-selection-when.pdf`。刊头页码 179–206。利润的效用形式是方程 (1)(2)，期刊页 188；方程 (2) 的排印问题见上文勘注。无模糊的效用链与 \(s(\cdot)\)、\(z(\cdot)\) 是方程 (3)(4)(5)，页 189。\(S(\underline{u}_{na},p)\) 与 \(\hat{p}\) 的定义是方程 (6)(7)，页 191。模糊下的目标是方程 (8)(9)，页 192；\(p_1,p_2\) 是方程 (10)，页 193；厌恶者的分段利润是方程 (11)，页 194。
+
+引理 1 在第 2 节，页 186，证明在页 201。引理 2 在页 189，命题 1 与定义 3.1 在页 190。引理 3 在页 191，引理 4 跨页 191–192，\(p_0\) 的公式在附录页 203。引理 5 在页 193。引理 6、引理 7 与命题 2 在页 194。图 1 在页 195，题为 “Expected profit when ambiguity exists”。命题 3 与命题 4 在页 196。第 4.2 节的未编号规则在页 197–198。算例与图 2 在页 198–200；图 2 题为无模糊时最优期望利润作为 \(p\) 的函数。第 5 节在页 200–201。附录其余证明在页 201–204。

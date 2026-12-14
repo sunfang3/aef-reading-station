@@ -1,0 +1,515 @@
+---
+title: "违约的最优价格"
+subtitle: "Ma、Dang, Annals of Economics and Finance (2013)"
+description: "Ma 与 Dang 在资产池与效用惩罚的两期交换经济里，从高惩罚处的平凡均衡出发做路径跟踪，计算使均衡在不同惩罚水平的均衡集合上帕累托有效的惩罚水平。各资产的惩罚率被固定成这个水平的等差倍数；算例改编自 Dubey、Geanakoplos 与 Shubik（2005）的例 2，算法得到 1.2，正文给出的最优水平是 8/7。"
+date: 2013-05-01
+categories: [AEF2013, 违约惩罚, 路径跟踪, 不完全市场]
+paper-id: ma-2013-the-optimal-price-of-default
+lang: zh-CN
+---
+
+## 导览
+
+| 项目 | 内容 |
+|---|---|
+| 作者 | Wei Ma（City University of Hong Kong；印出的院系是 *Deptartment of manufacturing Engineering & Engineering Management*，九龙；电子邮箱 mawei2@student.cityu.edu.hk）与 Chuangyin Dang（同一所大学；印出的院系是 *Dept. of manufacturing Engineering & Engineering Management*，九龙；首页没有电子邮箱）。*manufacturing* 的首字母在两处都是小写。Ma 的院系把 Department 印成 Deptartment；匕首脚注再把这个拼写重复一遍。Dang 的院系用缩写 Dept.，没有这一处拼写错误 |
+| 出处 | *Annals of Economics and Finance*，第 14 卷第 1 期，期刊页 129–147。首页刊头是 `ANNALS OF ECONOMICS AND FINANCE 14-1, 129–147 (2013)`。刊头的 `14-1` 与官方第 14 卷第 1 期一致，没有卷期冲突。运行页眉是 *THE OPTIMAL PRICE OF DEFAULT* 与 *WEI MA AND CHUANGYIN DANG* |
+| 书目题名 | 印出的英文标题是 *The Optimal Price of Default*。目录字符串 *The Optimal Price of Default* 与这句一致。标题上的星号是资助脚注，不是标题的一部分：工作得到香港特别行政区政府 GRF: CityU 112809 的部分资助。Wei Ma 姓名上的匕首表示通讯作者，脚注给出他的单位与地址，并重复 Deptartment 这一拼写。paper-id 仍是 `ma-2013-the-optimal-price-of-default` |
+| DOI | 官方记录未见 DOI。首页下方的 `1529-7373/2013` 是刊号片段，不是 DOI。原文 URL：<http://aeconf.com/Articles/May2013/aef140107.pdf> |
+| 日期 | 2013 年 5 月（YAML 记该月 1 日；日未知。URL 路径为 `May2013`。PDF 元数据的 CreationDate 是 2013-03-19，是排版日期，不是发行日） |
+| 页数 | 19（`pdfinfo`；与期刊页 129–147 的页数一致） |
+| 分类号 | *Key Words*：Default; Penalty; Path-following; Pareto efficiency; Rational expectation。JEL：C63、C68、D41、D52。关键词里的理性预期用单数 expectation |
+
+本文的 Wei Ma 不是 `ma-2013-capital-requirements-of-commercial-banks-and` 的 Li Ma，也不是 Liang Ma 或 Hongkun Ma。三篇不合并。
+
+全文有假设 1，以及定理 1、定理 2、定理 3。没有编号的命题、引理或推论。第 3.2 节另有三种未编号的情形。经验内容只有第 3.4 节一个改编算例，没有估计表。下面几处会改变读法，后文在相应位置展开，这里只作索引。
+
+1. 引言里的帕累托有效（Pareto efficient）不是配置集合上的帕累托有效，也不是 Diamond（1967）的约束帕累托有效。它只在不同惩罚水平所生成的均衡集合内部比较。
+2. 本文的矩阵 \(D\) 是违约量。脚注 6 写明：在 Dubey et al.（2005）里，同名矩阵是交付量。
+3. 效用对违约量的偏导是负的，因为惩罚从效用里减去；式 (12)、式 (13) 的文字却把这个偏导说成正的边际负效用，并按「小于商品边际效用就全部违约」使用。算法用的是加上对数障碍之后的偏导。
+4. 算法 2 的第 4、5 步都写「调用算法 0」。正文没有算法 0。第 3.4 节的参数表也写成算法 0 的参数。
+5. 第 3.2 节的情形 2 与情形 3，印出的英文是同一句话的两种说法；紧接着的句子又只把前两种情形算作候选。
+6. 算例的最优惩罚水平，正文写成 \(8/7\)；算法输出 1.2。消费、资产组合和交付率都另有对照数字，见第 3.4 节。正文没有给出迭代次数或机时，第 4 节仍把算法称为有效且有效率。
+
+## 问题与模型
+
+### 第 1 节：要算的是惩罚水平，不是再证明均衡存在
+
+第 1 节把目的写成：在允许违约时，算出能产生帕累托有效均衡的惩罚水平。采用的模型与 Zame（1993）一样，是 Dubey et al.（2005）：完全竞争，资产被看成资产池（pool），惩罚以效用计。该文在标准假设下证明，只要家户对资产交付率持有理性预期（rational expectations），允许违约的经济仍然有均衡。惩罚水平会改变家户行为，从而改变均衡；不同水平的均衡之间可以有帕累托优劣。本文要找的是这个集合里的帕累托有效均衡，并把导致它的惩罚水平称为最优惩罚水平，正式定义留到第 3.2 节。
+
+完全市场的瓦尔拉斯均衡是帕累托有效的。市场结构不完全时，均衡很少是帕累托有效的，也很少是约束帕累托有效的。因此这里的「帕累托有效均衡」被限制为：它在由不同惩罚水平产生的那一组均衡里是帕累托有效的。违约被说成与资产平行的风险分担装置。买卖资产可以在完全市场里拉平各状态的货币边际效用；市场不完全时做不到。允许违约在某些情形下缩小这个缺口，福利可能提高。提高与否取决于违约的惩罚水平，引言把它看成违约的价格（price）：过重或过轻都会削弱违约对效率的作用。本文要算的是使这种削弱最小的惩罚幅度。
+
+计算路线选路径跟踪（path-following）。两处障碍被先写明。起点：改写资产的支付矩阵和家户禀赋，使惩罚很高时均衡上没有任何经济活动，这个平凡均衡当作起点。可微性：需求不可微可以来自边界、不等式约束，以及效用不是严格凹。边界和不等式借用优化里的内点法（interior-point method），同时把效用变成严格凹，并给一个经济解释。理性预期则靠上下界：预期偏高就用上界把它压低，预期偏低就用下界把它抬高，反复收紧，直到上下界的差距可以接受。
+
+惩罚的跨资产结构在计算之前就固定下来。现实中养老金违约的惩罚高于保险，保险高于债券。因此各资产的惩罚水平被设成同一个未知数的倍数，倍数从养老金到债券递减。本文把各资产的惩罚水平设成等差数列。后文的具体形式是 \(\Lambda_j = j a \lambda\)：只有标量 \(\lambda\) 被算法选择，资产之间的相对惩罚由序号 \(j\) 和参数 \(a\) 锁定，不进入未知数。
+
+第 2 节写经济，第 3 节给算法并做算例，第 4 节是短的收束。
+
+### 第 2.1 节：两期、一种商品，违约进入效用
+
+经济有两期，记为第 0 期和第 1 期，只有一种商品。脚注 5：下面的讨论也适用于多种商品，只要资产支付仍用其中一种商品计价；正文没有把那种经济写出来。资产有 \(J\) 种，家户数印成一个波浪号，下文记为 \(\widetilde{H}\)，第 1 期状态数为 \(S\)。第 0 期被称作状态 0，状态 \(s\) 的商品就用 \(s\) 索引。支付矩阵 \(R \in \mathbb{R}_+^{S \times J}\) 给出每种资产在每个状态应交付的商品数量。\(\mathbb{S}=\{1,\ldots,S\}\)，\(\mathbb{H}=\{1,\ldots,\widetilde{H}\}\)，\(\mathbb{J}=\{1,\ldots,J\}\)。\(\mathbf{0}\) 和 \(\mathbf{1}\) 是全 0、全 1 矩阵，维数随上下文。所有向量都是列向量。
+
+家户求解
+
+\[
+\max u(x, D, \bar\sigma) \quad\text{s.t.}\quad (x, D, \theta, \phi) \in B(p, \pi, K). \tag{1}
+\]
+
+\(x=(x_0,\ldots,x_S)\) 是消费束。\(D=(D_{sj})\in\mathbb{R}^{S\times J}\)，\(D_{sj}\) 是状态 \(s\) 对资产 \(j\) 的违约量。\(\theta\) 是购买组合，\(\phi\) 是出售组合。\(\bar\sigma=(p,\pi,K,\Lambda)\)：\(p\) 是商品价格，\(\pi\) 是资产价格；\(K=(K_{sj})\) 是资产 \(j\) 在状态 \(s\) 的交付率（delivery rate）；\(\Lambda=(\Lambda_j)\)，\(\Lambda_j=ja\lambda\) 是资产 \(j\) 在所有状态上共用的惩罚率（penalty rate）。\(a\) 与 \(\lambda\) 是参数，\(\lambda\) 称为惩罚水平（penalty level）。全文使用的效用是
+
+\[
+u(x, D, \sigma) = u_0(x) - \sum_{s\in\mathbb{S}}\sum_{j\in\mathbb{J}} q_s \Lambda_j D_{sj},
+\]
+
+\(u_0\) 对 \(x\) 凹，\(q_s\) 是状态 \(s\) 的概率。商品 \(s\) 的边际效用在正文里也记成 \(D_s=\partial u/\partial x_s\)。为了不与违约矩阵 \(D\) 相混，笔记把它写成 \(\mathscr{D}_s\)。式 (1) 的效用自变量写成 \(\bar\sigma\)，这段效用又写成 \(\sigma\)。后文把算法里的 \(\sigma\) 收成 \(\sigma=G(\pi,K,\lambda)=[\pi^\top,(\mathrm{vec}\,K)^\top,\lambda]^\top\)，因为商品价格被正规化，而 \(\Lambda\) 由 \(\lambda\) 决定。
+
+假设 1 有两款。(i) 每个家户在每个状态的禀赋严格为正：\(\omega^i=(\omega^i_0,\ldots,\omega^i_S)^\top\gg 0\)，\(i\in\mathbb{H}\)。向量 \(\bar\xi\gg 0\) 表示每个分量都为正。(ii) \(\mathscr{D}_s\) 对 \(x\) 连续，并且 \(\lim_{x_s\to 0}\mathscr{D}_s=+\infty\)，\(s\in\{0\}\cup\mathbb{S}\)。
+
+预算集是
+
+\begin{align}
+&(x_0-\omega_0)+\pi^\top(\theta-\phi)=0, \tag{2}\\
+&(\bar x_0-\bar\omega_0)+R\phi-D\mathbf{1}=(K\odot R)\theta, \tag{3}\\
+&D-R\cdot\mathrm{dg}(\phi)\le 0, \tag{4}
+\end{align}
+
+其中 \(\bar x_0=(x_1,\ldots,x_S)^\top\)，\(\bar\omega_0\) 同样把第 0 期去掉；\(K\odot R\) 是阿达马积（Hadamard product），位置 \((i,j)\) 的元素是 \(K_{ij}R_{ij}\)；\(\mathrm{dg}(\bar\xi)\) 是以 \(\bar\xi\) 的分量为对角线的对角矩阵。式 (3) 里的 \(D\mathbf{1}\) 按「\(D\) 右乘全 1 向量」阅读：若 \(D\) 是 \(S\times J\)，它是各状态上对全部资产的违约之和。式 (2)、式 (3) 对价格一次齐次，因而取 \(p_s=1\)，\(s\in\{0\}\cup\mathbb{S}\)。式 (2) 是第 0 期：消费净支出加资产净购买等于出售禀赋和资产的收入。式 (3) 是第 1 期各状态：实际消费加上向市场交付的数量，等于禀赋加上从市场收到的交付。式 (4) 禁止违约超过承诺 \(R_{sj}\phi_j\)。\(D\) 取非负，所以也不做超额交付。
+
+把净消费和决策变量叠成
+
+\[
+x-\omega=\begin{bmatrix}x_0-\omega_0\\ \bar x_0-\bar\omega_0\end{bmatrix},\qquad
+y=\begin{bmatrix}x-\omega\\ d\\ \theta\\ \phi\end{bmatrix}
+=\begin{bmatrix}x-\omega\\ \bar y\end{bmatrix},
+\]
+
+\(d=\mathrm{vec}(D)\) 按列堆叠。预算的等式部分写成 \(My=0\)，
+
+\[
+M=\begin{bmatrix}
+1 & 0 & 0 & \pi^\top & -\pi^\top \\
+0 & I_S & -\widetilde{I}_S & -(K\odot R) & R
+\end{bmatrix}
+=[I_{S+1}\ \ M_1].
+\]
+
+\(\widetilde{I}_S=[I_S,\ldots,I_S]\in\mathbb{R}^{S\times(S\cdot J)}\)，所以 \(\widetilde{I}_S d\) 就是 \(D\mathbf{1}\)。第一行对应式 (2)，第二块行对应式 (3)。\(M_1\) 是 \(M\) 里去掉净消费那一列块之后的部分，后文用 \(x=\omega-M_1\bar y\) 消掉等式约束。
+
+边界和不等式不直接放进式 (1)，而改解
+
+\begin{equation}
+\max_{x,d,\theta,\phi}\ u(x,d,\sigma)+\varphi(x,d,\theta,\phi)
+\quad\text{s.t.}\quad My=0. \tag{5}
+\end{equation}
+
+障碍是
+
+\[
+\varphi=\beta\Big[\sum_s \log x_s+\sum_s\sum_j\big(\log(R_{sj}\phi_j-D_{sj})+\log D_{sj}\big)+\sum_j\log\theta_j+\sum_j\log\phi_j\Big],
+\]
+
+\(\beta>0\)。这里的 \(\log\) 不是恒等于自然对数。对标量 \(\xi\)，
+
+\[
+\log(\xi)=\eta_1(\lambda)\ln\xi+\eta_2(\lambda)\Big(-\frac{1}{2\varrho^2}\xi^2+\frac{2}{\varrho}\xi+\ln\varrho-\frac{3}{2}\Big),
+\]
+
+\(\varrho>0\) 是很小的数，\(\eta_2=1-\eta_1\)。给定 \(\lambda_0>\lambda_1>0\)，
+
+\[
+\eta_1(\lambda)=\begin{cases}
+a_1\lambda^3+a_2\lambda^2+a_3\lambda+a_4, & \lambda\in[\lambda_1,\lambda_0],\\
+1, & \lambda\in[0,\lambda_1],
+\end{cases}
+\]
+
+并要求 \(\eta_1(\lambda_0)=0\)、\(\eta_1(\lambda_1)=1\)、\(\eta_1'(\lambda_1)=0\)、\(\eta_1''(\lambda_1)=0\)，以便二阶可微。四个端点条件恰好确定 \(a_1,\ldots,a_4\)，正文没有把系数解出来。脚注 9 把这段三次多项式写成 \(\eta_0\)，正文用的是 \(\eta_1\)。脚注证明：在 \((\lambda_1,\lambda_0)\) 上导数不变号，再由两端点的函数值只能是严格递减，所以多项式在开区间里落在 \((0,1)\)。
+
+这个替换的用途是起点，不是近似理论本身。在 \(\xi=\varrho\) 处，二次多项式与 \(\ln\xi\) 的函数值、一阶导和二阶导一致，所以它是 \(\ln\) 在 \(\varrho\) 处的二阶泰勒多项式；正文把它在整个 \(\xi\) 上与 \(\ln\xi\) 做凸组合，而不是在 \(\xi<\varrho\) 时才切换。\(\lambda=\lambda_0\) 时 \(\eta_1=0\)、\(\eta_2=1\)，\(\log\) 变成在 0 处仍有限的二次函数，平凡均衡上的零交易、零违约可以放进目标。\(\lambda\le\lambda_1\) 时 \(\eta_1=1\)，\(\log\) 回到 \(\ln\)，障碍恢复。脚注 8 把 \(\varphi\) 说成广义柯布–道格拉斯效用，用来保证均衡上 \(x,d,\theta,\phi\) 都严格为正。
+
+定理 1 的对象是式 (5) 定义的需求 \((x,d,\theta,\phi)\) 和间接效用 \(V(\sigma)\)。假设是上文已经写下的结构：\(u\) 对 \(x\) 凹、对 \(d\) 线性，\(\varphi\) 对 \(y\) 严格凹，\(M\) 满秩。结论：需求对 \(\sigma\) 可微，\(V(\sigma)\) 也可微。
+
+证明写的是隐函数定理，不是把需求解出来。记 \(\bar u=u+\varphi\)。一阶条件是
+
+\begin{equation}
+\nabla_y \bar u-\mu M^\top=0,\qquad My=0. \tag{6}
+\end{equation}
+
+\(\nabla_y^2 u\) 负半定。\(\varphi\) 严格凹，所以 \(\nabla_y^2\varphi\) 负半定；正文说它严格对角占优，因而非奇异，于是负定。两者之和 \(\nabla_y^2\bar u\) 负定。\(M\) 满秩，式 (6) 对 \((y,\mu)\) 的雅可比非奇异。隐函数定理给出可微需求，间接效用随之可微。严格对角占优被说成 “easy to check”，没有把 \(\varphi\) 的海森矩阵写出来。
+
+消掉 \(My=0\) 之后，\(x=\omega-M_1\bar y\)，\(U(\bar y,\sigma)=\bar u(\omega-M_1\bar y,d,\theta,\phi,\sigma)\)，式 (5) 等价于
+
+\begin{equation}
+\bar y^*(\sigma)\in\arg\max U(\bar y,\sigma), \tag{7}
+\end{equation}
+
+一阶条件收成
+
+\begin{equation}
+\nabla_{\bar y} U(\bar y,\sigma)=0. \tag{8}
+\end{equation}
+
+式 (1) 里有的资产可以不交易；\(\eta_1(\lambda)>0\) 时式 (5) 里每种资产都会被交易。\(\beta\) 因此被解释成政府促使家户交易全部资产的干预强度，\(\beta\to 0\) 时干预消失。正文把这层解释说成 Dubey et al.（2005）精炼均衡（refined equilibrium）的精神：精炼是为了排除对未交易资产交付率的不合理悲观，本文没有重写那条精炼的定义。
+
+### 第 2.2 节：市场出清之外还要理性预期，计算时放成 \(\kappa\)-均衡
+
+均衡是一张表 \(\{\pi,K,\lambda,(x^i,D^i,\theta^i,\phi^i)_{i\in\mathbb{H}}\}\)，满足两款。第一，给定 \((\pi,K,\lambda)\)，\((x^i,D^i,\theta^i,\phi^i)\) 是家户 \(i\) 的马歇尔需求，并且 \(K\) 是交付率的理性预期。第二，市场出清：
+
+\begin{align}
+\sum_{i\in\mathbb{H}}(\theta^i-\phi^i)&=0, \tag{9}\\
+[(1-K)\odot R]\cdot\mathrm{dg}\Big(\sum_{i\in\mathbb{H}}\phi^i\Big)-\sum_{i\in\mathbb{H}}D^i&=0. \tag{10}
+\end{align}
+
+两式合写成 \(Z(\sigma)=0\)，即式 (11)。式 (9) 是资产市场出清。式 (10) 是交付出清：家户从市场收到的，等于他们向市场交付的。商品市场由瓦尔拉斯定律自动出清。
+
+只解式 (11) 还不够。解上还要满足理性预期。对每个 \(s\in\mathbb{S}\)、\(j\in\mathbb{J}\)，
+
+\begin{align}
+\text{若 }F_{sj}<\mathscr{D}_s,\text{ 则 }D_{sj}&=N_{sj}, \tag{12}\\
+\text{若 }F_{sj}>\mathscr{D}_s,\text{ 则 }D_{sj}&=0, \tag{13}
+\end{align}
+
+其中 \(F_{sj}=\partial u/\partial D_{sj}\)，\(N_{sj}=R_{sj}\phi_j\)。式 (12) 是全部违约，式 (13) 是足额交付。文字说明：若该状态上这一资产的违约边际负效用低于商品边际效用，就应全部违约；若高于，就应足额交付。介于两者之间的部分违约没有单独的条件。
+
+勘注。效用里惩罚是减项，\(F_{sj}=\partial u/\partial D_{sj}=-q_s\Lambda_j\le 0\)。若 \(\mathscr{D}_s>0\)，则 \(F_{sj}<\mathscr{D}_s\) 几乎总成立，式 (12) 会要求几乎总是全部违约，与文字里「边际负效用低于边际效用才全部违约」相反。文字把 \(F_{sj}\) 当作正的边际惩罚使用，导数定义却给出负号。正文没有改这个符号。
+
+式 (1) 被式 (5) 近似之后，式 (12)、式 (13) 不能严格成立，于是放宽为：对每个 \(s,j\)，
+
+\begin{align}
+\text{若 }\bar F_{sj}<\bar{\mathscr{D}}_s-\kappa_1,\text{ 则 }N_{sj}-D_{sj}&\le\kappa_2, \tag{12'}\\
+\text{若 }\bar F_{sj}>\bar{\mathscr{D}}_s+\kappa_1,\text{ 则 }D_{sj}&\le\kappa_2, \tag{13'}
+\end{align}
+
+\(\bar{\mathscr{D}}_s=\partial\bar u/\partial x_s\)，\(\bar F_{sj}=\partial\bar u/\partial D_{sj}\)，\(\kappa_1,\kappa_2>0\) 任意。式 (11) 的、并满足式 (12') 与式 (13') 的解称为 \(\kappa\)-均衡（\(\kappa\)-equilibrium），\(\kappa=(\kappa_1,\kappa_2)\)。障碍的导数在违约靠近 0 或靠近承诺时会很大，所以 \(\bar F\) 的符号和大小不再只由 \(-q_s\Lambda_j\) 决定。后文算法检查的是这两条放宽条件，不是式 (12)、式 (13)。
+
+## 识别或主要命题
+
+### 第 3.1 节：家户 1 的最优惩罚是式 (14) 的弗里茨·约翰点
+
+家户 1 用自己的间接效用选择惩罚水平：
+
+\begin{equation}
+\max_\sigma V_1(\sigma)\quad\text{s.t.}\quad Z(\sigma)=0. \tag{14}
+\end{equation}
+
+必要条件写成
+
+\begin{equation}
+0=\delta_0\nabla_\sigma V_1+\sum_{k=1}^{\bar k}\delta_k\nabla_\sigma Z_k(\sigma), \tag{15}
+\end{equation}
+
+其中 \(\delta_0,\ldots,\delta_{\bar k}\) 不全为零，\(\bar k=(S+1)J\)。\(\bar k\) 是 \(Z\) 的方程个数：\(J\) 个资产出清加上 \(S\times J\) 个交付出清。\(\sigma\) 的维数是 \(J+SJ+1=\bar k+1\)。几何上，若 \(\delta_0\neq 0\)，则 \(\nabla_\sigma V_1\) 落在矩阵 \(T=[\nabla_\sigma Z_1,\ldots,\nabla_\sigma Z_{\bar k}]\) 的列空间 \(\Omega\) 里。距离用欧氏范数
+
+\[
+\rho(\sigma)=\inf_{\varpi\in\Omega}\lVert\nabla_\sigma V_1-\varpi\rVert,
+\]
+
+并且先把 \(\nabla_\sigma V_1\) 除以自身范数，化成单位向量。于是 \(\rho(\sigma)\in[0,1]\)。这一节的目标是沿着一条特定路径找出式 (14) 的全部弗里茨·约翰点（Fritz John points），也就是满足式 (15) 的可行点。\(\rho=0\) 是 \(\delta_0\neq 0\) 时的一阶条件；\(\delta_0=0\) 的退化情形留在后面雅可比不满秩的情形里。
+
+若式 (7) 不能解析求解，就把问题改成在 \(Z(\sigma)=0\) 和全体家户的式 (8) 之下最大化 \(U^1\)。紧凑地写成 \(\max U^1(\bar y^1,\sigma)\)，约束 \(g(\bar Y,\sigma)=0\)。这里 \(\bar Y=\mathrm{vec}([\bar y^1,\ldots,\bar y^{\widetilde{H}}])\)，
+
+\[
+g:\mathbb{R}^{L+1}\to\mathbb{R}^L,\qquad L=(\widetilde{H})(SJ+2J)+J+SJ.
+\]
+
+每个家户的 \(\bar y\) 含违约 \(SJ\) 维、购买 \(J\) 维、出售 \(J\) 维；再加上 \(Z\) 的 \(J+SJ\) 条方程。未知数比方程多一个，多出来的是 \(\lambda\)。同伦取
+
+\begin{equation}
+H_1(\bar Y,\sigma)=g(\bar Y,\sigma)+\eta_1(\lambda)\rho(\sigma)\cdot\alpha. \tag{16}
+\end{equation}
+
+此后追踪的是 \(H_1=0\) 的零点。\(\alpha\in\mathbb{R}^L\) 是后文用萨德定理选定的方向。
+
+路径跟踪被拆成四个问题：给一个容易且解唯一的方程组，保证主路径存在，保证主路径落在紧集里，以及把 \(\rho(\sigma)\) 写成显式。
+
+起点选在足够大的惩罚 \(\lambda_0\)。先找一个所有资产支付都严格为正的状态，不失一般性设为状态 1。若没有这样的状态，就另造支付矩阵 \(P(\lambda)\)：除状态 1 外与 \(R\) 相同，状态 1 上 \(P_{1j}(\lambda)=R_{1j}+\eta_2(\lambda)\)。状态 1 的禀赋一律改成 \((\omega_1^i)'(\lambda)=\eta_1(\lambda)\omega_1^i\)，因而在 \(\lambda_0\) 为 0，在 \(\lambda\le\lambda_1\) 恢复成 \(\omega_1^i\)。\(\lambda_1\) 取得小于 \(\lambda_0\)，并且大于 \(\max_{i\in\mathbb{H},s\in\mathbb{S}}\bar{\mathscr{D}}_s^i(\omega^i)\)，即全体家户在自己禀赋点上、按 \(\bar u^i\) 计算的商品边际效用的最大值。正文断言：这样一来，至少有一个最优惩罚水平落在 \((0,\lambda_1]\)。这是断言，不是单独的定理。
+
+\(\lambda_0\) 还要大到使每个家户都不愿意做任何经济活动。对家户 \(i\)，在 \(x^i=\omega^i\)、\(d^i=0\)、\(\theta^i=\phi^i=0\) 处，只要
+
+\[
+\frac{\partial\bar u^i}{\partial D_{1j}}>\sum_{s\in\mathbb{S}\setminus\{1\}}\frac{\partial\bar u^i}{\partial x_s}+\frac{\partial\bar u^i}{\partial\theta_j}+\frac{\partial\bar u^i}{\partial\phi_j},
+\]
+
+他就不会在状态 1 对资产 \(j\) 违约：状态 1 的违约成本超过其余状态上交易这一种资产能得到的全部好处。对整个经济，要求
+
+\begin{equation}
+\min_{i\in\mathbb{H},\,j\in\mathbb{J}}\frac{\partial\bar u^i}{\partial D_{1j}}
+>\max_{i\in\mathbb{H},\,j\in\mathbb{J}}\Big\{\sum_{s\neq 1}\frac{\partial\bar u^i}{\partial x_s}+\frac{\partial\bar u^i}{\partial\theta_j}+\frac{\partial\bar u^i}{\partial\phi_j}\Big\}. \tag{17}
+\end{equation}
+
+于是 \(D_{sj}^i=0\)。再与 \((\omega_1^i)'(\lambda_0)=0\)、\(P_{1j}(\lambda_0)>0\) 合在一起，没有人出售任何资产，因而也没有人购买。\(\lambda_0\) 处的均衡是平凡均衡：没有经济活动。这个比较用到角点上的导数。自然对数在 0 处没有导数；比较只在 \(\eta_1(\lambda_0)=0\)、\(\log\) 已换成二次多项式时才说得通。正文没有把这句话写出来。
+
+平凡均衡还要被做成正则且唯一。若不正则，先在式 (16) 右边加上 \(\eta_2(\lambda)(V\odot X)\)，\(X=[\bar Y^\top,\sigma^\top]^\top\)，\(V\in\mathbb{R}^{L+1}\)，再选 1-范数最小的 \(V\)，使 \(H_1\) 在这个平凡均衡处的雅可比有一个 \(L\times L\) 子矩阵严格对角占优。唯一性被收成把资产价格和交付率定死。先在式 (9) 左边加上 \(\eta_2(\lambda)(c_1\odot\pi+c_2)\)，选取 \(c_1,c_2\in\mathbb{R}^J\)，使 \(\pi_0=\mathbf{1}\) 成为唯一的均衡资产价格；再把交付率改写成
+
+\[
+K_{sj}=1-\frac{\eta_2(\lambda)+\sum_{i\in\mathbb{H}}D_{sj}^i}{\eta_2(\lambda)+\sum_{i\in\mathbb{H}}R_{sj}\phi_j^i},\qquad s\in\mathbb{S},\ j\in\mathbb{J}.
+\]
+
+正文说，这样一来只有 \(K=0\) 能成为均衡交付率。在平凡点上 \(D=0\)、\(\phi=0\)、\(\eta_2(\lambda_0)=1\)，这个公式确实给出 \(K=0\)。\(\eta_2=0\) 时，公式退回资产池的会计恒等式：交付率等于 1 减去实际违约除以承诺。那时式 (10) 不再是一条独立的预期方程，只要分母为正，它已被定义吸收。理性预期的边际条件仍由式 (12')、式 (13') 承担。正文没有给出 \(V\)、\(c_1\)、\(c_2\) 的数值，算例也没有说这三项扰动是否被打开。
+
+记变形后的同伦为 \(\bar H_1(X)=\bar g(X)+\eta_1(\lambda)\rho(\sigma)\cdot\alpha\)。取 \(\bar Y_0=0\)，\(\sigma_0=G(\pi_0,0,\lambda_0)\)，\(X_0=[\bar Y_0^\top,\sigma_0^\top]^\top\)。真正使用的同伦是
+
+\begin{equation}
+H(X)=\bar g(X)-\eta_2(\lambda)\bar g(X_0)+\eta_1(\lambda)\rho(\sigma)\cdot\alpha. \tag{16'}
+\end{equation}
+
+\(\lambda=\lambda_0\) 时 \(\eta_1=0\)、\(\eta_2=1\)，\(H(X)=\bar g(X)-\bar g(X_0)\)，零点 \(X_0\) 唯一且正则。
+
+第二个问题是主路径存在。设 \(\lambda^*\) 是家户 1 的一个最优惩罚水平，\(J(H,\lambda)\) 是 \(H\) 在该 \(\lambda\) 处的雅可比。分三种情形。
+
+1. \(\rho(\sigma)>0\)。由萨德定理（Sard's theorem），对几乎所有 \(\alpha\in\mathbb{R}^L\)，0 是 \(H\) 的正则值。
+2. \(\rho(\sigma)=0\) 且 \(J(H,\lambda^*)\) 满秩。0 仍是正则值，超平面 \(\lambda=\lambda^*\) 可以被横截地遇到。
+3. \(\rho(\sigma)=0\) 但 \(J(H,\lambda^*)\) 不满秩。为了横截地穿过 \(\lambda=\lambda^*\)，在式 (16) 右边加上 \(\cos[\gamma(\rho)]\alpha\)，其中
+
+\[
+\gamma(\rho)=\begin{cases}
+-\pi[(\rho/\rho_0)^2-2\rho/\rho_0]/2, & \rho\in[0,\rho_0],\\
+\pi/2, & \rho\in(\rho_0,1].
+\end{cases}
+\]
+
+\(\rho=0\) 时 \(\gamma=0\)，余弦为 1，加上的是 \(\alpha\)。\(\rho\) 从左侧达到 \(\rho_0\) 时 \(\gamma=\pi/2\)，余弦为 0，这项消失。正文说这项在 \(\rho\) 升到 \(\rho_0\) 之后就被去掉。三种情形合在一起，被用来保证主路径存在。情形 3 的附加项写在式 (16) 上，没有再写进式 (16')。
+
+第三个问题是主路径落在紧集内。\(\eta_1(\lambda)>0\) 时 \(x,d,\theta,\phi\gg 0\)。禀赋给定，所以 \(x\) 有上界。Dubey et al.（2005）关于均衡存在的证明被引来说明：\(\lVert\phi\rVert\to\infty\) 的均衡可以改成 \(\lVert\phi\rVert\) 有限的均衡。于是不妨设 \(\lVert\phi\rVert<Q\)。式 (4) 和式 (9) 随之把 \(d\) 和 \(\theta\) 从上界住。\(\pi\) 同样有上界；若某个 \(\pi_j\to 0\)，对 \(\theta_j\) 的需求会趋向无穷，所以 \(\pi\gg 0\)。式 (4) 与式 (10) 把每个 \(K_{sj}\) 限制在 \([0,1]\)。主路径因此被困在紧集里。\(Q\) 的存在是引用，本文没有重证。
+
+第四个问题是把 \(\rho\) 写成显式。间接效用 \(V(\sigma)=\max_{\bar y}U(\bar y,\sigma)\)。包络定理给出 \(\nabla_\sigma V=\nabla_\sigma U\)，取在 \(\bar y=\bar y^*(\sigma)\)。\(\nabla_\sigma Z_i\) 归约到 \(\nabla_\sigma\bar y\)。再由隐函数定理，
+
+\begin{equation}
+\nabla_\sigma\bar y=-\big(\nabla_{\bar y}^2 U\big)^{-1}\nabla_{\bar y\sigma}^2 U. \tag{18}
+\end{equation}
+
+于是
+
+\[
+\rho^2(\sigma)=(\nabla_\sigma V)'\big(I_{\bar k+1}-T(T'T)^{-1}T'\big)\nabla_\sigma V,
+\]
+
+\(I_{\bar k+1}\) 是 \(\bar k+1\) 阶单位矩阵。这是单位化之后的 \(\nabla_\sigma V\) 到列空间 \(\Omega\) 的距离平方。\(T'T\) 奇异时这个显式不能用，与雅可比不满秩的情形是同一类退化，正文没有另给广义逆。
+
+沿着这条路径得到的是式 (11) 的解，不一定是均衡，除非式 (12') 与式 (13') 成立。图 1 是示意图，没有刻度。路径 I 和路径 II 都被画成从点 \(A\) 出发，正文注明二者只能有一条。路径 I 走到想要的均衡 \(E^*\)。若出现路径 II，并在 \(E_1\) 违反式 (12') 或式 (13')，就把 \(E_1\) 改成 \(E_1'\)，不必沿着线段 \(E_1E_2\) 前进，再筑一道墙，使从 \(E_1'\) 出发的牛顿校正走到 \(E_2\)，而不是退回 \(E_1\)。两条条件的处理被说成类似，下文只写式 (12')。
+
+家户 \(i\) 违反式 (12')，意味着存在 \(s,j\) 使
+
+\begin{equation}
+\text{(i) }\bar F_{sj}^i<\bar{\mathscr{D}}_s^i-\kappa_1,
+\qquad
+\text{(ii) }N_{sj}^i-D_{sj}^i>\kappa_2. \tag{19}
+\end{equation}
+
+要重新满足，就把违约 \(D_{sj}^i\) 提高，例如提高到 \(\bar F_{sj}^i=\bar{\mathscr{D}}_s^i-\kappa_1\)，或提高到 \(N_{sj}^i-D_{sj}^i=\kappa_2\)。交付率因此下降：
+
+\[
+K_{sj}'=K_{sj}-\frac{\sum_{i\in H_0}\zeta_{sj}^i}{\sum_{i\in\mathbb{H}}N_{sj}^i}.
+\]
+
+\(H_0\) 是违反式 (12') 的家户集合，\(\zeta_{sj}^i\) 是 \(D_{sj}^i\) 的增量。分母里的 \(N_{sj}^i\) 按后文使用方式是家户 \(i\) 的承诺 \(R_{sj}\phi_j^i\)：\(E_1'\) 处令 \(N_{sj}^i(\vartheta')=R_{sj}\phi_j^i(\vartheta')\)。定义式旁边又印了一个 \(\sum_{i\in\mathbb{H}}\)，若把求和读进 \(N_{sj}^i\) 本身，指标 \(i\) 就同时是自由指标和求和指标。按交付率的会计恒等式，分子是违约增量之和，分母应是该资产在该状态的承诺总量。笔记按这个恒等式阅读，不把求和号再乘一次。
+
+把 \(\phi_j^i\) 看成 \(\vartheta=\mathrm{vec}\,K\) 的函数。在 \(\vartheta'=\mathrm{vec}\,K'\) 做一阶近似，
+
+\[
+\phi_j^i(\vartheta')\approx\phi_j^i(\vartheta)+\sum_{k=1}^{S\times J}\frac{\partial\phi_j^i}{\partial\vartheta_k}(\vartheta_k'-\vartheta_k),
+\]
+
+偏导都用式 (18) 计算。\(E_1'\) 处的违约取
+
+\[
+(D_{sj}^i)'=N_{sj}^i(\vartheta')-\kappa_2,\quad i\in H_0;
+\qquad
+(D_{sj}^i)'=D_{sj}^i,\quad i\notin H_0.
+\]
+
+购买组合用同样的一阶近似。记 \(\bar N_{sj}=\sum_i N_{sj}^i\)，\(\bar N_{sj}'=\sum_i N_{sj}^i(\vartheta')\)。若 \(\bar N_{sj}'\le\bar N_{sj}\)，搜索区间 \(\Delta_{sj}=[0,K_{sj}']\)；否则 \(\Delta_{sj}=[K_{sj}',K_{sj}'']\)，其中 \(K_{sj}''=K_{sj}-\epsilon\)，\(\epsilon>0\) 是预先取的小数。\(\Delta=\prod_{s,j}\Delta_{sj}\)。
+
+算法 1 从一个给定的式 (16) 的解 \(E_1\) 出发，造出一个均衡。
+
+- 第 1 步：若式 (12') 与式 (13') 在 \(E_1\) 成立，停止并输出 \(E_1\)。
+- 第 2 步：把 \(E_1\) 改成 \(E_1'\)。
+- 第 3 步：从 \(E_1'\) 出发，用牛顿法在 \(\Delta\) 里找同伦 (16) 的零点 \(\bar E_1\)。
+- 第 4 步：令 \(E_1=\bar E_1\)，回到第 1 步。
+
+它生成序列 \(\{\bar E_k\}_{k\ge 1}\)。
+
+定理 2 的对象是这个序列。结论：序列收敛到一个 \(\kappa\)-均衡。证明在附录，针对的是算法 0；算法 0 没有定义。证明还把同伦零点写成式 (16) 的解。脚注 10 说，用到整个经济时，算法 1 第 3 步里的式 (16) 应改成式 (20)。
+
+附录的论证如下。无论哪一种分支，\(\Delta_{sj}\) 都含在 \([0,K_{sj}'']\) 里，所以只证在 \([0,K_{sj}'']\) 上搜索时的收敛即可。设资产 \(j\) 在状态 \(s\) 的理性预期交付率是 \(\tilde K_{sj}\)。由假设 1，家户在状态 \(s\) 的消费落在某个闭区间 \(I\) 内，因而 \(\bar{\mathscr{D}}_s\) 在 \(I\) 上一致连续：对给定的 \(\kappa_1\)，存在 \(\kappa_3>0\)，使 \(|x_s-x_s'|<\kappa_3\) 时 \(|\bar{\mathscr{D}}_s(x_s)-\bar{\mathscr{D}}_s(x_s')|<\kappa_1\)。设在 \(x_s^0\) 处 \(\bar F_{sj}=\bar{\mathscr{D}}_s\)。由式 (19) 的 (i) 得到 \(x_s^0-x_s>\kappa_3\)；再与 (ii) 合在一起，得到违约增量 \(\zeta_{sj}>\kappa_0=\min\{\kappa_2,\kappa_3\}\)。取
+
+\[
+\epsilon=\frac{\kappa_0}{\widetilde{H}\,Q\,R_{sj}}.
+\]
+
+则 \(\tilde K_{sj}\) 落在 \([0,U_1]\) 内，\(U_1=K_{sj}''\)。算法生成的 \(\{\bar E_k\}\) 因此对应一个单调下降的上界序列 \(U_{k_{i+1}}=U_{k_i}-\epsilon\)，\(T_1=\{k_i\}\) 是 \(\{k\}\) 的子列，并且 \(\tilde K_{sj}\in[0,U_{k_i}]\)。若违反的是式 (13')，同样得到单调上升的下界 \(L_{\tilde k_{r+1}}=L_{\tilde k_r}+\epsilon\)，\(T_2\) 与 \(T_1\) 不相交，\(\tilde K_{sj}\in[L_{\tilde k_r},K_{sj}'']\)。于是存在 \(l\in T_1\) 和 \(\tilde l\in T_2\)，使在区间 \([L_{\tilde l},U_l]\) 上能找到式 (16) 的、满足式 (12') 与式 (13') 的解，按定义它就是 \(\kappa\)-均衡。
+
+这套步长的方向与会计恒等式一致：承诺总量不超过 \(\widetilde{H}QR_{sj}\) 时，违约至少增加 \(\kappa_0\) 会使交付率至少下降 \(\epsilon\)。排版把分母 \(\widetilde{H}QR_{sj}\) 折到下一行，容易读成乘积；按附录的分式阅读。证明没有写牛顿法在 \(\Delta\) 里一定找得到零点，也没有写从 \(x_s^0-x_s>\kappa_3\) 推出 \(\zeta_{sj}>\kappa_0\) 的中间不等式，只写了 “coupled with”。序列收敛被理解成上下界最终把理性预期夹住，并在某个括号里得到 \(\kappa\)-均衡；没有收敛速率。
+
+### 第 3.2 节：经济的最优惩罚是均衡集合 \(E\) 上的帕累托最优
+
+设 \(E(\lambda)\) 是惩罚水平为 \(\lambda\) 的经济的一个均衡，\(E=\{E(\lambda):\lambda>0\}\)。经济的最优惩罚水平，是指它导致的均衡在 \(E\) 里帕累托最优。这就是引言里「帕累托有效均衡」的正式范围：比较对象只是不同 \(\lambda\) 的均衡，不是全部可行配置，也不是给定资产结构下的约束帕累托有效配置。
+
+同伦 (16') 被改成
+
+\begin{equation}
+\bar H(X)=\bar g(X)-\eta_2(\lambda)\bar g(X_0)+\eta_1(\lambda)\Big(\prod_{i\in\mathbb{H}}\rho_i(\sigma)\Big)\cdot\alpha. \tag{20}
+\end{equation}
+
+在 \(\lambda=\lambda^*\) 区分三种情形。印出的英文是：
+
+1. \(J(\bar H,\lambda^*)\) 不满秩；
+2. \(J(\bar H,\lambda^*)\) 满秩，并且所有 \(\rho_i(\sigma)\) 都不是零（all \(\rho_i(\sigma)\) are not zero）；
+3. \(J(\bar H,\lambda^*)\) 满秩，并且没有一个 \(\rho_i(\sigma)\) 是零（none of \(\rho_i(\sigma)\) is zero）。
+
+任一符合前两种情形的 \(\lambda^*\) 都是经济的最优惩罚水平的候选。把式 (20) 里的乘积 \(\prod_i\rho_i\) 当成式 (16) 里的 \(\rho\)，经济的算法就与单个家户的算法相同。
+
+勘注。情形 2 与情形 3 的字面意思都是每一个 \(\rho_i\neq 0\)。下一句却只把前两种情形当作候选，情形 3 被留在候选之外。与第 3.1 节对照，家户问题里使路径遇到最优水平的是 \(\rho=0\)，\(\rho>0\) 只是正则的延续。乘积 \(\prod_i\rho_i=0\) 当且仅当至少有一个 \(\rho_i=0\)。能使「前两种是候选、第三种不是」与家户那一节同时成立的读法，是情形 2 本来想说「乘积为零而雅可比满秩」，情形 3 是「每个 \(\rho_i\) 都为正」。印出的英文没有写成这个意思。正文也没有证明：\(E\) 上的帕累托最优点一定使某个 \(\rho_i\) 为零，或一定使 \(\bar H\) 的雅可比降秩。单个家户的弗里茨·约翰点是该家户间接效用在 \(Z=0\) 上的极值候选，不必是向量意义上的帕累托点。
+
+### 第 3.3 节：算法 2 收集路径上的效用，算法 3 控制步长
+
+停机标准是 \(\lambda\le\lambda_2\)，其中 \(\lambda_2=\min_{i\in\mathbb{H},s\in\mathbb{S}}\bar{\mathscr{D}}_s^i(\omega^i)\)。正文说，这个水平使每个家户都有激励在任何状态、对任何资产全部违约，因而低于它的惩罚水平都不算最优。搜索因此在 \(\lambda\) 降到 \(\lambda_2\) 时停止。与前面的 \(\lambda_1\) 合在一起，被宣称值得保留的惩罚落在 \([\lambda_2,\lambda_1]\) 这一段；\((\lambda_1,\lambda_0)\) 上是否还可能有最优点，没有单独证明。\(\lambda_1\) 高于全体禀赋点边际效用的最大值，\(\lambda_2\) 是这些边际效用的最小值。
+
+\(\bar\xi(l)\) 表示向量 \(\bar\xi\) 的第 \(l\) 个分量，\(e_k=\lVert\bar H(X_k)\rVert\) 是 \(X_k\) 处的误差，\(\bar u_k^i\) 是 \(X_k\) 对应的家户 \(i\) 的效用。
+
+算法 2：
+
+- 第 0 步：取起点 \(X_0\)。置 \(k=0\)、\(\lambda=\lambda_0\)、\(U_i=\emptyset\)。
+- 第 1 步：若 \(\lambda<\lambda_2\) 则停止，并从 \(\{U_i:i\in\mathbb{H}\}\) 里找出最优惩罚水平。
+- 第 2 步：计算 \(e_k\) 和切向量 \(\vec\upsilon_k\)。
+- 第 3 步：\(U_i\leftarrow U_i\cup\{\bar u_k^i\}\)。
+- 第 4 步：调用算法 0，得到 \(X_{k+1}\)。
+- 第 5 步：令 \(E_1=X_{k+1}\)，再调用算法 0，设输出为 \(X_{k+1}'\)。脚注 10 只说明算法 1 第 3 步应使用式 (20)。
+- 第 6 步：把 \(\{\beta^i:i\in\mathbb{H}\}\) 乘上一个小于 1 的因子。
+- 第 7 步：令 \(X_{k+1}=X_{k+1}'\)，\(\lambda=X_{k+1}(L+1)\)，\(k\leftarrow k+1\)，回到第 1 步。
+
+勘注有三处。第一，算法 0 没有定义。与脚注和两节标题对得上的读法是：第 4 步的预测–校正是算法 3，第 5 步的理性预期修补是算法 1。这是对编号的推断，不是正文的句子。第二，\(U_i\) 里只放入效用水平，没有写入对应的 \(\lambda\) 或配置。第 1 步说从这些集合找出最优惩罚水平，没有写比较规则，也没有写如何从效用数值回到 \(\lambda\)。第三，模型里的 \(\beta\) 是一个正标量，第 6 步写成一家户一个 \(\beta^i\)。缩小因子没有给出数值。
+
+步长被单独处理。步子太大可能跳过最优惩罚，步子太小则计算量过大。设 \(X_0\) 是式 (20) 的零点，该处切向量 \(\vec\upsilon=[\upsilon_1^\top,\upsilon_2]^\top\) 已化成单位向量，\(\upsilon_2\) 是最后一个分量，也就是 \(\lambda\) 方向。若 \(|\upsilon_2|\) 低于阈值 \(\varsigma_1\)，令 \(\upsilon_2'=\mathrm{sgn}(\upsilon_2)\varsigma_2\)，\(\vec\upsilon'=[\upsilon_1^\top,\upsilon_2']^\top\)。\(\varsigma_1\) 与 \(\varsigma_2\) 都小于 1。这样做之后 \(\vec\upsilon'\) 一般不再是单位切向量，正文没有把它重新单位化。
+
+定理 3 的对象是式 (20) 的牛顿校正。结论：存在步长 \(\tau_0\) 和式 (20) 的另一个零点 \(X^*\)，使得无论从 \(X_1=X+\tau_0\vec\upsilon\) 出发，还是从 \(X_1'=X+\tau_0\vec\upsilon'\) 出发，牛顿法都收敛到 \(X^*\)。
+
+附录把式 (20) 的零点写成 \(\lambda\) 的连续函数 \(X=X(\lambda)\)。设 \(X_0=X(\bar\lambda_0)\)，并且对每个 \(\lambda\)，牛顿法在邻域 \(O(X(\lambda),\varepsilon(\lambda))\) 内收敛。由连续性，\(\lim_{\lambda\to\bar\lambda_0^-}\lVert X_0-X(\lambda)\rVert=0\)。于是存在 \(\lambda^*\)，使
+
+\[
+\lVert X_0-X(\lambda^*)\rVert<\frac{\varepsilon(\lambda^*)}{2}-\tau_0,
+\]
+
+其中 \(\tau_0<\varepsilon(\lambda^*)/2\)。这里的 \(\lambda^*\) 是路径上的一个邻近参数，不是最优惩罚。因为 \(\lVert\vec\upsilon\rVert=1\)，
+
+\[
+\lVert X_0+\tau_0\vec\upsilon-X(\lambda^*)\rVert\le\lVert X_0-X(\lambda^*)\rVert+\tau_0<\frac{\varepsilon(\lambda^*)}{2}.
+\]
+
+再由 \(\lVert\vec\upsilon'-\vec\upsilon\rVert\le\varsigma_2\) 和 \(\varsigma_2<1\)，
+
+\[
+\lVert X_0+\tau_0\vec\upsilon'-X(\lambda^*)\rVert
+\le\frac{\varepsilon(\lambda^*)}{2}+\tau_0\varsigma_2<\varepsilon(\lambda^*).
+\]
+
+所以 \(X_0+\tau_0\vec\upsilon'\) 仍落在 \(O(X(\lambda^*),\varepsilon(\lambda^*))\) 里。单侧极限取自较小的 \(\lambda\)，与算法从 \(\lambda_0\) 往下走的方向一致。证明把 \(\lVert\vec\upsilon'-\vec\upsilon\rVert\le\varsigma_2\) 当作已知。两个向量只在最后一个分量上不同，差的绝对值是 \(|\varsigma_2-|\upsilon_2||\)。同号替换且 \(|\upsilon_2|<\varsigma_1\) 时，若 \(\varsigma_1\le\varsigma_2\)，这个差不超过 \(\varsigma_2\)。算例里 \(\varsigma_1=\varsigma_2=0.1\)，不等式成立。若 \(\varsigma_2<\varsigma_1\) 且原分量落在两者之间，差可以大于 \(\varsigma_2\)，证明里的那一步就不再自动成立。
+
+定理 3 被用来实现路径跟踪的预测和校正。算法 3：
+
+- 第 0 步：给定 \(X_k\)、\(\vec\upsilon_k\)、步长 \(\tau\)、误差 \(e_k\)，以及 \(\varsigma_0,\varsigma_1,\varsigma_2\)。
+- 第 1 步：令 \(t=\vec\upsilon_k(L+1)\)。若 \(|t|<\varsigma_1\)，把该分量改成 \(\mathrm{sgn}(t)\varsigma_2\)。
+- 第 2 步：\(X_k'=X_k+\tau\vec\upsilon_k\)。
+- 第 3 步：从 \(X_k'\) 出发，用牛顿法求式 (20) 的零点 \(X_{k+1}\)。
+- 第 4 步：计算 \(X_{k+1}\) 处的误差 \(e_{k+1}\)。
+- 第 5 步：若 \(e_{k+1}>\varsigma_0 e_k\)，令 \(\tau\leftarrow\tau/2\)，回到第 2 步。
+- 第 6 步：输出 \(X_{k+1}\)。
+
+\(\varsigma_0\) 没有被要求小于 1。算例里 \(\varsigma_0=2\)，也就是误差放大到两倍以上才把步长减半。
+
+## 估计与经验
+
+本文没有数据，没有估计量，也没有估计表。唯一的数值结果在第 3.4 节，是一个改编算例。
+
+算例改编自 Dubey et al.（2005）的例 2。差别只有一处：家户 \(i\) 在状态 \(i\) 的禀赋从 0 改成 0.1 单位商品，以便满足假设 1 的严格正禀赋。正文没有重写例 2 的支付矩阵、概率、\(u_0\)、资产种数或其余禀赋。印出来的基准解是：最优惩罚水平为 \(8/7\)；
+
+\[
+\begin{aligned}
+x_1&=(0.35,\ 0.875,\ 0.875)^\top,\\
+x_2&=(0.875,\ 0.35,\ 0.875)^\top,\\
+x_3&=(0.875,\ 0.875,\ 0.35)^\top,
+\end{aligned}
+\]
+
+并且 \(\theta_i=\phi_i=0.375\)。对每个 \(i\in\mathbb{H}\)，家户 \(i\) 在状态 \(i\) 全部违约，在另外两个状态足额交付。交付率 \(K_s=2/3\)，\(s\in\mathbb{S}\)。
+
+这些数字内部的维数要分开看。\(\theta_i\) 与 \(\phi_i\) 被印成标量，所以这个例子里的资产组合不是长向量；与 \(J\) 种资产的一般模型相比，算例至少是把组合印成了一个数。消费是三维向量，同时又有三个状态上的交付率，并且「另外两个状态」说明每个家户面对三个与违约有关的状态。模型里的 \(x\) 是 \(S+1\) 维。若 \(S=3\)，印出的三维向量就没有单独给出第 0 期消费；正文没有说明这三维各是哪一期、哪一状态。\(8/7\) 被称作这个经济的最优惩罚水平，正文没有在本节把它从一阶条件里再推一遍。
+
+算法参数印成一张表，并被称作算法 0 的参数：
+
+| \(\beta\) | \(\varrho\) | \(\lambda_0\) | \(\lambda_1\) | \(\lambda_2\) | \(\varsigma_0\) | \(\varsigma_1\) | \(\varsigma_2\) | \(\rho_0\) | \(\kappa_1\) | \(\kappa_2\) | \(\tau\) |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| \(10^{-3}\) | \(10^{-3}\) | 25 | 15 | 1 | 2 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.05 |
+
+表没有给出 \(\beta\) 的缩小因子、\(a\)、\(V\)、\(c_1\)、\(c_2\)，也没有给出家户在禀赋点上的边际效用，因而没有用这张表验证 \(\lambda_1=15\) 高于最大边际效用、\(\lambda_2=1\) 等于最小边际效用。式 (17) 是否在 \(\lambda_0=25\) 成立，也没有数值检查。
+
+算法得到的惩罚水平是 1.2。消费为
+
+\[
+\begin{aligned}
+x_1&=(0.3315,\ 0.8876,\ 0.8855)^\top,\\
+x_2&=(0.8875,\ 0.3315,\ 0.8854)^\top,\\
+x_3&=(0.8816,\ 0.8816,\ 0.3296)^\top.
+\end{aligned}
+\]
+
+资产组合是 \((\theta_1,\phi_1)=(0.3526,\ 0.3501)\)，\((\theta_2,\phi_2)=(0.3526,\ 0.3503)\)，\((\theta_3,\phi_3)=(0.3532,\ 0.3572)\)。交付率 \((K_1,K_2,K_3)=(0.6575,\ 0.6573,\ 0.6509)\)。脚注 11：要计算 \(\bar y\) 的效用，必须解 \(\max U(\bar y)\) 且约束 \(\pi(\theta-\phi)=0\)，不能把 \(\theta=\phi\) 直接代进 \(U(\bar y)\)。原因是交付率不全等于 1 时，购买和出售对应的边际效用不同。算例的基准解恰好印成 \(\theta_i=\phi_i\)，算法输出的 \(\theta_i\) 与 \(\phi_i\) 并不相等。脚注因此是在提醒如何评价效用，不是说基准解违反了 \(\theta=\phi\)。
+
+正文的判断是：这个解接近真实最优解，从而说明算法有效。并列的数字本身是：惩罚水平 1.2 对 \(8/7\)，九个消费分量对上面的两组三维向量，组合对 0.375，三个交付率对 \(2/3\)。正文没有印出任何一条差、相对误差或效用差。1.2 与 \(8/7\) 不是同一个数。三个交付率都低于 \(2/3\)，印出的最小交付率是 0.6509。消费上，基准解里等于 0.35 的那一个分量，算法分别给出 0.3315、0.3315 和 0.3296。算法没有报告停在哪一次 \(\beta\) 缩小，也没有报告路径上收集到的其他弗里茨·约翰点。第 4 节把同一次实验说成既有效又有效率；有效率没有机时、迭代次数或函数求值次数可以核对。
+
+第 4 节另外两句不增加结果。违约被说成与消费、生产并列的经济活动；模型里没有生产。惩罚水平与市场效率的关系被当作已知，算法是用来计算的。另一条抑制违约的办法是抵押（collateral）：要求资产出售者拿出抵押来支持承诺。抵押水平同样影响市场效率，正文把这件事写成后续工作，本文不算。
+
+## 文献谱系
+
+文献按它在本文论证里的位置分簇，不按年份排。
+
+违约与惩罚的模型选择。Dubey、Geanakoplos and Shubik（2005）是本文的模型来源：资产池、效用惩罚、理性预期下的均衡存在、精炼均衡，以及 \(\lVert\phi\rVert\) 可以取有限的那一步证明。第 3.4 节的算例是他们的例 2，只改了状态 \(i\) 上的禀赋。Dubey、Geanakoplos and Shubik（2000）与 Zame（1993）被用来举例：允许违约可以改善福利；Zame 还被用来指出，允许违约有时优于再开新市场。Zame（1993）同时出现在模型选择的句子里。Diamond（1984）、Gale and Hellwig（1985）、Hart and Moore（1998）放在脚注 1，作为本文没有采用的其他违约模型。Geanakoplos（2002）在同一脚注里代表抵押：出售者违约时要交出抵押，抵押数量是支付之外的另一条资产特征；可充当抵押的资源稀缺，因而资产结构内生。脚注把 scarce 印成 scare。第 4 节把抵押水平的计算留作后续，没有用 2002 年那篇的公式。
+
+不完全市场的最优性为什么不能直接拿来用。Borch（1962）被用来说明，帕累托有效需要完全的市场结构。Hart（1975）是两期纯交换经济里的例证。Magill and Quinzii（1996）的定理 11.6 被用来说明：对几乎所有禀赋结构，市场不完全时均衡达不到帕累托有效。Diamond（1967）引入约束帕累托有效；Stiglitz（1982）被用来说明，经济里不止一种商品时，连这种较弱的最优性也达不到。同一脚注还列举 Geanakoplos（1986）和 Levine and Zame（2002）。书目里 1986 年的条目是 Geanakoplos and Polemarchakis，不是 Geanakoplos 独著。这簇文献的角色是给「本文不把均衡的帕累托有效理解成通常的那一种」提供理由，不是本文定理的假设。
+
+路径跟踪的算法谱系。Allgower and Georg（1993）、Eaves（1972）、Eaves and Schmedders（1999）、Scarf（1973）是路径跟踪的一般来源。Brown、DeMarzo and Eaves（1996）是它在不完全资产市场一般均衡（GEI）里计算均衡的应用，本文的同伦不是那一篇的同伦。Kellogg、Li and Yorke（1976）与 Smale（1976）被称作路径跟踪的变体。本文自己的同伦是式 (16') 和式 (20)，萨德定理、横截性和紧性论证写在第 3.1 节，不把存在性算到这几篇头上。
+
+书目里有条目、正文没有引用的，是 Mas-Colell（1985）、Qiu（2011）和 Zhang、Zhang and Breece（2011）。后两篇是本刊 2011 年的文章。它们不进入本文的模型、算法或算例。书目拼写也有几处只在参考文献里出现：Mas-Colell 印成 Mas-Collel；Scarf 的名字印成 Hebert；Diamond（1967）的期刊印成 Americian Economic Review；Kellogg、Li and Yorke 里的 Li 印成 Tianyan Li、Kellogg 印成 Bruce。这些条目都没有在正文里另给一个角色。
+
+## 明确不覆盖
+
+本文不证明允许违约的均衡存在，也不证明 \(\lVert\phi\rVert\) 有限；两处都引用 Dubey et al.（2005）。它不给出配置集合上的帕累托有效，也不给出 Diamond 意义上的约束帕累托有效。式 (14) 最大化的是家户 1 在均衡对应上的间接效用，第 3.2 节改成全体 \(\rho_i\) 的乘积，但没有一条定理把 \(E\) 上的帕累托最优和这些弗里茨·约翰点等同起来。
+
+各资产的相对惩罚 \(\Lambda_j=ja\lambda\) 是等差数列，算法只选公比尺度 \(\lambda\)。\(a\) 和序号 \(j\) 如何对应养老金、保险和债券，没有数据。商品价格被正规化成 1 之后不再是未知数。多种商品只在脚注 5 里被声明适用，模型没有写。生产没有进入预算或同伦；第 4 节提到生产，只是把违约说成另一类经济活动。抵押只被点名为后续问题。
+
+路径是从 \(\lambda_0\) 的平凡均衡往下走到 \(\lambda_2\) 的一条主路径。正文没有刻画惩罚–均衡对应的其他分支，也没有证明这条路径上的候选已经穷尽 \(E\) 的帕累托点。算法 2 第 6 步的 \(\beta\) 缩小因子、对角占优扰动 \(V\) 和价格扰动 \(c_1,c_2\) 都没有在算例里报告。算例不提供例 2 的其余原始数据，因此 \(8/7\) 不能在本文内部从零再算一遍。没有蒙特卡洛，没有比较其他求解器，也没有机时。
+
+式 (12) 与式 (13) 之间的部分违约没有条件。\(\kappa_1,\kappa_2\) 是任意正数，算例取 0.1，没有讨论 \(\kappa\to 0\) 时 \(\kappa\)-均衡是否回到理性预期均衡。\(\eta_1\) 的四个系数没有显式。政府干预解释只覆盖 \(\beta\)，没有公共预算或税收。
+
+## 阅读路径
+
+先读第 1 节对「帕累托有效均衡」的限定，再读第 3.2 节的集合 \(E\)，否则会把最优惩罚理解成通常的帕累托最优。然后读第 2.1 节到定理 1：效用惩罚、假设 1、式 (2) 至式 (5) 的障碍，以及需求可微靠哪一块海森矩阵。第 2.2 节的式 (12')、式 (13') 是算法真正检查的条件；读的时候记下 \(D\) 是违约量、\(F_{sj}\) 的符号与文字不一致。
+
+第 3.1 节按四个问题读：平凡起点和式 (17)，式 (16') 的同伦，三种横截情形，以及 \(\rho^2\) 的投影公式。算法 1 和定理 2 的附录放在一起，才能看到 \(\epsilon=\kappa_0/(\widetilde{H}QR_{sj})\) 是交付率的步长，不是乘积。第 3.2 节的三种情形先按印出的英文读，再看它们与「前两种才是候选」是否同义。算法 2、算法 3 和定理 3 是实现；算法 0 的两处调用不要当成另一个已证程序。最后用第 3.4 节的两组数字对照 \(8/7\) 与 1.2，第 4 节不再提供新的命题。
+
+## 术语对照
+
+| 中文 | English | 备注 |
+|---|---|---|
+| 违约 | default | 本文 \(D_{sj}\) 是违约量，不是交付量 |
+| 资产池 | pool | 资产被看成池子；交付率由池子的交付与承诺决定 |
+| 交付率 | delivery rate | \(K_{sj}\) |
+| 惩罚率 | penalty rate | \(\Lambda_j=ja\lambda\)，对所有状态相同 |
+| 惩罚水平 | penalty level | 标量 \(\lambda\)；引言把它看作违约的价格 |
+| 理性预期 | rational expectations | 关键词印成单数 rational expectation |
+| 路径跟踪 | path-following | |
+| 同伦 | homotopy | 式 (16)、(16')、(20) |
+| 内点法 | interior-point method | 用来处理边界和不等式，并严格化凹性 |
+| 阿达马积 | Hadamard product | \(K\odot R\) |
+| 精炼均衡 | refined equilibrium | 只作为 \(\beta\to 0\) 的解释被提到，定义在 Dubey et al.（2005） |
+| \(\kappa\)-均衡 | \(\kappa\)-equilibrium | 式 (11) 的解再满足式 (12')、式 (13') |
+| 弗里茨·约翰点 | Fritz John point | 式 (15) 的可行点 |
+| 约束帕累托有效 | constrained Pareto efficiency | 本文的最优性不是这一个概念 |
+| 抵押 | collateral | 只出现在脚注 1 和第 4 节的后续工作里 |
+| 平凡均衡 | trivial equilibrium | \(\lambda_0\) 处没有交易、没有违约的起点 |
+
+术语表里已有的词，本篇没有用到另一套中文。帕累托有效在本篇始终指 \(E\) 上的那种，不另造简称。
+
+## 来源定位
+
+PDF 为 `papers/ma-2013-the-optimal-price-of-default.pdf`。刊头、标题星号、匕首、两处院系拼写和摘要在期刊页 129。假设 1、式 (1) 至式 (4) 在第 2.1 节，期刊页 132–133。障碍 \(\varphi\)、\(\log\) 的二次替换、定理 1 和式 (5) 至式 (8) 在期刊页 134–135。式 (9) 至式 (13') 在第 2.2 节，期刊页 135–136。式 (14) 至式 (18) 和式 (16') 在第 3.1 节，期刊页 136–140。图 1、式 (19)、算法 1 和定理 2 在期刊页 140–141。式 (20) 和第 3.2 节的三种情形在期刊页 142。算法 2、算法 3 和定理 3 在期刊页 142–143。第 3.4 节的参数表和两组解在期刊页 143–144。定理 2 的 \(\epsilon\) 分式和定理 3 的邻域估计在附录，期刊页 144–146。

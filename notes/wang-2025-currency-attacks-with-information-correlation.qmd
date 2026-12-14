@@ -1,0 +1,321 @@
+---
+title: "信息相关下的货币攻击"
+subtitle: "Wang, Annals of Economics and Finance (2025)"
+description: "支付沿用 Morris and Shin（1998），信息改成联合正态上的相关系数。钉住汇率决定战略互补是否出现、触发攻击的是高信号还是低信号，以及对称均衡是一个还是三个。"
+date: 2025-11-01
+categories: [AEF2025, 货币攻击, 信息相关]
+paper-id: wang-2025-currency-attacks-with-information-correlation
+lang: zh-CN
+---
+
+## 导览
+
+| 项目 | 内容 |
+|---|---|
+| 作者 | Rongyu Wang（School of Business, Qilu Institute of Technology；School of Economics, University of Edinburgh）。首页电邮 rywanginf@outlook.com。姓名与单位以 PDF 首页署名行为准 |
+| 出处 | *Annals of Economics and Finance*，第 26 卷第 2 期，2025 年，期刊页 825–852。刊头印 26-2, 825–852 (2025)，与书目卷期一致 |
+| DOI | 官方记录未见 DOI。首页印有 1529-7373/2025，这是刊号而不是 DOI。原文：<http://aeconf.com/Articles/Nov2025/aef260211.pdf> |
+| 日期 | 2025-11-01（期次为 2025 年 11 月，日未知，取该月 1 日） |
+| 页数 | 28（`pdfinfo`；与期刊页 825–852 一致） |
+| 分类 | 首页印 JEL F31、D82。关键词：Currency attack；Information correlation |
+
+本文把第二代货币攻击（second-generation currency attack）里的支付结构留在 Morris and Shin（1998），把信息结构换成联合正态上的相关系数，用来刻画联合起来的小交易者与一名大交易者之间的信息相关（information correlation）。作者要说明三件事：两人不必协调，战略替代可以出现；信号低于某一门槛并不注定引发攻击；信息相关的松紧会改变协调的意愿，从而改变攻击有多难。PDF 标题 *Currency Attacks with Information Correlation* 与指定篇名一致，作者只有 Rongyu Wang。全文无估计、无校准数字。编号结果是命题 1–3 与引理 1–3；第 3.1 节在命题 1 之前还有一条未编号的战略互补充要条件。
+
+## 问题与模型
+
+### 第 1 节要换掉的是信息结构，不是支付
+
+第 1 节从 Corsetti 等（2004）的观察写起：货币攻击里可以同时有小交易者和大交易者。大交易者规模大，通常有信息优势。作者用 2021 年 GameStop 事件作类比：小交易者联合之后可以在信息上接近大交易者。类比不进入模型。模型里只有两类参与人：已经联合成一方的小交易者，以及一名大交易者。
+
+支付采用 Morris and Shin（1998）。那篇文章用全局博弈（global game）把共同知识加上各自的噪声，从而把货币攻击收成唯一均衡，并强调攻击由信息支撑的预期发动。作者认为，那种加法分解只是把共同知识机械地连到私人信号上，不能表示「各自独立研究、结论有重叠、重叠程度可松可紧」的信息相关。本文用统计相关系数表示这种重叠。\(\rho\) 是外生参数，不是从共同冲击和噪声反推出来的。
+
+作者预先陈述后文的定性结论，方便和第 3、4 节对照。在新的信息结构下，博弈不必是战略互补（strategic complements）。钉住汇率够高，互补才打开，两人愿意协调；不够高，可以出现战略替代（strategic substitutes）。即便已经是互补，钉住汇率仍决定均衡个数：低于某一门槛时，信息相关收紧会改变私人信息的同质程度，可以收到唯一均衡；高于该门槛时，高钉住本身就刺激协调，任何相关程度都可以有多重均衡。私人信息精度对攻击难度的影响也要看钉住汇率：钉住够高，精度提高有助于协调；不够高，精度提高无助于协调。信息相关对攻击难度的影响，作者在导言里说不依赖钉住汇率的高低，而依赖信息结构属于哪一类：有的结构在相关收紧后更难攻击，有的更容易。第 4.1 节把这个说法收成引理 1 的两个分支。时间上，作者认为私人信息会越来越同质，相关会越来越紧。
+
+文献定位放在第 1 节末。第二代文献指用自我实现预期（self-fulfilling expectations）解释攻击的研究，综述指向 Burnside、Eichenbaum and Rebelo。Morris and Shin（1998）是其中把信息写成全局博弈的标准做法，并进入 Veldkamp（2023）一类教科书。Sbracia and Zaghini（2001）、Corsetti 等（2004）、Tarashev（2007）、Morris and Yildiz（2019）、Duley and Gai（2023）被作者归入同一方法，并称其结果彼此一致。本文换信息结构，以便在同一支付下和 Morris and Shin（1998）比较。技术上，本文是 Wang（2016）博士论文的延伸：那篇论文在战略互补博弈里做信息相关，本文把同一信息结构放进货币攻击。路线图：第 2 节模型，第 3 节求解，第 4 节比较静态，第 5 节结论。
+
+### 第 2 节：联合之后才和大交易者博弈
+
+小交易者是可数集，分成类型，类型 \(i\) 的人口比例 \(\beta_i\in(0,1)\)。类型 \(i\) 的信号 \(\varepsilon_i\) 服从正态，文中写成 \(N(0,\sigma_i)\)，各类型独立同分布。全体小交易者的信号是加权和 \(\varepsilon=\sum_i\beta_i\varepsilon_i\)，从而方差 \(\sigma^2=\sum_i\beta_i^2\sigma_i^2\)。因为 \(\beta_i\in(0,1)\)，作者写 \(\sigma^2<\sum_i\sigma_i^2\)，并据此说联合使信号比各自单干更精确。大交易者的信号 \(\varepsilon^\ast\sim N(0,\sigma^\ast)\)，文中同样把括号里的第二个参数叫成与方差 \(\sigma^{\ast 2}\) 并列。
+
+勘注：同一页先用方差下降表示联合后更精确，紧接着又写「\(\sigma^2\) 越高，信号越精确」。两句不能同时成立。后文条件分布把 \(\varepsilon/\sigma\)、\(\varepsilon^\ast/\sigma^\ast\) 放进标准化残差，\(\sigma\)、\(\sigma^\ast\) 在公式里起的是标准差的作用，而 \(N(0,\sigma)\) 的写法又和「方差为 \(\sigma^2\)」混用。下文凡写精度，都只复述作者在该处的用词，不把 \(\sigma\) 的升降自行换成「更精确」。
+
+作者对精度的均衡叙述是：小交易者若比大交易者更不精确，大交易者认为对方不够格，战略互动不会发生；小交易者也不可能更精确，因为大交易者资源和专业程度更高，联合所能达到的精度停在与大交易者相同的那一点。于是均衡里双方信号分布相同，互动在这个精度上发生。后文对称均衡把这个想法用成 \(\sigma=\sigma^\ast\) 的情形，但命题的书写常常仍保留两套符号。
+
+双方信号再合成联合正态 \(f(\varepsilon,\varepsilon^\ast)\)，\((\varepsilon,\varepsilon^\ast)\sim N(0,0,\sigma,\sigma^\ast,\rho)\)。\(\rho\) 是信息相关的度量，作者预期 \(\rho\in[0,1]\)：各自取得状态信息之后对状态的判断方向一致，但这个一致并不是公共知识。小交易者的信息结构记为 \((\rho,\sigma)\)，大交易者的记为 \((\rho,\sigma^\ast)\)。
+
+无政府干预时，小交易者面对的汇率是条件密度的倒数，不是货币模型里解出来的影子汇率：
+
+\[
+h(\varepsilon,\varepsilon^\ast)
+=\frac{1}{\sigma^\ast\sqrt{2\pi(1-\rho^2)}\,f(\varepsilon^\ast\mid\varepsilon)}
+=\exp\left\{\frac12\left(\frac{\varepsilon^\ast/\sigma^\ast-\rho\varepsilon/\sigma}{\sqrt{1-\rho^2}}\right)^2\right\}.
+\]
+
+大交易者面对的是把两个信号对调后的 \(h(\varepsilon^\ast,\varepsilon)\)，分母里的边际尺度换成 \(\sigma\)。\(h\) 在条件残差为零时取到最小，残差的绝对值越大 \(h\) 越大。作者说：对小交易者，更高的 \(\varepsilon\) 是否对应更强的经济（更高的 \(h\)），取决于 \(\varepsilon\) 与 \(\varepsilon^\ast/\rho\) 的相对大小；对大交易者，取决于 \(\varepsilon^\ast\) 与 \(\varepsilon/\rho\) 的相对大小。这句话把 \(\sigma,\sigma^\ast\) 略掉了。按上式对 \(\varepsilon\) 求导，在 \(\rho>0\) 时 \(\partial h/\partial\varepsilon\) 的符号与标准化残差相反，比较的是 \(\varepsilon\) 和 \((\sigma/(\rho\sigma^\ast))\varepsilon^\ast\)，不只是 \(\varepsilon\) 和 \(\varepsilon^\ast/\rho\)。
+
+政府一开始把汇率钉在 \(\bar e\)，并且
+
+\[
+\bar e\ge\max\bigl\{h(\varepsilon,\varepsilon^\ast),\,h(\varepsilon^\ast,\varepsilon)\bigr\}
+\quad\text{对所有 }(\varepsilon,\varepsilon^\ast).
+\]
+
+因此钉住不低于任何状态下的无干预汇率。双方行动都是二元的：卖空一单位货币，或者不攻击。若攻击且政府放弃钉住，收益是汇率下降减去交易成本（transaction cost）\(t\)。正文此处写小交易者的收益为 \(\bar e-h(\varepsilon,\varepsilon^\ast)-t\)，大交易者的为 \(\bar e-h(\varepsilon^\ast,\varepsilon)-t\)。若钉住守住，攻击者只付 \(t\)，收益为 \(-t\)。不攻击则收益为零。
+
+勘注：同节稍后把小交易者在给定 \(\varepsilon\) 时的攻击收益写成 \(k(\varepsilon^\ast)=\bar e-h(\varepsilon^\ast,\varepsilon)-t\)（用的是对调后的 \(h\)），大交易者写成 \(k(\varepsilon)=\bar e-h(\varepsilon,\varepsilon^\ast)-t\)。期望收益积分也沿用这组对调。式 (1)、式 (2) 由积分而不是由前面那一句文字推出。后文均衡条件应读积分和式 (1)、式 (2)，不要读前面那一句标签。
+
+政府守住钉住得到价值 \(v>0\)，同时承担成本。成本 \(c(\alpha,\varepsilon,\varepsilon^\ast)\) 对攻击强度 \(\alpha\) 连续且递增，对两个信号递减。博弈被指定成对称的，作者只做对称均衡。在对称均衡里，小交易者中选择攻击的比例，等于大交易者攻击的概率，所以成本可以共用一个 \(\alpha\)。政府放弃钉住的收益是 0，防守的收益是 \(v-c(\alpha,\varepsilon,\varepsilon^\ast)\)。
+
+时序：自然从 \(f(\varepsilon,\varepsilon^\ast)\) 抽取信号；交易者在决策时看不到对方的信号；政府看到实现的攻击比例或攻击概率 \(\alpha\)；正文又写，政府与双方最终都得知 \((\varepsilon,\varepsilon^\ast)\)。决策阶段各自只看自己的信号，这一点由后文「结束前小交易者观察不到 \(\varepsilon^\ast\)」保住。
+
+沿用 Morris and Shin（1998）的平局规则，正文标为 Assumption：交易者在攻击与不攻击之间无差异时选择不攻击；政府在防守与放弃之间无差异时选择放弃。
+
+给定 \((\varepsilon,\varepsilon^\ast)\)，令 \(a(\cdot)\) 为使 \(c(\alpha,\varepsilon,\varepsilon^\ast)=v\) 的那个 \(\alpha\)。它同时被解释成迫使政府放弃的小交易者临界质量（critical mass），以及迫使政府放弃的大交易者临界概率。政府的最优策略是：仅当 \(\alpha\) 不低于这个临界值时放弃钉住；对称均衡里两个写法的临界值应当相等。
+
+作者接着把临界质量指定成平方差，而不是从储备或外汇市场推出来：\(a(\varepsilon,\varepsilon^\ast)=\varepsilon^2-\varepsilon^{\ast 2}\)，以及 \(a(\varepsilon^\ast,\varepsilon)=\varepsilon^{\ast 2}-\varepsilon^2\)。这个函数可以落在 \([0,1]\) 之外。给定 \(\varepsilon\)，事件 \(A(\varepsilon^\ast)\) 表示大交易者的信号落在使政府放弃的区域
+
+\[
+\int_{-\infty}^{+\infty}\pi(\varepsilon^\ast)\,f(\varepsilon^\ast\mid\varepsilon)\,d\varepsilon^\ast\ge a(\varepsilon^\ast,\varepsilon),
+\]
+
+其中 \(\pi(\varepsilon^\ast)\) 是大交易者信号为 \(\varepsilon^\ast\) 时小交易者攻击的比例。\(\min x^\ast\) 与 \(\max x^\ast\) 是给定 \(\varepsilon\) 时这个积分方程的解。对调后，\(\pi(\varepsilon)\) 是小交易者信号为 \(\varepsilon\) 时大交易者的攻击概率，\(\min x\) 与 \(\max x\) 类似定义。作者再把这些边界收成一个矩形：政府在交易者攻击时必定放弃钉住的策略区域是 \([-\bar x,\bar x]\times[-\bar x^\ast,\bar x^\ast]\)。
+
+小交易者在只看到 \(\varepsilon\) 时的期望攻击收益是
+
+\[
+u=\int_{-\infty}^{x^\ast}\bigl[\bar e-h(\varepsilon^\ast,\varepsilon)\bigr]f(\varepsilon^\ast\mid\varepsilon)\,d\varepsilon^\ast-t,
+\]
+
+大交易者在只看到 \(\varepsilon^\ast\) 时是把积分上限换成 \(x\)、被积信号对调后的 \(u^\ast\)。不攻击可以保证零收益，所以攻击当且仅当期望收益严格为正。若政府使用上述策略，则一期均衡策略是：\(u>0\) 时 \(\pi=1\)，\(u\le 0\) 时 \(\pi=0\)；大交易者对 \(u^\ast\) 同样处理。
+
+勘注：积分下限印成 \(-\infty\)，但第 3 节式 (1) 的右端是 \(2x^\ast\) 而不是发散项。\(h\cdot f\) 等于常数 \(1/(\sigma^\ast\sqrt{2\pi(1-\rho^2)})\)，从 \(-\infty\) 积到 \(x^\ast\) 并不收敛。右端的 \(2x^\ast\) 只在积分区间改成对称的 \([-x^\ast,x^\ast]\) 时才与这个常数相符。后文把政府放弃钉住的区域也收成关于原点对称的矩形，和「从 \(-\infty\) 积起」不是同一个集合。
+
+## 识别或主要命题
+
+第 3 节不给闭式最优反应，只从无差异条件讨论斜率、触发攻击的信号方向，以及对称均衡的个数。第 4 节对均衡门槛做比较静态。没有识别意义下的估计量；「识别」在这里就是这些命题和引理所固定的对象：战略互补是否成立、攻击区域在门槛的哪一侧、均衡个数，以及 \(\rho\)、\(\sigma\)、\(\bar e\)、\(t\) 怎样移动门槛 \(r\)。
+
+### 无差异条件：式 (1) 与式 (2)
+
+给定大交易者的策略 \(x^\ast\)，小交易者的策略 \(x\) 使 \(u=0\)。正文把该式改写成
+
+\[
+\bar e\left[
+\Phi\left(\frac{x^\ast/\sigma^\ast-\rho\, x/\sigma}{\sqrt{1-\rho^2}}\right)
+-\Phi\left(\frac{x^\ast/\sigma^\ast+\rho\, x/\sigma}{\sqrt{1-\rho^2}}\right)
+\right]
+=\frac{2x^\ast}{\sigma^\ast\sqrt{2\pi(1-\rho^2)}}+t.
+\tag{1}
+\]
+
+给定 \(x\)，大交易者的 \(x^\ast\) 满足对调后的式 (2)，右端换成 \(2x/(\sigma\sqrt{2\pi(1-\rho^2)})+t\)。双方被写成对称的，最优反应 \(x(x^\ast)\) 与 \(x^\ast(x)\) 也被预期为对称，所以后文只分析一方。式 (1)、式 (2) 没有解析解，作者转而讨论最优反应的斜率。
+
+勘注：第 3.2 节定义的 \(F(r)\) 是 \(\Phi(a)-\Phi(-b)\)，而式 (1) 印出来的是 \(\Phi(a)-\Phi(b)\)，第二个标准正态cdf的自变量没有负号。对称点上 \(a=(r/\sigma)\sqrt{(1-\rho)/(1+\rho)}\)，\(b=(r/\sigma)\sqrt{(1+\rho)/(1-\rho)}\)，\(\Phi(a)-\Phi(-b)\) 才是 \(\varepsilon^\ast\mid\varepsilon=r\) 落在 \([-r,r]\) 内的概率。均衡个数用的是 \(F\)，不是式 (1) 的字面左端。另外，若左端是这个概率、右端是把常数 \(h f\) 在长度为 \(2r\) 的区间上积分再除以 \(\bar e\)，线性项系数应为 \(2/(\bar e\sigma\sqrt{2\pi(1-\rho^2)})\)。正文印出的系数是 \(\frac{1}{\bar e\sigma}\sqrt{2/(2\pi(1-\rho^2))}\)，比该积分少一个 \(\sqrt{2}\)。下面按各命题自己印出的式子叙述，不把两处强行合成一个式子。
+
+### 第 3.1 节与命题 1：互补是有条件的
+
+对式 (1) 用隐函数定理，得到 \(\partial x/\partial x^\ast\)。小交易者呈战略互补，当且仅当在矩形 \([-\bar x,\bar x]\times[-\bar x^\ast,\bar x^\ast]\) 上，
+
+\[
+\left[
+\Phi\left(\frac{x/\sigma-\rho x^\ast/\sigma^\ast}{\sqrt{1-\rho^2}}\right)
+-\Phi\left(\frac{x/\sigma+\rho x^\ast/\sigma^\ast}{\sqrt{1-\rho^2}}\right)
+\right]
+\left[
+\Phi\left(\frac{x/\sigma-\rho x^\ast/\sigma^\ast}{\sqrt{1-\rho^2}}\right)
++\Phi\left(\frac{x/\sigma+\rho x^\ast/\sigma^\ast}{\sqrt{1-\rho^2}}\right)
+-\sqrt{\frac{2}{\bar e^{\,2}\pi}}
+\right]>0.
+\]
+
+第一个括号在 \(xx^\ast>0\) 时为正：把它化简就是 \(-x^\ast x<x^\ast x\)。因此在同号策略上，互补还要求第二个括号为正，也就是钉住汇率高于
+
+\[
+\frac{\sqrt{2/\pi}}{\Phi\left(\frac{x/\sigma-\rho x^\ast/\sigma^\ast}{\sqrt{1-\rho^2}}\right)+\Phi\left(\frac{x/\sigma+\rho x^\ast/\sigma^\ast}{\sqrt{1-\rho^2}}\right)}.
+\]
+
+命题 1 把这个要求加强成在整个矩形上取最大。对象是同号策略 \((x,x^\ast)\)。假设是 \((x,x^\ast)\) 落在上述矩形内、\(xx^\ast>0\)，并且 \(\bar e\) 严格大于该分式在矩形上的最大值。结论是博弈呈战略互补。直观说法是：钉住很高时，攻击的利润够双方分享，为了提高攻击成功的可能，双方愿意协调。Morris and Shin（1998）的博弈只有互补；这里互补被钉住汇率开关。
+
+正文在命题 1 的文字解释里把 pegged exchange rate 写成 pegged interest rate。这是用词滑移，模型里的 \(\bar e\) 从第 2 节起就是钉住汇率，不是利率。战略替代没有单独的命题编号：它是命题 1 的条件不成立时，第 3.1 节那条充要条件允许斜率变负的情形。导言说「某些情形下可以出现战略替代」，指的就是这一支，而不是另一个已证明的替代博弈。
+
+### 第 3.2 节与命题 2：高信号或低信号
+
+在互补且对称的前提下，均衡记为 \((r,r)\)，由式 (1) 收成
+
+\[
+F(r)=\frac{1}{\bar e\sigma}\sqrt{\frac{2}{2\pi(1-\rho^2)}}\,r+\frac{t}{\bar e},
+\]
+
+其中
+
+\[
+F(r)=\Phi\left(\frac{1}{\sigma}\sqrt{\frac{1-\rho}{1+\rho}}\,r\right)
+-\Phi\left(-\frac{1}{\sigma}\sqrt{\frac{1+\rho}{1-\rho}}\,r\right).
+\]
+
+\(F'(r)>0\) 对全体实数 \(r\) 成立；\(F''(r)>0\) 当 \(r<0\)，\(F''(r)<0\) 当 \(r>0\)。\(F\) 先凸后凹，后文用来数直线与 \(F\) 的交点。
+
+命题 2 的对象是已经呈战略互补的对称均衡 \((r,r)\)，且 \((r,r)\) 落在矩形内。记标准正态密度为 \(\varphi\)，定义
+
+\[
+\tau(r)=\sqrt{\frac{2}{\pi}}\Bigg/
+\left[
+\varphi\left(\frac{1}{\sigma}\sqrt{\frac{1-\rho}{1+\rho}}\,r\right)(1-\rho)
++\varphi\left(-\frac{1}{\sigma}\sqrt{\frac{1+\rho}{1-\rho}}\,r\right)(1+\rho)
+\right].
+\]
+
+\(\varphi\) 是偶函数，负号不改变函数值。结论：若 \(\bar e>(<)\,\tau(r)\)，则当 \(\varepsilon\) 或 \(\varepsilon^\ast>(<)\,r\) 时，相应的一方攻击，政府放弃钉住。
+
+附录 A.1 的理由是定义 \(G(s)=F(s)-(1/\bar e)[c\,s+t]\)，使均衡门槛满足 \(G(r)=0\)，再计算 \(\partial G/\partial s\)。导数为正当且仅当 \(\bar e\) 高于把 \(r\) 换成 \(s\) 之后的 \(\tau(s)\)。作者把「导数为正」直接说成「信号高于门槛才攻击」。这一步在 \(G\) 只有一个根且导数全局为正时成立；导数的符号本身又依赖信号，所以并不是全局单调。正文紧接着承认：均衡个数与这条结论分开；多重均衡时，可以有的均衡靠小信号触发攻击，有的靠大信号触发。
+
+经济解释也挂在钉住汇率上。钉住很高时，作者认为基本面相对弱，弱经济更需要把货币人为贬低；此时信号越大，基本面越弱，越值得攻击。钉住不高时，基本面相对健康，信号越大经济越强，只有小信号才表示较弱的基本面并引发攻击。Morris and Shin（1998）在均衡里是信号低于门槛才攻击。这里同样的现象只在 \(\bar e<\tau(r)\) 时出现。信号被说成反映基本面，但 \(h\) 对信号的方向已经取决于残差与 \(\rho\) 的相对大小，而防守成本又始终被假设为对两个信号递减。命题 2 的「高信号等于弱基本面」只在高钉住的那一支里由作者口头给出，并没有从 \(c\) 的单调性里推出来。
+
+### 第 3.3 节与命题 3：一个、两个或三个对称均衡
+
+命题 3 仍假设对称博弈已经是战略互补，并且 \(\bar x\)、\(\bar x^\ast\) 足够大，使矩形能装下所有满足上列 \(F\) 方程的均衡 \((r,r)\)。直线 \(y=m r+t/\bar e\) 与 \(F\) 的交点个数由斜率和截距决定。记弦的斜率
+
+\[
+k=\frac{F(\bar x)-F(-\bar x)}{2\bar x},
+\]
+
+并记 \(F'\) 的反函数在斜率 \(k\) 处的较大根为 \(r_+=\max (F')^{-1}(k)\)。附录说明 \(F'\) 在负半轴和正半轴各有一点斜率等于 \(k\)，较大的那个是图中的切点 \(A\)，对应 \(r_+>0\)。临界钉住写成
+
+\[
+\bar e^{\dagger}
+=\frac{t}{F(r_+)-k\,r_+}.
+\]
+
+相关程度的临界值印成
+
+\[
+\rho^{2}\gtrless 1-\frac{\bar x}{\bar e\sigma\pi\bigl[F(\bar x)-F(-\bar x)\bigr]}.
+\]
+
+命题 3 的三支是：
+
+1. 若 \(\bar e\le\bar e^{\dagger}\) 且 \(\rho^{2}\) 大于上式右端，则唯一对称均衡 \((r,r)\)，且 \(r<0\)。
+2. 若 \(\bar e=\bar e^{\dagger}\) 且 \(\rho^{2}\) 等于该右端，则两个对称均衡 \((r_1,r_1)\)、\((r_2,r_2)\)，\(r_1<0<r_2\)。
+3. 若 \(\bar e\le\bar e^{\dagger}\) 且 \(\rho^{2}\) 小于该右端，或者 \(\bar e>\bar e^{\dagger}\)（这一支不再限制 \(\rho\)），则三个对称均衡 \((r_a,r_a)\)、\((r_b,r_b)\)、\((r_c,r_c)\)。按 \(r_a<r_b<r_c\)，有 \(r_a<0<r_c\)，\(r_b\) 可正可负。
+
+附录 A.3 用四张示意图证明，图题为 FIG. 1–4。附录开头又写成 Figures C.1–C.4，图本身没有 C 的编号。黑线是与弦平行、斜率为 \(k\)、既与 \(F\) 相切于 \(A\) 又与 \(F\) 交于 \(B\) 的直线，对应第 2 支的两个交点。绕 \(B\) 逆时针转到更陡、截距更高的灰线，只剩 \(B\) 这一个负的交点，对应第 1 支。绕 \(A\) 逆时针转到更陡但截距更低的灰线，得到三个交点，对应第 3 支里钉住不高、相关较松的情形。绕 \(B\) 顺时针，以及绕 \(A\) 顺时针，分别对应钉住高于 \(\bar e^{\dagger}\) 时相关较紧和较松的两个三重均衡，合起来是第 3 支的后一半。图上没有标出数值坐标，只说明交点相对原点的符号。
+
+正文对命题 3 的读法是：钉住很高时，攻击动机强，协调被推高，多重均衡出现。负的 \(r\) 与正的 \(r\) 并存，表示有的均衡里攻击更容易迫使政府放弃，有的均衡里攻击更不容易发生。钉住不很高时，均衡个数改由 \(\rho\) 划分。相关很紧则唯一；相等则两个，一个更容易攻击、一个更不容易；相关松则三个。若上式右端为负，则 \(\rho\in[0,1]\) 全部落在「大于右端」一侧，低钉住下只有唯一均衡。经济直觉是：低钉住已经削弱协调动机；双方协调是为了取得对方持有、自己没有的基本面信息；相关紧时信息更同质，协调的价值下降，均衡收成一个。相关松且右端为正时，异质性大，协调更有价值，多重均衡出现。脚注 1 说，用大交易者的策略可以写出对称的一套条件，因双方相同而省略。
+
+矩形可以再缩小。\(\bar x\)、\(\bar x^\ast\) 太小，均衡可能不存在；小到什么程度取决于参数，正文不给一般界限。作者的归纳是：均衡非正即负，把边界不断向 0 收，最后矩形里可以一个均衡都不剩。这是和 Morris and Shin（1998）的另一处对照：那里唯一均衡总是存在；这里均衡存在与否依赖矩形有多大。信息不确定性在这里不被用来精炼掉均衡，而被说成可以制造均衡，使博弈更复杂。
+
+### 第 4 节：引理 1–3
+
+比较静态的对象都是对称均衡门槛 \(r\)。钉住汇率决定导数符号怎样翻译成「攻击更容易还是更难」，因为命题 2 已经让攻击区域在 \(r\) 的上侧或下侧之间切换。
+
+引理 1 讨论 \(\partial r/\partial\rho\)。沿用上面的 \(\tau(r)\)，并记
+
+\begin{align*}
+A(r)&=\varphi\left(\frac1\sigma\sqrt{\frac{1+\rho}{1-\rho}}\,r\right)(1+\rho),\\
+B(r)&=\varphi\left(\frac1\sigma\sqrt{\frac{1-\rho}{1+\rho}}\,r\right)(1-\rho).
+\end{align*}
+
+第一支：若 \(A(r)<B(r)\)，则 \(\bar e\gtrless\tau(r)\) 时 \(\partial r/\partial\rho\gtrless 0\)。此时相关收紧使门槛上升或下降，刚好与命题 2 的攻击方向相反相消：高钉住下攻击要求信号高于 \(r\)，门槛上升使攻击更难；低钉住下攻击要求信号低于 \(r\)，门槛下降同样使攻击区域变小。所以这一信息结构下，收紧相关总是使攻击更难、政府更不容易放弃钉住。导言里「信息相关的影响不依赖钉住汇率」指的是这一经济方向，不是 \(\partial r/\partial\rho\) 的原始符号。
+
+第二支：若 \(A(r)>B(r)\)，令
+
+\[
+\tau_\rho(r)=\frac{\rho\sqrt{2/\pi}}{A(r)-B(r)}.
+\]
+
+当 \(\bar e\) 小于 \(\tau_\rho(r)\) 与 \(\tau(r)\) 的较小者，或者大于二者的较大者时，\(\partial r/\partial\rho<0\)；当 \(\bar e\) 严格落在二者之间时，\(\partial r/\partial\rho>0\)。作者把这一支再分成两种信息结构。若 \(\tau(r)>\tau_\rho(r)\)，收紧相关仍使攻击更难；若 \(\tau(r)<\tau_\rho(r)\)，收紧相关使攻击更容易，因为更少的协调把门槛降到更容易触发攻击的位置，政府更可能放弃钉住。随着相互了解加深，\(\rho\) 变大，于是前一种结构可以阻止攻击，后一种会便利攻击。引理没有给出数值例子，两种结构只由 \(A\)、\(B\) 和这两个门槛的高低来区分。
+
+引理 2 讨论双方私人信息的尺度 \(\sigma\) 同时变化。作者再次强调，精度不相同就不能支撑互动，所以比较静态仍在双方信息结构相同的前提下进行。正式条件分成两套，每一套都先要求一个关于 \(\varphi\) 的不等式，再把 \(\bar e\) 放进一个开区间或区间之外。以正文印出的第一套为例，维持
+
+\[
+B(r)<\sqrt{\frac{r^{2}}{1-\rho^{2}}}
+\left[
+\varphi\left(\frac1\sigma\sqrt{\frac{1-\rho}{1+\rho}}\,r\right)
++\varphi\left(-\frac1\sigma\sqrt{\frac{1+\rho}{1-\rho}}\,r\right)
+\right],
+\]
+
+则当 \(\bar e\) 落在 \(\tau(r)\) 与另一个含 \(\sqrt{r^{2}/(1-\rho^{2})}\) 的密度门槛之间时 \(\partial r/\partial\sigma<0\)，落在更低或更高的外侧时 \(\partial r/\partial\sigma>0\)。第二套把维持不等式的方向反过来，区间的两端对调，结论的写法相同。第 4.2 节的散文把这些区间收成一个门槛：在
+
+\[
+\bar e
+<\frac{\sqrt{r^{2}/(1-\rho^{2})}\,\sqrt{2/\pi}}{\varphi\left(-\frac1\sigma\sqrt{(1+\rho)/(1-\rho)}\,r\right)+\varphi\left(\frac1\sigma\sqrt{(1-\rho)/(1+\rho)}\,r\right)}
+\]
+
+时，「更精确的私人信息」使攻击更难；高于该门槛时使攻击更容易。低钉住本来就使攻击缺少吸引力，信息更精确会加强「不值得攻击」的判断；高钉住已经使攻击有吸引力，信息更精确帮助双方协调。信息结构不决定最终方向，但决定这个门槛的位置。
+
+勘注：引理 2 证明的是 \(\partial r/\partial\sigma\) 的符号。第 4.2 节把其中一侧叫作更精确，却没有写明更精确对应 \(\sigma\) 上升还是下降。第 2 节对 \(\sigma^{2}\) 与精度的两句相反的话仍然悬着，所以不能从引理本身读出「精度提高」的比较静态，只能读出 \(\sigma\) 的比较静态，以及作者希望把它解释成精度。
+
+引理 3 同时处理钉住汇率和交易成本。对象仍是均衡 \((r,r)\)。若 \(\bar e\gtrless\tau(r)\)，则 \(\partial r/\partial\bar e\lessgtr 0\)，并且 \(\partial r/\partial t\gtrless 0\)。和引理 1 的第一支一样，导数符号随 \(\bar e\) 翻转，但攻击区域的方向也翻转，所以经济结论是单向的：提高钉住汇率总是使攻击更容易，政府更可能放弃；提高交易成本总是挤压攻击利润，使攻击更难，政府更不可能放弃。这一条不再依赖 \(\rho\) 与 \(\sigma\) 落在哪一类结构里。直觉是贬值幅度越大，攻击利润越大；交易成本直接吃掉利润。附录 A.2 用隐函数定理，对 \(G\) 求 \(\partial G/\partial r\)、\(\partial G/\partial\rho\)、\(\partial G/\partial\sigma\)、\(\partial G/\partial\bar e\)、\(\partial G/\partial t\)，再由 \(dr/d\theta=-(\partial G/\partial\theta)/(\partial G/\partial r)\) 得到三则引理。其中 \(\partial G/\partial t=-1/\bar e<0\)，\(\partial G/\partial\bar e\) 与线性项 \(r\) 的那一项同号。
+
+### 第 5 节
+
+结论重述与 Morris and Shin（1998）的差别：参与人在战略互动中并不注定协调；信息不确定性不必帮助精炼均衡，也可以生成均衡。未做的扩展是：带统计相关的更一般分布；把信息获取写进货币攻击；用理性疏忽（rational inattention）刻画获取过程。
+
+## 估计与经验
+
+本文没有估计表，也没有校准或数值算例。附录图 1–4 是 \(F(r)\) 与直线的几何关系，没有坐标刻度，不能读出门槛的数值。文中出现的数量都是符号：人口比例 \(\beta_i\in(0,1)\)，相关系数被预期在 0 与 1 之间，政府价值 \(v>0\)，钉住 \(\bar e\) 不低于所有状态的 \(h\)。GameStop 只出现在导言的类比里，没有价格、仓位或日期进入模型。因此没有可以核对的样本期、频率或回归系数。
+
+政策含义全部来自比较静态，而不是来自一个政府最优化问题。政府不选择 \(\bar e\) 或 \(t\)。第 4.3 节只说明：给定均衡，提高已经钉住的汇率使攻击更容易成功，提高交易成本使攻击更难。第 4.1 节说明，相关随时间变紧之后，攻击会不会变得更难，取决于 \(A(r)\) 与 \(B(r)\) 以及 \(\tau(r)\) 与 \(\tau_\rho(r)\) 的相对位置，而不是一个对所有参数通用的符号。
+
+## 文献谱系
+
+第二代货币攻击与综述。Burnside、Eichenbaum and Rebelo 在正文里被引为 2008 年的第二代文献综述，参考文献表里的条目是 2016 年，题为 *Currency Crisis Models*，收入 G. Jones 所编 *Banking Crisis*（Palgrave），DOI 10.1057/9781137553799_11。角色是给「第二代等于自我实现预期」这句话提供综述入口，模型不使用他们的设定。年份在正文和文献表之间不一致。
+
+Morris and Shin（1998），*American Economic Review*。角色有三层：支付、平局规则和「信号低于门槛才攻击」的基准结论都从这里来；全局博弈信息结构被替换；唯一均衡且均衡必然存在，被用来对照命题 3 的条件存在和多重均衡。作者强调，全局博弈在原文中的目的是区分私人信息，不是刻画私人信息之间灵活的相关。
+
+沿全局博弈货币攻击往下做、被作者称为结果彼此一致的一组。Sbracia and Zaghini（2001），*Economic Modelling*，讨论第二代模型里的预期与信息。Corsetti、Dasgupta、Morris and Shin（2004），*Review of Economic Studies*，大交易者与小交易者的货币危机；本文的参与人划分从这里起，但信号精度的处理相反：那篇用精度区分大小交易者，本文要求均衡精度相同，否则大交易者不与小交易者互动。Tarashev（2007），*Journal of the European Economic Association*，利率在投机攻击中的信息作用；本文没有利率信号。Morris and Yildiz（2019），*American Economic Review*，危机、均衡跳跃与大冲击；文献表把名字印成 Huhamet Yildiz。Duley and Gai（2023），*Canadian Journal of Economics*，宏观尾部风险、货币危机与两次大战之间的金本位。这五篇在本文中的角色是：它们代表作者所离开的那一支方法，而不是被嵌入模型的组件。
+
+Veldkamp（2023），*Information Choice in Macroeconomics and Finance*。角色是说明 Morris and Shin（1998）已经是教科书里的标准全局博弈货币攻击，从而把本文的信息结构偏离放到这个标准旁边。书中的信息选择模型没有被使用。
+
+Wang（2016），爱丁堡大学博士论文，*Information Correlation in a Strategic Complements Game and an Extension of Purification Rationale*。角色是技术准备：联合正态信息相关和战略互补博弈里的分析已经在那里做过。本文把同一信息结构放进 Morris and Shin（1998）的支付，使两套信息结构可以在同一支付下比较。论文没有重述那篇论文的纯化论证。
+
+Market Realist（2021）关于 GameStop 轧空的网页。角色只是导言里的类比：小交易者联合可以在力量上接近机构。作者明确说那不是货币攻击，模型里也没有卖空约束或社交媒体。
+
+## 明确不覆盖
+
+模型不包含银行、传染、外汇储备的动态或多国钉住。防守成本的临界质量被直接写成信号的平方差，没有从储备耗尽或利率防守里推导。无干预汇率是条件正态密度的倒数，不是从货币需求或净国外资产解出的影子汇率，因此不能直接读成「基本面 \(\theta\) 越低、汇率越弱」那种 Morris and Shin 状态变量。
+
+小交易者在联合之后被当成一个参与人。类型比例 \(\beta_i\) 只用来说明联合可以降低方差，联合过程本身不是一个博弈，也不处理免费搭车。精度不相等的情形被排除在战略互动之外，没有单独的均衡。负的 \(\rho\) 不在分析范围内。
+
+政府不最优化钉住水平或交易成本，也没有福利函数。比较静态不能当成最优政策。信息获取和理性疏忽只在第 5 节被列为以后的工作。
+
+命题 1 的互补、命题 2 的信号方向和命题 3 的个数，都先假设策略落在矩形 \([-\bar x,\bar x]\times[-\bar x^\ast,\bar x^\ast]\) 里，并且命题 2、3 还假设互补已经成立。矩形太小则均衡可以不存在，正文没有对任意支撑给出存在性定理。非对称均衡没有刻画。式 (1) 与 \(F(r)\) 在第二个 \(\Phi\) 的符号上不一致，线性项系数也和 \(h f\) 的积分差一个 \(\sqrt{2}\)，所以均衡个数是关于印出来的 \(F\) 方程的交点个数，不是一个已经核对无误的积分方程的交点个数。
+
+没有数据、没有校准，也不能把命题 3 的门槛换成某个历史危机的汇率或利差。
+
+## 阅读路径
+
+先读第 1 节对全局博弈加法分解的批评，再读第 2 节的 \(h\)、钉住约束和期望收益，然后直接看命题 1 的钉住门槛。命题 2 要和附录 A.1 的 \(G\) 一起看，才能分清「导数符号」和「信号高于门槛」之间的跳跃。命题 3 以附录四张图的旋转为准，正文第 3.3 节后半是这些交点的口头分类。比较静态先读引理 3，因为 \(\bar e\) 和 \(t\) 的经济方向最干净；再读引理 1 的两支，最后读引理 2，并记住 \(\sigma\) 与「精度」的用词在第 2 节已经冲突。若只想对照 Morris and Shin（1998），看三处就够：互补是否无条件（命题 1）、攻击是否总在门槛以下（命题 2）、均衡是否总存在且唯一（命题 3 末段）。
+
+## 术语对照
+
+| 中文 | English |
+|---|---|
+| 货币攻击 | currency attack |
+| 信息相关 | information correlation |
+| 小交易者 / 大交易者 | small traders / large trader |
+| 联合起来的小交易者 | united small traders |
+| 第二代货币攻击 | second-generation currency attack |
+| 自我实现预期 | self-fulfilling expectations |
+| 全局博弈 | global game |
+| 联合正态分布 | joint normal distribution |
+| 相关系数 | correlation coefficient |
+| 信息结构 | information structure |
+| 钉住汇率 | pegged exchange rate |
+| 无干预汇率 | exchange rate in the absence of government intervention |
+| 交易成本 | transaction cost |
+| 临界质量 | critical mass |
+| 战略互补 | strategic complements |
+| 战略替代 | strategic substitutes |
+| 最优反应 | best response |
+| 对称均衡 | symmetric equilibrium |
+| 多重均衡 | multiple equilibria |
+| 比较静态 | comparative statics |
+| 理性疏忽 | rational inattention |
+| 私人信息 | private information |
+
+术语表里没有上表各词。钉住汇率不要写成「钉住利率」；正文命题 1 的解释用了 pegged interest rate，那是笔误。战略替代不要写成「策略替代品」。
+
+## 来源定位
+
+笔记依据 `papers/wang-2025-currency-attacks-with-information-correlation.pdf`。刊头与首页标题在 PDF 第 1 页（期刊页 825）。模型、\(h\) 与平局假设在第 2 节（期刊页 828–832）。式 (1)、式 (2) 在期刊页 833。命题 1 在期刊页 835，命题 2 跨 835–836，命题 3 在 837–838。引理 1 在第 4.1 节（839–841），引理 2 在第 4.2 节（841–842），引理 3 在第 4.3 节（843）。附录 A.1 证明命题 2（844–845），附录 A.2 证明三则引理（845–847），附录 A.3 与 FIG. 1–4 证明命题 3（847–851）。参考文献在 851–852。

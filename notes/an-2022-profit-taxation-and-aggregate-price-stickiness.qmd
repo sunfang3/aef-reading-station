@@ -1,0 +1,201 @@
+---
+title: "利润税与总量价格粘性"
+subtitle: "An, Annals of Economics and Finance (2022)"
+description: "在 An（2009）内生的不调价比例上加入对全体厂商相同且为常数的利润税税率，对均衡比例做关于税率的比较静态。命题 1 表明该偏导数的符号不确定；An（2009）的三条性质只被声称仍然成立，证明未印出，不作为新命题。"
+date: 2022-11-01
+categories: [AEF2022, 价格粘性, 利润税]
+paper-id: an-2022-profit-taxation-and-aggregate-price-stickiness
+lang: zh-CN
+---
+
+## 导览
+
+| 项目 | 内容 |
+|---|---|
+| 作者 | Zhiyong An（Fiscal Affairs Department, International Monetary Fund, Washington, DC 20431, USA；邮箱 zan2@imf.org）。脚注声明文中观点不必代表 IMF、其执行董事会或 IMF 管理层。鸣谢 George A. Akerlof、Alan J. Auerbach、本刊合作主编 Yulei Luo 与 Feila Zhang。首页只印这一位作者 |
+| 出处 | *Annals of Economics and Finance*，第 23 卷第 2 期，期刊页 279–287。刊头印 “ANNALS OF ECONOMICS AND FINANCE 23-2, 279–287 (2022)”，与卷 23 期 2 一致 |
+| DOI | 官方记录未见 DOI。首页版权行印 1529-7373/2022，这是刊号而不是 DOI。原文：<http://aeconf.com/Articles/Nov2022/aef230204.pdf> |
+| 日期 | 2022-11-01（期次为 2022 年 11 月，日未知，取该月 1 日）。PDF 元数据的 CreationDate 为 2022-10-17，不是发行日 |
+| 页数 | 9（`pdfinfo`；与期刊页 279–287 一致） |
+| 分类 | 关键词：Aggregate Price Stickiness; Economic Fluctuation; Profit Taxation。JEL：E3, E5, H2 |
+
+PDF 标题是 *Profit Taxation and Aggregate Price Stickiness*，与指定篇名一致。这不是同一作者 2009 年的 *Aggregate Price Stickiness*，也不是 2025 年把规模报酬写进损失的那一篇。全文是静态比较静态的理论短文：把利润税放进 [An（2009）](an-2009-aggregate-price-stickiness.qmd) 已经内生的不调价比例，再看税率如何移动这个比例。第 1 节提出问题并预告符号不确定。第 2.1–2.2 节复述近似理性环境与 An（2009）的均衡方程，不重新证明。第 2.3 节写出含税率的均衡方程，声称 2009 年的三条性质仍然成立但把证明留作索取，然后给出唯一的编号命题。第 3 节把讨论收成四条教训，没有估计，也没有数值算例。
+
+## 问题与模型
+
+### 第 1 节：税率能否移动已经内生的不调价比例
+
+价格粘性（price stickiness）在多数凯恩斯模型里缺少微观基础。新凯恩斯文献用两条平行的路补这个基础：小菜单成本（small menu costs；Mankiw，1985）与近似理性（near-rationality；Akerlof and Yellen，1985）。Blanchard and Kiyotaki（1987）与 Ball and Romer（1989，1990，1991）沿近似理性推进；差别是他们从基本优化假设推出结果，从而可以做显式福利计算。综述是 Rotemberg（1987）与 Blanchard（1990）。脚注 2 沿 An（2009）把这两条路统称为调价障碍（price-adjustment barrier）：按定义它们通向同一处。
+
+第 1 节把这一支文献概括成三个共同特征。第一，厂商同质。第二，个别厂商面对二阶的、从而“小”的调价障碍时，货币供给变动可以对实际变量产生一阶的、从而“大”的效应。第三，货币供给冲击（money supply shock）之后保持价格不变的厂商比例 \(\beta\) 是外生的。初始均衡里每家厂商都已按利润最大化定价；冲击之后，比例 \(\beta\) 不改价，比例 \(1-\beta\) 改收新的最优价格。Akerlof and Yellen 取一般的参数 \(\beta\)，Mankiw、Blanchard and Kiyotaki 以及 Ball and Romer 取 \(\beta=1\)。无论哪一种，\(\beta\) 都外生。第 1 节认为，外生 \(\beta\) 可以服务于那些文章自己的问题，但 \(\beta\) 按其定义就是总量价格粘性（aggregate price stickiness）的指标，因而应当内生，再通过它的性质刻画总量价格粘性。
+
+An（2009）做的两件事，第 1 节只复述、不重证。第一，在近似理性模型里引入调价障碍的分布，厂商不再同质，从而内生 \(\beta\)。脚注 3 说明 Dotsey、King and Wolman（1999）在动态一般均衡里内生过类似参数，但没有用来刻画总量价格粘性。第二，内生 \(\beta\) 有三条性质。下文 \(\varepsilon\) 是货币供给的比例变动，即货币供给从 \(m\) 变为 \(m(1+\varepsilon)\)。
+
+(a) \(\lim_{\varepsilon\to 0}\beta(\varepsilon)=1\)。冲击最终很小时，不调价的比例趋于 1。
+
+勘注：这一条的“where”从句把 \(\beta\) 印成“denotes the money supply shock, i.e., the fractional change in the money supply \(m\)”。同一段前面已经用 \(\varepsilon\) 表示货币供给的比例变动，极限本身也是关于不调价比例的。下面按极限的数学读，把从句里的 \(\beta\) 视为 \(\varepsilon\) 的笔误。
+
+(b) \(\left.\mathrm{d}\beta/\mathrm{d}\varepsilon\right|_{\varepsilon=0}=0\)。于是很小的 \(\varepsilon\) 满足 \(\beta(\varepsilon)-\beta(0)=\beta(\varepsilon)-1\) 与 \(\varepsilon^2\) 同阶；正文的写法是 \(\beta(\varepsilon)-1\propto\varepsilon^2\)。含义是：冲击很小时几乎全部厂商不改价，改价比例只是冲击的二阶量，对小冲击而言粘性在这个意义上很显著。直觉是，障碍小到值得为小冲击调价的厂商只占很小一部分。
+
+(c) 不能排除 \(\beta\) 的多重均衡值。理由是冲击后个别厂商不改价的利润损失随 \(\beta\) 上升而下降：不调价的厂商越多，个别厂商越没有调价激励。脚注 4 沿 Cooper and John（1988）把这称为战略互补（strategic complementarity）：决策者的最优策略正向依赖于其他决策者的策略。多重均衡进一步被写成厂商之间可能协调失灵（coordination failure），因而用价格粘性解释经济波动（economic fluctuation）的模型（Mankiw，1985；Akerlof and Yellen，1985）与用协调失灵解释波动的模型（Diamond，1982）可以相容。这三条在 2009 年笔记里对应命题 1–3。本文第 1 节只列出它们。
+
+给定总量价格粘性在凯恩斯波动理论里的位置，第 1 节提出的问题是：财政政策能否影响总量价格粘性，影响到什么程度。做法是把利润税（profit taxation）引进 An（2009）。预告的结论是：影响在理论上不确定。三条含义也先写在这里，证明放在第 2.3 节：不同意 Kleven and Kreiner（2003，p. 1128）所说的“对利润征税提高价格刚性的程度”；也与税收充当自动稳定器（automatic stabilizers）的传统凯恩斯想法不一致；因为内生的 \(\beta\) 同时依赖税率和货币冲击，财政与货币政策可以协调各自对总量价格粘性的影响以稳定经济。
+
+脚注 5 说明，把利润税放进 Dotsey et al.（1999）的动态一般均衡也可以做出同样的点。选择 An（2009）有两个理由。第一，便于对照：Kleven and Kreiner（2003）与 An（2009）用的是同一类静态环境。第二，能用更简单的模型说明的事，不必换成更复杂的模型。
+
+第 1 节末段把厂商异质放进大衰退之后的对照里，但还不是本文的模型。文献从代表性主体新凯恩斯（Representative Agent New Keynesian, RANK）框架转向异质主体新凯恩斯（Heterogeneous Agents New Keynesian, HANK）框架（Oh and Reis，正文作 2016；McKay and Reis，2016；Guerrieri and Lorenzoni，2017；Kaplan、Moll and Violante，2018）。脚注 6 指出这支文献的评述是 Galí（2018），主体多半是家庭异质性；例外是 Ottonello and Winberry（2020），讨论厂商财务异质性对货币政策传导的含义。An（2009）与本文要强调的是另一类厂商异质性（firm heterogeneity）：调价障碍的分布。勘注：正文把 Oh and Reis 印成 2016，参考文献的年份是 2012，题目是 *Targeted Transfers and the Fiscal Response to the Great Recession*。笔记按参考文献的 2012 年识别这篇，不把 2016 当作另一篇文章。
+
+### 第 2.1 节：被复述的近似理性环境
+
+第 2.1 节不证明新命题。厂商数目固定、彼此相同，处于垄断竞争（monopolistically competitive economy）。销量取决于实际总需求，以及自身价格相对总价格的位置。初始均衡里，每家厂商在自身价格不影响对手价格、也不影响总价格的假设下选择价格以最大化利润，即伯特兰最大化者（Bertrand maximizer）。然后引入货币供给冲击 \(\varepsilon\)。冲击后假定比例 \(\beta\) 的厂商不改价，其余 \(1-\beta\) 改收新的最优价格。不改价的利润损失记为 \(L(\varepsilon,\beta)\)。
+
+Akerlof and Yellen 给出两条性质。第一，\(\lim_{\varepsilon\to 0}L(\varepsilon,\beta)=0\)：冲击最终很小时，损失趋于 0。第二，\(\left.\partial L(\varepsilon,\beta)/\partial\varepsilon\right|_{\varepsilon=0}=0\)。后一条加上泰勒展开，意味着很小的 \(\varepsilon\) 满足 \(L(\varepsilon,\beta)-L(0,\beta)=L(\varepsilon,\beta)\) 与 \(\varepsilon^2\) 同阶；正文的写法是 \(L(\varepsilon,\beta)-0\propto\varepsilon^2\)。因此小冲击下不改价虽次优，从个别厂商看仍近似理性，因为利润损失只是货币供给冲击的二阶量。本文这一节没有重写就业或福利对 \(\varepsilon\) 的一阶效应，只使用损失的阶数。
+
+Ball and Romer（1991）再给出两条：\(\left.\partial L(\varepsilon,\beta)/\partial\beta\right|_{\varepsilon=0}=0\)，以及 \(\left.\partial L(\varepsilon,\beta)/\partial\beta\right|_{\varepsilon>0}<0\)。紧接着的文字说：货币冲击之后，个别厂商不改价的利润损失随保持价格不变的厂商比例上升而下降，因而调价激励下降。严格说，损失随 \(\beta\) 下降是后一条在 \(\varepsilon>0\) 时的内容；前一条说的是该偏导数在 \(\varepsilon=0\) 处为零。本文没有重新推导这四条。
+
+### 第 2.2 节：An（2009）的均衡方程 (1)
+
+第 2.2 节把内生 \(\beta\) 的那一步原样复述。相对近似理性模型，An（2009）只改一处：厂商在调价障碍上异质，分布是共同知识。厂商 \(i\) 的障碍 \(c_i>0\)，全体 \(\{c_i\}\) 服从某个分布。累积分布函数（cumulative distribution function）\(F\) 一阶可微且严格递增，因而 \(F(0)=0\)，并且 \(F'>0\)。\(F'\) 是 \(F\) 的一阶导数。因为 \(c_i>0\)，分布在 0 处没有质量。本文没有再写 2009 年用过的反函数导数 \((F^{-1})'(0_+)>0\)。
+
+冲击之后，厂商 \(i\) 的管理者对他人定价持有理性预期：比例 \(\beta\) 保持原最优价格，比例 \(1-\beta\) 改收新最优价格。与预期一致的规则是阈值比较：若 \(L(\varepsilon,\beta)>c_i\) 则改收新最优价格，否则不改。分布是共同知识，所以全体都按这一规则行动时，与预期一致的结果就是这个 \(\beta\)。均衡方程是
+
+\[
+1-\beta=F\bigl(L(\varepsilon,\beta)\bigr). \tag{1}
+\]
+
+左端按 \(\beta\) 的定义是改价比例。右端是障碍低于 \(L(\varepsilon,\beta)\) 的厂商比例；阈值规则下，这些厂商也就是改价的厂商，所以两端相等。由 (1) 解出的 \(\beta\) 就是内生值。一般情形没有闭式。第 2.2 节接着列出 An（2009）的三条结果：\(\lim_{\varepsilon\to 0}\beta(\varepsilon)=1\)，\(\left.\mathrm{d}\beta/\mathrm{d}\varepsilon\right|_{\varepsilon=0}=0\)，以及不能排除 \(\beta\) 的多重均衡值。它们建立在上一节那四条损失性质上。这里仍然不是新证明。
+
+### 第 2.3 节前半：利润税进入损失，均衡方程改为 (2)
+
+新的设定只有税率。利润税税率（profit tax rate）记为 \(t\)，对所有厂商相同，并且是常数。脚注 7 说明这一假设抽掉了现实中的不对称：利润税通常不允许亏损立即抵扣；Kleven and Kreiner（2003，p. 1127）也把 \(t\) 当作常数。因为不改价的损失还依赖 \(t\)，损失函数从基准模型的 \(L(\varepsilon,\beta)\) 改记为 \(L(\varepsilon,\beta,t)\)。正文没有写出税后利润 \(\,(1-t)\) 乘以税前利润的厂商问题，也没有给出 \(L\) 的函数形式；\(t\) 只作为损失的第三个自变量出现。对应 (1) 的均衡方程是
+
+\[
+1-\beta=F\bigl(L(\varepsilon,\beta,t)\bigr). \tag{2}
+\]
+
+由 (2) 解出的均衡值写成 \(\beta=\beta(\varepsilon,t)\)。同样没有闭式。
+
+因为利润税意味着政府与厂商分担利润损失，损失多出一条性质：\(\partial L(\varepsilon,\beta,t)/\partial t<0\)。税率越高，厂商自己承担的不调价损失越小。这条性质是从“政府分担损失”直接写出的，不是从一条显式的税后利润差推出来的。正文也没有说明它在 \((\varepsilon,\beta)\) 的哪些点上成立，包括 \(\varepsilon=0\) 是否仍严格为负。
+
+## 识别或主要命题
+
+### 第 2.3 节：2009 年三条性质的复述，不是新命题
+
+由 (2)，第 2.3 节说可以沿 An（2009）的证明得到三条结果在扩展模型里仍然成立：(1) \(\lim_{\varepsilon\to 0}\beta(\varepsilon,t)=1\)；(2) \(\left.\partial\beta(\varepsilon,t)/\partial\varepsilon\right|_{\varepsilon=0}=0\)；(3) 不能排除 \(\beta\) 的多重均衡值。理由只有一句：Akerlof and Yellen（1985）与 Ball and Romer（1991）给出的损失的四条性质可以带到扩展模型上。脚注 8 写明，作者选择不重复这一证明，证明可向作者索取。
+
+这三条因此不是本文印出的命题。和 2009 年相比，印刷上的差别是：\(\beta\) 写成 \(\beta(\varepsilon,t)\)，\(\varepsilon=0\) 处的导数从普通导数改成对 \(\varepsilon\) 的偏导数。正文没有说明四条性质在含 \(t\) 的损失上是对哪一个变量取偏导、\(t\) 是否保持不变。多重均衡的措辞仍是“不能排除”，不是“存在至少两个均衡”的存在性定理，也没有构造具体的 \(F\) 与 \((\varepsilon,t)\) 使 (2) 有两个根。下面不把这三条编号。
+
+### 命题 1
+
+命题 1 的对象是由 (2) 决定的均衡不调价比例 \(\beta(\varepsilon,t)\)，不是就业或福利。命题 1：\(\partial\beta(\varepsilon,t)/\partial t\) 的符号在理论上不确定。
+
+证明从 (2) 两边对 \(t\) 求导。\(\beta\) 随 \(t\) 变动，\(L\) 既直接依赖 \(t\)，又通过 \(\beta\) 间接依赖 \(t\)。正文写出
+
+\[
+-\frac{\partial\beta(\varepsilon,t)}{\partial t}
+=
+F'\left(
+\frac{\partial L(\varepsilon,\beta,t)}{\partial\beta}\cdot\frac{\partial\beta(\varepsilon,t)}{\partial t}
++
+\frac{\partial L(\varepsilon,\beta,t)}{\partial t}
+\right).
+\]
+
+整理后是
+
+\[
+\frac{\partial\beta(\varepsilon,t)}{\partial t}
+=
+-\frac{F'}{1+F'\,\partial L(\varepsilon,\beta,t)/\partial\beta}
+\cdot
+\frac{\partial L(\varepsilon,\beta,t)}{\partial t}.
+\tag{∗}
+\]
+
+(∗) 是证明里的整理式，原文没有另给编号。\(F'\) 在均衡损失处取值。已知 \(F'>0\) 且 \(\partial L/\partial t<0\)，所以 \(-F'\cdot\partial L/\partial t>0\)。(∗) 的符号因此与分母 \(1+F'\,\partial L/\partial\beta\) 的符号相同，分母不为零时：分母为正则 \(\partial\beta/\partial t>0\)，分母为负则 \(\partial\beta/\partial t<0\)。正文接着说，\(1+F'\,\partial L(\varepsilon,\beta,t)/\partial\beta\) 的符号本身在理论上不确定，所以 \(\partial\beta/\partial t\) 的符号也不确定。
+
+使分母符号不能事先决定的，是战略互补已经给出的 \(\partial L/\partial\beta<0\)（在借入的性质里，这是 \(\varepsilon>0\) 的情形）：\(F'\partial L/\partial\beta<0\)，但它的绝对值是否超过 1，不受 \(F'>0\) 和 \(\partial L/\partial t<0\) 的限制。正文没有构造一个 \(F\) 使分母为正、另一个使分母为负，也没有讨论分母为零时 (∗) 无定义。因此“不确定”是说既有假设签不出这个偏导数，不是说两个符号都已经在例子里达到。
+
+直接看 (∗) 的两项，Kleven and Kreiner 只用了其中一项。固定 \(\beta\) 时，\(t\) 上升压低 \(L\)，\(F(L)\) 下降，为使 (2) 恢复相等，\(1-\beta\) 必须下降，也就是 \(\beta\) 上升：税率越高，值得调价的厂商越少，总量价格粘性越高。这对应分子里的 \(\partial L/\partial t<0\)，也就是他们从 \(\partial L/\partial t<0\) 直接得到的方向。\(\beta\) 一旦内生，\(L\) 还随 \(\beta\) 变。\(\partial L/\partial\beta<0\) 时，\(\beta\) 上升会进一步压低损失、从而进一步推高 \(\beta\)，反馈写在分母的 \(F'\partial L/\partial\beta\) 里。反馈够强、分母变负时，比较静态的方向反过来。命题 1 停在这个符号不能先验决定；它没有给出政策损失函数，也没有说哪一支局部均衡是稳定的。
+
+勘注：证明在列出 \(F'>0\) 之后，紧接着印的是 \(\partial\beta(\varepsilon,t)/\partial\beta<0\)，并与 \(\partial L/\partial t<0\) 并列。\(\partial\beta/\partial\beta\) 并无单独的经济内容，按常规定义为 1，不能为负。后文分情形和 (∗) 的分母用的都是 \(\partial L/\partial\beta\)。笔记把这一处读成 \(\partial L(\varepsilon,\beta,t)/\partial\beta<0\) 的排印错误；即便不改这一处，分情形本身也只依赖分母的符号。另一处排印是情形 (1) 的分子印成拉丁字母串 \(\partial L(\varepsilon,\mathrm{beta},t)\)，与同一证明里其余的 \(\partial L(\varepsilon,\beta,t)\) 是同一个对象。
+
+命题 1 的三条含义紧接在证明之后。
+
+(a) 不同意 Kleven and Kreiner（2003，p. 1128）的结论“taxation of profits increases the degree of price rigidity”。他们把税制放进 Blanchard and Kiyotaki（1987）与 Ball and Romer（1989，1990，1991），由 \(\partial L/\partial t<0\) 得出对利润征税提高价格刚性（price rigidity）。本文同意 \(\partial L/\partial t<0\)，不同意由此得到利润税必定加强价格粘性，因为命题 1 说 \(\partial\beta/\partial t\) 的符号不确定。证明把他们的问题写成：沿用外生且等于 1 的 \(\beta\)，于是忽略了 \(1+F'\partial L/\partial\beta\)。不内生总量价格粘性，税收对价格粘性的分析就不完整，并可能得到错误结论。本文没有重算他们的税制或他们的福利。
+
+(b) 也与旧凯恩斯的想法不一致。传统理论里，税收充当自动稳定器，是因为高涨时压低有效需求（effective demand）、衰退时提高有效需求。命题 1 把利润税是自动稳定器还是不稳定器（destabilizers）直接定义成 \(\partial\beta/\partial t<0\) 还是 \(\partial\beta/\partial t>0\)，并说这一符号不确定。对照的理由是：本文只看税收的供给方效应（supply side effect），传统理论只看需求方效应（demand side effect）。正文没有从一条需求方程推出“\(\partial\beta/\partial t<0\) 即稳定”，这个等号是含义 (b) 里的定义。
+
+(c) 财政与货币政策可以协调它们对总量价格粘性的影响以稳定经济。依据只是内生的 \(\beta\) 同时依赖 \(t\) 与 \(\varepsilon\)，即 \(\beta=\beta(\varepsilon,t)\)。没有政策目标函数，没有对税率或货币冲击的最优反应。第 2.3 节说这一协调渠道大体被既有研究忽略。例子是 McKay and Reis（2016）：他们把标准不完全市场模型与标准新凯恩斯周期模型合并，再用美国数据校准美国税收与转移支付系统对周期动态的作用；因为沿 Calvo（1983）假定厂商按外生给定的概率修订价格，这个外生概率把 \(\beta(\varepsilon,t)\) 所表示的渠道排除在外。本文没有报告他们的校准数字。
+
+### 第 3 节：四条教训，没有新的数学
+
+第 3 节把全文收成四句，不增加假设或命题。第一，厂商异质性在新凯恩斯经济学里应得到相应的注意；这里的异质仍是调价障碍的分布。第二，研究税收对价格粘性的影响时必须内生总量价格粘性，否则分析不完整并可能得到错误结论；这是含义 (a) 的重复。第三，考察税收对经济波动的影响时必须同时看需求方和供给方，尤其要纳入本文标出的渠道；这是含义 (b)(c) 的重复。第四，税收对总量价格粘性与经济波动的影响本质上是经验问题，需要更多像 Poterba、Rotemberg and Summers（1986）那样的经验分析。第四句下面单独放在估计一节。
+
+## 估计与经验
+
+本文没有数据、估计量、估计表或数值算例。\(t\)、\(\varepsilon\) 与 \(F\) 都没有赋值，(2) 也没有解成可以制表的 \(\beta\)。
+
+第 3 节点名的 Poterba et al.（1986）是一篇用税收检验名义刚性的文章。本文只把它当作所呼吁的那类经验工作的例子，没有复述其样本、识别或任何系数。McKay and Reis（2016）在含义 (c) 里被说成用美国数据做了校准，本文同样没有给出国家、样本期、频率或校准出的数量。因此本文自己的结论里没有任何可以核对到表格的数字。
+
+## 文献谱系
+
+**被扩展的价格粘性微观基础。** Mankiw（1985）提供小菜单成本，Akerlof and Yellen（1985）提供近似理性以及损失的两条性质：极限为零、对 \(\varepsilon\) 的偏导在 \(\varepsilon=0\) 处为零。Ball and Romer（1991）提供另外两条，即损失对 \(\beta\) 的偏导在 \(\varepsilon=0\) 处为零、在 \(\varepsilon>0\) 时为负；战略互补的文字靠的是后一条。Blanchard and Kiyotaki（1987）与 Ball and Romer（1989，1990，1991）在第 1 节里是把近似理性改写成可由优化推出、从而能做福利计算的后续文献，并且是把 \(\beta\) 取成 1 的那一组。Rotemberg（1987）与 Blanchard（1990）只作为综述出现，不进入 (1) 或 (2)。
+
+**本文直接站在其上的模型。** An（2009）提供障碍的分布、均衡方程 (1)，以及被第 2.3 节声称仍然成立的三条性质。本文的新方程只是把 \(L(\varepsilon,\beta)\) 换成 \(L(\varepsilon,\beta,t)\)。Cooper and John（1988）提供战略互补的定义。Diamond（1982）是协调失灵范式的代表；本文用它说明价格粘性与协调失灵可以相容，这个判断附在 2009 年第三条的复述上，不是命题 1 的内容。
+
+**被命题 1 反驳的税收结论。** Kleven and Kreiner（2003）的角色是对照：在 Blanchard and Kiyotaki 与 Ball and Romer 的框架里加入税制，由 \(\partial L/\partial t<0\) 得出利润税提高价格刚性。脚注 7 还用他们把 \(t\) 当作常数来支持本文的常数税率。本文不重算他们的模型，只说在外生 \(\beta=1\) 下忽略了 (∗) 的分母。传统凯恩斯的自动稳定器是需求方的参照想法，用来对照本文只看供给方、因而 \(\partial\beta/\partial t\) 可正可负。
+
+**定价概率外生、因而看不到这一渠道的周期模型。** McKay and Reis（2016）合并不完全市场与新凯恩斯周期，并用美国税收转移系统做校准；他们的角色是说明，只要沿 Calvo（1983）把调价概率外生给定，\(\beta(\varepsilon,t)\) 这一同时依赖财政与货币的渠道就不会出现。Calvo（1983）本身不是本文的定价假设。
+
+**可以安放同一论点、但没有使用的动态模型。** Dotsey、King and Wolman（1999）在脚注 3 里是“内生过类似参数、但目的不是刻画总量价格粘性”的动态一般均衡；脚注 5 又说，把利润税放进该模型也能得到与本文相同的点，只是为了对照 Kleven and Kreiner、也为了保持简单而没有采用。
+
+**HANK 作为对照，而不是本文的模型。** Oh and Reis（参考文献作 2012）、McKay and Reis（2016）、Guerrieri and Lorenzoni（2017）、Kaplan、Moll and Violante（2018）代表从 RANK 到 HANK 的转向，重点是家庭异质。Galí（2018）是脚注 6 给出的评述。Ottonello and Winberry（2020）是这支文献里讨论厂商财务异质性与货币政策投资渠道的例外；本文用它说明“厂商异质”已经有人做，但那种异质不是调价障碍的分布。
+
+**只出现在结论里的经验参照。** Poterba、Rotemberg and Summers（1986）的角色是第 3 节所呼吁的税收与名义刚性经验研究的例子。本文没有使用他们的结果。
+
+## 明确不覆盖
+
+本文不估计任何经济的税率、货币冲击或不调价比例，也不给出使 (∗) 分母分别为正和为负的数值例子。税后利润没有写成 \((1-t)\) 乘以税前利润；亏损不能立即抵扣这一不对称被脚注 7 明确抽掉。需求方的自动稳定器没有模型，只有与供给方的口头对照。含义 (c) 没有政策目标，也没有税率与货币供给的反应函数。
+
+An（2009）的三条性质被声称在含 \(t\) 的模型里仍然成立，证明不在文中。就业对货币冲击的一阶效应、显式福利以及 2009 年附录里的线性需求算例都没有重做。多重均衡仍只是“不能排除”，没有构造、没有挑选、没有帕累托排序。(∗) 在分母为零时的情形、以及局部均衡是否稳定，正文都没有讨论。
+
+本文不是 HANK：家庭异质、不完全市场和财务异质的厂商都不进入 (2)。它也没有使用 Calvo 概率或 Dotsey et al.（1999）的动态一般均衡。损失不依赖规模报酬，无形资本不出现。
+
+## 阅读路径
+
+先读第 1 节中间列 (a)(b)(c) 的段落和末段的三个问题，确认新对象是利润税而不是重新刻画 \(\beta(\varepsilon)\)；“where”从句里的 \(\beta\) 按勘注改读成 \(\varepsilon\)。第 2.1–2.2 节是被保留的环境和方程 (1)，四条损失性质是借入的，不是本文的定理。第 2.3 节先看 (2)、脚注 7 的常数税率和 \(\partial L/\partial t<0\)，再把“三条性质仍然成立”与脚注 8 分开：那是复述，证明不在本文。命题 1 的证明全在同一小节：先核对未编号的求导，再按 (∗) 的分母 \(1+F'\partial L/\partial\beta\) 读两个情形；印成 \(\partial\beta/\partial\beta<0\) 和 \(\partial L(\varepsilon,\mathrm{beta},t)\) 的两处按勘注读。含义 (a)(b)(c) 紧挨证明，第 3 节不增加数学。参考文献里的 Oh and Reis 年份以条目上的 2012 为准。
+
+## 术语对照
+
+| 中文 | English |
+|---|---|
+| 总量价格粘性 | aggregate price stickiness |
+| 价格粘性 | price stickiness |
+| 价格刚性 | price rigidity |
+| 小菜单成本 | small menu costs |
+| 近似理性 | near-rationality |
+| 调价障碍 | price-adjustment barrier |
+| 战略互补 | strategic complementarity |
+| 协调失灵 | coordination failure |
+| 垄断竞争 | monopolistic competition |
+| 伯特兰最大化者 | Bertrand maximizer |
+| 累积分布函数 | cumulative distribution function |
+| 货币供给冲击 | money supply shock |
+| 经济波动 | economic fluctuation |
+| 利润税 | profit taxation |
+| 利润税税率 | profit tax rate |
+| 自动稳定器 | automatic stabilizers |
+| 不稳定器 | destabilizers |
+| 有效需求 | effective demand |
+| 供给方效应 | supply side effect |
+| 需求方效应 | demand side effect |
+| 代表性主体新凯恩斯 | Representative Agent New Keynesian (RANK) |
+| 异质主体新凯恩斯 | Heterogeneous Agents New Keynesian (HANK) |
+| 厂商异质性 | firm heterogeneity |
+
+总量价格粘性、调价障碍、近似理性、战略互补的中文与 2009 年笔记相同。价格刚性只用于 Kleven and Kreiner 的引文，不与价格粘性互换。自动稳定器、不稳定器沿含义 (b) 的定义使用：前者对应 \(\partial\beta/\partial t<0\)，后者对应 \(\partial\beta/\partial t>0\)。
+
+## 来源定位
+
+笔记依据 `papers/an-2022-profit-taxation-and-aggregate-price-stickiness.pdf`（9 页，期刊页 279–287）。均衡关系是 (1) 与 (2)。命题 1 在第 2.3 节；笔记中的 (∗) 是该节证明里整理后的导数，原文没有另给编号。第 1 节 (a) 的从句把货币冲击误标成 \(\beta\)；命题 1 的证明把一处偏导印成 \(\partial\beta(\varepsilon,t)/\partial\beta<0\)，并把情形 (1) 印成 \(\partial L(\varepsilon,\mathrm{beta},t)\)，均已在正文标明。An（2009）三条性质的复述在第 2.3 节，脚注 8 说明证明未印出。本文没有表、图或带编号的数值算例。Oh and Reis 正文作 2016、参考文献作 2012。

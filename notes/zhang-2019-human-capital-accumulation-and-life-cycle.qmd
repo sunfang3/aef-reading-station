@@ -1,0 +1,597 @@
+---
+title: "人力资本积累与生命周期挣得"
+subtitle: "Zhang, Zhang, Annals of Economics and Finance (2019)"
+description: "已知寿命与指数随机寿命下，学习与工作的时间分配都有闭式。死亡日期已知时，临终会放弃在职学习；寿命未知时，人力资本到达目标后以固定比例一直学到死。"
+date: 2019-11-01
+categories: [AEF2019, 人力资本, 最优控制]
+paper-id: zhang-2019-human-capital-accumulation-and-life-cycle
+lang: zh-CN
+---
+
+## 导览
+
+| 项目 | 内容 |
+|---|---|
+| 作者 | Bo Zhang，北京大学经济学院（School of Economics, Peking University, Beijing 100871, China），电邮 bozhang@pku.edu.cn；Zhixiang Zhang，通讯作者，中央财经大学中国经济与管理研究院（China Economic and Management Academy, Central University of Finance and Economics, Beijing 100081, China），电邮 zhangzhixiang@cufe.edu.cn。单位与通讯作者标记以 PDF 首页所印为准。正文按名区分二人。本文不是站内严张（Yan Zhang）2020 或 2021 年的笔记，也不是其他姓张的论文 |
+| 出处 | *Annals of Economics and Finance*，第 20 卷第 2 期，期刊页 611–631。运行刊头印 `20-2, 611–631 (2019)`。`20-2` 是卷—期的惯用连写，不是把期号印成另一卷号；官方卷次仍是第 20 卷第 2 期 |
+| DOI | 官方记录未见 DOI。首页只有刊号片段 `1529-7373/2019`，不是 DOI。原文 URL：<http://aeconf.com/Articles/Nov2019/aef200206.pdf> |
+| 日期 | 2019 年 11 月（YAML 记该月 1 日；日未知。URL 路径为 `Nov2019`） |
+| 页数 | 21（`pdfinfo`） |
+| 分类号 | JEL C61、E10、I20。关键词 Human capital; Wage earning; Random life; MRAP; HJB equation |
+
+PDF 标题为 *Human Capital Accumulation and Life-cycle Earning*，与书目一致；“Earning” 用单数。全文是连续时间最优控制：代表性个体把时间分给人力资本积累与工资挣得。第 2 节先做寿命 \(T\) 已知、无折旧的问题 \(P_T\)，值函数与临界曲线 \(\Gamma\) 有闭式，最优是棒棒控制（引理 1–4，定理 1–5，推论 1–3）。第 2.4 节加入常数折旧，有限期界变成三段路径，称为修正最速趋近路径（定理 6，推论 4）。第 3 节把寿命改成参数 \(\lambda\) 的指数分布，问题等价于贴现率 \(\rho+\lambda\) 的无穷期界，最优是标准最速趋近，临终不再放弃学习（定理 7–8）。文末把 Acemoglu（2009）第 10 章的简化 Ben-Porath 模型收成一条未编号的最速趋近断言。无估计表、无图、无校准数字。
+
+读公式时有几处排印要先改过来，后文只在相应命题下再提一次。临界曲线与路径里的 \(\wedge\)、\(\vee\) 按第 613 页的定义：\(x\wedge y=\min(x,y)\)，\(x\vee y=\max(x,y)\)。第 614 页值函数 \(V\) 的括号多印了一只，应按第 615 页 \(A_1\) 区的写法读。第 626 页把无穷期界问题 \((P_\infty)\) 的控制路径一度称为问题 \((P)\)，而 \((P)\) 是同一小节里的有限期界问题。第 630–631 页把 Acemoglu 模型的阈值印成时间份额 \(u_s\)，并写成 “x–u plain”。定理 8 对 \(\beta\) 以及高初始人力资本下若干比较静态的符号说得过满，见该定理下的勘注。
+
+## 问题与模型
+
+### 已知死亡日期与未知死亡日期
+
+第 1 节。Uzawa（1965）、Lucas（1988）、Ortigueira（1998）、Meng 与 Ye（2009）都在无穷期界里讨论人力资本积累。本文最接近 Ben-Porath（1967）的有限期界，但不用商品投资来生产人力资本，目标函数也不是收入的线性函数，并多做一种随机寿命。个体把时间或努力在学习与挣工资之间分配；连续时间，用常规动态优化。Acemoglu（2009）第 10 章被当作人力资本与增长的综述，文末再回到他的简化模型。
+
+导论先给出后文要证明的差别，这里只当作问题，不代替定理。无折旧、寿命已知时，得到的是棒棒控制（bang-bang），不是干中学（learning-by-doing）式的边学边干：寿命不太短时，先全力积累，到某一有限时刻后全力挣工资。加上折旧后，生命中段会按固定比例把时间分给学习和工作。折旧与随机寿命合在一起时，若初始人力资本低，先全力积累到某一水平，此后按固定比例分配，用来抵消知识折旧。若死亡日期已知，早年全力学习，中段固定比例，临近死亡则放弃在职学习、直到终点全力工作；若死亡日期未知，早年全力学习之后，固定比例一直维持下去，死前不放弃在职学习。数学上，作者把含折旧的线性控制称为三分策略（trichotomous solution），以区别于经典的二分棒棒解；有限期界的状态路径是修正最速趋近路径（modified most rapid approach path, modified MRAP），只在尾部偏离标准最速趋近路径（most rapid approach path, MRAP），并尽快走向终点。无折旧的定理 1 仍然只有 \(u\in\{0,1\}\)，三分法要到定理 6 和定理 7 才出现。
+
+### 无折旧的有限期界
+
+第 2.1 节。规划区间是 \([0,T]\)，\(T>0\) 已知，称为寿命（life-span）。\(t=0\) 是开始认真规划的时点，\(t=T\) 是生命终点。\(x(t)\) 是人力资本存量，\(u(t)\in[0,1]\) 是该时刻用于积累的时间比例，\(1-u(t)\) 是用于工资挣得（wage earning）的比例。挣得率 \(f(x)=x^\alpha\)，单位时间的积累率 \(g(x)=x^\beta\)，其中 \(\alpha>0\)、\(0<\beta<1\)。这一小节没有人力资本折旧（human capital depreciation）。问题 \(P_T\) 是
+
+\[
+\begin{aligned}
+\max \quad & \int_0^T e^{-\rho t}(1-u)x^\alpha\,dt,\\
+\text{s.t.}\quad & \dot x = u x^\beta,\\
+& 0\le u\le 1,\quad x(0)=x_0,
+\end{aligned}
+\]
+
+\(\rho>0\) 为贴现率，\(x_0\ge 0\) 为初始人力资本。可行状态路径都不下降。正文 “planing” 是 planning 的笔误。
+
+约定 \(\ln x=-\infty\)（\(x\le 0\)），\(x^+=\max(x,0)\)，\(I(\cdot)\) 为示性函数（indicator function）。\(t\)–\(x\) 平面上的曲线 \(\Gamma\) 为
+
+\[
+x=\kappa(t)
+:=
+\left[\frac{\alpha}{\rho}\bigl(1-e^{\rho(t-T)}\bigr)\right]^{\frac{1}{1-\beta}}.
+\]
+
+\(\kappa\) 严格递减、严格凹，\(\kappa(T)=0\)，且
+
+\[
+\kappa(0)
+=
+\left[\frac{\alpha}{\rho}\bigl(1-e^{-\rho T}\bigr)\right]^{\frac{1}{1-\beta}}.
+\]
+
+引理 3 将说明：状态从左向右穿过 \(\Gamma\) 时，最优 \(u\) 从 1 跳到 0。对 \(t\in[0,T]\)、\(x\ge 0\)，定义从 \((t,x)\) 出发、以全速学习追上 \(\Gamma\) 所需的时间
+
+\[
+\tau(t,x)
+=
+\inf\bigl\{s\ge 0: x^{1-\beta}+(1-\beta)s\ge \kappa(t+s)^{1-\beta}\bigr\}.
+\]
+
+它由 \(G(t,\tau(t,x))=(\kappa(t)^{1-\beta}-x^{1-\beta})^+\) 唯一决定，其中
+
+\[
+G(t,s)
+=
+(1-\beta)s+\frac{\alpha}{\rho}e^{\rho(t-T)}\bigl[e^{\rho s}-1\bigr].
+\]
+
+\(G(t,\cdot)\) 严格递增，\(G(t,0)=0\)。因而 \(\tau(t,x)\in[0,T-t)\)，并且 \(\tau(t,x)=0\) 当且仅当 \(x\ge\kappa(t)\)。记 \(\tau=\tau(0,x_0)\)，后文称为就学时间（schooling time）。构造
+
+\[
+V(t,x)
+=
+\frac{1}{\rho}
+\Bigl(e^{-\rho\tau(t,x)}-e^{\rho(t-T)}\Bigr)
+\Bigl[x^{1-\beta}+(1-\beta)\tau(t,x)\Bigr]^{\frac{\alpha}{1-\beta}}.
+\]
+
+第 614 页在 \(e^{\rho(t-T)}\) 后多印了一只右括号；第 615 页在 \(A_1\) 上写成 \(\frac1\rho(e^{-\rho\varepsilon}-e^{\rho(t-T)})U^{\alpha/(1-\beta)}\)，与上式一致。区域 \(A=\{(t,x):t\in[0,T],\,x\ge 0\}\) 分成
+
+\[
+A_1=\{x<\kappa(t)\},\quad
+A_2=\{x=\kappa(t)\},\quad
+A_3=\{x>\kappa(t)\}.
+\]
+
+当期值哈密顿函数（current value Hamiltonian）对控制线性：
+
+\[
+H(x,u,\lambda)=(1-u)x^\alpha+\lambda u x^\beta.
+\]
+
+因此
+
+\[
+\arg\max_{0\le u\le 1} H
+=
+\begin{cases}
+\{1\}, & \lambda>x^{\alpha-\beta},\\
+[0,1], & \lambda=x^{\alpha-\beta},\\
+\{0\}, & \lambda<x^{\alpha-\beta}.
+\end{cases}
+\]
+
+影子价格高于 \(x^{\alpha-\beta}\) 时全力学习，低于时全力工作，相等时控制不确定。后一情形在无折旧模型里不会形成内点奇异弧，因为 \(\dot x=ux^\beta\ge 0\)，而 \(\kappa\) 在下降，状态追不上一条向右下方移动的曲线并沿它滑行。
+
+### 含折旧的有限期界与指数寿命
+
+这两套约束在命题节按原文出现的次序展开，这里只固定符号。第 2.4 节的问题 \((P)\) 把状态方程改成 \(\dot x=ux^\beta-\delta x\)，\(\delta>0\)，目标仍是 \([0,T]\) 上的折现挣得，\(x_0\ge 0\)。其无穷期界对照是 \((P_\infty)\)，再等价于对速度线性的问题 \((P'_\infty)\)：把 \(u=(\dot x+\delta x)/x^\beta\) 代回目标，被积函数成为 \(x^\alpha-\delta x^{\alpha+1-\beta}-x^{\alpha-\beta}\dot x\)，速度约束为 \(-\delta x\le\dot x\le x^\beta-\delta x\)。
+
+第 3 节另起一个问题，仍记为 \((P)\)：寿命 \(T\) 服从参数 \(\lambda>0\) 的指数分布，期望寿命 \(1/\lambda\)，折旧率仍是常数 \(\delta>0\)，\(x_0>0\)，目标是折现挣得的期望。指数分布无记忆，生存概率 \(e^{-\lambda t}\) 把问题变成贴现率为 \(\rho+\lambda\) 的无穷期界，再变成与 \((P'_\infty)\) 相同结构的问题 \((P_0)\)，只是 \(\rho\) 换成 \(\rho+\lambda\)。两个 \((P)\) 不是同一个问题。
+
+## 识别或主要命题
+
+### 值函数光滑并满足 HJB
+
+引理 1（第 2.2 节）。对象是上面定义的 \(V\)。假设是 \(P_T\) 的参数范围，以及 \(\tau(t,x)\) 由 \(G\) 定义。结论：\(V\) 在 \(A\) 上光滑。\(\tau\) 本身连续，但只在 \(\Gamma\) 上不光滑。证明分三区。在 \(A_1\) 上 \(\tau(t,x)=\varepsilon>0\)，并且全速学习直到碰上 \(\Gamma\) 时的存量满足
+
+\[
+x^{1-\beta}+(1-\beta)\varepsilon
+=
+\frac{\alpha}{\rho}\bigl(1-e^{\rho(t+\varepsilon-T)}\bigr)=:U.
+\]
+
+把 \(V=\frac1\rho(e^{-\rho\varepsilon}-e^{\rho(t-T)})U^{\alpha/(1-\beta)}\) 对 \(t\)、\(x\) 求导，含 \(\varepsilon_t\)、\(\varepsilon_x\) 的项相消，得到
+
+\[
+V_t=-e^{\rho(t-T)}U^{\alpha/(1-\beta)},\qquad
+V_x=x^{-\beta}e^{-\rho\varepsilon}U^{\alpha/(1-\beta)}.
+\]
+
+在 \(A_3\) 上 \(\tau=0\)，尚未使用的寿命里不再学习，于是
+
+\[
+V(t,x)=\frac{x^\alpha}{\rho}\bigl(1-e^{-\rho(T-t)}\bigr),
+\]
+
+\[
+V_t=-x^\alpha e^{-\rho(T-t)},\qquad
+V_x=\frac{\alpha x^{\alpha-1}}{\rho}\bigl(1-e^{-\rho(T-t)}\bigr).
+\]
+
+在 \(A_2\) 上左右偏导都等于 \(V_t=-x^\alpha e^{-\rho(T-t)}\)、\(V_x=x^{\alpha-\beta}\)，故偏导存在。合并后，在整个 \(A\) 上
+
+\[
+V_t(t,x)=-e^{\rho(t-T)}\kappa(t+\tau(t,x))^\alpha,
+\]
+
+\(V_x\) 在 \(\tau>0\) 时为 \(e^{-\rho\tau}x^{-\beta}\kappa(t+\tau)^\alpha\)，在 \(\tau=0\) 时为 \(x^{\alpha-1}\kappa(t)^{1-\beta}\)。两偏导连续，所以 \(V\) 光滑。这里的光滑指 \(C^1\)；正文没有再验证二阶导。
+
+引理 2（第 2.2 节，式 (1)）。同一 \(V\) 满足哈密顿—雅可比—贝尔曼方程（Hamilton-Jacobi-Bellman equation）
+
+\[
+\rho V(t,x)-V_t(t,x)
+=
+\max_{0\le u\le 1} H\bigl(x,u,V_x(t,x)\bigr).
+\tag{1}
+\]
+
+在 \(A_1\) 上，引理 1 的偏导给出 \(\rho V-V_t=V_x x^\beta\)。要确认此时全力学习，只需 \(V_x>x^{\alpha-\beta}\)，即 \(e^{-\rho\varepsilon}U^{\alpha/(1-\beta)}>(x^{1-\beta})^{\alpha/(1-\beta)}\)。令 \(a=\rho(1-\beta)\varepsilon/\alpha>0\)。由 \(e^{-a}>1-a\) 以及 \(U=(\alpha/\rho)(1-e^{\rho(t+\varepsilon-T)})\)，
+
+\[
+U e^{-a}
+>
+U(1-a)
+=
+x^{1-\beta}+(1-\beta)\varepsilon e^{\rho(t+\varepsilon-T)}
+>
+x^{1-\beta}.
+\]
+
+因此 \(\arg\max H=\{1\}\)，右侧最大值就是 \(V_x x^\beta\)。在 \(A_2\) 上 \(V_x=x^{\alpha-\beta}\)，\(\arg\max\) 是整个 \([0,1]\)，而 \(\rho V-V_t=x^\alpha=V_x x^\beta\)，最大值仍等于左侧。在 \(A_3\) 上 \(x>\kappa(t)\) 推出 \(V_x<x^{\alpha-\beta}\)，故 \(\arg\max=\{0\}\)，两侧都等于 \(x^\alpha\)。
+
+### 反馈策略诱导的路径就是最优
+
+引理 3（第 2.2 节，式 (2)–(4)）。马尔可夫策略（Markovian strategy）
+
+\[
+u(t)=I\bigl(x(t)<\kappa(t)\bigr)
+\tag{2}
+\]
+
+诱导的控制与状态为
+
+\[
+u(t)=I(t<\tau),
+\tag{3}
+\]
+
+\[
+x(t)
+=
+\Bigl(x_0^{1-\beta}+(1-\beta)[t\wedge\tau]\Bigr)^{\frac{1}{1-\beta}}.
+\tag{4}
+\]
+
+证明只用来状态递增、\(\kappa\) 严格递减。令 \(\sigma\) 为诱导路径第一次碰到或越过 \(\kappa\) 的时刻。\(x(T)>0=\kappa(T)\) 保证 \(\sigma\in[0,T)\)。于是 \(u=1\) 仅在 \(t<\sigma\)，\(t\ge\sigma\) 时 \(\dot x=0\)。若 \(x_0\ge\kappa(0)\)，则 \(\sigma=\tau=0\)。若 \(x_0<\kappa(0)\)，连续性和 \(\tau\) 的定义给出 \(\sigma=\tau\)。式 (4) 就是全速学习到 \(\tau\)、此后存量冻结。因为没有折旧，冻结等于不再学习也不流失。
+
+引理 4（第 2.2 节，式 (5)）。沿式 (4)，式 (3) 的控制最大化当期值哈密顿：\(t<\tau\) 时取 1，\(t\ge\tau\) 时取 0。由引理 2 的分区，这等价于 \(t<\tau\) 当且仅当 \(x(t)<\kappa(t)\)，而后者就是 \(\tau\) 的定义。
+
+定理 1（第 2.2 节）。在问题 \(P_T\) 中，式 (2) 是唯一的马尔可夫最优策略，\(V(0,x_0)\) 是它的值。对任意可行 \((v,y)\)，用 \(H=(1-v)y^\alpha+V_x\, v y^\beta\) 和式 (1)，
+
+\[
+\int_0^T e^{-\rho t}(1-v)y^\alpha\,dt
+=
+\int_0^T e^{-\rho t}\bigl(H(y,v,V_x)-V_x\,\dot y\bigr)\,dt
+\le
+-\int_0^T \frac{d}{dt}\bigl(e^{-\rho t}V(t,y)\bigr)\,dt
+=
+V(0,x_0).
+\]
+
+最后一步用到 \(V(T,\cdot)=0\)：在 \(t=T\) 时 \(\tau=0\)，第 615 页的 \(A_3\) 公式里 \(1-e^{0}=0\)。正文把终端项直接收成 \(V(0,x_0)\)，没有单独写出。式 (3)、(4) 使不等式成为等式，所以这条路径最优，\(V(0,x_0)\) 是值。唯一性被限制在马尔可夫策略：最优反馈必须解式 (1) 右侧的静态问题，再用与引理 3 相同的论证得到式 (2)。
+
+勘注：引理 2 在 \(A_2\) 上的 \(\arg\max\) 是整个 \([0,1]\)，不是单点。式 (2) 在 \(x=\kappa(t)\) 上把控制选成 0。这个选择与动态相容：\(\dot x\ge 0\) 而 \(\dot\kappa<0\)，状态不能沿 \(\Gamma\) 向下滑；一旦碰到曲线就令 \(u=0\)，曲线继续下降，状态进入 \(A_3\)，此后 \(u=0\) 才是静态问题的唯一解。定理 1 的「唯一」应读成这个反馈选择，而不是曲线上的静态问题本身只有一个解。
+
+\(\tau\) 是从全力学习切换到全力工作的时点。定理 2 到推论 3 都是这条就学时间的性质，不是另一条策略。
+
+### 就学时间的比较静态
+
+定理 2（第 2.2 节，式 (6)、(7)）。沿式 (4)，剩余就学时间 \(\tau(t,x(t))\) 在 \([0,T]\) 上递减，并且对 \(0\le s\le t\le T\)，
+
+\[
+t\wedge\tau+\tau(t,x(t))=\tau,
+\tag{6}
+\]
+
+\[
+\tau(s,x(s))-\tau(t,x(t))=(t-s)\wedge\tau(s,x(s)).
+\tag{7}
+\]
+
+若 \(t\ge\tau\)，剩余时间为 0。若 \(t<\tau\)，把式 (4) 代回 \(\tau(t,x)\) 的定义，得到剩余时间正好是 \(\tau-t\)。日历时间在切换之前一对一地消耗剩余就学时间，切换之后剩余时间为零。
+
+定理 3（第 2.2 节，式 (8)）。\(\tau>0\) 当且仅当
+
+\[
+e^{-\rho T}+\frac{\rho}{\alpha}x_0^{1-\beta}<1.
+\tag{8}
+\]
+
+这就是 \(x_0<\kappa(0)\)。再设 \(x_0\in[0,x^*)\)，其中
+
+\[
+x^*=\Bigl(\frac{\alpha}{\rho}\Bigr)^{\frac{1}{1-\beta}},\qquad
+T^*=\frac{1}{1-\beta}\Bigl(\frac{\alpha}{\rho}-x_0^{1-\beta}\Bigr).
+\]
+
+则 \(\tau<T^*\)，并且 \(T\to\infty\) 时 \(\tau\uparrow T^*\)。\(T^*\) 是无折旧、无穷期界下从 \(x_0\) 全速学习到达水平线 \(x\equiv x^*\) 的时间。因此，无论寿命多长，纯学习的时间都被 \(T^*\) 从上界住：初始存量、贴现和挣得弹性一旦给定，早年全日制学习不会随寿命无限拉长。正文接着的经济读法是：初始人力资本已经高、贴现很急、寿命短，或者人力资本对工资的弹性 \(\alpha\) 低，则式 (8) 失败，\(\tau=0\)，一生全力工作。
+
+定理 4（第 2.2 节）。在 \(P_T\) 的定义下，\(\tau\) 对 \(x_0\) 和 \(\rho\) 严格递减，对 \(\alpha\) 和 \(T\) 严格递增。证明只说这四个偏导的符号可以直接验证，没有印出表达式。读法与定理 3 的文字一致：知道得越少、越有耐心、活得越长、人力资本越能换成工资，全日制学习越长。
+
+\(\beta\) 的符号不确定。在 \(x_0<\kappa(0)\) 因而 \(\tau\in(0,T)\) 时，切换条件对 \(\beta\) 微分得到
+
+\[
+\bigl(1-\beta+\alpha e^{\rho(\tau-T)}\bigr)\frac{\partial\tau}{\partial\beta}
+=
+\tau+x_0^{1-\beta}\ln x_0.
+\]
+
+左端系数为正，所以 \(\partial\tau/\partial\beta\) 与 \(\tau+x_0^{1-\beta}\ln x_0\) 同号，也与 \(\tau-x_0^{1-\beta}\ln x_0^{-1}\) 同号。定义
+
+\[
+\Phi(t)
+=
+x_0^{1-\beta}+(1-\beta)t+\frac{\alpha}{\rho}\bigl(e^{\rho(t-T)}-1\bigr),
+\]
+
+则 \(\Phi\) 严格递增且 \(\Phi(\tau)=0\)。令 \(\Delta=\Phi(x_0^{1-\beta}\ln x_0^{-1})\)。
+
+定理 5（第 2.2 节）。\(\partial\tau/\partial\beta>0\)（\(<0\)）当且仅当 \(\tau+x_0^{1-\beta}\ln x_0>0\)（\(<0\)），当且仅当 \(\Delta<0\)（\(>0\)）。证明略。
+
+推论 1。若 \(x_0\ge 1\)（且处在 \(\tau>0\) 的区域），则 \(\tau\) 对 \(\beta\) 严格递增。因为此时 \(\ln x_0\ge 0\)，定理 5 的括号为正。
+
+推论 2。对任意 \(\epsilon\in(0,1)\)，只要 \(x_0\) 足够小，\(\tau\) 就在 \(\beta\in(0,1-\epsilon)\) 上对 \(\beta\) 严格递增。理由是 \(x_0\to 0\) 时 \(x_0^{1-\beta}\to 0\)、\(x_0^{1-\beta}\ln x_0\to 0\) 在这个 \(\beta\) 区间上一致成立，从而 \(\Delta<0\)。限制 \(\beta\le 1-\epsilon\) 是为了避免 \(1-\beta\) 太小使一致极限失效。
+
+推论 3。若 \(\kappa(0)<1\)，并且 \(|\kappa(0)-x_0|\) 足够小，则 \(\tau\) 对 \(\beta\) 严格递减。此时 \(\tau\to 0\)，而 \(\tau+x_0^{1-\beta}\ln x_0\) 趋向 \(\kappa(0)^{1-\beta}\ln\kappa(0)<0\)。
+
+第 2.3 节把这三条推论说成：人力资本存量对积累速度的弹性 \(\beta\) 与就学时间的关系是含糊的。初始存量足够低时，知识存量越能加快知识增长，个体越愿意延长学习。另一类情形是贴现很急或 \(\alpha\) 很小，使 \(\kappa(0)<1\)，而初始存量又贴近这条上界：此时积累速度对存量越敏感，就学时间越短。
+
+### 无折旧时的最速趋近，以及哈密顿的读法
+
+第 2.3 节。\(P_T\) 的解也可以叫做最速趋近，意思是状态以可行的最高速度撞上临界曲线 \(\Gamma\)：先 \(u=1\)，撞上之后 \(u=0\)。\(T=\infty\) 时 \(\Gamma\) 退化成水平线 \(x\equiv x^*=(\alpha/\rho)^{1/(1-\beta)}\)，问题变成标准的线性无穷期界控制，解是趋向这条水平线的标准 MRAP，\(x^*\) 是唯一稳态。有限期界的非平稳反馈，对无穷期界、齐次问题里的平稳马尔可夫策略，是下一小节的对照。
+
+\(H=f+\lambda g\) 被读成时点上的符号收入。\(\lambda=V_x\) 是人力资本的影子价值（shadow value）。\(f=(1-u)x^\alpha\) 是工作的显性收入，\(\lambda g\) 是学习带来的隐性收入。引理 2 要求每一时刻最大化 \(H\)，而不是只最大化 \(f\)。只拿当下的显性挣得，终身真实收入达不到最大。正文把这一点称作庞特里亚金最大值原理（Pontryagin maximum principle）的含义，并写了一句 “若每一时点都赢，整体就会输”。
+
+若把 \(0<\beta<1\) 换成 \(\beta=1\)，正文说类似结论仍成立，而且更好做。\(\beta=1\) 的闭式没有写出。
+
+### 有折旧：无穷期界的标准 MRAP
+
+第 2.4 节。问题 \((P)\) 是有限期界加折旧。先解 \((P_\infty)\) 及其等价问题 \((P'_\infty)\)。正文称 \((P'_\infty)\) 的唯一解是标准 MRAP：在一切可行路径里最快到达唯一稳态 \(x_s\)。最优状态 \(W\) 与最优控制 \(w\) 为
+
+\[
+W(t)
+=
+\begin{cases}
+x_s\vee\bigl(x_0 e^{-\delta t}\bigr), & x_0\ge x_s,\\[4pt]
+x_s\wedge
+\left[
+\delta^{-1}-\bigl(\delta^{-1}-x_0^{1-\beta}\bigr)e^{-\delta(1-\beta)t}
+\right]^{\frac{1}{1-\beta}},
+& x_0<x_s,
+\end{cases}
+\]
+
+\[
+w(t)=I(x_0<x_s,\,t<K)+u_s\,I(t\ge K),
+\]
+
+\[
+x_s
+=
+\left[
+\frac{\alpha}{\delta(\alpha+1-\beta)+\rho}
+\right]^{\frac{1}{1-\beta}},\qquad
+u_s
+=
+\frac{\alpha\delta}{\delta(\alpha+1-\beta)+\rho}.
+\]
+
+\(K\) 是 \(W\) 第一次碰到 \(x_s\) 的时间：
+
+\[
+K
+=
+\begin{cases}
+\dfrac{1}{\delta(1-\beta)}
+\ln\dfrac{\delta^{-1}-x_0^{1-\beta}}{\delta^{-1}-x_s^{1-\beta}},
+& x_0<x_s,\\[10pt]
+\dfrac{1}{\delta}\ln\dfrac{x_0}{x_s},
+& x_0\ge x_s.
+\end{cases}
+\]
+
+对应的平稳反馈是 \(x<x_s\) 时 \(u=1\)，\(x=x_s\) 时 \(u=u_s\)，\(x>x_s\) 时 \(u=0\)。
+
+这组闭式正文没有从协态方程逐步推出，只说对速度线性的问题众所周知地用 MRAP。与之相符的奇异弧计算如下，供核对符号，不是另立一条定理。\(H=(1-u)x^\alpha+\lambda(ux^\beta-\delta x)\)。内点控制要求 \(\lambda=x^{\alpha-\beta}\)。停在稳态还要求 \(\dot x=0\)，故 \(u_s=\delta x^{1-\beta}\)，并且 \(\dot\lambda=0\)。协态方程 \(\dot\lambda=\rho\lambda-\partial H/\partial x\) 在这一点化成
+
+\[
+x^{1-\beta}
+=
+\frac{\alpha}{\delta(\alpha+1-\beta)+\rho},
+\]
+
+再代回 \(u_s=\delta x^{1-\beta}\)，就是上面的 \((x_s,u_s)\)。因为 \(u_s\in(0,1)\)，稳态低于全速学习所能维持的存量 \((1/\delta)^{1/(1-\beta)}\)。低于 \(x_s\) 时 \(u=1\)，令 \(z=x^{1-\beta}\)，则 \(\dot z=(1-\beta)(1-\delta z)\)，解就是 \(W\) 在 \(x_0<x_s\) 时括号里的表达式，再在 \(x_s\) 处截住。高于 \(x_s\) 时 \(u=0\)，\(x(t)=x_0 e^{-\delta t}\)，降到 \(x_s\) 后停住，所以路径是 \(x_s\) 与这条指数衰减的逐点最大。第 626 页有一处把 \(w\) 说成问题 \((P)\) 的控制；按前后文，\(w\)、\(W\)、\(K\) 属于 \((P_\infty)\)。
+
+### 有折旧的有限期界：修正 MRAP
+
+仍在第 2.4 节。把终端附近的纯工作曲线与 \(x_s\) 接起来，定义
+
+\[
+\kappa(t)
+=
+x_s
+\wedge
+\left[
+\frac{\alpha}{\alpha\delta+\rho}
+\bigl(1-e^{(\alpha\delta+\rho)(t-T)}\bigr)
+\right]^{\frac{1}{1-\beta}}.
+\]
+
+方括号是从 \(t\) 起一直 \(u=0\)、只靠剩余寿命挣工资时，影子价格等于 \(x^{\alpha-\beta}\) 的那条存量曲线：纯折旧路径上 \(V_x=\alpha x^{\alpha-1}(1-e^{-(\rho+\alpha\delta)(T-t)})/(\rho+\alpha\delta)\)，令它等于 \(x^{\alpha-\beta}\) 即得该式。再与 \(x_s\) 取下包络，是因为中段不值得把目标定到 \(x_s\) 之上，而临终这条曲线会降到 0，从而把 \(x_s\) 截断。令 \(A=\{t\in[0,T]:W(t)=\kappa(t)\}\)。\(A\) 或空或为闭区间。\(\tau=\sup A\)，空集时约定为 0。
+
+定理 6（第 2.4 节，式 (9)）。问题 \((P)\) 的唯一马尔可夫最优策略是
+
+\[
+u(t)
+=
+\begin{cases}
+1, & x(t)<\kappa(t),\\
+u_s, & x(t)=\kappa(t),\\
+0, & x(t)>\kappa(t).
+\end{cases}
+\tag{9}
+\]
+
+它诱导
+
+\[
+u(t)=w(t)\,I(t<\tau),\qquad
+x(t)=W(t\wedge\tau)\,e^{-\delta(t\vee\tau-\tau)}.
+\]
+
+也就是：在 \(\tau\) 之前沿无穷期界的 MRAP 走，\(\tau\) 之后令 \(u=0\)，存量从 \(W(\tau)\) 起按速率 \(\delta\) 衰减。证明写的是「用上一小节同一套贝尔曼方程」，没有再构造值函数。
+
+推论 4。若 \(x_0\ge\kappa(0)\)，最优状态路径递减。若 \(x_0<\kappa(0)\)，则路径在 \([0,\tau]\) 上递增、在 \([\tau,T]\) 上递减。因为 \(\kappa(t)\le x_s\)，\(x_0<\kappa(0)\) 已经蕴涵 \(x_0<x_s\)，所以前半段走的是全速学习那一支。若 \(\tau>K\)，则在 \([K,\tau]\) 上状态停在 \(x_s\)，这一段是非减而不是严格上升。推论的 “increasing” 应按这个弱意义读。
+
+正文对两段期限的对照是这条定理的解释，不是新编号。无穷期界只有两段：最快到达稳态，然后永远留在稳态。有限期界一般有三段：最快到达；在稳态上停留一段时间；再以最快速度下降。第三段总在，前两段在一部分参数下可以没有。人力资本上的读法是：稳态把存量保持在合适水平，时间按固定比例分成工作的即时收入和学习的隐性收入，总收益可以持续处在最高。但死亡日期已知时，死前一段时期学习不再改变未来，于是放弃学习、全部时间用来挣钱。作者承认这与经验不符，部分原因是模型没有闲暇和消遣；把闲暇加进去留作以后的工作。
+
+「修正」就发生在尾部：状态先按标准 MRAP 去追 \(x_s\)，临近 \(T\) 时离开水平稳态，改以 \(u=0\) 尽快把存量用掉。无折旧的定理 1 没有中间这一段 \(u_s\)，不叫三分策略。
+
+### 指数寿命：到达之后不再放弃学习
+
+第 3 节。寿命为指数分布，折旧率为 \(\delta>0\)。记全速学习的技术稳态为
+
+\[
+x^*=\Bigl(\frac{1}{\delta}\Bigr)^{\frac{1}{1-\beta}},
+\]
+
+它是 \(\dot x=x^\beta-\delta x\) 在 \((0,\infty)\) 上的唯一稳态，全局渐近稳定。最优目标低于它：
+
+\[
+x_s
+=
+\left[
+\frac{\alpha}{\delta(\alpha+1-\beta)+\rho+\lambda}
+\right]^{\frac{1}{1-\beta}},\qquad
+u_s
+=
+\frac{\alpha\delta}{\delta(\alpha+1-\beta)+\rho+\lambda},
+\]
+
+并且 \(x_s<x^*\)，因而 \(u_s=\delta x_s^{1-\beta}<1\)。相对第 2.4 节，只是贴现率多了死亡强度 \(\lambda\)。
+
+定理 7（第 3 节，式 (10)）。问题 \((P)\) 的唯一马尔可夫最优策略是
+
+\[
+u(t)
+=
+\begin{cases}
+1, & x(t)<x_s,\\
+u_s, & x(t)=x_s,\\
+0, & x(t)>x_s.
+\end{cases}
+\tag{10}
+\]
+
+证明分两步，都用「众所周知」。第一步，指数寿命使
+
+\[
+E\int_0^T e^{-\rho t}(1-u)x^\alpha\,dt
+=
+\int_0^\infty e^{-(\rho+\lambda)t}(1-u)x^\alpha\,dt,
+\]
+
+约束仍是 \(\dot x=ux^\beta-\delta x\)。第二步，代入 \(u\) 得到 \((P_0)\)，其唯一解是以最快速度趋向 \(x_s\) 的标准 MRAP，反馈就是式 (10)。这里没有第三段：未知的死亡日期被折成更高的贴现率，目标水平 \(x_s\) 不随日历时间下降，所以一旦到达就用 \(u_s\) 永久停住。初始存量低时，先用有限时间全力学习到 \(x_s\)，再按固定比例边学边干，以抵消折旧。这是导论所说「死前不放弃在职学习」的正式说法。
+
+把 \((P_0)\) 的 MRAP 仍记为 \(x\)，就学时间
+
+\[
+\tau=\inf\{t\ge 0:x(t)=x_s\}
+\]
+
+是到达稳态的最短时间。死亡可以把到达过程截断，\(T\wedge\tau\) 称为停止就学时间（stopped schooling time）。
+
+\[
+\tau
+=
+\begin{cases}
+\dfrac{1}{\delta(1-\beta)}
+\ln\dfrac{x^{*\,1-\beta}-x_0^{1-\beta}}{x^{*\,1-\beta}-x_s^{1-\beta}},
+& x_0\in(0,x_s),\\[12pt]
+\dfrac{1}{\delta}\ln\dfrac{x_0}{x_s},
+& x_0\in[x_s,\infty),
+\end{cases}
+\]
+
+\[
+E[T\wedge\tau]
+=
+\frac{1}{\lambda}\bigl(1-e^{-\lambda\tau}\bigr).
+\]
+
+\(x_0<x_s\) 的公式就是第 2.4 节的 \(K\)，因为 \(x^{*\,1-\beta}=1/\delta\)。\(x_0>x_s\) 时，「就学」是让过多的存量折旧下去，不是全日制学习。期望公式来自 \(E[\min(T,\tau)]=\int_0^\tau P(T>t)\,dt\)，指数分布下 \(P(T>t)=e^{-\lambda t}\)。
+
+定理 8（第 3 节）。\(x_s\) 对 \(\alpha\)、\(\beta\) 递增，对 \(\rho\)、\(\lambda\)、\(\delta\) 递减。\(E(T\wedge\tau)\) 对 \(\rho\)、\(\lambda\)、\(\delta\) 以及 \(x_0\in(0,x_s)\) 递减，对 \(\alpha\) 以及 \(x_0\in(x_s,\infty)\) 递增。正文说定理紧接着上面的公式，证明从略。下一段把典型情形限定为初始人力资本低、开头一段时间只学习：期望停止就学时间随「较小的初始存量」、贴现率所代表的不耐心、以及折旧率下降；随期望寿命 \(1/\lambda\)、人力资本对工资的弹性 \(\alpha\) 上升；初始存量已经足够大时，也随初始存量上升。这些方向被说成与直觉一致。
+
+勘注：\(x_s\) 对 \(\alpha\)、\(\rho\)、\(\lambda\)、\(\delta\) 的单调性可以从闭式直接看出。对 \(\alpha\)，令 \(D=\delta(\alpha+1-\beta)+\rho+\lambda\)，则
+
+\[
+\frac{\partial\ln x_s}{\partial\alpha}
+=
+\frac{1}{1-\beta}\cdot\frac{D-\alpha\delta}{\alpha D}
+=
+\frac{1}{1-\beta}\cdot\frac{\delta(1-\beta)+\rho+\lambda}{\alpha D}>0.
+\]
+
+对 \(\beta\) 则不是全局的。同一 \(D\) 下
+
+\[
+\frac{\partial\ln x_s}{\partial\beta}
+=
+\frac{1}{(1-\beta)^2}\ln\bigl(x_s^{1-\beta}\bigr)
++
+\frac{1}{1-\beta}\cdot\frac{\delta}{D}.
+\]
+
+\(x_s\ge 1\) 时右端为正；\(x_s\) 远小于 1 时对数项为负，可以压过第二项。定理 8 把「对 \(\beta\) 递增」写成无条件陈述，闭式并不支持。
+
+\(E[T\wedge\tau]\) 的句子也过满。\(x_0\in(0,x_s)\) 时，\(\alpha\) 提高使 \(x_s\) 上升、\(\tau\) 变长，期望上升；\(\rho\) 或 \(\lambda\) 提高使目标更近，\(\tau\) 变短。但 \(x_0>x_s\) 时 \(\tau=(1/\delta)\ln(x_0/x_s)\)：\(\alpha\) 提高或 \(\rho\) 提高都使 \(x_s\) 下降，从而 \(\tau\) 变长或变短的方向与低存量情形相反——\(\alpha\) 上升使 \(\tau\) 缩短，\(\rho\) 上升使 \(\tau\) 延长。因此「对 \(\alpha\) 递增、对 \(\rho\) 递减」不能覆盖 \(x_0>x_s\)。紧接着的段落把直觉限制在初始存量低的典型情形，并单独说明存量「足够大」时期望随存量上升，比定理那一句话窄。\(\lambda\) 还有直接渠道：即使 \(\tau\) 固定，\((1-e^{-\lambda\tau})/\lambda\) 也随 \(\lambda\) 下降。\(\delta\) 同时改变速度和 \(x_s\)，正文没有给出偏导。定理 4 在无折旧、\(x_0\) 只通过 \(\tau(0,x_0)\) 进入时，符号是全局的；定理 8 把折旧路径的两侧放进同一个句子，符号不再全局。
+
+### 文末对 Acemoglu 简化模型的断言
+
+第 3 节最后一段，无编号。Acemoglu（2009）第 10 章的简化 Ben-Porath 问题是无穷期界
+
+\[
+\begin{aligned}
+\max \quad & \int_0^\infty e^{-\rho t}(1-u)x\,dt,\\
+\text{s.t.}\quad & \dot x=f(ux)-\delta x,\\
+& 0\le u\le 1,\quad x(0)=x_0,
+\end{aligned}
+\]
+
+\(f(0)=0\)，\(f'>0\)，\(f''<0\)，\(f'(0)=\infty\)，\(f'(\infty)=0\)。挣得对存量是线性的，积累技术吃的是投入 \(ux\)，不是本文的 \(ux^\beta\)。作者断言：存在唯一稳态 \((x_s,u_s)\)，它是鞍点；存在唯一完美马尔可夫策略
+
+\[
+u(t)
+=
+\begin{cases}
+1, & x(t)<u_s,\\
+u_s, & x(t)\ge u_s,
+\end{cases}
+\]
+
+并且 \(x\)–\(u\) 平面上的轨迹就是一条 MRAP。证明没有写。
+
+勘注：阈值印成 \(u_s\)。\(u_s\) 是时间比例，\(x\) 是存量，二者不能比较；与上句刚刚定义的稳态 \((x_s,u_s)\) 对照，阈值应是 \(x_s\)。「plain」是 plane 的笔误。即便把阈值改成 \(x_s\)，印出来的策略在 \(x>x_s\) 时仍取 \(u=u_s\)，而不是定理 7 式 (10) 的 \(u=0\)。\(f(0)=0\) 且 \(f\) 严格凹时 \(f(z)/z\) 递减，故 \(x>x_s\) 而 \(u=u_s\) 会使 \(\dot x<0\)，状态会向下漂，但不是把控制推到边界的最快下降。这与同一句里的 “simply an MRAP” 不一致。鞍点也没有雅可比或稳定臂。这条断言不能当成已经证明的命题，只能看成作者指出：在 Inada 条件的 \(f(ux)\) 下，他们预期仍有唯一稳态和一条最速趋近式的反馈。
+
+## 估计与经验
+
+本文无估计表，无图，无样本，也无校准。\(P_T\)、\((P)\)、\((P_\infty)\) 和第 3 节的 \((P)\) 都没有代入具体的 \(\alpha\)、\(\beta\)、\(\rho\)、\(\delta\)、\(\lambda\)、\(T\) 或 \(x_0\)。可以核对的数量关系只有闭式和符号：式 (8) 的就学门槛，定理 4 和定理 5 的偏导符号，\(x^*\)、\(T^*\)、\(x_s\)、\(u_s\)、\(K\)、\(\tau\) 以及 \(E[T\wedge\tau]=(1-e^{-\lambda\tau})/\lambda\)。这些都是参数的函数，不是回归系数，也不是某一国家、某一年龄段的就学年数。第 2.4 节说第三段「总是存在」、前两段「对某些参数可以不存在」，没有给出那组参数的范围或数值例子。定理 8 下面的「与直觉一致」同样没有数值。
+
+## 文献谱系
+
+无穷期界的人力资本增长。Uzawa（1965）是导论点名的早期总量模型，内生技术变化，期界无限。Lucas（1988）把人力资本写成增长的发动机；参考文献把刊名印成 *Journal of Monetary Economy*，卷期是 22，3–42，即通常的 *Journal of Monetary Economics*。Ortigueira（1998）在内生增长里讨论财政政策与人力资本。Meng 与 Ye（2009）发表在本刊第 10 卷第 1 期，做人力资本外部性、知识溢出和可持续增长。这四篇在本文中的角色相同：它们都是无穷期界，本文改成有限寿命和指数随机寿命，并且只做时间分配、不做外部性或财政工具。Acemoglu（2009，第 10 章）先被当作综述；最后一段再把它书中的简化 Ben-Porath 问题收成一条未编号断言，用来说明 MRAP 不限于 \(g(x)=x^\beta\)。
+
+有限期界的生命周期挣得。Ben-Porath（1967）是导论所说关系最近的一篇：有限生命里生产人力资本，并讨论收入的生命周期。本文明确不沿用他的商品投资，目标也不是线性的。Guvenen 与 Kuruscu（2006）只出现在参考文献，是一篇把 Ben-Porath 和技术偏向结合的未发表稿；正文没有引用，不进入任何命题。
+
+时间配置的早期文献。脚注 1 用 Becker（1965）标记时间分配，用 Mincer（1974）标记学校教育、经验与收入。二者只说明 \(u\) 与 \(1-u\) 这一分法有先例，不提供本文的 \(\kappa\) 或 \(x_s\)。Becker（1981）同样只在参考文献中，正文未引用。
+
+最优控制教材。脚注 2 列出 Berkovitz（1974）、Kamien 与 Schwartz（1991，第 2 版）、Locatelli（2001）。角色是动态优化的技术来源。HJB、MRAP 和最大值原理都按这些教材的常规结果使用；经济结论是 \(\Gamma\)、\(u_s\) 和有限寿命尾部的修正，不是这些书里的定理。
+
+## 明确不覆盖
+
+不做商品形式的教育投资，也不做借贷。人力资本只由时间乘 \(x^\beta\) 或由 \(f(ux)\) 积累。Ben-Porath 传统里的教育支出、信贷约束都不在约束里。
+
+没有闲暇。作者自己写明：死亡日期已知时临终放弃学习，与「人们仍会学习」不符，部分是因为没有消遣；该扩展没有做。
+
+没有总量均衡、外部性、财政或内生增长。Lucas、Ortigueira、Meng 与 Ye 被点名后即离开。工资函数 \(x^\alpha\) 是个体面临的技术，不是市场出清的结果。
+
+不确定性只有指数寿命。没有工资冲击、没有人力资本的扩散项、没有更一般的生存函数。指数分布一旦改掉，第 3 节「等价于把 \(\rho\) 换成 \(\rho+\lambda\)」就不再成立，临界曲线会重新变成随年龄移动的对象，定理 7 的平稳反馈不能直接搬过去。
+
+没有经验收入剖面，也没有校准到任何生命周期数据。定理 3 的 \(T^*\) 上界、定理 8 的符号，都未对照入学年龄或工资—年龄曲线。
+
+\(\beta=1\) 只在第 2.3 节说「类似且更易」，没有公式。定理 6 和文末的 Acemoglu 断言都没有完整证明。定理 1 的唯一性限于马尔可夫策略，开环意义下的其他奇异选择没有再讨论。折旧率是常数，不随年龄变化。模型是单个个体，没有代际、生育或制度性退休年龄。
+
+## 阅读路径
+
+先读第 1 节后半，分清两句经验陈述属于哪一套假设：无折旧加已知寿命是棒棒控制；三段路径要求折旧和已知寿命；「固定比例一直到死」要求指数寿命。不要把导论的三段话安到定理 1 上。
+
+第 2.1–2.2 节按 \(\kappa\to\tau\to V\to\) 引理 1–2\(\to\) 式 (2)–(4)\(\to\) 定理 1 的顺序读。式 (1) 是验证定理的等式。定理 1 的证明不等式里，终端值为 0 来自 \(V(T,\cdot)=0\)。读到 \(A_2\) 时记住 \(\arg\max\) 是区间，式 (2) 是选了 \(u=0\) 的那个反馈。
+
+定理 2 只是剩余时间的记账。定理 3 的式 (8) 和 \(T^*\) 是无折旧模型里最值得留下的比较静态：纯学习时间有不依赖 \(T\) 的上界。定理 4 是 \(\alpha,\rho,T,x_0\) 的全局符号。定理 5 与推论 1–3 专管 \(\beta\)，第 2.3 节的两段文字就是这三条推论的经济翻译，不必另找数值。
+
+第 2.3 节后半把 \(T\to\infty\) 的水平线 \(x^*\) 和第 2.4 节的 \(x_s\) 分开。前者无折旧，后者有折旧，分母多 \(\delta(\alpha+1-\beta)\)。第 2.4 节先核对 \((x_s,u_s)\) 和 \(W\) 的两支，再读 \(\kappa\) 的下包络和定理 6。式 (9) 的三段对应：\(u=1\) 直到撞上、\(u=u_s\) 沿 \(x_s\) 走、\(u=0\) 直到 \(T\)。推论 4 的「递增」在停于 \(x_s\) 的那一段是非减。
+
+第 3 节把 \(\rho\) 换成 \(\rho+\lambda\) 即可复用 \(x_s\)。定理 7 没有尾部的 \(u=0\) 阶段。停止就学时间的期望只在 \(x_0<x_s\) 时是「全日制学习被死亡截断」；\(x_0>x_s\) 时 \(\tau\) 是折旧时间。定理 8 对 \(\beta\) 的单调性、以及对 \(\alpha\) 和 \(\rho\) 在 \(x_0>x_s\) 时的符号，按上面的勘注读，不以定理句子里的无条件表述为准。最后一段的 Acemoglu 策略先把阈值改回存量，并注意印出来的 \(x\ge u_s\) 时取 \(u_s\) 与 MRAP 的边界控制不是同一句话。
+
+## 术语对照
+
+| 中文 | English | 备注 |
+|---|---|---|
+| 人力资本 | human capital | 状态 \(x\)。积累率在无折旧基准里是 \(ux^\beta\) |
+| 工资挣得 | wage earning | \(f(x)=x^\alpha\)，时间份额 \(1-u\)。标题用 earning 单数 |
+| 棒棒控制 | bang-bang | 无折旧的定理 1：\(u\in\{0,1\}\) |
+| 三分策略 | trichotomous solution | 导论的用语。正文里对应含折旧的式 (9)、式 (10)，不是定理 1 |
+| 最速趋近路径 | most rapid approach path (MRAP) | 无穷期界：最快到达 \(x^*\) 或 \(x_s\) 后停留 |
+| 修正最速趋近路径 | modified MRAP | 有限期界加折旧：尾部离开稳态，以 \(u=0\) 衰减 |
+| 就学时间 | schooling time | \(\tau\)。无折旧时是从 \(u=1\) 切到 \(u=0\) 的时点 |
+| 停止就学时间 | stopped schooling time | \(T\wedge\tau\)。期望为 \((1-e^{-\lambda\tau})/\lambda\) |
+| 当期值哈密顿函数 | current value Hamiltonian | \(H=(1-u)x^\alpha+\lambda u x^\beta\)，或含折旧时的对应式 |
+| 哈密顿—雅可比—贝尔曼方程 | Hamilton-Jacobi-Bellman (HJB) equation | 式 (1) |
+| 马尔可夫策略 | Markovian strategy | 定理 1、6、7 的唯一性都限于这一类 |
+| 影子价值 | shadow value | \(\lambda=V_x\)。第 2.3 节用来分解显性和隐性收入 |
+| 人力资本折旧 | human capital depreciation | 常数 \(\delta\)。第 2.4 节与第 3 节才进入状态方程 |
+| 临界曲线 | critical curve | \(\Gamma\)，即 \(x=\kappa(t)\)。无折旧时是 \(u\) 从 1 跳到 0 的边界 |
+| 干中学 | learning-by-doing | 导论用来对照棒棒解：无折旧时不把时间同时分给两边 |
+| 在职学习 | on-the-job learning | 已知寿命时临终放弃；指数寿命时不放弃 |
+| 庞特里亚金最大值原理 | Pontryagin maximum principle | 第 2.3 节对「最大化 \(H\) 而不是只最大化显性挣得」的称呼 |
+| 指数寿命 | exponential (random) life | \(T\sim\mathrm{Exp}(\lambda)\)，期望寿命 \(1/\lambda\) |
+
+术语表里尚无上表各词。本文用「工资挣得」而不是「工资收入」，是为了贴住控制变量 \(1-u\) 和标题里的 earning，避免写成资本收入。
+
+## 来源定位
+
+笔记依据 `papers/zhang-2019-human-capital-accumulation-and-life-cycle.pdf`，共 21 页，对应期刊页 611–631。问题 \(P_T\) 在第 613 页。\(\kappa(t)\)、\(\tau(t,x)\)、\(G\) 与 \(V\) 在第 613–614 页。哈密顿的开关规则在第 614 页。引理 1 在第 615–616 页，引理 2 与式 (1) 在第 616–618 页，引理 3 与式 (2)–(4) 在第 618–619 页，引理 4 与式 (5) 在第 619–620 页。定理 1 在第 620 页，定理 2 与式 (6)、(7) 在第 621 页，定理 3 与式 (8)、\(x^*\)、\(T^*\) 在第 621–622 页，定理 4 在第 622 页，定理 5 与 \(\Phi\)、\(\Delta\) 在第 622–623 页，推论 1–3 在第 623 页。第 2.3 节的 MRAP 与哈密顿解释在第 623–625 页。含折旧的 \((P)\)、\((P_\infty)\)、\(W\)、\(w\)、\(x_s\)、\(u_s\)、\(K\) 在第 625–626 页，定理 6 与式 (9)、推论 4 在第 627 页，三段路径的文字在第 627–628 页。指数寿命的 \(x^*\)、\(x_s\)、\(u_s\) 与定理 7、式 (10) 在第 628–629 页，\(\tau\)、\(E[T\wedge\tau]\) 与定理 8 在第 630 页。Acemoglu 简化模型在第 630–631 页。全文没有图号、表号或带编号的数值算例。

@@ -1,0 +1,296 @@
+---
+title: "灵活三参数效用"
+subtitle: "Conniffe, Annals of Economics and Finance (2007)"
+description: "在 Xie（2000）的幂风险厌恶上加第三个参数，使双曲绝对风险厌恶以及带生存或饱和界的效用成为特例。绝对与相对风险厌恶的升降由参数与财富界一起决定；本文不估计。"
+date: 2007-05-01
+categories: [AEF2007, 效用函数, 风险厌恶]
+paper-id: conniffe-2007-the-flexible-three-parameter-utility-function
+lang: zh-CN
+---
+
+## 导览
+
+| 项目 | 内容 |
+|---|---|
+| 作者 | Denis Conniffe，爱尔兰国立大学梅努斯分校经济系（Economics Department, National University of Ireland Maynooth, Co. Kildare, Ireland）。电邮 Denis.Conniffe@nuim.ie。单位以 PDF 首页为准 |
+| 出处 | *Annals of Economics and Finance*，第 8 卷第 1 期，期刊页 57–63。刊头印 “ANNALS OF ECONOMICS AND FINANCE 8-1, 57–63 (2007)”，与第 8 卷第 1 期一致 |
+| DOI | 官方记录未见 DOI。首页未印 DOI。页脚 1529-7373/2007 是刊号，不是 DOI。原文：<http://aeconf.com/Articles/May2007/aef080104.pdf> |
+| 日期 | 2007-05-01（期次为 2007 年 5 月，日未知，取该月 1 日）。PDF 元数据 CreationDate 为 2008-02-18 |
+| 页数 | 7（`pdfinfo`；与期刊页 57–63 一致） |
+| 分类 | 首页印 JEL B41、C60。关键词：Risk aversion properties；FTP utility functions |
+
+PDF 标题 *The Flexible Three Parameter Utility Function* 与书目题一致。全文没有编号的定理、命题或引理。主结果是第 2 节定义的三参数效用 (2)、其 Arrow–Pratt 系数 (6)，以及第 3–4 节按参数区域给出的风险厌恶单调性与所包含的两参数族。没有估计、没有数值算例。
+
+## 问题与模型
+
+第 1 节的问题来自 Xie（2000）：文献里用得最多的是常相对风险厌恶（constant relative risk aversion, CRRA），但把相对风险厌恶误设成常数有风险，因此需要能覆盖更宽风险厌恶性质的效用。Xie 给出的幂风险厌恶（power risk aversion, PRA）是
+
+\[
+u(x)=\frac1\gamma\left\{1-\exp\left(-\gamma\frac{x^{1-\sigma}-1}{1-\sigma}\right)\right\},\qquad \sigma\ge 0,\ \gamma\ge 0, \tag{1}
+\]
+
+\(x\) 是收入或财富。(1) 能表示常绝对风险厌恶（constant absolute risk aversion, CARA）与递减绝对风险厌恶（decreasing absolute risk aversion, DARA），以及递增、不变或递减的相对风险厌恶（increasing / constant / decreasing relative risk aversion；后文分别称递增相对风险厌恶、常相对风险厌恶、递减相对风险厌恶）。脚注 1 只说明：与 (1) 接近的函数已见于农业经济文献，自 Saha（1993）起；该脚注不进入后文推导。
+
+Conniffe 认为还可以再放宽，并且函数形式仍然简单。新函数要能表示 (1) 所没有的生存水平（subsistence level）与饱和水平（saturation level），并包含双曲绝对风险厌恶（hyperbolic absolute risk aversion, HARA）族。他称之为灵活三参数效用（flexible three parameter utility, FTP）。
+
+第 2 节定义为
+
+\[
+u(x)=\frac1\gamma\left\{1-\left(1-k\gamma\frac{x^{1-\sigma}-1}{1-\sigma}\right)^{1/k}\right\}. \tag{2}
+\]
+
+\(k=0\) 不是把 (2) 直接代入，而是取极限。记 \(y=\gamma(x^{1-\sigma}-1)/(1-\sigma)\)、\(n=1/k\)，则
+
+\[
+\lim_{n\to\infty}\left(1-\frac{y}{n}\right)^n=e^{-y},
+\]
+
+故 \(k\to 0\) 时 (2) 回到 (1)。\(\sigma\to 1\) 时内层 \((x^{1-\sigma}-1)/(1-\sigma)\) 换成 \(\log x\)，第 3 节再单写。
+
+当 \(1/k\) 不是整数时，底数为负会给出虚数。因此要求
+
+\[
+1-k\gamma\frac{x^{1-\sigma}-1}{1-\sigma}>0. \tag{3}
+\]
+
+(3) 对某些参数把 \(x\) 从下方或从上方截断。作者认为这不是模型的缺陷，而是生存或饱和的表示，具体界留到第 4 节。
+
+在 (3) 下，一阶导数为实数且为正：
+
+\[
+u'(x)=x^{-\sigma}\left(1-k\gamma\frac{x^{1-\sigma}-1}{1-\sigma}\right)^{1/k-1}.
+\]
+
+二阶导数是
+
+\[
+u''(x)=-x^{-\sigma}\left(1-k\gamma\frac{x^{1-\sigma}-1}{1-\sigma}\right)^{1/k-1}
+\left(
+\frac{(1-k)\gamma x^{-\sigma}}{1-k\gamma\dfrac{x^{1-\sigma}-1}{1-\sigma}}+\frac{\sigma}{x}
+\right). \tag{4}
+\]
+
+风险厌恶要求 \(u''<0\)。因为 (3) 使幂次项为正、\(x^{-\sigma}>0\)，充分条件是括号里两项都为正：\(k\le 1\) 且 \(\gamma>0\)、\(\sigma>0\)。这个范围以外仍可能成立。例如 \(\sigma<0\) 时，(4) 仍为负，只要
+
+\[
+x^{|\sigma|+1}>\frac{|\sigma|\bigl(1+|\sigma|+k\gamma\bigr)}{\gamma\bigl(1+|\sigma|-k\bigr)}. \tag{5}
+\]
+
+后文除非另行声明，取 \(\gamma>0\)、\(\sigma>0\)，\(k\) 可正可负。(1) 与 (2) 在 \(x=1\) 处为零、在 \(x<1\) 处为负，但 \(u'>0\)、\(u''<0\) 仍然保持，所以在 \(0<x<1\) 上仍是可用的效用。
+
+Arrow–Pratt 绝对风险厌恶系数（coefficient of absolute risk aversion）\(R_A=-u''/u'\) 为
+
+\[
+R_A=\frac{(1-k)\gamma x^{-\sigma}}{1-k\gamma\dfrac{x^{1-\sigma}-1}{1-\sigma}}+\frac{\sigma}{x}, \tag{6}
+\]
+
+相对风险厌恶系数（coefficient of relative risk aversion）\(R_R=x R_A\)。第 2 节只宣布 FTP 可以容纳递增绝对风险厌恶（increasing absolute risk aversion, IARA）、常绝对风险厌恶与递减绝对风险厌恶，以及相对风险厌恶的升、平、降；哪一组参数对应哪一种，是第 3–4 节的内容。
+
+## 识别或主要命题
+
+正文没有编号命题。下面按节复述作者声称的包含关系与单调性。对象都是 (2) 在 (3) 所允许的 \(x\) 上的 Arrow–Pratt 系数 (6)。默认 \(\gamma>0\)；\(\sigma\) 的符号在各段另行写出。
+
+### 第 3 节：\(k=0\) 收回幂风险厌恶，并补出递增绝对风险厌恶
+
+\(k=0\) 就是幂风险厌恶。其中对数效用与幂效用给出常相对风险厌恶，因而也是递减绝对风险厌恶；负指数效用（negative exponential utility）给出常绝对风险厌恶，因而相对风险厌恶递增。此外，幂风险厌恶在 \(\sigma<1\) 时为递增相对风险厌恶，在 \(\sigma>1\) 时为递减相对风险厌恶。这些性质作者明确交给 Xie（2000），不再证明。
+
+他自己补的是 \(\sigma<0\)。把 \(k=0\) 代入 (5)，风险厌恶仍成立，只要 \(x^{|\sigma|+1}>|\sigma|/\gamma\)。此时 (6) 变成
+
+\[
+R_A=\gamma x^{|\sigma|}-\frac{|\sigma|}{x},
+\]
+
+对 \(x\) 递增，所以幂风险厌恶在这个区域可以是递增绝对风险厌恶。若 \(\gamma\) 很小，\(x\) 必须很大才进入该区域。非零的 \(k\) 可以把递增绝对风险厌恶表示得更一般，不必把财富推到这么高。Xie 在 (1) 里印的是 \(\sigma\ge 0\)，因此这一支不在他所声明的参数范围之内。
+
+### 第 3 节：风险容忍对财富为线性时收回双曲绝对风险厌恶
+
+双曲绝对风险厌恶的特征是风险容忍（risk tolerance），即绝对风险厌恶系数的倒数，是财富的线性函数。作者指出这会简化某些应用，例如一些增长模型里储蓄–消费关系成为线性；本文不推导该关系。(6) 的倒数对 \(x\) 为线性，若 \(\sigma=1\) 且 \(k=0\)，或者 \(\sigma=0\)。作者写的是这两个充分情形，没有证明除此之外不再有别的参数组合。
+
+前一种仍在幂风险厌恶之内，并且是常相对风险厌恶，因而是两族的交集。后一种覆盖不属于幂风险厌恶的那些双曲绝对风险厌恶成员。此时
+
+\[
+R_A=\frac{(1-k)\gamma}{1+k\gamma-k\gamma x}.
+\]
+
+\(k>0\) 时分母随 \(x\) 下降，故为递增绝对风险厌恶，并且必须 \(x<1+1/(k\gamma)\)。这正是把 \(\sigma=0\) 代入 (3) 得到的上界。效用的对应上界是 \(1/\gamma\)，与 \(\sigma=0\) 的幂风险厌恶在 \(x\to\infty\) 时的上界相同。这个 \(x\) 的上界被解释为饱和水平：接近它时 \(R_A\to\infty\)。\(0<k<1\) 的其他值同样给出带饱和水平的效用。\(k=1\) 使 (6) 的第一项分子为零，得到风险中性（risk neutral）的线性效用。
+
+勘注：\(k=1/2\)（仍在 \(\sigma=0\) 这一段）时，作者写 (2)「容易看出」变成二次效用（quadratic utility）
+
+\[
+u(x)=-\left(1+\frac\gamma4\right)+\left(1+\frac\gamma4\right)x-\frac\gamma4 x^2.
+\]
+
+直接展开 (2) 得到的是
+
+\[
+u(x)=(x-1)-\frac\gamma4(x-1)^2=-\left(1+\frac\gamma4\right)+\left(1+\frac\gamma2\right)x-\frac\gamma4 x^2.
+\]
+
+一次项系数应为 \(1+\gamma/2\)，不是 \(1+\gamma/4\)。饱和上界 \(x=1+2/\gamma\) 处，改正后的边际效用为零；印出的式子在该点的边际效用为 \(-\gamma/4\)，已经为负。饱和这一句解释不受影响，因为它来自分母 \(1+k\gamma-k\gamma x\to 0\)，不依赖这次项。
+
+\(k<0\) 时写成
+
+\[
+R_A=\frac{(1+|k|)\gamma}{|k|\gamma x+(1-|k|\gamma)},\qquad x>1-\frac{1}{|k|\gamma}.
+\]
+
+下界解释为生存水平。这一支常被称为斯通–吉尔里类（Stone–Geary class），类比的是线性支出系统（linear expenditure system）里的生存数量。分母随 \(x\) 上升，所以从生存水平往上是递减绝对风险厌恶。相对风险厌恶为
+
+\[
+R_R=\frac{(1+|k|)\gamma}{|k|\gamma+(1-|k|\gamma)/x}.
+\]
+
+\(|k|\gamma<1\) 时分母随 \(x\) 下降，故为递增相对风险厌恶；\(|k|\gamma>1\) 时分母随 \(x\) 上升，故为递减相对风险厌恶。正文用的是严格不等式。由同一分式，\(|k|\gamma=1\) 时 \(R_R=(1+|k|)/|k|\) 为常数，即常相对风险厌恶；这一边界没有单独写出。脚注 2 提醒：\(k=0\) 且 \(\sigma=0\) 给出常绝对风险厌恶，它同时也是幂风险厌恶，不要把它算进「只属于双曲绝对风险厌恶」的那一支。
+
+### 第 3 节：另外两个两参数切片
+
+\(\sigma=1\) 时 (2) 成为
+
+\[
+u(x)=\frac1\gamma\left\{1-(1-k\gamma\log x)^{1/k}\right\}. \tag{7}
+\]
+
+勘注：该显示式在期刊上没有编号，后文却称作 (7)。这里沿用作者的称呼，指的就是这个 \(\sigma=1\) 的式子，不是下一个 \(k=1-\sigma\) 的式子。由 (3)，\(k>0\) 时 \(x<\exp\bigl(1/(k\gamma)\bigr)\)。\(\gamma\) 很小时这个上界不必把 \(x\) 的可用范围压得很窄。(6) 变成
+
+\[
+R_A=\frac{(1-k)\gamma}{x(1-k\gamma\log x)}+\frac1x,\qquad
+R_R=\frac{(1-k)\gamma}{1-k\gamma\log x}+1.
+\]
+
+\(k>0\) 时有上界，所以接近上界时绝对风险厌恶最终必须上升，即递增绝对风险厌恶终将出现。但脚注 3 计算了 \(x=1\) 处的导数
+
+\[
+\frac{\mathrm d R_A}{\mathrm d x}\bigg|_{x=1}=k(1-k)\gamma^2-(1-k)\gamma-1,
+\]
+
+并说除非 \(\gamma\) 很大，该导数为负。因此在一段初始区间上仍是递减绝对风险厌恶。相对风险厌恶则在整个定义域上递增，因为分母 \(1-k\gamma\log x\) 随 \(x\) 下降。\(k<0\) 时，绝对与相对风险厌恶都递减。于是 (7) 的相对风险厌恶与 (1) 同类：\(k\) 的符号扮演 \(1-\sigma\) 的符号。作者另外指出，\(k>0\) 时绝对风险厌恶先降后升，有时本身就是想要的性质。
+
+再令 \(k=1-\sigma\)，得到另一个两参数效用
+
+\[
+u(x)=\frac1\gamma\left\{1-\bigl[1-\gamma(x^{1-\sigma}-1)\bigr]^{1/(1-\sigma)}\right\}.
+\]
+
+作者的结论是：\(\sigma<1\) 时有饱和水平且相对风险厌恶递增；\(\sigma>1\) 时有生存水平且相对风险厌恶递减；绝对风险厌恶有可能非单调。与第 4 节的符号准则对照，这个相对风险厌恶结论不是另加的假设。把 \(k=1-\sigma\) 代入 \(1+k\gamma-\sigma\)，在 \(\gamma>0\) 时 \(1+k\gamma>\sigma\) 等价于 \(\sigma<1\)；并且此时 \(1-k=\sigma\)。只要 \(\sigma>0\)，导数分子里的 \((1-k)\gamma\) 为正，不等式方向不翻转。\(\sigma=1\) 使 \(k=0\)，回到已经单独处理的极限，不在这个切片里。
+
+### 第 4 节：三参数下的界，以及绝对、相对风险厌恶的符号
+
+第 3 节是 (2) 的两参数退化。三参数时，下界与上界仍可出现，但 \(x\) 无界不再强制 \(k=0\)。
+
+\(k>0\) 时 (3) 即
+
+\[
+x^{1-\sigma}<1+\frac{1-\sigma}{k\gamma}.
+\]
+
+\(\sigma<1\) 时，只要 \(k\) 与 \(\gamma\) 都不趋于零，这是有限上界。\(\sigma>1\) 时不等式改写成
+
+\[
+x^{1-\sigma}>1-\frac{\sigma-1}{k\gamma};
+\]
+
+若 \((\sigma-1)/(k\gamma)\ge 1\)，右端非正，对 \(x>0\) 没有额外限制。
+
+\(k<0\) 且 \(\sigma<1\) 时，
+
+\[
+x^{1-\sigma}>1-\frac{1-\sigma}{|k|\gamma}.
+\]
+
+勘注：作者接着写，若 \((\sigma-1)/(|k|\gamma)\ge 1\) 则对 \(x\) 无界，否则给出下界。\(\sigma<1\) 时 \(\sigma-1<0\)，该不等式不可能成立。由上一行，右端小于等于零才对一切 \(x>0\) 自动成立，条件应是 \((1-\sigma)/(|k|\gamma)\ge 1\)。否则右端为正，给出下界。
+
+\(k<0\) 且 \(\sigma>1\) 时，
+
+\[
+x^{\sigma-1}>\left(1+\frac{\sigma-1}{|k|\gamma}\right)^{-1},
+\]
+
+下界落在 \(0\) 与 \(1\) 之间。
+
+绝对风险厌恶与这些界用的是同一组参数组合。(6) 改写成
+
+\[
+R_A=\frac1x\left(
+\frac{(1-k)\gamma}{x^{\sigma-1}\left(1+\dfrac{k\gamma}{1-\sigma}\right)-\dfrac{k\gamma}{1-\sigma}}+\sigma
+\right).
+\]
+
+乘积的第一因式 \(1/x\) 总随 \(x\) 下降。第二因式的升降取决于 \(k\) 的符号与大小以及 \(\sigma\) 的大小。作者给出一条充分陈述：\(\sigma>1\) 且 \(k\gamma/(1-\sigma)>-1\) 时，第二因式也下降，因而对所有允许的 \(x\) 都是递减绝对风险厌恶。其他参数下可以是递增绝对风险厌恶。若存在饱和水平，则不论较低财富处是否递减，接近该上界时绝对风险厌恶必须上升：上界是 (3) 的等号，(6) 第一项的分母趋于零，\(R_A\to\infty\)。
+
+相对风险厌恶更容易用一条导数概括。作者写
+
+\[
+\frac{\partial R_R}{\partial x}
+=\frac{(1-k)\gamma\, x^{\sigma-2}(1+k\gamma-\sigma)}
+{\left[x^{\sigma-1}\left(1+\dfrac{k\gamma}{1-\sigma}\right)-\dfrac{k\gamma}{1-\sigma}\right]^2}.
+\]
+
+在定义域内分母为正，\(x>0\) 时 \(x^{\sigma-2}>0\)。因此在 \(\gamma>0\) 且 \(k<1\) 时，导数的符号就是 \(1+k\gamma-\sigma\) 的符号：\(1+k\gamma>\sigma\) 则处处递增相对风险厌恶，\(1+k\gamma<\sigma\) 则处处递减相对风险厌恶。这就是第 4 节最后一句的内容。
+
+勘注：印刷的分子里还有因子 \((1-k)\gamma\)。\(k>1\) 时这个因子为负，上面两个不等式的方向要反过来。\(1+k\gamma=\sigma\) 时导数为零，即常相对风险厌恶；正文只写了严格不等，没有把等号列成第三句。第 2 节已经把 \(k\le 1\)、\(\gamma>0\)、\(\sigma>0\) 当作使 \(u''<0\) 的一组充分条件，所以在那组条件内部，口头结论与导数一致；\(k=1\) 时分子为零，相对风险厌恶为常数 \(\sigma\)，也落在「不大于」的一侧，但 \(k=1\) 使绝对风险厌恶只剩下 \(\sigma/x\)，要 \(\sigma>0\) 才是风险厌恶。
+
+## 估计与经验
+
+本文没有估计表，没有样本，也没有数值算例。第 5 节把「是否真有用」留成一个经验问题，不在本文内回答。
+
+作者的论证是：文献里已经大量使用带上下界的双曲绝对风险厌恶，说明生存与饱和至少在一部分应用里被认为有用；FTP 用比该族更一般的形式容纳这两种界。更重要的是，若从数据估计 \(k\)、\(\gamma\)、\(\sigma\)，估计本身会选出与数据最相容的那一个，而第 4 节那些不等式是否成立，就是对「界是否真实」的检验。参数估计与检验的计量方法，作者写明超出本文范围。
+
+他指出的相似问题是广义极值分布（generalised extreme value distribution, GEV）的三参数估计，文献指向 Coles（2001）。其中一个参数与 (2) 里的 \(k\) 角色对应：为零时退化成两参数的冈贝尔分布（Gumbel），\(x\) 无界；为正时是带上界的逆威布尔分布（reversed Weibull）；为负时是带下界的弗雷歇分布（Fréchet）。这只是估计问题上的类比，不是把极值分布的似然函数搬过来。脚注 5 补充：位置参数取零的广义极值分布函数本身也可以当作效用，但远不如 FTP 灵活。
+
+第 5 节还重复第 4 节已经得到的一点：\(x\) 无界不必 \(k=0\)。勘注：该句把 FTP 印成 “FPT”。因此即便事先知道没有生存或饱和，第三个参数仍然比两参数对手更灵活。效用函数最终是否有价值，作者认为要看它在经验研究里是否提供信息；本文只希望引出这种研究。
+
+## 文献谱系
+
+参考文献只有三篇。正文点名但未单列文献的族，按它们在推导里的角色放在一起。
+
+**被推广的两参数效用。** Xie（2000，《经济学与金融学年刊》第 1 卷，265–282 页）定义 (1)，并证明其中常相对、常绝对以及相对风险厌恶升降的那些分支。本文把这些性质当作已知，只在 \(k=0\) 且 \(\sigma<0\) 时用 (5)、(6) 补出递增绝对风险厌恶；增长模型里各国增长率可以不同的那一部分，本文完全不用。Saha（1993）提出指数幂效用（expo-power utility），脚注 1 用来说明与 (1) 接近的函数更早已在农业经济中出现。它不提供 (2) 的任何性质。
+
+**被包含进去的经典族。** 双曲绝对风险厌恶在本文中不是一条待证的新定理，而是检验 (6) 的尺子：作者指出风险容忍对财富线性，若 \(\sigma=0\)，或 \(\sigma=1\) 且 \(k=0\)。二次效用、线性风险中性、带生存水平的斯通–吉尔里类，都是 \(\sigma=0\) 时 \(k\) 取不同符号的读法。对数、幂与负指数效用是 \(k=0\) 的读法，性质指向 Xie，不另引来源。正文提到增长模型里储蓄与消费的线性关系，只作为该族「好用」的例子，没有模型、也没有文献条目。
+
+**估计类比，不是效用定理。** Coles（2001）只在第 5 节出现，说明三参数、且形状参数的符号决定有无上下界的分布，已有现成估计办法。形状参数对应 \(k\)，不是把广义极值分布等同于 (2)。脚注 5 明确该分布函数若用作效用，灵活程度低于 FTP。
+
+## 明确不覆盖
+
+- 参数怎么估、界的不等式怎么检验。第 5 节写明这超出本文范围；广义极值分布只是类比。
+- 资产组合、储蓄或增长均衡。双曲绝对风险厌恶使储蓄–消费关系线性这一点没有在本文模型里推导。
+- Xie（2000）已证的幂风险厌恶目录。除 \(k=0\)、\(\sigma<0\) 的递增绝对风险厌恶外，本文不重证。
+- \(u''<0\) 的完整参数区域。第 2 节只给充分条件 \(k\le 1\)、\(\gamma>0\)、\(\sigma>0\)，以及 \(\sigma<0\) 时的 (5)；\(k>1\) 时相对风险厌恶导数的符号翻转也没有写成定理。
+- 高于二阶的风险偏好，以及 FTP 与其他三参数效用的系统比较。脚注 5 只比较了位置参数为零的广义极值分布函数。
+- 任何数值、样本或校准。全文没有表。
+
+## 阅读路径
+
+全文 7 页，按节读即可。先核对 (2) 在 \(k\to 0\) 时如何回到 (1)，以及 (3) 为什么是定义域而不是事后约束。绝对风险厌恶只需记住 (6)：第 3 节的每一个特例都是把 \(\sigma\) 或 \(k\) 代进去看分母随 \(x\) 升降。双曲绝对风险厌恶一段先看「倒数对 \(x\) 线性」的两个参数组合，再看 \(k\) 的符号把 \(\sigma=0\) 分成饱和与生存。二次效用的印出式以本节勘注为准。\(\sigma=1\) 的 (7) 没有编号，别把它和第 4 节的界混成一条公式。第 4 节的界是 (3) 按 \(k\)、\(\sigma\) 的符号重写；相对风险厌恶只看导数分子里的 \(1+k\gamma-\sigma\)，并记住 \(k>1\) 时方向相反。第 5 节没有新的单调性结论。
+
+## 术语对照
+
+| 中文 | English | 备注 |
+|---|---|---|
+| 灵活三参数效用 | flexible three parameter (FTP) utility | 本文 (2)；第 5 节一处印成 FPT |
+| 幂风险厌恶 | power risk aversion (PRA) | (1)，\(k\to 0\)；Xie（2000） |
+| 常相对风险厌恶 | constant relative risk aversion (CRRA) | |
+| 常绝对风险厌恶 | constant absolute risk aversion (CARA) | |
+| 递减绝对风险厌恶 | decreasing absolute risk aversion (DARA) | |
+| 递增绝对风险厌恶 | increasing absolute risk aversion (IARA) | |
+| 递增相对风险厌恶 | increasing relative risk aversion (IRRA) | |
+| 递减相对风险厌恶 | decreasing relative risk aversion (DRRA) | |
+| 双曲绝对风险厌恶 | hyperbolic absolute risk aversion (HARA) | 风险容忍对财富线性 |
+| 风险容忍 | risk tolerance | 绝对风险厌恶系数的倒数 |
+| 生存水平 | subsistence level | \(x\) 的下界，该处可令绝对风险厌恶趋于无穷 |
+| 饱和水平 | saturation level | \(x\) 的上界 |
+| 绝对风险厌恶系数 | Arrow–Pratt coefficient of absolute risk aversion | \(R_A=-u''/u'\)，(6) |
+| 相对风险厌恶系数 | coefficient of relative risk aversion | \(R_R=x R_A\) |
+| 负指数效用 | negative exponential utility | \(k=0\)、\(\sigma=0\) |
+| 二次效用 | quadratic utility | \(k=1/2\)、\(\sigma=0\)；一次项见勘注 |
+| 风险中性 | risk neutral | \(k=1\) 给出线性效用 |
+| 斯通–吉尔里类 | Stone–Geary class | \(\sigma=0\)、\(k<0\) |
+| 线性支出系统 | linear expenditure system | 只作生存数量的类比 |
+| 指数幂效用 | expo-power utility | Saha（1993），与 (1) 接近 |
+| 广义极值分布 | generalised extreme value distribution (GEV) | 第 5 节的估计类比 |
+| 冈贝尔分布 | Gumbel distribution | 形状参数为 0，无界 |
+| 逆威布尔分布 | reversed Weibull distribution | 形状参数为正，有上界 |
+| 弗雷歇分布 | Fréchet distribution | 形状参数为负，有下界 |
+
+## 来源定位
+
+本地 PDF 为 `papers/conniffe-2007-the-flexible-three-parameter-utility-function.pdf`。幂风险厌恶 (1) 在第 1 节（期刊页 57）。FTP (2)、极限、定义域 (3) 与导数 (4) 在第 2 节（页 58）。\(\sigma<0\) 的条件 (5) 与绝对风险厌恶 (6) 在第 2 节末（页 59）。第 3 节的两参数族在页 59–61：\(\sigma=0\) 的绝对风险厌恶、\(k<0\) 的生存下界与相对风险厌恶、\(\sigma=1\) 的未编号显示式（正文称为 (7)）及其 \(R_A\)、\(R_R\)，以及 \(k=1-\sigma\) 的未编号显示式。脚注 2 在页 60，脚注 3（\(R_A\) 在 \(x=1\) 的导数）在页 61。第 4 节的界与 \(\partial R_R/\partial x\) 在页 61–62。第 5 节与脚注 4、5 在页 63。没有表，没有编号定理。

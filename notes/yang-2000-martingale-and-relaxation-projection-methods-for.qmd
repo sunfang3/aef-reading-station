@@ -1,0 +1,517 @@
+---
+title: "约束组合与随机收入下的终端财富效用最大化"
+subtitle: "Yang, Annals of Economics and Finance (2000)"
+description: "劳动收入有界、风险资产美元头寸落在闭凸集时，终端财富效用最大化的动态预算等价于一族无套利状态价格下的静态预算。对偶在收入下一般失去凸性，存在性改由原始问题上的松弛–投影论证给出。"
+date: 2000-05-01
+categories: [AEF2000, 效用最大化, 组合约束]
+paper-id: yang-2000-martingale-and-relaxation-projection-methods-for
+lang: zh-CN
+---
+
+## 导览
+
+| 项目 | 内容 |
+|---|---|
+| 作者 | Yunhong Yang，北京大学光华管理学院（Guanghua School of Management, Peking University, Beijing, 100871, China）；武汉大学高级研究中心（Institute for Advanced Study, Wuhan University, Wuhan, 430072, China）。姓名与单位只以 PDF 首页英文为准 |
+| 出处 | *Annals of Economics and Finance*，第 1 卷第 1 期，期刊页 117–146。页码印在 PDF 页眉（`1, 117–146 (2000)`）；书目元数据未单列页码 |
+| DOI | 官方记录未见 DOI。原文 URL：<http://aeconf.com/Articles/May2000/aef010107.pdf>。首页印有 ISSN 片段 `1529-7373/2000`，不是 DOI |
+| 日期 | 2000 年 5 月（YAML 记该月 1 日；日未知） |
+| 页数 | 30（`pdfinfo`） |
+| 分类号 | JEL G11，C61 |
+
+有限时域连续时间经济里，代理人有初始财富和非负随机劳动收入，投资于一只局部无风险债券与 \(n\) 只风险证券，美元头寸被限制在一个非空闭凸集里。卖空禁止、不可交易资产（不完全市场）、借款约束与最低资本要求都写成这个集合的特例。目标只是终端财富的期望效用，没有中间消费。价格系数与收入都可以是非马尔可夫的，动态规划不适用。第 5 节用鞅方法把动态预算改写成对全体约束相容状态价格密度（state-price density）的静态预算；第 6 节说明带收入时对偶目标对影子价格过程一般不凸，因而不能沿 Cvitanić、Karatzas（1992）直接做无约束最小化，改在原始问题上用 Levin（1976）的松弛–投影（relaxation-projection）定理证明最优终端财富存在；第 7 节给出边际替代率是状态价格密度序列的极限，而不是显式的闭式策略。
+
+## 问题与模型
+
+### 信息与证券市场
+
+第 2 节把经济放在有限区间 \([0,T]\) 上。不确定由滤过概率空间 \((\Omega,\mathcal{F},\mathbf{F},P)\) 表示，其上有 \(n\) 维布朗运动 \(w\)。滤过 \(\mathbf{F}=\{\mathcal{F}_t\}\) 是 \(w\) 生成滤过在 \(P\) 下的通常增广，并假定 \(\mathcal{F}=\sigma(\bigcup_{0\le t\le T}\mathcal{F}_t)\)：自然状态完全由 \(w\) 在 \([0,T]\) 上的轨道决定。后文过程都是关于 \(\mathbf{F}\) 循序可测的，等式均指 \(P\)-几乎必然。因此收入过程没有独立于这 \(n\) 维布朗运动的额外噪声；不可对冲性来自头寸约束，而不是来自额外的风险源。无约束且扩散矩阵满秩时，市场动态完全。
+
+证券共 \(n+1\) 只，连续交易，无摩擦。债券不付红利，价格
+
+\[
+B(t,\omega)=\exp\Bigl(\int_0^t r(\tau,\omega)\,d\tau\Bigr). \tag{1}
+\]
+
+**假设 1.** 利率过程 \(r\) 在 \((t,\omega)\in[0,T]\times\Omega\) 上一致有界，且 \(r\le r_B\)，其中 \(r_B>0\)。
+
+勘注：印刷句在「一致有界」之后只写出上界。后文负部估计使用 \(\int_0^T|r|\)，下界并未单独列出。若利率可以任意负，贴现因子 \(B(t)^{-1}\) 不必有可积上界。
+
+风险资产价格 \(S=(S_1,\ldots,S_n)\)，累积红利 \(D=(D_1,\ldots,D_n)\)，\(S+D\) 为 Itô 过程
+
+\[
+\begin{aligned}
+S(t)+D(t)
+&=S(0)+\int_0^t I_S(\tau)\mu(\tau)\,d\tau+\int_0^t I_S(\tau)\sigma(\tau)\,dw(\tau),
+\end{aligned}
+\tag{2}
+\]
+
+其中 \(I_S(t)\) 是以价格 \(S_i(t)\) 为对角元的对角阵，且 \(\int_0^T|I_S\mu|\,dt+\int_0^T|I_S\sigma|^2\,dt<\infty\)。
+
+**假设 2.** 扩散矩阵非退化：存在 \(\varepsilon>0\)，使对几乎所有 \((x,t)\in R^n\times[0,T]\)，
+
+\[
+x^T\sigma(t)\sigma(t)^T x\ge\varepsilon|x|^2. \tag{3}
+\]
+
+记市场风险价格的负号形式
+
+\[
+k_0=-\sigma^{-1}(\mu-r\mathbf{1}),\qquad \mathbf{1}=(1,\ldots,1)^T, \tag{4}
+\]
+
+并设 Novikov 条件
+
+\[
+E\Bigl[\exp\Bigl(\frac12\int_0^T|k_0(t)|^2\,dt\Bigr)\Bigr]<\infty. \tag{5}
+\]
+
+(3) 蕴涵 \(\sigma(t)\) 几乎必然满秩，因而无约束时市场动态完全，且 \(\sigma^{-1}\) 的矩阵范数在 \((t,\omega)\) 上本质有界（Karatzas、Shreve，1988，习题 5.8.1）。(5) 保证等价鞅测度存在（同书推论 3.5.13）。这里 \(k_0\) 取风险溢价的负号，是为了让密度写成 \(\exp(\int k_0^T\,dw-\frac12\int|k_0|^2)\)，与后文 \(k_v\) 的定义一致。
+
+可接受交易策略是 \(R^{n+1}\) 值过程 \((\alpha,\theta)\)：\(\alpha(t)\) 为债券上的美元金额，\(\theta_k(t)\) 为第 \(k\) 只风险资产上的美元金额，满足
+
+\[
+\int_0^T|\alpha(t)r(t)|\,dt+\int_0^T|\theta(t)^T\mu(t)|\,dt+\int_0^T|\theta(t)^T\sigma(t)|^2\,dt<\infty. \tag{6}
+\]
+
+全体可接受策略记为 \(\Theta\)。约束加在美元头寸上，不加在组合权重上：收入可以使财富为负，权重 \(\theta/W\) 没有定义。财富保持非负时，权重约束可以看成这一写法的特例（第 3 节例 (e)）。
+
+### 偏好与禀赋
+
+效用 \(U:(0,\infty)\to R\) 严格递增、严格凹、连续且连续可微，并满足 Inada 条件
+
+\[
+U'(0)\triangleq\lim_{x\to 0}U'(x)=\infty,\qquad U'(\infty)\triangleq\lim_{x\to\infty}U'(x)=0. \tag{7}
+\]
+
+\(U'\) 的反函数 \(f:(0,\infty)\to(0,\infty)\) 连续、严格递减，\(f(0)=\infty\)，\(f(\infty)=0\)。凸共轭（convex conjugate）定义为
+
+\[
+\overline{U}(y)\triangleq\max_{x>0}\bigl[U(x)-xy\bigr]=U(f(y))-yf(y),\qquad 0<y<\infty, \tag{9}
+\]
+
+其中 \(U\) 在负半轴延拓为 \(-\infty\)。\(\overline{U}\) 是 \(-U\) 的凸共轭，严格递减、严格凸，且
+
+\[
+\overline{U}'(y)=-f(y), \tag{10}
+\]
+
+\[
+U(x)=\min_{y>0}\bigl[\overline{U}(y)+xy\bigr]=\overline{U}(U'(x))+xU'(x). \tag{11}
+\]
+
+由此有 Fenchel 不等式
+
+\[
+U(f(y))\ge U(x)+y\bigl[f(y)-x\bigr], \tag{12}
+\]
+
+\[
+\overline{U}(U'(x))\le\overline{U}(y)-x\bigl[U'(x)-y\bigr]. \tag{13}
+\]
+
+单调性保证 \(U(0)\)、\(U(\infty)\)、\(\overline{U}(0)\)、\(\overline{U}(\infty)\) 在扩张实数中存在，并且 \(U(0)=\overline{U}(\infty)\)、\(\overline{U}(0)=U(\infty)\)（证明引用 Karatzas、Shreve、Xu，1991）。存在性定理 6.1 并不使用 (7)；Inada 条件用于对偶命题 6.1 和边际刻画。
+
+初始财富 \(d_0\ge 0\)。非负收入过程 \(d\) 满足，对某个 \(K_d>0\)，
+
+\[
+\int_0^T B(t)^{-1}d(t)\,dt\le K_d. \tag{14}
+\]
+
+收入可以不可交易，但关于债券贴现后的累积额一致有界。
+
+### 组合约束
+
+第 3 节固定非空闭凸集 \(A\subset R^{n+1}\)，要求 \((\alpha(t),\theta(t))\in A\)。对 \(v=(v_0,v_-)\in R\times R^n\)，\(-A\) 的支撑函数（support function）为
+
+\[
+\delta(v)=\sup_{(\alpha,\theta)\in A}-\bigl(\alpha v_0+\theta^T v_-\bigr),
+\]
+
+有效域（即 \(-A\) 的障碍锥）
+
+\[
+\overline{A}=\{v\in R^{n+1}:\delta(v)<\infty\}
+\]
+
+是闭凸锥。\(\delta\) 正齐次、下半连续、是 \(R^{n+1}\) 上的正常凸函数。
+
+**假设 3.** \(\delta\) 在 \(\overline{A}\) 上上半连续且有上界，并且每个 \(v\in\overline{A}\) 都有 \(v_0\ge 0\)。
+
+**注 3.1.** 若对一切充分大的 \(\alpha\) 都有 \((\alpha,0)\in A\)（允许只贷出、不持有风险资产），则 \(\{v_0:v\in\overline{A}\}\) 以 0 为下界：否则 \(\alpha\to+\infty\) 会使支撑函数为 \(+\infty\)。又因 \(\delta\) 正齐次且 \(\overline{A}\) 是锥，\(\delta\) 在 \(\overline{A}\) 上有上界等价于 \(\delta\le 0\)。特别地，若 \(A\) 本身是锥，则在 \(\overline{A}\) 上 \(\delta\equiv 0\)。
+
+满足假设 3 的例子如下。除最低资本外，这些例子里 \(\delta\) 在有效域上为零。
+
+(a) 无约束：\(A=R^{n+1}\)，\(\overline{A}=\{0\}\)。即 Cox、Huang（1989，1991）。
+
+(b) 不可交易资产：\(\theta_k=0\)，\(k=m+1,\ldots,n\)。有效域要求 \(v_k=0\)，\(k=0,\ldots,m\)，影子价格只活在不可交易方向上。无收入时即 He、Pearson（1991）与 Karatzas、Shreve、Xu（1991）。
+
+(c) 卖空约束：\(\theta_k\ge 0\)，\(k=m+1,\ldots,n\)。印刷的有效域为 \(v_k=0\)（\(k=1,\ldots,m\)）且 \(v_k\ge 0\)（\(k=m+1,\ldots,n\)）。无收入时即 Xu、Shreve（1992）。
+
+(d) 买入约束：\(\theta_k\le 0\)，\(k=m+1,\ldots,n\)；有效域中相应分量为 \(v_k\le 0\)，可交易方向仍为零。
+
+(e) 组合比例约束：财富 \(W=\alpha+\sum_{k=1}^n\theta_k\ge 0\)，且 \(\theta\) 落在 \(W\cdot M\) 中，其中 \(M\) 是含原点的非空闭凸集。有效域是 \(A\) 的正极 \(\{v:v^T(\alpha,\theta)\ge 0,\ \forall(\alpha,\theta)\in A\}\)，\(\delta=0\)。无收入因而财富非负约束不绑定时，即 Cvitanić、Karatzas（1992）的权重约束。
+
+(f) 最低资本：\(\alpha+\sum\theta_k\ge K\)，\(K\ge 0\)。有效域为 \(\overline{A}=\{k\mathbf{1}:k\ge 0\}\)，\(\delta(v)=-Kv_0\)。\(K=0\) 是 He、Pagès（1993）的借款约束；\(K>0\) 是 Bardhan（1994）、Basak（1995）的投资组合保险。
+
+勘注：例 (c)、(d) 的印刷有效域没有写出 \(v_0=0\)。债券头寸 \(\alpha\) 在这两个集合里不受约束，\(v_0\neq 0\) 时支撑函数为 \(+\infty\)，有效域应当包含 \(v_0=0\)。例 (b) 的印刷式则明确含 \(k=0\)。
+
+### 个人投资问题
+
+第 4 节给定价格系数 \(\mathfrak{P}=(r,\mu,\sigma)\)。随机变量 \(B\) 称为可实现终端财富，若存在 \((\alpha,\theta)\in\Theta\) 与非负增过程 \(C\)，使组合价值 \(W(t)=\alpha(t)+\sum_{k=1}^n\theta_k(t)\) 满足动态预算
+
+\[
+\begin{aligned}
+W(t)&=d_0+\int_0^t\bigl(\alpha(\tau)r(\tau)+\theta(\tau)^T\mu(\tau)\bigr)\,d\tau\\
+&\quad+\int_0^t\theta(\tau)^T\sigma(\tau)\,dw(\tau)+\int_0^t d(\tau)\,d\tau-C(t),
+\end{aligned}
+\tag{15}
+\]
+
+以及
+
+\[
+W(t)\ge -K, \tag{16}
+\]
+
+\[
+B=W(T)\ge 0, \tag{17}
+\]
+
+\[
+\min\Bigl(E\bigl(U(W(T))\bigr)^+,\,E\bigl(U(W(T))\bigr)^-\Bigr)<\infty, \tag{18}
+\]
+
+其中 \(K\in R\)，\(x^+\)、\(x^-\) 为正部与负部。(18) 只要求期望效用在扩张实数里有定义，不允许正负部同时为无穷。若此外 \((\alpha(t),\theta(t))\in A\)，则称 \(B\) 为 \(A\)-可实现，全体记为 \(\mathfrak{B}(\mathfrak{P},A)\)。
+
+\(C\) 是财富的自由处置（free disposal）：代理人可以不把一部分财富再投资，到 \(t\) 为止弃置的总额为 \(C(t)\)。(15) 是通常的动态预算。勘注：第 4 节紧接着把这句话错指成「方程 (14)」；(14) 是收入的可积上界。
+
+(16)、(17) 允许用未来收入抵押、因而中途财富可以为负，但终端财富必须还清借款，并且财富有一致下界，用以排除 Harrison、Kreps（1979）讨论的加倍策略一类套利。个人问题是在 \(\mathfrak{B}(\mathfrak{P},A)\) 上最大化 \(E[U(B)]\)。下文终端财富与债券价格都用字母 \(B\)：前者是随机变量 \(B=W(T)\)，后者是过程 \(B(t)\)。
+
+## 识别或主要命题
+
+### 无约束时的单一静态预算
+
+第 5 节指出，价格与收入可以非马尔可夫，不能用随机动态规划。先看 \(A=R^{n+1}\)。贴现过程 \(\beta_0(t)=B(t)^{-1}=\exp(-\int_0^t r)\)，指数局部鞅
+
+\[
+\xi_0(t)=\exp\Bigl(\int_0^t k_0(\tau)^T\,dw(\tau)-\frac12\int_0^t|k_0(\tau)|^2\,d\tau\Bigr). \tag{19}
+\]
+
+由 (5)，\(\xi_0\) 是严格正鞅。\(dQ_0/dP=\xi_0(T)\) 定义与 \(P\) 等价的概率 \(Q_0\)。Girsanov 定理下，贴现增益 \(G_0(t)=\beta_0(t)S(t)+\int_0^t\beta_0(s)\,dD(s)\) 是 \(Q_0\)-局部鞅，而且 \(Q_0\) 是唯一具有这一性质的等价概率，即风险中性概率或等价鞅测度。状态价格密度 \(\pi_0=\beta_0\xi_0\) 唯一：在可积条件下 \(E[\pi_0(T)W(T)]=E^{Q_0}[\beta_0(T)W(T)]\)。无头寸约束时，终端财富可实现当且仅当它不超过禀赋价值，
+
+\[
+E^{Q_0}\Bigl[\beta_0(T)W(T)-\int_0^T\beta_0(t)d(t)\,dt\Bigr]\le d_0. \tag{20}
+\]
+
+(20) 称为静态预算约束。动态问题于是等价于在这一条预算下最大化期望效用。Cox、Huang（1991）式的条件在无约束时足以保证最优投资计划存在。
+
+### 定理 5.1：约束下的一族静态预算
+
+约束 \(A\subsetneq R^{n+1}\) 时，与无套利相容的状态价格密度不止一个，可行性要同时满足一整族预算。沿 Cvitanić、Karatzas（1992，1993），令 \(\mathfrak{N}\) 为取值于 \(\overline{A}\) 且
+
+\[
+E\Bigl[\int_0^T|v(t)|^2\,dt\Bigr]<\infty \tag{21}
+\]
+
+的过程。对每个 \(v\in\mathfrak{N}\) 定义
+
+\[
+\begin{aligned}
+\beta_v(t)&=\exp\Bigl(-\int_0^t\bigl(r(\tau)+v_0(\tau)\bigr)\,d\tau\Bigr),\\
+k_v(t)&=-\sigma(t)^{-1}\bigl(\mu(t)+v_-(t)-(r(t)+v_0(t))\mathbf{1}\bigr),\\
+\xi_v(t)&=\exp\Bigl(\int_0^t k_v^T\,dw-\frac12\int_0^t|k_v|^2\,d\tau\Bigr),\\
+\pi_v(t)&=\beta_v(t)\xi_v(t).
+\end{aligned}
+\]
+
+\(\xi_v\) 是严格正局部鞅。\(\mathfrak{N}^*\) 是其中 \(\xi_v\) 确为鞅的子集。\(\overline{A}\) 是锥，故 \(0\in\overline{A}\)；(5) 给出 \(0\in\mathfrak{N}^*\)，集合非空。
+
+每个 \(v\in\mathfrak{N}^*\) 对应等价测度 \(Q_v\)，\(dQ_v/dP=\xi_v(T)\)。\(\pi_v\) 是虚构无约束经济中的唯一状态价格密度，该经济的价格系数为 \((r+v_0,\mu+v_-,\sigma)\)。\(v\) 把约束的影子成本写进利率与风险溢价。一般地，这些 \(\pi_v\) 也是原经济在头寸限制于 \(A\) 时的无套利状态价格，而且对所有这些价格满足预算，就足以保证 \(A\)-可实现。
+
+**定理 5.1.** 对象：随机变量 \(B\)。假设：价格系数满足假设 1、2，约束集满足假设 3，\(v\) 取遍 \(\mathfrak{N}^*\)。结论：\(B\) 是 \(A\)-可实现的，当且仅当
+
+\[
+E^{Q_v}[\beta_v(T)B]
+\le d_0+E^{Q_v}\Bigl[\int_0^T\beta_v(t)\bigl(\delta(v(t))+d(t)\bigr)\,dt\Bigr],
+\quad\forall v\in\mathfrak{N}^*. \tag{22}
+\]
+
+必要性的非机械步骤如下。设 (15)–(18) 由某个 \((\alpha,\theta)\in A\) 实现。对 \(\beta_v W\) 用 Itô 公式，并把 \(W=\alpha+\mathbf{1}^T\theta\) 代入漂移。Girsanov 布朗运动 \(w_v(t)=w(t)-\int_0^t k_v\) 吸收掉 \(\mu-(r+v_0)\mathbf{1}\) 与 \(v_-\) 之后，剩余漂移是 \(-(\alpha v_0+\theta^T v_-)\)。由支撑函数的定义，这一项不超过 \(\delta(v)\)；自由处置 \(C\) 只使不等式更松。于是
+
+\[
+\beta_v(t)W(t)-\int_0^t\beta_v\,d
+\le d_0+\int_0^t\beta_v\delta(v)\,d\tau+\text{\(Q_v\)-局部鞅}.
+\]
+
+在停时 \(\tau_n=T\wedge\inf\{t:\int_0^t|\theta^T\sigma|^2\ge n\}\) 上该局部鞅是鞅，取 \(E^{Q_v}\) 得 (24)。\(n\to\infty\) 时 \(\tau_n\uparrow T\)。收入项用单调收敛：假设 3 给出 \(v_0\ge 0\)，故 \(\beta_v\le\beta_0\)，再由 (14)，\(E^{Q_v}[\int\beta_v d]\le E^{Q_v}[\int\beta_0 d]\le K_d\) 一类上界（正文把这个上界写成与 \(K_d\) 同阶的常数）。\(\delta\) 项用控制收敛与假设 3。财富项的负部由 (16) 与假设 3 控制：\((\beta_v(\tau_n)W(\tau_n))^-\le(\beta_0 W)^-\le |K|\exp(\int_0^T|r|)\)。Fatou 引理给出 \(\liminf E^{Q_v}[\beta_v(\tau_n)W(\tau_n)]\ge E^{Q_v}[\beta_v(T)W(T)]\ge 0\)，从而 (22)。
+
+充分性并不构造效用最大化，只证明满足 (22) 的非负 \(B\) 可被某个 \(A\) 中的策略融资。令 \(\mathcal{T}\) 为不超过 \(T\) 的停时，定义
+
+\[
+W(\tau)=\sup_{v\in\mathfrak{N}^*}\beta_v(\tau)^{-1}
+E^{Q_v}\Bigl[\beta_v(T)W(T)-\int_\tau^T\beta_v(t)\bigl(d(t)+\delta(v(t))\bigr)\,dt\Bigm|\mathcal{F}_\tau\Bigr].
+\]
+
+\(W(0)\le d_0\)。被积的收入加支撑函数项因 (14) 与假设 3 一致上有界。正文指出，由此可以沿用 Cvitanić、Karatzas（1993）命题 6.2 与 6.3 的论证，得到动态规划方程，因而对每个 \(v\in\mathfrak{N}^*\)，
+
+\[
+M_v(t)=\beta_v(t)W(t)-\int_0^t\beta_v(s)\bigl(d(s)+\delta(v(s))\bigr)\,ds
+\]
+
+是 \(Q_v\)-上鞅。Doob 分解加上鞅表示：存在增过程 \(A_v\)（\(A_v(0)=0\)）与平方可积的 \(R^n\) 值被积过程，使 \(M_v\) 等于 \(W(0)\) 加该过程对 \(w_v\) 的积分再减去 \(A_v\)。比较 \(v\) 与 \(v=0\) 的表示，漂移必须匹配。风险资产头寸由 \(v=0\) 时的被积过程经 \(\sigma^{-1}\) 与 \(\beta_0^{-1}\) 读出，债券头寸为 \(\alpha(t)=W(t)-\sum_k\theta_k(t)\)。
+
+则 (15)–(17) 成立，弃置过程由 \(A_0\) 的增量给出。剩下证明 \((\alpha,\theta)\in A\)。把匹配条件 (26) 代回头寸，得到对一切 \(v\in\mathfrak{N}^*\)，
+
+\[
+\int_0^t\beta_v^{-1}\,dA_v
+=\int\beta_0^{-1}\,dA_0+\int\bigl(\delta(v)+\alpha v_0+\theta^T v_-\bigr)\,d\tau\ge 0.
+\]
+
+\(\overline{A}\) 是凸锥、\(\delta\) 正齐次，故存在全 \((\lambda\times P)\) 测度集，使对所有 \(v\in\overline{A}\)，
+
+\[
+\delta(v)+\alpha(t,\omega)v_0+\theta(t,\omega)^T v_-\ge 0.
+\]
+
+Rockafellar（1970）定理 14.1 把这个支撑不等式等价于 \((\alpha,\theta)\in A\)。因此静态预算族 (22) 刻画了全部 \(A\)-可实现终端财富。
+
+### 对偶为什么一般不能用
+
+定理 5.1 把投资问题改写成原始问题
+
+\[
+\begin{aligned}
+\max_B\ & E[U(B)]\\
+\text{s.t.}\ & \text{(22) 对一切 }v\in\mathfrak{N}^*,\quad B\ge 0.
+\end{aligned}
+\tag{P}
+\]
+
+可行集是 \(L^1(Q_0)\) 的闭、范数有界子集。\(L^1\) 不自反，该集没有弱紧性。既有的约束消费问题因此都转到对偶最小化。若至少一条预算在最优 \(B^*\) 上取等，且 \(\{\pi_v:v\in\mathfrak{N}^*\}\) 凸，则预期存在 \(\pi_{v^*}\) 与拉格朗日乘子 \(\psi^*>0\)，使 \((B^*,\psi^*,v^*)\) 是
+
+\[
+\mathcal{L}(B,\psi,v)=E[U(B)]-\psi E\Bigl[\pi_v(T)B-\int_0^T\pi_v(t)\bigl(\delta(v(t))+d(t)\bigr)\,dt-d_0\Bigr] \tag{27}
+\]
+
+的鞍点：对 \(B\) 最大化，对 \((\psi,v)\) 最小化。对 \(B\) 最大化得到影子状态价格问题
+
+\[
+\min_{(\psi,v)\in(0,\infty)\times\mathfrak{N}^*}
+J(\psi,v)
+=E\Bigl[\overline{U}\bigl(\psi\pi_v(T)\bigr)+\psi\Bigl(d_0+\int_0^T\pi_v(t)\bigl(\delta(v(t))+d(t)\bigr)\,dt\Bigr)\Bigr].
+\tag{P*}
+\]
+
+勘注：「Lagrangian mutiplier」在第 6 节开头印错；第 7 节又印成 “Lagarangian”。
+
+**命题 6.1.** 对象：对偶问题 (P*) 的解 \((\psi^*,v^*)\) 与终端财富 \(B^*=f(\psi^*\pi_{v^*}(T))\)。假设：(i) \(U\) 满足 Inada 条件 (7)；(ii) 存在常数 \(\beta\in[0,1]\)、\(\gamma\in(0,\infty)\)，使
+
+\[
+\beta U'(B)\ge U'(\gamma B),\qquad\forall B\in(0,\infty); \tag{28}
+\]
+
+(iii) \((\psi^*,v^*)\) 解 (P*)，且
+
+\[
+E\Bigl[f(\psi^*\pi_{v^*}(T))\,\pi_{v^*}(T)-\int_0^T\pi_{v^*}(t)\delta(v^*(t))\,dt\Bigr]<\infty. \tag{29}
+\]
+
+结论：存在受约束的最优财富 \(B^*\)，并且
+
+\[
+U'(B^*)=\psi^*\pi_{v^*}(T), \tag{30}
+\]
+
+\[
+E\Bigl[\pi_{v^*}(T)f(\psi^*\pi_{v^*}(T))-\int_0^T\pi_{v^*}(t)\bigl(d(t)+\delta(v^*(t))\bigr)\,dt\Bigr]=d_0. \tag{31}
+\]
+
+反过来，若某个 \((\psi^*,v^*)\in(0,\infty)\times\mathfrak{N}^*\) 与某个 \(B^*\in\mathfrak{B}(\mathfrak{P},A)\) 满足 (30)、(31)，则 \((\psi^*,v^*)\) 解对偶问题。证明在附录 A，论证改编自 Cuoco（1997）。
+
+(28) 里的常数 \(\beta\) 与贴现过程 \(\beta_v\) 同符，不是贴现因子。它限制边际效用的伸缩：附录 A 第一步把 \(B=f(y)\) 代入 (28)，对两边套 \(f\) 并迭代，得到对任意正的尺度 \(\beta\) 存在 \(\gamma\)，使 \(f(\beta y)\le\gamma f(y)\)。再结合 \(\delta\) 在 \(\overline{A}\) 上有上界与 (29)，推出一切正尺度上 \(E[f(\beta\pi_{v^*}(T))\pi_{v^*}(T)]<\infty\)（(A.1)）。于是 \(J(\cdot,v^*)\) 在 \(\psi^*\) 处的差商可以用控制收敛通过极限，差商非负给出预算 (31) 取等（(A.2)）。凹性不等式 (12) 再与 (22) 一起说明 \(B^*=f(\psi^*\pi_{v^*}(T))\) 优于任何 \(A\)-可实现终端财富。第二步还要证明这个 \(B^*\) 本身可实现：用 \(\pi_{v^*}\) 把剩余收入与支撑函数贴现回来定义财富过程 \(W\)，\(W(0)=d_0\)，\(W(T)=B^*\)，下界来自 (14) 与假设 3。鞅表示给出 integrand，从而定出 \((\alpha,\theta)\)。为验证 \((\alpha,\theta)\in A\) 以及互补松弛
+
+\[
+\alpha v_0^*+\theta^T v_-^*+\delta(v^*)=0\quad(\lambda\times P)\text{-a.e.},
+\]
+
+对任意 \(v\in\mathfrak{N}\) 做停时截断的凸组合 \(v_{\varepsilon,n}=v^*+\varepsilon(v-v^*)1_{\{t\le\tau_n\}}\)。停时把 \(\pi_{v_{\varepsilon,n}}\) 夹在 \(\pi_{v^*}\) 的指数倍数之间，故 \(\xi_{v_{\varepsilon,n}}\) 属类 (D)，从而 \(v_{\varepsilon,n}\in\mathfrak{N}^*\)（正文引 Jacod、Shiryaev，1987，命题 I.1.47；勘注：参考文献行印成 “Jacord”）。\(J(\psi^*,\cdot)\) 在 \(\varepsilon=0\) 最小，差商极限非正。令方向取 \(v^*+\rho\)，用 \(\delta\) 的次可加性得到 \(\alpha\rho_0+\theta^T\rho_-+\delta(\rho)\ge 0\)；再由 Rockafellar 定理 14.1 得 \((\alpha,\theta)\in A\)。取 \(v\equiv 0\) 则得到互补松弛。逆方向用 (12)、(13) 的共轭不等式：任意 \((\psi,v)\) 的 \(J\) 不小于 \(J(\psi^*,v^*)\)，其中最后一步用 (22) 与 (31)。
+
+命题 6.1 是「若对偶解存在，则原始解存在且边际效用等于该状态价格」的刻画，不是对偶解的存在性。存在性在收入下会断掉。正文紧接着写明：除非 \(\delta\equiv 0\)、\(d\equiv 0\)（或更一般地，\(d\) 本身可由某个可接受策略融资），并且 \(U\) 的 Arrow–Pratt 相对风险厌恶系数处处严格小于 1，映射 \(v\mapsto J(\psi,v)\) 不凸。这三条同时成立时，可以把搜索放松到 \((0,\infty)\times\mathfrak{N}\)（密度只是局部鞅而不是鞅；勘注：“rather then” 应为 than），再用 Cvitanić、Karatzas（1992）的技术证明 (P*) 有解。收入的融资项 \(\int\pi_v d\) 经过 \(\xi_v\) 对 \(v\) 的指数依赖后，一般破坏 \(J\) 对 \(v\) 的凸性，所以不能把既有对偶存在性直接搬到不可交易禀赋上。这是引言里说对偶「在不可交易禀赋出现时一般不凸」的具体位置。勘注：引言印成 “not convex in the preference of a nontraded endowment”，用词是 presence 之误；同段 “nontrival” 应为 nontrivial。
+
+### 定理 6.1：原始问题的存在性
+
+本文因此直接处理 (P)，用 Levin（1976）在非自反空间、没有紧性时的松弛–投影技术（Fougères，1979 有后续发展）。这是全文的主要结果。
+
+**定理 6.1.** 对象：问题 (P) 的可行终端财富。假设：
+
+(i) 存在 \(B\in\mathfrak{B}(\mathfrak{P},A)\) 使 \(E[U(B)]>-\infty\)；
+
+(ii) 或者 \(U\) 在 \((0,\infty)\) 上有上界，或者存在 \(k\ge 0\)、\(b\in(0,1)\)、\(p>1\)，使
+
+\[
+U(x)\le k\bigl(1+x^{1-b}\bigr),\qquad\forall x\in(0,\infty), \tag{32}
+\]
+
+并且
+
+\[
+\xi_0^{-1}(T)\in L^{p/b}(Q_0). \tag{33}
+\]
+
+结论：存在受约束的最优终端财富。证明见附录 B。(32) 允许幂效用一类在无穷远处的增长，指数 \(1-b\in(0,1)\)；(33) 要求无约束状态价格密度的倒数有高于 \(1/b\) 的矩，\(p>1\) 是为了一致可积时还能再抬一个大于 1 的指数。定理不要求 Inada 条件，也不给出 \(B^*\) 的形状。
+
+附录 B 的结构是把最大化改成 Levin 定理的最小化，再逐条验证假设。
+
+**引理 B.1**（Levin，1976；亦见 Fougères，1979）。对象：有限非负完备测度空间 \((S,\Sigma,\mu)\) 上的凸泛函 \(F:L^1\to R\cup\{+\infty\}\)。假设：\(F\) 关于依测度收敛拓扑 \(\tau\) 下半连续。结论：\(F\) 在任何凸、\(\tau\)-闭、范数有界的 \(K\subset L^1\) 上达到最小值。证明只引用 Levin（1976），正文没有展开投影迭代。
+
+**引理 B.2.** 令 \(K\) 为满足 \(B\ge 0\) 与 (22) 的终端财富。则 \(K\) 在 \(L^1(Q_0)\) 中范数有界。证明：\(0\in\mathfrak{N}^*\)、\(\delta\le 0\)、假设 1 的 \(r\le r_B\) 给出 \(E^{Q_0}[\beta_0(T)B]\le d_0+K_d\)。又 \(\beta_0(T)\ge e^{-r_B T}\)，故
+
+\[
+E^{Q_0}[B]\le e^{r_B T}(d_0+K_d).
+\]
+
+**引理 B.3.** 在定理 6.1 的假设下，\(K\) 凸，且在 \(Q_0\)-依测度收敛拓扑中闭。凸性来自预算族对 \(B\) 线性、约束集是凸锥这一侧的结构；(22) 的右端不含 \(B\)。闭性：依测度收敛的序列有几乎必然收敛子列，Fatou 引理保持 (22)。此外，(32) 与 (33) 使每个 \(B\in L^1_+(Q_0)\) 自动满足 (18)。Hölder 不等式把 \(E[U(B)]^+\) 收到
+
+\[
+E^{Q_0}\bigl[\xi_0(T)^{-1}B^{1-b}\bigr]
+\le\Bigl(E^{Q_0}\bigl[\xi_0(T)^{-1/b}\bigr]\Bigr)^b\bigl(E^{Q_0}[B]\bigr)^{1-b},
+\]
+
+而 \(L^{p/b}\subset L^{1/b}\)（\(Q_0\) 为概率测度），右端有限。这就是 (B.1)。
+
+**引理 B.4.** \(V(B)\triangleq E[U(B)]\) 凹：\(V(\alpha B_1+(1-\alpha)B_2)\ge\alpha V(B_1)+(1-\alpha)V(B_2)\)。这只是 \(U\) 凹的积分。
+
+**引理 B.5.** 在定理 6.1 的假设下，\(V\) 在 \(K\) 上有上界，并且关于 \(Q_0\)-依测度收敛上半连续：\(B_n\in K\)、\(B_n\to B\) 依测度时，\(V(B)\ge\limsup_n V(B_n)\)。上界来自增长条件与引理 B.2 的 \(L^1\) 界。勘注：该句把上界的依据印成 “(A.1)”。(A.1) 是附录 A 里对偶解附近的矩，并不适用于任意可行 \(B\)；与上下文相符的是 (B.1) 或 (32)。上半连续的证明用反证：若 \(V(B)<a\le V(B_n)\)，取子列使 \(B_n\to B\) 几乎必然，再证 \(\{\xi_0(T)^{-1}U(B_n)\}\) 在 \(Q_0\) 下一致可积。\(U\) 有上界时这是直接的；否则 \(U(B_n^+)\le k(1+B_n^{1-b})\)，只需对某个 \(\bar p>1\)，
+
+\[
+\sup_n E^{Q_0}\bigl[\bigl(\xi_0(T)^{-1}B_n^{1-b}\bigr)^{\bar p}\bigr]<\infty.
+\]
+
+取 \(\bar p=p/(b+p(1-b))\)。因 \(p>1\)，\(\bar p>1\)。Hölder 不等式把该期望收到 \(E^{Q_0}[\xi_0(T)^{-p/b}]\) 与 \(E^{Q_0}[B_n]\) 的乘积上，二者分别由 (33) 与引理 B.2 有限。Fatou 引理于是给出 \(V(B)\ge\limsup V(B_n)\)，与反证假设矛盾。
+
+定理 6.1 的证明把 \(I:L^1(Q_0)\to R\cup\{+\infty\}\) 定义为 \(B\in K\) 时 \(I(B)=-V(B)\)，否则 \(I=+\infty\)。\(K\) 凸且依测度闭，\(V\) 凹且依测度上半连续，故 \(I\) 凸且依测度下半连续。\(K\) 非空（由 (i)，否则目标处处 \(-\infty\)，\(I\) 可以恒为 \(+\infty\)）且范数有界。引理 B.1 给出 \(B^*\in K\) 使 \(I(B^*)\le I(B)\) 对一切 \(B\in L^1(Q_0)\) 成立，即 \(B^*\) 解 (P)。
+
+因此「松弛–投影」在本文中的实际内容是：用依测度收敛拓扑的闭性代替自反空间里的弱紧性，使凸的下半连续泛函在有界闭凸集上达到最小。附录没有写出 Levin 或 Fougères 的投影算法，存在性不是构造性的。
+
+### 命题 7.1 与推论 7.1：最优政策的刻画
+
+定理 6.1 不描述 \(B^*\)。无约束时只有一条预算，Kuhn–Tucker 条件是 \((U'(B^*)-\psi\pi_0(T))B^*=0\)，\(P\)-a.s.，某个乘子 \(\psi>0\)：非负约束不绑定时，边际替代率等于唯一的状态价格密度。约束下的推广是序列极限，不一定是某一个 \(v\) 的状态价格。
+
+**命题 7.1.** 对象：最优终端财富 \(B^*\)。假设：\(B^*\neq 0\)，且存在 \(\gamma\in(0,1)\) 使
+
+\[
+E\bigl[U'(\gamma B^*)\bigr]<\infty; \tag{34}
+\]
+
+若还要乘子不随 \(n\) 变化，另设
+
+\[
+\inf_{v\in\mathfrak{N}^*}E[\pi_v(T)B^*]>0. \tag{36}
+\]
+
+结论：存在 \(\psi_n>0\)、\(v_n\in\mathfrak{N}^*\)，使
+
+\[
+\bigl(U'(B^*)-\psi_n\pi_{v_n}(T)\bigr)B^*\to 0, \tag{35}
+\]
+
+\(P\)-a.s. 并且在 \(L^1(P)\) 中收敛。若 (36) 成立，则可取 \(\psi_n=\psi>0\) 与 \(n\) 无关。
+
+证明在正文第 7 节，不在附录。在 \(L^1(P)\) 中令
+
+\[
+M=\{\psi\pi_v B^*:\psi>0,\ v\in\mathfrak{N}^*\},\qquad
+N=\{U'(B^*)-m:m\in\overline{M}\},
+\]
+
+\(\overline{M}\) 是 \(M\) 在 \(L^1(P)\) 中的闭包。若没有任何序列使 \(\psi_n\pi_{v_n}B^*\to U'(B^*)B^*\)，则 \(N\) 是不含 0 的闭凸集。分离超平面给出 \(\varphi\in L^\infty(P)\)，使对一切 \(v\in\mathfrak{N}^*\) 与一切 \(\psi\ge 0\)，
+
+\[
+E[U'(B^*)B^*\varphi]-E[\psi\pi_v(T)B^*\varphi]>0.
+\]
+
+规范化 \(\phi=B^*\varphi/\|\varphi\|_\infty\) 后，\(E[U'(B^*)\phi]>0\ge E[\pi_v(T)\phi]\)。于是对充分小的 \(\varepsilon>0\)（小于 (34) 里那个 \(\gamma\) 的空隙），\(B_\varepsilon=B^*+\varepsilon\phi\ge\gamma B^*\) 仍然满足全部预算 (22)，因每条预算的增量 \(E[\pi_v\phi]\le 0\)，故 \(B_\varepsilon\) 仍 \(A\)-可实现。最优性要求差商 \(\bigl(V(B_\varepsilon)-V(B^*)\bigr)/\varepsilon\le 0\)。被积差由 \(U'(\gamma B^*)|\phi|\) 控制，(34) 使其可积，控制收敛把差商极限打成 \(E[U'(B^*)\phi]>0\)，矛盾。故 (35) 的 \(L^1\) 收敛成立；几乎必然收敛取子列。
+
+若还有 (36)，则 \(\|\pi_{v_n}B^*\|_{L^1}\) 离零有一致下界，而 \(\psi_n\|\pi_{v_n}B^*\|_{L^1}\to\|U'(B^*)B^*\|_{L^1}\)，所以 \(\{\psi_n\}\) 有界。子列 \(\psi_n\to\psi>0\)。再验证 \(\|\psi\pi_{v_n}B^*-U'(B^*)B^*\|_{L^1}\to 0\)：拆成 \((\psi-\psi_n)\) 项与已经收敛的项，并用 \(\|\pi_{v_n}B^*\|_{L^1}\le d_0+K_d\)。这个上界来自 (22)、(14) 与 \(\delta\le 0\)：\(E[\pi_v(T)B^*]\le d_0+E[\int\pi_v d]\le d_0+K_d\)。
+
+**推论 7.1.** 假设：\(B^*>0\) 几乎必然，且 (34)、(36) 成立。结论：存在 \(\psi>0\) 与 \(v_n\in\mathfrak{N}^*\)，使
+
+\[
+U'(B^*)=\lim_{n\to\infty}\psi\,\pi_{v_n}(T) \tag{38}
+\]
+
+对 \(P\)-几乎所有 \(\omega\) 成立。
+
+Inada 条件 \(U'(0)=\infty\) 迫使最优终端财富严格为正，否则边际替代率在零财富处爆炸，不能被状态价格序列在 \(L^1\) 意义下逼近。推论把命题 7.1 里乘上 \(B^*\) 的收敛改成边际替代率本身的逐点收敛：它是某条状态价格密度序列的常数倍极限，而不必等于某一个 \(\pi_v\)。正文在推论前仍把 \(B^*\) 称为 “optimal consumption plan”。勘注：模型没有中间消费，第 5、7 节沿用消费问题的用语，指的是终端财富计划。
+
+### 结束语
+
+第 8 节重述：在组合约束与随机收入下，终端财富偏好的最优投资与组合规则之存在性，由无紧性情形的松弛–投影技术得到。效用被假定为状态无关，但作者声称状态相依效用可以被同一存在性结果直接容纳，正文没有把状态变量写进 \(U\) 再证一次。
+
+## 估计与经验
+
+本文无数据、无估计、无模拟、无校准表。定理 6.1 与命题 7.1 都没有数值例。\(K_d\)、\(r_B\)、\(\varepsilon\)、\(b\)、\(p\) 是假设中的未定常数，不是估计值。
+
+## 文献谱系
+
+完全市场、无收入的三步鞅方法是引言的基准，不是本文定理。Cox、Huang（1989）给出扩散价格下的最优消费与组合；Cox、Huang（1991）把同一问题收成变分问题。例 (a) 明确指向这两篇：唯一状态价格密度 \(\pi_0\) 与单条预算 (20) 是他们的情形。本文多出来的是收入、美元头寸约束，以及因此出现的一族 \(\pi_v\)。
+
+无收入时的约束与不完全市场，提供对偶影子价格的技术，也标出本文不能直接继承的地方。He、Pearson（1991）处理不完全市场与卖空约束的无穷维情形，对应例 (b)。Karatzas、Lehoczky、Shreve、Xu（1991）用鞅与对偶做不完全市场中的效用最大化；引言只写 “Karatzas, Lehoczky, and Xu (1991)”，参考文献则有四位作者。Xu、Shreve（1992）是卖空禁止下的对偶方法，对应例 (c)，系数是一般的市场系数。这三组文献都把原始约束最大化改成对个人影子状态价格的无约束最小化，并且代理人只有非负初始财富、没有劳动收入。引言的判断是：不可交易禀赋使该对偶一般不凸，所以存在性不能照搬。
+
+权重落在闭凸集中的情形是 Cvitanić、Karatzas（1992）：凸对偶用于受约束的组合优化，例 (e) 在无收入、财富非负约束不绑定时归入这一篇。本文在三条限制（支撑函数与收入为零、相对风险厌恶处处小于 1）下，仍把 (P*) 的存在性指回他们的技术，但搜索可以放宽到局部鞅。Cvitanić、Karatzas（1993）讨论受约束组合下的或有要求权对冲；定理 5.1 充分性里的动态规划方程直接调用该文命题 6.2 与 6.3，不是只作背景。
+
+带收入但约束更窄的文献，用来解释例 (f)，不承担一般存在性。He、Pagès（1993）是劳动收入、借款约束与均衡资产价格的对偶方法，对应 \(K=0\)。Bardhan（1994）讨论约束下的消费与投资，Basak（1995）是投资组合保险的一般均衡，二者对应 \(K>0\)。本文的最低资本是这些约束的支撑函数写法，\(\delta(v)=-Kv_0\)，并不证明他们的均衡。
+
+Cuoco（1997）在本文的谱系里地位单独：它是当时唯一在连续时间里、同时有随机收入和组合约束时用鞅方法做出最优政策存在性的工作，对象是跨期消费与投资，并讨论均衡价格。附录 A 对命题 6.1 的证明明确写明改编自该文。差别是：本文只有终端财富；约束写在美元金额上，因为财富可以为负；当对偶映射 \(v\mapsto J(\psi,v)\) 不凸时，存在性改走原始问题与 Levin 定理，而不是继续最小化 (P*)。
+
+分析工具不提供经济结论，但证明依赖它们。Karatzas、Shreve（1988）提供非退化条件的有界逆与 Novikov 条件。Harrison、Kreps（1979）用来说明一致下界 (16) 是为了排除加倍策略。Rockafellar（1970）定理 14.1 把支撑不等式翻译成 \((\alpha,\theta)\in A\)，定理 5.1 与附录 A 各用一次。Levin（1976）是引理 B.1 的出处，也是「依测度收敛下半连续的凸泛函在有界闭集上达到最小」这一步的全部内容。Fougères（1979）被引言称为该方法的后续发展，附录没有引用其定理。Jacod、Shiryaev（1987）命题 I.1.47 用来从类 (D) 推出截断后的 \(\xi\) 是鞅。
+
+作者自己的 Yang（2000），*Journal of Mathematical Economics* 33，135–153，把消费、耐久性与习惯形成加回同一类约束和随机收入，并讨论存在性。它出现在参考文献末尾，不参与本文任何证明。本文第 8 节没有把习惯或耐久性写进来。
+
+## 明确不覆盖
+
+本文不处理中间消费。自由处置 \(C\) 不是消费：它不进入效用。消费、耐久性与习惯形成留给 Yang（2000），该文的证明没有在这里复述。
+
+本文不做均衡价格。证券价格系数 \((r,\mu,\sigma)\) 是给定的 Itô 过程系数，不是出清出来的。Cuoco（1997）的均衡部分不在定理 5.1–6.1 的结论里。
+
+存在性不是闭式解。定理 6.1 不构造 \((\alpha,\theta)\)；命题 7.1 与推论 7.1 只说最优边际替代率是 \(\psi\pi_{v_n}(T)\) 的极限。幂效用、对数效用的显式权重，以及如何数值求解 (P) 或 (P*)，都没有给出。松弛–投影也没有写成可计算的投影迭代。
+
+以下情形要么被假设排除，要么只被一句话带过。财富可以为负时，组合权重没有定义，权重约束只有在财富保持非负时才被例 (e) 包含。状态相依效用被第 8 节声称「容易容纳」，但 \(U\) 没有写成 \(U(x,\omega)\)，存在性证明也没有改写。效用不满足 (32) 的上界、\(\xi_0^{-1}(T)\) 没有 \(p/b\) 阶矩、收入关于 \(\beta_0\) 不可积、利率无下界、扩散退化、滤过大于布朗滤过（收入含独立噪声），都不在定理之内。相对风险厌恶处处小于 1 只是「对偶仍然凸」的一个充分情形，本文没有证明它必要，也没有在该情形下把 (P*) 的存在性重新证一遍。
+
+交易费用、税收、跳跃、离散时间、卖空约束与不完全市场同时以非凸集合出现（\(A\) 被假定闭凸），以及多人博弈，均不在模型内。命题 6.1 的条件 (28) 是一条特殊的边际效用伸缩不等式，正文没有把它等价成相对风险厌恶的显式界。
+
+## 阅读路径
+
+先读第 1 节最后两段与第 3 节的六个例子，确认约束写在美元头寸上、收入使权重可能无定义，以及对偶在收入下不凸这一句是全文的分岔点。再读第 2 节的 (1)–(7) 与 (14)，把 \(k_0\) 的负号和 Inada 条件固定下来。第 4 节的 (15)–(18) 是可行性的定义，读时把误写的「方程 (14)」改看成 (15)。
+
+主论证按第 5、6、7 节的顺序。定理 5.1 的必要性可以只看停时局部化、Fatou 与支撑函数这三步；充分性需要接受对 Cvitanić、Karatzas（1993）命题 6.2、6.3 的引用，否则动态规划方程是跳步。第 6 节先读 (P) 与 (P*) 的对照和「除非 \(\delta\equiv 0\)、\(d\equiv 0\) 且相对风险厌恶小于 1」那一段，再读定理 6.1 的两条假设。命题 6.1 是对偶解的一阶刻画，不要把它读成存在性。附录 B 比附录 A 更靠近主定理：引理 B.2 的 \(L^1\) 界、引理 B.5 的一致可积，以及 \(I=-V\) 这一符号，是 Levin 定理能用的全部理由。附录 A 只在需要理解 (30)、(31) 为何等价于对偶最优时再读；截断 \(v_{\varepsilon,n}\) 与类 (D) 是其中唯一不容易从正文猜出的步骤。
+
+第 7 节可以独立于附录阅读。命题 7.1 的证明是分离超平面加一条可行的改进方向，比存在性证明短。推论 7.1 是 Inada 条件下的逐点形式。第 8 节只有一段，没有新的定理。
+
+若只关心与 Cuoco（1997）的差别，比较三点即可：目标是终端财富而不是消费流；约束是 \((\alpha,\theta)\in A\) 而不是权重；存在性在对偶不凸时改走引理 B.1，而不是最小化 \(J\)。
+
+## 术语对照
+
+| 中文 | English | 备注 |
+|---|---|---|
+| 松弛–投影 | relaxation-projection | Levin（1976）；本文只引用其存在性定理，不写迭代 |
+| 支撑函数 | support function | \(\delta\)，定义为 \(-A\) 的支撑函数 |
+| 有效域 / 障碍锥 | effective domain / barrier cone | \(\overline{A}=\{v:\delta(v)<\infty\}\) |
+| 状态价格密度 | state-price density | \(\pi_v=\beta_v\xi_v\) |
+| 静态预算约束 | static budget constraint | (20) 与 (22) |
+| 自由处置 | free disposal | 增过程 \(C\)，不进入效用 |
+| 虚构经济 | fictitious unconstrained economy | 价格系数 \((r+v_0,\mu+v_-,\sigma)\) |
+| 凸共轭 | convex conjugate | \(\overline{U}\)，是 \(-U\) 的共轭 |
+| 终端财富 | terminal wealth | \(B=W(T)\)；与债券价格 \(B(t)\) 同字母 |
+| 等价鞅测度 | equivalent martingale measure | \(Q_v\)，\(dQ_v/dP=\xi_v(T)\) |
+| 美元头寸 | dollar amount | \((\alpha,\theta)\)，不是权重 |
+| 最低资本要求 | minimum capital requirement | 例 (f)，\(W\ge K\) |
+| 投资组合保险 | portfolio insurance | \(K>0\) 的特例 |
+
+## 来源定位
+
+本地 PDF：`papers/yang-2000-martingale-and-relaxation-projection-methods-for.pdf`。期刊页 117–146 与 PDF 第 1–30 页对齐（首页即第 117 页）。
+
+假设 1、2 与 (1)–(6) 在第 2 节（期刊页约 119–121）。效用 (7)–(13) 与收入 (14) 在同节末。假设 3、注 3.1 与例 (a)–(f) 在第 3 节。可行性 (15)–(18) 在第 4 节；「方程 (14)」的误指也在该节。贴现、\(\xi_0\)、(19)、(20) 在第 5 节前半；\(\mathfrak{N}\)、\(\mathfrak{N}^*\)、(21) 与定理 5.1 的 (22) 在该节后半，证明跨到期刊页 131。原始问题 (P)、拉格朗日 (27)、对偶 (P*)、命题 6.1 的 (28)–(31)、定理 6.1 的 (32)–(33) 在第 6 节。命题 7.1 的 (34)–(36) 与推论 7.1 的 (38) 在第 7 节，证明不在附录。第 8 节仅一段。附录 A 证命题 6.1，编号 (A.1)–(A.9)；附录 B 含引理 B.1–B.5 与 (B.1)、(B.2)，并完成定理 6.1。参考文献在期刊页 146。文中没有表，也没有编号算例。

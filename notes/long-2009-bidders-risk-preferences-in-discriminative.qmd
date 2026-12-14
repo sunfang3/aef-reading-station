@@ -1,0 +1,298 @@
+---
+title: "歧视性拍卖中投标人的风险偏好"
+subtitle: "Long, Annals of Economics and Finance (2009)"
+description: "多单位歧视性密封拍卖中，效用严格对数凹时，可微且对价值严格递增的策略是均衡出价函数，当且仅当其价值反函数满足中标概率与边际效用比给出的一阶条件。同一均衡里效用更凹的类型出价更高；全体改用同一个更凹的效用时，对称均衡出价也逐点提高。"
+date: 2009-05-01
+categories: [AEF2009, 拍卖理论, 风险偏好]
+paper-id: long-2009-bidders-risk-preferences-in-discriminative
+lang: zh-CN
+---
+
+## 导览
+
+| 项目 | 内容 |
+|---|---|
+| 作者 | Yonghong Long（Institute for Advanced Study, Wuhan University, Wuhan, 430072 China；School of Information, Renmin University of China, Beijing, 100872 China）。单位以 PDF 首页为准 |
+| 出处 | *Annals of Economics and Finance*，第 10 卷第 1 期，期刊页 215–223（2009）。刊头印 “10-1, 215–223 (2009)”，与第 10 卷第 1 期一致 |
+| DOI | 官方记录未见 DOI。首页未印 DOI。页脚 1529-7373/2009 是刊号，不是 DOI。原文：<http://aeconf.com/Articles/May2009/aef100110.pdf> |
+| 日期 | 2009-05-01（期次为 2009 年 5 月，日未知，取该月 1 日）。PDF 元数据 CreationDate 为 2009-06-02 |
+| 页数 | 9（`pdfinfo`；与期刊页 215–223 一致） |
+| 分类 | 首页印 JEL D44、D72、D82。关键词：Auction; Bid function; Risk preference |
+
+PDF 标题 *Bidders’ Risk Preferences in Discriminative Auctions* 与书目题一致，作者仅 Yonghong Long 一人。本文把 Cox、Smith 与 Walker（1988）的单件、\(M\) 参数对数凹出价模型推广到 \(Q\) 件同质物品的歧视性密封拍卖，并比较风险偏好对均衡出价的影响：类型之间按「更凹」排序时，更厌恶风险者出价更高；全体共用同一效用时，效用越凹，对称均衡出价函数越高。全文无估计、无数值例。编号结果是第 2 节定理 1 与第 3 节定理 2、定理 3。
+
+## 问题与模型
+
+第 1 节把要放松的基准说成收入等价定理（Revenue Equivalence Theorem）。原则来自 Vickrey（1961），较一般的证明来自 Myerson（1981）与 Riley and Samuelson（1981）。按 Krishna（2002）的转述，关键假设是投标人价值相互独立、投标人风险中性、没有预算约束，并且全体价值来自同一分布。风险中性时，不同拍卖往往只是支付函数不同，期望支付相同，所以期望收入相同。买方风险厌恶之后，这一等价不再成立。引言把「一价拍卖的期望利润高于二价拍卖」列为已知结论，出处是 Harris and Raviv（1981）、Holt（1980）、Maskin and Riley（1980、1982）、Matthews（1980）、Milgrom and Weber（1982）、Riley and Samuelson（1981）。本文不重新证明该利润比较，后文也不再使用关联价值。
+
+出价函数本身的前史，引言分成三步。Vickrey（1961）给出风险中性经济主体在单件拍卖中的纳什均衡（Nash equilibrium）出价，Vickrey（1962）推广到多件；两篇都把个人价值取自均匀分布。勘注：正文两处把 Vickrey 印成 Vickey，参考文献拼写正确。Holt（1980）、Riley and Samuelson（1981）把单件模型放到一般分布，并让全体共用同一个凹效用；Harris and Raviv（1981）对多件做了同样的凹效用推广。Cox、Roberson and Smith（1982）与 Cox、Smith and Walker（1982）建立单件的常相对风险厌恶（constant relative risk aversion）模型。Cox、Smith and Walker（1988）再把单件一价拍卖写成异质投标人的 \(M\) 参数对数凹模型：货币收益上的偏好可以是风险厌恶、风险中性或风险喜好（risk preferring），但效用必须比指数函数更不凸。Long（2003a）把常相对风险厌恶做到多件，本文不重解该参数族。
+
+引言要推广的比较静态有两条。Riley and Samuelson（1981）：高价拍卖（high-bid auction），即一价拍卖，全体共用同一个显示风险厌恶的效用时，投标人越厌恶风险，出价逐点越高。Harris and Raviv（1981）：多件、全体共用凹效用（含风险中性）时，风险中性出价函数严格低于风险厌恶出价函数。Cox、Smith and Walker（1988）：风险偏好参数事后来看可以不同，但事前来自同一分布；在其参数结构下，风险厌恶者的出价高于风险中性者，风险中性者又高于风险喜好者。勘注：引言把 drawn 印成 drown。
+
+本文的对象是：\(N\) 个投标人，效用对数凹，每人只对 \(Q\) 件同质物品中的一件出价，\(1\le Q<N\)。投标人 \(i\) 由 \(M\) 个参数 \((v_i,\theta_i)\) 表示，\(v_i\) 是标的价值，\(\theta_i\) 是影响出价的其余 \(M-1\) 维特征。作者把这看成对上述模型的统一推广：单件到多件歧视性拍卖，凹效用到对数凹效用，相同偏好到不同偏好。第 2 节给均衡出价所满足的方程，第 3 节比较风险偏好。
+
+### 歧视性规则与类型
+
+第 2 节设 \(Q\ge 1\) 件同质商品以完全无弹性的供给卖给 \(N>Q\) 个投标人。每人只提交一个单件出价。\(Q\) 个最高出价者各得一件，成交价等于自己的出价。这就是歧视性密封拍卖（discriminative sealed-bid auction）：中标者按各自报价付款，不是按统一价格付款。\(Q=1\) 时规则退回单件一价拍卖。
+
+\(v_i\) 是一件商品对 \(i\) 的货币价值，\(i=1,\ldots,N\)。\(i\) 知道自己的 \(v_i\)，只知道对手的价值独立抽自 \([0,\bar v]\) 上的分布函数 \(H\)。\(H\) 有连续密度 \(h\)，且 \(h\) 在 \((0,\bar v)\) 上为正。
+
+赢得出价 \(b_i\) 的效用是冯·诺伊曼–摩根斯坦效用（von Neumann–Morgenstern utility）\(U(v_i-b_i,\theta_i)\)。后文把同一函数写成 \(u(y,\theta)\)。\(\theta_i\) 是 \(M-1\) 维参数，独立抽自凸集 \(\Theta\) 上可积的分布函数 \(\Phi\)。每人知道自己的 \(\theta_i\)，只知道对手的 \(\theta\) 来自 \(\Phi\)。因此类型是 \(M\) 维的 \((v_i,\theta_i)\)。由下文的中标概率（2）可见，模型把一名对手的价值与其偏好参数分开混合，即把二者当作独立。
+
+对 \(u(y,\theta)\) 的假设是：对货币收益 \(y\) 二次连续可微、严格递增，并且规范化为 \(u(0,\theta)=0\)，对一切 \(\theta\in\Theta\)。再假设对每个 \(\theta\)，\(u(y,\theta)\) 对 \(y\) 严格对数凹（log-concave）：\(u_1(y,\theta)/u(y,\theta)\) 对 \(y\) 严格递减。这里 \(u_1\) 是对 \(y\) 的偏导。勘注：这个「即」句在第 2 节连续印了两遍，第二遍把 for 印成 or。作者对这条的解释是：对风险货币收益的偏好可以是风险厌恶、风险中性或风险喜好，但必须比 \(e^y\) 更不凸。正文没有给出具体的效用例子。
+
+### 对手策略、中标概率与一阶条件
+
+设 \(i\) 预期每名对手使用可微出价函数
+
+\[
+b_j=b(v_j,\theta_j), \tag{1}
+\]
+
+\(b(v,\theta)\) 对 \(v\) 严格递增，且对一切 \(\theta\in\Theta\) 有 \(b(0,\theta)=0\)。记 \(\pi(b,\theta)\) 为 \(b(v,\theta)\) 的价值反函数，即 \(v\)-inverse。勘注：引入记号时有一处印成 \(\pi(b,0)\)。
+
+在（1）的值域里，一名对手的出价不超过 \(b\) 的概率是
+
+\[
+F(b)=\int_{\Theta} H\bigl(\pi(b,\theta)\bigr)\,d\Phi(\theta). \tag{2}
+\]
+
+出价 \(b\) 中标，是指 \(N-1\) 名对手中至少有 \(N-Q\) 人的出价低于 \(b\)。这是容量为 \(N-1\)、母分布为 \(F\) 的样本里，第 \(N-Q\) 个次序统计量（order statistic）的分布：
+
+\[
+G(b)=\frac{(N-1)!}{(N-Q-1)!(Q-1)!}\int_0^b F(x)^{N-Q-1}\bigl[1-F(x)\bigr]^{Q-1}\,dF(x). \tag{3}
+\]
+
+\(G(b)\) 是中标概率。\(Q=1\) 时，（3）的积分常数是 \(N-1\)，被积函数是 \(F^{N-2}\,dF\)，于是 \(G(b)=F(b)^{N-1}\)，回到单件一价拍卖的中标概率。正文没有单列这一特例。
+
+若对手使用 \(b(v,\theta)\)，则 \(i\) 出价 \(b_i\) 的期望效用是
+
+\[
+U(b_i\mid v_i,\theta_i)=G(b_i)\,u(v_i-b_i,\theta_i). \tag{4}
+\]
+
+\(b_i>0\) 最大化（4）的一阶条件是
+
+\[
+U'(b_i\mid v_i,\theta_i)=G'(b_i)\,u(v_i-b_i,\theta_i)-G(b_i)\,u_1(v_i-b_i,\theta_i)=0. \tag{5}
+\]
+
+若 \(\pi(b,\theta)\) 要成为均衡出价函数的价值反函数，它必须是 \(i\) 的最优反应。把（5）里的 \(v_i\) 换成 \(\pi(b_i,\theta_i)\)，得到
+
+\[
+G'(b_i)\,u\bigl(\pi(b_i,\theta_i)-b_i,\theta_i\bigr)-G(b_i)\,u_1\bigl(\pi(b_i,\theta_i)-b_i,\theta_i\bigr)=0. \tag{6}
+\]
+
+\(Q=1\) 时，Cox、Smith and Walker（1988）已经证明由（6）给出的 \(\pi\) 确是均衡出价函数的价值反函数。作者说，单件证明可以原样用到任意 \(1\le Q<N\)，完整证明见 Long（2003b）。因此充分性不在本文展开。
+
+## 识别或主要命题
+
+本节没有统计识别。三条编号结果都是纳什出价函数的刻画或比较。定理 1 是充要条件，充分性外引。定理 2 比较同一均衡里的两个偏好参数。定理 3 比较两个对称均衡。第 3 节开头先复述前人的（8）和（9），再给出本文的「更凹」定义。
+
+### 定理 1：均衡出价函数的一阶条件
+
+**定理 1**（第 2 节）。对象是可微、且对 \(v\) 严格递增的函数 \(b(v,\theta)\)。假设是第 2 节的歧视性拍卖：\(N>Q\ge 1\)，单位需求，价值独立同分布于 \(H\)，偏好参数独立同分布于 \(\Phi\)，效用严格递增、二次连续可微、在 0 处规范化为 0，并且对货币收益严格对数凹。结论：\(b(v,\theta)\) 是均衡出价函数，当且仅当其价值反函数 \(\pi(b,\theta)\) 满足
+
+\[
+G'(b)\,u\bigl(\pi(b,\theta)-b,\theta\bigr)=G(b)\,u_1\bigl(\pi(b,\theta)-b,\theta\bigr), \tag{7}
+\]
+
+其中 \(G\) 由（2）和（3）给出。
+
+必要性就是把最优反应的一阶条件（5）用反函数改写。充分性是：对 \(Q=1\) 引用 Cox、Smith and Walker（1988），对 \(1\le Q<N\) 声称证明与单件相同，并指向 Long（2003b）。本文没有给出二阶条件，也没有写出 \(b(v,\theta)\) 的闭式。
+
+### 前人的两则比较，以及「更凹」
+
+第 3 节先记下要推广的两则已知结论，二者都不是本文新证的。
+
+在 \(N>Q\ge 1\)、全体已知为风险中性，或全体已知共用同一个严格凹效用时，Harris and Raviv（1981）证明
+
+\[
+b_n(v)<b_\alpha(v)<v,\qquad v\in(0,\bar v). \tag{8}
+\]
+
+\(b_n\) 是风险中性的纳什出价函数，\(b_\alpha\) 是风险厌恶的纳什出价函数。本文的定理 3 不重新证明出价低于价值这一半。
+
+在 \(Q=1\)、每人有效用 \(u(y,\theta_i)\) 严格对数凹、本人知道 \(\theta_i\) 而只知道对手的 \(\theta\) 来自 \(\Phi\) 时，Cox、Smith and Walker（1988）证明
+
+\[
+b(v,\theta_A)>b(v,\theta_N)>b(v,\theta_P). \tag{9}
+\]
+
+\(\theta_N\)、\(\theta_A\)、\(\theta_P\) 分别是风险中性、风险厌恶和风险喜好者的特征向量。引言后文还把风险喜好写成 risk-seeking；下文统一称风险喜好。
+
+作者说，第 3 节既把（9）推广到 \(Q\ge 1\)，又把 Harris and Raviv 的比较从凹效用推广到对数凹效用，并且比较的是厌恶风险的程度，而不只是厌恶、中性、喜好三类标签：越厌恶风险，均衡出价越高。
+
+定义写在定理之前。设 \(A(\cdot)\) 与 \(B(\cdot)\) 严格递增，凹、凸或线性均可。若存在严格递增且严格凹的 \(S\)，使
+
+\[
+A(\cdot)=S\bigl(B(\cdot)\bigr), \tag{10}
+\]
+
+则称 \(A\) 比 \(B\) 更凹（more concave），并称效用为 \(A\) 的行为人比效用为 \(B\) 的行为人更厌恶风险。若二者都二次可微，作者把（10）等价地写成阿罗–普拉特风险厌恶度量（Arrow–Pratt measure of risk aversion）
+
+\[
+-\frac{A''(\cdot)}{A'(\cdot)}>-\frac{B''(\cdot)}{B'(\cdot)}. \tag{11}
+\]
+
+（11）没有写「对定义域中每一点」。证明用的是（10），不是（11）。规范化 \(u(0,\theta)=0\) 使相应的 \(S\) 满足 \(S(0)=0\)。严格递增、严格凹且 \(S(0)=0\) 时，对 \(z>0\) 有 \(S(z)>z S'(z)\)：严格凹给出 \(S(0)<S(z)+S'(z)(0-z)\)。这是（13）和（20）里严格不等号的来源，正文没有把 \(S(0)=0\) 单独写出来。
+
+### 定理 2：同一均衡中，更厌恶风险的类型出价更高
+
+**定理 2**（第 3 节）。对象是第 2 节模型里的均衡出价函数 \(b(v,\theta)\)，在两个偏好参数上的取值，不是两个不同的拍卖。假设：\(\theta_1\)、\(\theta_2\) 是投标人 1 和 2 的风险偏好参数，且投标人 1 更厌恶风险，即 \(u(\cdot,\theta_1)\) 比 \(u(\cdot,\theta_2)\) 更凹。结论：对 \(b(\cdot)\) 定义域中的一切正的 \(v\)，\(b(v,\theta_1)>b(v,\theta_2)\)。
+
+证明用反证。设存在 \(\tilde v>0\) 使 \(b(\tilde v,\theta_1)\le b(\tilde v,\theta_2)\)。\(b\) 对 \(v\) 递增，且 \(b(0,\theta)=0\)。取 \(b=b(\tilde v,\theta_1)\)。由可微因而连续、以及 \(b(0,\theta_2)=0\le b\le b(\tilde v,\theta_2)\)，存在 \(\hat v\le\tilde v\) 使 \(b(\hat v,\theta_2)=b(\tilde v,\theta_1)=b\)。设
+
+\[
+u(\cdot,\theta_1)=S\bigl(u(\cdot,\theta_2)\bigr), \tag{12}
+\]
+
+\(S\) 严格递增且严格凹。把（7）用在同一个出价 \(b\) 的两个类型上：反函数把 \(\theta_2\) 映回 \(\hat v\)，把 \(\theta_1\) 映回 \(\tilde v\)，所以
+
+\begin{align*}
+\frac{u(\hat v-b,\theta_2)}{u_1(\hat v-b,\theta_2)}
+&=\frac{G(b)}{G'(b)}
+=\frac{u(\tilde v-b,\theta_1)}{u_1(\tilde v-b,\theta_1)}\\
+&=\frac{S\bigl(u(\tilde v-b,\theta_2)\bigr)}{S'\bigl(u(\tilde v-b,\theta_2)\bigr)\,u_1(\tilde v-b,\theta_2)}
+>\frac{u(\tilde v-b,\theta_2)}{u_1(\tilde v-b,\theta_2)}. \tag{13}
+\end{align*}
+
+最后一步是 \(S(z)>z S'(z)\)。对数凹意味着 \(u_1/u\) 严格递减，因而 \(u/u_1\) 严格递增。于是 \(\hat v-b>\tilde v-b\)，即 \(\hat v>\tilde v\)，与 \(\hat v\le\tilde v\) 矛盾。
+
+勘注：正文把「由 \(u_1/u\) 严格递减推出 \(\hat v>\tilde v\)」说成是式（12）推出的；（12）只是 \(S\) 的定义，用到的是整条链（13）。证明末句又把被否定的假设写成「存在 \(\hat v>0\) 使 \(b(\tilde v,\theta_1)\le b(\tilde v,\theta_2)\)」，符号与开头的 \(\tilde v\) 对调了。另外，若公共出价 \(b\) 使货币收益为 0，\(u/u_1\) 在规范化点处的比需要单独处理，正文没有写边界。
+
+（9）是定理 2 的特殊情形，但只在三个效用能按（10）排成一列时成立：风险厌恶效用是风险中性（线性）效用的严格凹变换，线性效用又是风险喜好效用的严格凹变换。两个同为风险厌恶、却不能如此嵌套的效用，定理 2 不给它们排序。定理 2 比较的是同一个 \(b(v,\theta)\) 在不同 \(\theta\) 上的值；\(G\) 已经把全体对手的混合策略算进去了。
+
+### 相同偏好：把中标概率改写成价值的次序统计量
+
+定理 2 之后，作者把全体偏好收成同一个 \(\theta_i=\theta\)。此时效用记为 \(u(y)\)，类型只剩价值 \(v_i\)，均衡出价记为 \(b(v)\)，反函数为 \(\pi(b)\)。（2）变成
+
+\[
+F(b)=H\bigl(\pi(b)\bigr). \tag{14}
+\]
+
+（3）改写成
+
+\begin{align*}
+G(b)&=G_H\bigl(\pi(b)\bigr)\\
+&=\frac{(N-1)!}{(N-Q-1)!(Q-1)!}\int_0^{\pi(b)} H(v)^{N-Q-1}\bigl[1-H(v)\bigr]^{Q-1}\,dH(v). \tag{15}
+\end{align*}
+
+\(G_H(v)\) 是至少 \(N-Q\) 名对手的价值低于 \(v\) 的概率，即从 \(H\) 中抽 \(N-1\) 个样本时，第 \(N-Q\) 个次序统计量的分布函数。
+
+由定理 1，\(b(v)\) 满足
+
+\[
+G_H'\bigl(\pi(b)\bigr)\,\pi'(b)\,u\bigl(\pi(b)-b\bigr)=G_H\bigl(\pi(b)\bigr)\,u'\bigl(\pi(b)-b\bigr), \tag{16}
+\]
+
+或在价值坐标上，对 \(v\in(0,\bar v)\)，
+
+\[
+G_H'(v)\,u\bigl(v-b(v)\bigr)=G_H(v)\,u'\bigl(v-b(v)\bigr)\,b'(v). \tag{17}
+\]
+
+（16）到（17）用 \(\pi(b(v))=v\) 以及 \(b'(v)\pi'(b)=1\)。因 \(G_H(v)>0\)，
+
+\[
+\frac{G_H'(v)}{G_H(v)}=\frac{u'\bigl(v-b(v)\bigr)}{u\bigl(v-b(v)\bigr)}\,b'(v). \tag{18}
+\]
+
+（18）的左边只取决于 \(N\)、\(Q\) 和 \(H\)，与效用无关。效用只通过右边的 \(u'/u\) 进入出价的斜率。风险中性 \(u(y)=y\) 时，（18）成为 \(b'(v)=(v-b(v))\,G_H'(v)/G_H(v)\)。这是（18）的直接特例，正文没有单独写出。
+
+### 定理 3：全体换成更凹的共同效用，对称出价逐点提高
+
+**定理 3**（第 3 节）。对象是两个对称均衡的出价函数，不是同一拍卖里的两名投标人。假设：全体投标人共用严格对数凹效用 \(A\) 或全体共用 \(B\)，且 \(A\) 比 \(B\) 更凹。\(b_A\)、\(b_B\) 分别是二者的均衡出价函数。结论：在 \(b(\cdot)\) 的定义域上，\(b_A(v)>b_B(v)\)。
+
+证明仍是反证。设存在 \(\tilde v>0\) 使 \(b_A(\tilde v)\le b_B(\tilde v)\)。令
+
+\[
+\hat v=\sup\{0<v<\tilde v:b_A(v)>b_B(v)\},
+\]
+
+于是 \(0\le\hat v\le\tilde v\)，并且 \(b_A(\hat v)=b_B(\hat v)\)。作者接着断言：若 \(\hat v<\tilde v\)，则在 \([\hat v,\tilde v]\) 上 \(b_A\le b_B\)，且存在 \(\hat v<\bar{\bar v}<\tilde v\) 使 \(b_A'(\bar{\bar v})\le b_B'(\bar{\bar v})\)；若 \(\hat v=\tilde v\)，则 \(b_A'(\tilde v)\le b_B'(\tilde v)\)。因此总能找到 \(\bar{\bar v}\in(0,\tilde v]\)，使 \(b_A(\bar{\bar v})\le b_B(\bar{\bar v})\) 且 \(b_A'(\bar{\bar v})\le b_B'(\bar{\bar v})\)。
+
+这一步正文写成 “easy to see”。按可微因而连续，可以补成下面的理由，但这些句子不是原文的推导。若 \(b_A(\tilde v)<b_B(\tilde v)\)，连续性使 \(b_A<b_B\) 在 \(\tilde v\) 的左邻域成立，上确界就不能是 \(\tilde v\)；所以 \(\hat v=\tilde v\) 时必有 \(b_A(\tilde v)=b_B(\tilde v)\)，并且左方有点使 \(b_A>b_B\)，于是 \(b_B-b_A\) 在 \(\tilde v\) 处为 0、在左侧为负，导数存在时 \(b_B'(\tilde v)\ge b_A'(\tilde v)\)。若 \(\hat v<\tilde v\) 且在 \((\hat v,\tilde v]\) 上始终 \(b_A'>b_B'\)，从 \(\hat v\) 积分并利用 \(b_A(\hat v)=b_B(\hat v)\) 会得到 \(b_A(\tilde v)>b_B(\tilde v)\)，与假设相反，所以区间内确有导数不等式成立的点。空集的上确界被他们放在 0；此时 \(b_A(0)=b_B(0)=0\)，若处处 \(b_A'>b_B'\) 也会推出 \(b_A(\tilde v)>b_B(\tilde v)\)。
+
+然后设 \(A=S(B)\)，\(S\) 严格递增且严格凹，即（19）。把（18）分别用于 \(A\) 和 \(B\)，再用 \(S(z)>z S'(z)\)：
+
+\begin{align*}
+b_B'(\bar{\bar v})\,\frac{B'(\bar{\bar v}-b_B(\bar{\bar v}))}{B(\bar{\bar v}-b_B(\bar{\bar v}))}
+&=\frac{G_H'(\bar{\bar v})}{G_H(\bar{\bar v})}\\
+&=b_A'(\bar{\bar v})\,\frac{A'(\bar{\bar v}-b_A(\bar{\bar v}))}{A(\bar{\bar v}-b_A(\bar{\bar v}))}\\
+&=b_A'(\bar{\bar v})\,\frac{S'(B(\bar{\bar v}-b_A))\,B'(\bar{\bar v}-b_A)}{S(B(\bar{\bar v}-b_A))}\\
+&<b_A'(\bar{\bar v})\,\frac{B'(\bar{\bar v}-b_A(\bar{\bar v}))}{B(\bar{\bar v}-b_A(\bar{\bar v}))}. \tag{20}
+\end{align*}
+
+（20）里 \(B(\bar{\bar v}-b_A)\) 的自变量是 \(\bar{\bar v}-b_A(\bar{\bar v})\)。因为 \(b_A'(\bar{\bar v})\le b_B'(\bar{\bar v})\)，且出价严格递增使斜率为正，
+
+\[
+\frac{B'(\bar{\bar v}-b_B(\bar{\bar v}))}{B(\bar{\bar v}-b_B(\bar{\bar v}))}
+<\frac{B'(\bar{\bar v}-b_A(\bar{\bar v}))}{B(\bar{\bar v}-b_A(\bar{\bar v}))}. \tag{21}
+\]
+
+\(B'/B\) 严格递减，所以 \(\bar{\bar v}-b_B(\bar{\bar v})>\bar{\bar v}-b_A(\bar{\bar v})\)，即 \(b_B(\bar{\bar v})<b_A(\bar{\bar v})\)，与 \(b_A(\bar{\bar v})\le b_B(\bar{\bar v})\) 矛盾。因此不存在使 \(b_A(\tilde v)\le b_B(\tilde v)\) 的 \(\tilde v>0\)。
+
+若在比较点上两个出价已经相等，（20）直接给出 \(b_B'<b_A'\)，不必再走（21）；正文统一写成（21）。严格不等号来自 \(S\) 严格凹，所以对数凹只保证 \(u'/u\) 递减，排序本身还要求两个效用之间存在严格凹的 \(S\)。
+
+定理 3 把 Riley and Samuelson（1981）的「越厌恶风险、高价拍卖中出价越高」从单件、凹效用保留到多件歧视性拍卖和对数凹效用，也把 Harris and Raviv（1981）只比较 \(b_n\) 与 \(b_\alpha\) 的结果，加强成任意两个按（10）排序的共同对数凹效用。风险喜好只要仍然严格对数凹，就可以作为较不凹的那一端出现。（8）里的 \(b(v)<v\) 不在定理 3 的结论中。\(v=0\) 时两条出价都是 0，严格不等号是对正价值说的；定理 3 的原文写「定义域中的一切 \(v\)」，与定理 2 写「一切正的 \(v\)」不完全一致。
+
+## 估计与经验
+
+本文无估计表，无样本，无数值算例，也无校准。\(N\)、\(Q\)、\(H\)、\(\Phi\) 与效用都停留在符号上。均衡出价没有闭式，（7）和（18）是函数方程，不是估计方程。引言里的 \(e^y\) 只用来解释对数凹允许的凸度上界，没有代入具体参数。
+
+## 文献谱系
+
+**收入等价的风险中性基准。** Vickrey（1961）建立单件风险中性出价的纳什模型；Myerson（1981）与 Riley and Samuelson（1981）给出更一般的收入等价。Krishna（2002）在本文中只提供四条假设的教科书表述：价值独立、风险中性、无预算约束、同一分布。本文用这一基准说明风险厌恶会使等价失效，但不证明收入等价，也不加入预算约束。
+
+**风险厌恶下的一价与二价利润比较，只作动机。** Holt（1980）、Harris and Raviv（1981）、Maskin and Riley（1980、1982）、Matthews（1980）、Milgrom and Weber（1982）、Riley and Samuelson（1981）被引言列为一价期望利润高于二价的出处。它们在本文中的角色是说明支付规则在风险厌恶下不再无关。本文没有卖者目标，也不在歧视性拍卖与统一价格拍卖之间比收入。Milgrom and Weber（1982）的关联价值结构后文没有使用。
+
+**从均匀分布、凹效用走到一般分布。** Vickrey（1962）把风险中性模型推广到多件，价值仍为均匀分布。Holt（1980）与 Riley and Samuelson（1981）在单件上改用一般分布和共同凹效用；Harris and Raviv（1981）在多件上做同样的事，并给出本文复述的（8）。Riley and Samuelson（1981）同时是「共同风险厌恶越强、高价拍卖出价越高」的单件出处。定理 3 的直接前件就是这两条，放松的是凹性被换成对数凹，以及比较从「中性对厌恶」换成任意的更凹关系。
+
+**单件上的异质风险偏好与对数凹。** Cox、Roberson and Smith（1982）与 Cox、Smith and Walker（1982）是单件常相对风险厌恶和异质投标人的前作。Cox、Smith and Walker（1988）给出单件 \(M\) 参数对数凹模型，以及本文复述的（9）；第 2 节的类型 \((v,\theta)\)、分布 \(\Phi\)、对数凹和「比指数更不凸」都沿用该文，定理 1 在 \(Q=1\) 时的充分性也指向该文。定理 2 把（9）的三类比较换成（10）的程度比较，并允许 \(Q\ge 1\)。勘注：参考文献把 Vernon L. Smith 拆开，1982 年实验经济学卷写成 “L. Vernon, 1982. Smith”，1982 年 *Economics Letters* 与 1988 年条目写成 “L. Smith Vernon”。Harris and Raviv（1981）的期刊名印成 Economitrica。Matthews（1980）的标题印成 Efliciency。这些不影响正文定理所指向的文章，但按字面检索会失败。
+
+**作者自己的多件前作。** Long（2003a）是常相对风险厌恶的多件一价拍卖，引言只说明该特例已经做过，本文不再求解。Long（2003b）是多单位歧视性拍卖模型；定理 1 对 \(Q>1\) 的充分性整段外引该文。本文新增的是第 3 节的两条比较，不是（6）本身的存在性证明。参考文献把 2003a 的刊名印成 “Computer and Mathematics with Applications”。
+
+## 明确不覆盖
+
+卖者收入、最优保留价和最优机制都不在模型里。供给无弹性，没有保留价，卖者不是局中人。（8）以前的一价对二价利润比较只被引用，没有在歧视性规则下重证。
+
+每人只对一件出价。多单位需求、可以提交需求曲线的投标人、以及 \(Q=N\) 的边界都排除在外。价值是独立私有价值：对手价值独立抽自同一个 \(H\)，没有关联价值、共同价值或非对称的价值分布。异质只出现在偏好参数 \(\theta\) 上，而且 \(\theta\) 事前来自共同的 \(\Phi\)。
+
+预算约束在收入等价的假设清单里被提到，模型中没有。效用比 \(e^y\) 更凸的风险喜好被对数凹排除。定理 2 和定理 3 都要求两个效用能写成严格凹变换，不能只凭「都厌恶风险」排序。出价低于价值出现在被引用的（8）里，不是定理 2 或定理 3 的结论。
+
+均衡的存在与充分性依赖 Cox、Smith and Walker（1988）和 Long（2003b），本文只写一阶条件（7）。没有二阶条件的验证，没有闭式解，没有数值解。风险中性微分方程只是（18）在 \(u(y)=y\) 时的特例。卖方风险偏好、合谋、进入、实验数据和行为偏差都不讨论。JEL 中的 D72 在正文里没有对应的公共选择模型。
+
+## 阅读路径
+
+先读第 1 节最后两段，确认推广的三件事是件数、对数凹和偏好可以不同。第 2 节按（1）至（7）读：中标概率是对手出价分布的次序统计量，定理 1 是一阶条件的充要陈述，充分性不要在本文里找证明。
+
+第 3 节先看（10），再读定理 2。反证的关键是两条类型在同一出价 \(b\) 上面对同一个 \(G(b)/G'(b)\)，更凹通过 \(S(z)>z S'(z)\) 把货币收益的次序颠倒过来，再与反函数的构造矛盾。不要把定理 2 读成两个分开的对称拍卖。
+
+相同偏好一段把 \(G\) 换成 \(G_H\)，得到与效用无关的左边（18）。定理 3 是两个对称均衡的逐点比较；证明先找一个出价和斜率同时对更凹的一方更低的点，再让（18）和严格凹变换给出相反的斜率或相反的出价。若只关心单件一价，把（3）收成 \(F^{N-1}\) 即可，定理的论证不变。
+
+## 术语对照
+
+| 中文 | English | 备注 |
+|---|---|---|
+| 歧视性密封拍卖 | discriminative sealed-bid auction | 文中亦作 discriminative auction。\(Q\) 个最高出价者各按自己的出价付款 |
+| 出价函数 | bid function | |
+| 价值反函数 | \(v\)-inverse | \(\pi(b,\theta)\)，对价值求解的反函数 |
+| 对数凹 | log-concave | \(u_1/u\) 对货币收益严格递减 |
+| 更凹 | more concave | 式（10）：存在严格递增且严格凹的 \(S\) |
+| 更厌恶风险 | more risk averse | 由更凹定义，不是单独的阿罗–普拉特不等式 |
+| 阿罗–普拉特风险厌恶度量 | Arrow–Pratt measure of risk aversion | 式（11）；证明未直接使用 |
+| 风险喜好 | risk preferring | 正文亦写 risk-seeking |
+| 收入等价定理 | Revenue Equivalence Theorem | 引言缩写 RET |
+| 冯·诺伊曼–摩根斯坦效用 | von Neumann–Morgenstern utility | 正文先写 \(U\)，后写 \(u\) |
+| 中标概率 | probability that a bid will win | 式（3）的 \(G(b)\) |
+| 次序统计量 | order statistic | \(G\) 用第 \(N-Q\) 个次序统计量 |
+| 高价拍卖 | high-bid auction | 引言用来指一价拍卖 |
+| 常相对风险厌恶 | constant relative risk aversion | 只出现在引言对 Cox 等人和 Long（2003a）的转述 |
+| \(M\) 参数对数凹模型 | \(M\)-parameter log-concave model | 类型 \((v_i,\theta_i)\)，\(\theta_i\) 为 \(M-1\) 维 |
+
+术语表里尚无上表各词。本文的 discriminative 按作者用词译为歧视性，不改成正文没有使用的 discriminatory。
+
+## 来源定位
+
+本地 PDF 为 `papers/long-2009-bidders-risk-preferences-in-discriminative.pdf`，共 9 页，对应期刊页 215–223。模型与一阶条件在第 2 节，式（1）–（7），定理 1 在式（7）。风险偏好比较在第 3 节：Harris and Raviv 的复述是（8），Cox、Smith and Walker 的复述是（9），更凹的定义是（10）、（11），定理 2 及其证明链是（12）、（13），相同偏好下的中标概率与微分方程是（14）–（18），定理 3 及其证明链是（19）–（21）。文末无附录、无图、无表。

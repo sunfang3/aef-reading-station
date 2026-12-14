@@ -1,0 +1,299 @@
+---
+title: "固定效应部分线性面板的级数估计"
+subtitle: "Baltagi、Li, Annals of Economics and Finance (2002)"
+description: "T 固定、N 趋于无穷时，用一阶差分去掉固定效应，再用同一组级数系数逼近差分后的未知函数。参数分量有 √N 渐近正态；未知函数达到级数的非参数速率。内生性只允许出现在参数回归元上。"
+date: 2002-05-01
+categories: [AEF2002, 面板数据, 半参数估计]
+paper-id: baltagi-2002-series-estimation-of-partially-linear-panel-data
+lang: zh-CN
+---
+
+## 导览
+
+| 项目 | 内容 |
+|---|---|
+| 作者 | Badi H. Baltagi（Texas A&M University, Department of Economics, College Station, TX 77843-4228）；Dong Li（PDF 印作 Kansa State University, Department of Economics, Manhattan, KS 66506） |
+| 出处 | *Annals of Economics and Finance*，第 3 卷，期刊页码 103–116。首页印 “3, 103–116 (2002)”，未印期号；书目作第 3 卷第 1 期、2002 年 5 月。元数据无期刊页码，页码取自 PDF |
+| DOI | 官方记录未见 DOI。正文链接 <http://aeconf.com/Articles/May2002/aef030106.pdf>。首页版权行印 1529-7373/2002，这是期刊编号，不是 DOI |
+| 日期 | 2002-05-01（发行月为 2002 年 5 月，日未知，取该月 1 日） |
+| 页数 | 14（`pdfinfo`） |
+
+本文讨论带固定效应（fixed effects）的部分线性（partially linear）半参数（semiparametric）面板。个体数 $N$ 趋于无穷，时期数 $T$ 固定。一阶差分去掉个体效应之后，未知函数变成两个自变量上的差分，但两个函数必须是同一个 $g$。级数方法（series method）把这组限制写进基函数，使参数分量达到 $\sqrt N$ 渐近正态，并直接估计 $g$，而不是只估计差分。第 3 节允许参数回归元与误差相关，滞后被解释变量是其特例；非参数部分仍须严格外生。全文无数据、无模拟。关键词为 Panel data、Series method、Fixed effects、Additive models。JEL 为 C13、C14。致谢感谢 Qi Li 的讨论，以及德州高等教育协调委员会 Advanced Research Program 和布什学院公共政策经济学项目对 Baltagi 的资助。版权行为北京大学出版社，2002。勘注：第二作者单位印成 Kansa，应为 Kansas。
+
+## 问题与模型
+
+### 第 1 节要补的缺口
+
+作者认为，半参数面板的文献已经不少，但还没有人给动态部分线性固定效应模型一个一致估计。他们的做法是先差分，再估计带限制的可加模型（additive model）：两个可加分量形式相同。级数比核更方便施加可加或保形这一类限制，计算上也只留下有限个系数；保形逼近他们指向 Dechevsky and Penez（1997）。可加回归用来躲开完全非参数回归的维数灾难（curse of dimensionality）。核边际积分（marginal integration）一脉包括 Linton and Nielsen（1995）、Newey（1994）、Tjøstheim and Auestad（1994，引言拼作 Tojstheim）。Li（2000）用级数估计可加部分线性模型，但是独立数据，也不允许内生回归元或滞后被解释变量。本文把该结果扩到个体之间独立、个体之内相关的面板，并允许参数部分内生。
+
+### 静态模型与差分
+
+第 2 节的静态模型是式 (1)：
+
+$$
+y_{it}=x_{it}'\gamma+g(z_{it})+u_{it},\qquad i=1,\ldots,N,\; t=1,\ldots,T,
+$$
+
+$u_{it}=\mu_i+\nu_{it}$。$x_{it}$ 为 $k_1\times 1$，$z_{it}$ 为 $k_2\times 1$。$\mu_i$ 是固定效应，$\nu_{it}$ 独立同分布，均值为 0、方差为 $\sigma_\nu^2$。全文把 $z_{it}$ 当作严格外生（strictly exogenous）。本节还假定 $x_{it}$ 外生；第 3 节才允许 $x_{it}$ 与 $\nu_{it}$ 相关。渐近是微观面板： $T$ 有限，$N\to\infty$。
+
+对 (1) 做一阶差分（first difference）消去 $\mu_i$，得到式 (2)，再写成式 (3)：
+
+$$
+Y_{it}=X_{it}\gamma+G(z_{it},z_{i,t-1})+U_{it},
+$$
+
+其中 $Y_{it}=y_{it}-y_{i,t-1}$，$X_{it}=x_{it}-x_{i,t-1}$，$G(z_{it},z_{i,t-1})=g(z_{it})-g(z_{i,t-1})$，$U_{it}=\nu_{it}-\nu_{i,t-1}$。矩阵形式为式 (4)：$Y=X\gamma+G+U$。$Y$ 的典型元是 $Y_{it}$，$X$、$G$、$U$ 同样堆叠。为与后文记号一致，令 $Z_{it}=z_{it}$。
+
+勘注：差分后每个个体只有 $T-1$ 期，正文仍把 $Y$、$X$、$P$ 的行数写成 $NT$。$T$ 固定时 $N(T-1)$ 与 $NT$ 同阶，速率不变，矩阵的实际行数应按 $N(T-1)$ 计。同页把 $Z$ 写成 $NT\times 1$；若 $k_2>1$，$Z$ 应为 $NT\times k_2$。后文只用 $Z$ 作条件变量，这个维数写法不进入定理。
+
+Li and Stengos（1996）用核工具变量估计同一模型里的 $\gamma$，作者指出两处缺陷。第一，为了消掉 $G$，他们非参数地估计 $E(Y_{it}\mid z_{it},z_{i,t-1})$ 和 $E(X_{it}\mid z_{it},z_{i,t-1})$，条件变量的维数是 $z_{it}$ 的两倍，可加结构没有被用上。第二，该程序可以估计 $G$，但没有估计原来的 $g$。核边际积分也能估计可加的 $g$，可是可加部分线性模型的核渐近很繁，见 Fan、Härdle and Mammen（1998）与 Fan and Li（1996）；这两篇都没有处理不同可加分量含有重叠变量的情形。Sperlich、Tjøstheim and Yang（1999）用核估计带二阶交互的可加模型，但没有参数线性部分。因此，允许可加分量里出现交互、同时又有线性参数部分时，核方法当时没有现成的渐近理论。级数估计避开这两点。
+
+### 可加类与级数基
+
+定义 2.1。函数 $\xi(z_{it},z_{i,t-1})$ 属于可加类 $\mathcal{G}$，若 $\xi(z_{it},z_{i,t-1})=g(z_{it})-g(z_{i,t-1})$，$g$ 在其支撑 $S$ 的内部二阶可微，$S$ 是 $\mathbb{R}^{k_2}$ 的紧子集，且 $E[g^2(z)]<\infty$。
+
+用 $K\times 1$ 的级数 $p^K(z)$ 逼近 $g(z)$。正文要求：(i) $p^K(z)\in\mathcal{G}$；(ii) $K$ 增大时，$p^K(z)$ 的某个线性组合能在均方意义下任意逼近 $\mathcal{G}$ 中的 $g$。于是 $p^K(z)$ 逼近 $g(z)$，而
+
+$$
+p^K(z_{it},z_{i,t-1})\equiv p^K(z_{it})-p^K(z_{i,t-1})
+$$
+
+逼近 $G$。式 (5) 把这个差写成 $K\times 1$ 向量，第 $j$ 个分量是 $p_j(z_{it})-p_j(z_{i,t-1})$。记 $p_{it}^K=p^K(z_{it},z_{i,t-1})$，把全体观测按 $(i,t)$ 堆成 $P$，维数为 $NT\times K$。
+
+勘注：定义 2.1 的 $\mathcal{G}$ 是两个自变量上的差分。$p^K(z)$ 只以 $z$ 为自变量，并不属于这个 $\mathcal{G}$；落在 $\mathcal{G}$ 里的是式 (5) 的差分基。常数基在差分后是零列，见下文关于 $g$ 的水平不可识别的说明。
+
+对标量或向量函数 $W(z)$，$E_{\mathcal{G}}(W(z))$ 表示在 $L_2$ 范数下到 $\mathcal{G}$ 的投影（projection）：它属于 $\mathcal{G}$，并且在式 (7) 的半负定序下离 $W$ 最近。式 (6) 把这个投影写成二阶矩矩阵的下确界；矩阵 $A\le B$ 表示 $B-A$ 半正定。正文印刷把 (7) 的半负定说成 negative semidefinite，指的是 $A-B$。令 $\theta(z)=E(X\mid Z=z)$，$h(z)=E_{\mathcal{G}}(\theta(z))$，即 $\theta$ 到 $\mathcal{G}$ 的投影。级数可以处理 $z_{it}$ 与 $z_{i,t-1}$ 有重叠变量的情形，例如 $z_{it}$ 同时含当期和滞后的外生变量。
+
+### 假设 2.1–2.3
+
+假设 2.1。(i) 个体之间独立：$(Y_i,X_i,Z_i)$ 独立同分布，与 $(Y_1,X_1,Z_1)$ 同分布，$Y_i=(Y_{i1},\ldots,Y_{iT})'$，$X_i$、$Z_i$ 同样定义。(ii) $(X_1,Z_1)$ 的支撑是 $\mathbb{R}^{k_1+k_2}$ 的紧子集。(iii) 在该支撑上，$\theta(z)$ 与 $\mathrm{var}(Y_1\mid X_1=x,Z_1=z)$ 都有界。
+
+勘注：(ii) 的维数是单期 $(x,z)$ 的维数。$X_1$、$Z_1$ 已定义成 $T$ 期堆叠，支撑应落在 $\mathbb{R}^{T(k_1+k_2)}$ 里。$T$ 固定，紧支撑这一要求的作用不变。
+
+假设 2.2。(i) 对每个 $K$ 存在非奇异矩阵 $B$，使 $P^K(z)=B p^K(z)$ 满足： $E[P^K(Z_{it})P^K(Z_{it})']$ 的最小特征值对 $K$ 一致地远离 0。(ii) 存在序列 $\zeta_0(K)$，使 $\sup_{z\in S}\|P^K(z)\|\le\zeta_0(K)$，且 $K=K(N)$ 满足 $(\zeta_0(K))^2 K/N\to 0$。
+
+假设 2.3。(i) 对 $f=g$ 或 $f=h_{(s)}$（$h$ 的第 $s$ 个分量，$s=1,\ldots,k_1$），存在 $\delta>0$ 和系数 $\beta_f=\beta_f(K)$，使 $K\to\infty$ 时 $\sup_{z\in\mathcal{Z}}|f(z)-P^K(z)\beta_f|=O(K^{-\delta})$。(ii) $\sqrt N\,K^{-\delta}\to 0$，并且 $N\to\infty$。
+
+假设 2.1 是可加模型里的常规条件。假设 2.2 保证 $P'P$ 渐近非奇异。幂级数（power series）和样条（splines）使 2.2、2.3 成立的原始条件，正文不推导，指向 Newey（1997）。(ii) 里的 $\sqrt N\,K^{-\delta}\to 0$ 是欠光滑：逼近偏差必须比 $N^{-1/2}$ 更小，否则它会留在 $\hat\gamma$ 的极限分布里。$(\zeta_0(K))^2 K/N\to 0$ 控制级数投影的随机项。
+
+### 估计量
+
+令 $M=P(P'P)^-P'$，$({\cdot})^-$ 是任意对称广义逆（generalized inverse）。对矩阵 $A$ 记 $\tilde A=MA=P\beta_A$，$\beta_A=(P'P)^-P'A$。用 $M$ 左乘 (4) 得到式 (8)：$\tilde Y=\tilde X\gamma+\tilde G+\tilde U$。与 (4) 相减得到式 (9)：
+
+$$
+Y-\tilde Y=(X-\tilde X)\gamma+G-\tilde G+U-\tilde U.
+$$
+
+$\gamma$ 由 $Y-\tilde Y$ 对 $X-\tilde X$ 的最小二乘估计，即式 (10)–(11)：
+
+$$
+\hat\gamma=\bigl[(X-\tilde X)'(X-\tilde X)\bigr]^-(X-\tilde X)'(Y-\tilde Y)
+=\gamma+\bigl[(X-\tilde X)'(X-\tilde X)\bigr]^-(X-\tilde X)'(G-\tilde G+U-\tilde U).
+$$
+
+$g$ 的估计是 $\hat g(z)=p^K(z)'\hat\beta$，式 (12) 为
+
+$$
+\hat\beta=(P'P)^-P'(Y-X\hat\gamma).
+$$
+
+因为差分基的两边共用同一个 $\beta$，水平函数 $g$ 和差分 $G$ 由同一组系数决定。这是相对 Li and Stengos（1996）只得到 $G$ 的那一步。常数项在差分基里消失，广义逆不能从数据收回 $g$ 的水平；定理 2.2 仍把收敛对象写成 $g$ 本身，见下一节。
+
+## 识别或主要命题
+
+参数 $\gamma$ 与函数 $g$ 靠可加限制分开：凡是能写成 $g(z_{it})-g(z_{i,t-1})$ 的部分被级数投影吸收，留在 $X-\tilde X$ 里、且其二级矩正定的那一部分识别 $\gamma$。$g$ 的差分被级数系数识别；不加标准化时，$g$ 的常数项不被识别。
+
+### 定理 2.1：$\hat\gamma$ 的 $\sqrt N$ 渐近正态
+
+记 $\epsilon_{it}=X_{it}-h(Z_{it})$，$h(Z_{it})=E_{\mathcal{G}}(\theta(Z_{it}))$。设
+
+$$
+\Phi\stackrel{\mathrm{def}}{=}\frac1T\sum_{t=1}^T E(\epsilon_{it}\epsilon_{it}')
+$$
+
+正定。则：(i)
+
+$$
+\sqrt N\,(\hat\gamma-\gamma)\to N(0,\Sigma),
+$$
+
+其中 $\Sigma=\Phi^{-1}\Omega\Phi^{-1}$，
+
+$$
+\Omega=\frac1T\sum_t E\bigl[\sigma_u^2(X_{it},Z_{it})\,\epsilon_{it}\epsilon_{it}'\bigr],
+$$
+
+$\sigma_u^2(X_{it},Z_{it})=E(U_{it}^2\mid X_{it}=x,Z_{it}=z)$。(ii) $\Sigma$ 的一致估计是 $\hat\Sigma=\hat\Phi^{-1}\hat\Omega\hat\Phi^{-1}$，
+
+$$
+\begin{aligned}
+\hat\Phi&=(NT)^{-1}\sum_i\sum_t(X_{it}-\tilde X_{it})(X_{it}-\tilde X_{it})',\\
+\hat\Omega&=(NT)^{-1}\sum_i\sum_t\hat U_{it}^2(X_{it}-\tilde X_{it})(X_{it}-\tilde X_{it})',
+\end{aligned}
+$$
+
+$\hat U_{it}=Y_{it}-X_{it}'\hat\gamma-\hat G(Z_{it})$。
+
+$\Phi$ 正定是识别条件。$\epsilon_{it}$ 不是 $X_{it}-E(X_{it}\mid Z_{it})$，而是去掉可加投影之后的残差。对 $Z$ 的函数而言，$X$ 到 $\mathcal{G}$ 的投影等于 $\theta=E(X\mid Z)$ 到 $\mathcal{G}$ 的投影，所以 $\epsilon_{it}=X_{it}-E_{\mathcal{G}}(X_{it})$。若 $E(X\mid Z)$ 已经落在 $\mathcal{G}$ 里，则 $\epsilon$ 退回通常的条件期望残差；若还有不能写成 $g(z_t)-g(z_{t-1})$ 的条件均值，这部分与 $\mathcal{G}$ 正交，仍然留在 $\Phi$ 里，帮助把 $\gamma$ 和 $g$ 分开。$\Phi=0$ 时，差分后的 $X$ 被可加结构吸收，$\gamma$ 与 $g$ 不能分开。
+
+极限方差是夹心形式，允许 $E(U_{it}^2\mid X,Z)$ 随 $(X,Z)$ 变化。这与 $\nu_{it}$ 无条件同方差可以并存。估计量 $\hat\Omega$ 只用同期的 $\hat U_{it}^2$ 外积，不对 $t$ 聚类。
+
+勘注：$U_{it}=\nu_{it}-\nu_{i,t-1}$。在 $\nu_{it}$ 独立同分布时，$U_{it}$ 对 $t$ 是一阶移动平均，$\mathrm{Cov}(U_{it},U_{i,t-1})=-\sigma_\nu^2\neq 0$。定理里的 $\Omega$ 只有同期项 $E[\sigma_u^2\epsilon_{it}\epsilon_{it}']$，没有 $t\neq s$ 的 $E[\epsilon_{it}\epsilon_{is}'U_{it}U_{is}]$。附录把中心极限定理写成个体和 $\sqrt N\sum_i(\eta_i+v_i)u_i'$，没有展开个体内部的长期方差，也没有说明交叉项为何可以不进入 $\Omega$。因此定理所印的 $\Sigma$ 是同期夹心，不是一阶差分误差的聚类方差。$T$ 固定时 $\sqrt{NT}$ 与 $\sqrt N$ 同阶，但附录这一行没有把 $(NT)^{-1}$ 和 $\sqrt N$ 的系数写全，常数因子是否已被 $\Phi$、$\Omega$ 的 $1/T$ 吸收，不能从该行读出。笔记按定理陈述记录 $\sqrt N$ 与 $\Phi^{-1}\Omega\Phi^{-1}$，不把附录的简写当成已经核对过的方差恒等式。
+
+### 定理 2.2：$\hat g$ 的非参数速率
+
+在假设 1–3 下（勘注：全文的假设编号是 2.1–2.3，这里的 1–3 应指这三条）：
+
+(i) $\sup_{z\in S}|\hat g(z)-g(z)|=O_p\bigl(\zeta_0(K)\bigr)\bigl(\sqrt{K/N}+K^{-\delta}\bigr)$；
+
+(ii) $N^{-1}\sum(\hat g(z)-g(z))^2=O_p(K/N+K^{-2\delta})$，求和指标正文没有展开；
+
+(iii) $\int(\hat g(z)-g(z))^2\,dF(z)=O_p(K/N+K^{-2\delta})$，$F$ 是 $Z$ 的分布函数。
+
+(i) 是一致范数速率，(iii) 是总体 $L_2$ 风险。(ii) 与 (iii) 同阶，印刷上是平方误差的 $N^{-1}$ 平均。结论第 4 节把这组速率称为标准非参数速率；它是级数项数 $K$ 下的速率，不是核估计里按光滑度和维数写出的 $N^{-2s/(2s+k_2)}$。
+
+$g$ 的水平比 $G$ 多一个常数：给 $g$ 加常数不改变 $G$，常数基在式 (5) 中是零列，对应系数落在 $P'P$ 的零空间里，对称广义逆不能从 $Y$ 里把它收回来。定义 2.1 只有 $E[g^2(z)]<\infty$，没有 $E[g]=0$ 或 $g(z_0)=0$。定理 2.2 仍写 $\hat g-g$ 的一致收敛。若不先标准化，数据能一致估计的是差分 $G$；水平 $g$ 的一致还要靠广义逆对零空间的约定碰巧等于真值里的常数，正文没有给出这个约定。
+
+### 定理 3.1：内生参数部分的工具变量
+
+第 3 节仍要求非参数部分是外生变量的函数，但允许参数部分与 $U_{it}$ 相关。特例是动态面板，式 (13)：
+
+$$
+y_{it}=\gamma_0 y_{i,t-1}+\gamma_1'x_{it}^-+g(z_{it})+u_{it},
+$$
+
+$x_{it}^-$ 是 $x_{it}$ 去掉 $y_{i,t-1}$ 之后的部分。$\gamma_0$ 是标量，$\gamma_1$ 是向量。
+
+勘注：正文说动态模型是式 (2) 的特例。式 (2) 已经是差分方程，式 (13) 写在水平上，对应的是式 (1)。同段又说「对式 (2) 做一阶差分得到式 (10)」。式 (10) 是第 2 节的最小二乘公式，不是差分方程。工具变量估计量是式 (14)。
+
+存在工具变量（instrumental variable）$W_{it}\in\mathbb{R}^{k_3}$，$k_3\ge k_1$，使 $E(U_{it}\mid W_{it})=0$ 且 $\mathrm{Cov}(W_{it},X_{it})\neq 0$。估计量沿用 $\tilde A=P(P'P)^-P'A$，式 (14) 为
+
+$$
+\begin{aligned}
+\hat\gamma_{IV}&=\bigl[(W-\tilde W)'(X-\tilde X)\bigr]^{-1}(W-\tilde W)'(Y-\tilde Y)\\
+&=\gamma+\bigl[(W-\tilde W)'(X-\tilde X)\bigr]^{-1}(W-\tilde W)'\bigl[(G-\tilde G)+(U-\tilde U)\bigr].
+\end{aligned}
+$$
+
+非参数部分为 $\hat g(z)=p^K(z)'\hat\beta_{IV}$，式 (15)：$\hat\beta_{IV}=(P'P)^-P'(Y-X\hat\gamma_{IV})$。
+
+定理 3.1。记 $\epsilon_{it}=W_{it}-E_{\mathcal{G}}(W_{it})$，$\tau_{it}=X_{it}-E_{\mathcal{G}}(X_{it})$，设
+
+$$
+\Psi\stackrel{\mathrm{def}}{=}\frac1T\sum_{t=1}^T E(\epsilon_{it}\tau_{it}')
+$$
+
+正定。则：(i) $\sqrt N\,(\hat\gamma_{IV}-\gamma)\to N(0,\Upsilon)$，$\Upsilon=\Psi^{-1}\Lambda\Psi^{-1}$，
+
+$$
+\Lambda=\frac1T\sum_t E\bigl[\sigma_u^2(W_{it},Z_{it})\,\epsilon_{it}\epsilon_{it}'\bigr],
+$$
+
+$\sigma_u^2(W_{it},Z_{it})=E(U_{it}^2\mid W_{it}=w,Z_{it}=z)$。(ii) $\hat\Upsilon=\hat\Psi^{-1}\hat\Lambda\hat\Psi^{-1}$ 一致估计 $\Upsilon$，
+
+$$
+\begin{aligned}
+\hat\Psi&=(NT)^{-1}\sum_i\sum_t(W_{it}-\tilde W_{it})(X_{it}-\tilde X_{it})',\\
+\hat\Lambda&=(NT)^{-1}\sum_i\sum_t\hat U_{it}^2(W_{it}-\tilde W_{it})(W_{it}-\tilde W_{it})',
+\end{aligned}
+$$
+
+$\hat U_{it}=Y_{it}-X_{it}'\hat\gamma_{IV}-\hat G(Z_{it})$。
+
+第 3 节没有重列假设 2.1–2.3。证明只说与定理 2.1 类似，附录给了一个纲要。原始条件 $E(U\mid W)=0$ 与 $\mathrm{Cov}(W,X)\neq 0$ 弱于定理所用的 $\Psi$ 正定：$\Psi$ 是 $W$ 和 $X$ 各自去掉可加投影之后的交叉矩。向量之间写 $\mathrm{Cov}\neq 0$ 也不是满秩。若 (1) 的回归元全部外生，令 $W=X$，正文说结果与第 2 节相同。此时 $\epsilon_{it}=\tau_{it}=X_{it}-E_{\mathcal{G}}(X_{it})$，与定理 2.1 的残差是同一个对象，$\Psi$ 退回 $\Phi$。动态面板只被写成 (13) 这一形式；工具变量可以是什么（例如 $y$ 的再滞后）没有构造。参数动态面板的估计指向 Baltagi（1995），不在本文证明之内。$\Lambda$ 与 $\Omega$ 一样只含同期外积，一阶差分带来的期内相关同样没有写进交叉项。
+
+### 附录：引理与证明分工
+
+附录先固定记号。$1$ 是 $(P'P)$ 可逆时为 1、否则为 0 的示性函数；凡写 $(P'P)^{-1}$ 都理解成 $1\cdot(P'P)^{-1}$。因为 $P(1=1)\to 1$ 几乎必然成立，后文常省略这个示性函数。$S_{A,B}=n^{-1}A'B=n^{-1}\sum_i A_i B_i'$，$S_A=S_{A,A}$。定理证明里又把同一对象写成 $(NT)^{-1}\sum_{i,t}$。$n$ 与 $NT$ 哪一个是定义里的除数，附录开头和定理证明没有对齐；下面各引理的阶按正文所印的结论记录。
+
+引理 A.1。$\hat Q-I=O_p\bigl(\zeta_0(K)\sqrt{K/N}\bigr)$，$\hat Q=P'P/(NT)$。证明指向 Newey（1997）定理 1，第 161–162 页。它保证样本二阶矩在假设 2.2 下可逆且收敛到单位阵（基已经用 $B$ 标准化之后）。
+
+引理 A.2。$\tilde\beta_f-\beta_f=O_p(K^{-\delta})$，其中 $\tilde\beta_f=(P'P)^-P'f$，$\beta_f$ 满足假设 2.3，$f=g$ 或 $f=h_{(s)}$。正文把 $s$ 的上界写成 $r$。勘注：假设 2.3 的上界是 $k_1$，$r$ 没有定义；按 $X$ 的维数应为 $k_1$。证明用 $P(P'P)^{-1}P'$ 的幂等性，把系数误差的范数收到逼近残差的样本二阶矩上，再由假设 2.3 的一致逼近得到 $O_p(K^{-\delta})$。
+
+引理 A.3。$P'\eta/(NT)=O_p\bigl(\zeta_0(K)/\sqrt N\bigr)=o_p(1)$。这里 $\eta$ 与 $\mathcal{G}$ 正交，而 $p^K(\cdot)\in\mathcal{G}$，所以 $E(P_{it}\eta_{it})=0$。个体独立使 $i\neq j$ 的交叉项期望为零，剩下的迹用 $\|P^K\|\le\zeta_0(K)$ 和假设 2.2 收成 $O(\zeta_0(K)^2/N)$。
+
+引理 A.4。对 $f=G$ 或 $f=h$，$S_{f-\tilde f}=O_p(K^{-2\delta})=o_p(N^{-1/2})$。$\tilde f=P\tilde\beta_f$。平方误差拆成级数逼近 $P\beta_f$ 与系数误差两项，分别由假设 2.3 和引理 A.1、A.2 控制。$\sqrt N\,K^{-\delta}\to 0$ 时 $K^{-2\delta}=o(N^{-1})$，因而也是 $o(N^{-1/2})$。这一步是 $\hat\gamma$ 的偏差项能够低于 $\sqrt N$ 的原因。
+
+引理 A.5。(i) 对 $a=U$ 或 $a=v$，$S_{\tilde a}=O_p(K/N)$。(ii) $S_{\tilde\eta}=o_p(1)$。(i) 在给定 $Z$ 下取条件期望，迹里只留下 $P$ 的 $K$ 个方向，故阶为 $K/N$，证法指向 Newey（1997）定理 1。(ii) 把 $\tilde\eta$ 的样本二阶矩写成 $(P'\eta/(NT))$ 与 $\hat Q^{-1}$ 的乘积，用引理 A.1 和 A.3，再由 $(\zeta_0(K))^2 K/N\to 0$ 得到 $o_p(1)$。
+
+引理 A.6。设 $T\times T$ 矩阵 $A=(a_{ts})$ 的元素满足 $|a_{ts}|\le M<\infty$，则存在常数 $C$ 使 $CI_T-A$ 正定。证明取 $C=\bar M T$，$\bar M>M$，对任意非零 $x$ 把交叉项用 $x_t^2+x_s^2$ 打开。$T$ 固定才允许 $C$ 不随 $N$ 变。定理 2.1 的证明没有再引用这条引理。
+
+定理 2.1 的证明把 $X=\eta+v+h$：$\theta_{it}=E(X_{it}\mid Z_{it})$，$v_{it}=X_{it}-\theta_{it}$，$h_{it}=E_{\mathcal{G}}(\theta_{it})$，$\eta_{it}=\theta_{it}-h_{it}$，于是 $\epsilon_{it}=v_{it}+\eta_{it}$。拟合值相减得式 (A.2)：$X-\tilde X=(\eta-\tilde\eta)+(v-\tilde v)+(h-\tilde h)$。然后验证四件事。(i) $S_{X-\tilde X}=\Phi+o_p(1)$：领先项是个体间的大数律，级数误差由引理 A.4、A.5 成为 $o_p(1)$。(ii) $S_{X-\tilde X,\,G-\tilde G}=o_p(N^{-1/2})$：与 $G-\tilde G$ 的内积被引理 A.4 的 $O_p(K^{-\delta})$ 压到 $N^{-1/2}$ 以下。(iii) $S_{X-\tilde X,\,\tilde U}=o_p(N^{-1/2})$：误差在 $K$ 维级数上的投影不能贡献到 $\sqrt N$ 项；其中 $S_{\eta,\tilde U}$ 的条件二阶矩是 $o_p(N^{-1})$，故该项本身是 $O_p(N^{-1/2})$，乘上 $\sqrt N$ 之后还要靠 $\eta$ 与 $\mathcal{G}$ 正交把它再降一阶，正文对这一项写的是 $O_p(N^{-1/2})$ 而不是 $o_p(N^{-1/2})$，和 (iii) 的总目标 $o_p(N^{-1/2})$ 之间差一个 $o_p$ 对 $O_p$。笔记保留这个印刷，不把它改写成已经证明的 $o_p$。(iv) $\sqrt N\,S_{X-\tilde X,\,U}\to N(0,\Omega)$：个体和用 Lindeberg 中心极限定理，正文印成 Levi-Lindberg；其余三项 $h-\tilde h$、$\tilde v$、$\tilde\eta$ 与 $U$ 的内积都是 $o_p(N^{-1/2})$。四步合起来是 $\sqrt N\,(\hat\gamma-\gamma)=\Phi^{-1}N(0,\Omega)+o_p(1)$。
+
+$\hat\Sigma$ 的一致性放在同一证明末尾。$\hat\Phi\to\Phi$ 就是 (i)。$\hat\gamma-\gamma=O_p(N^{-1/2})$、$\hat G-G=o_p(1)$ 推出 $\hat U_{it}=U_{it}+o_p(1)$，再由 $\tilde h-h$、$\tilde v$、$\tilde\eta$ 都是 $o_p(1)$ 得到 $X_{it}-\tilde X_{it}=\epsilon_{it}+o_p(1)$，于是 $\hat\Omega\to\Omega$ 仍是大数律。
+
+定理 2.2 的证明说明它与 Newey（1997）定理 1、Newey（1995）定理 4.1 只多一项 $X(\gamma-\hat\gamma)$。令 $\beta_g$ 为假设 2.3 里 $f=g$ 的系数，式 (A.5) 写成 $\hat\beta=\beta_g+D_{1N}-D_{2N}(\hat\gamma-\gamma)$。$D_{1N}=(P'P)^-P'[(G-P\beta_g)+U]$ 的范数 $O_p(K^{-\delta}+\sqrt{K/N})$ 已由 Newey（1995）定理 4.1 给出。$D_{2N}=(P'P)^-P'X$ 的范数是 $O_p(1)$，因为 $X=\eta+v+h$ 的三个投影系数里，只有 $h$ 的系数是 $O_p(1)$，另外两个是 $o_p(1)$。于是 $D_{2N}(\hat\gamma-\gamma)=O_p(N^{-1/2})$。$K\to\infty$ 时这一项小于级数方差项 $\sqrt{K/N}$，所以 $\hat\beta-\beta_g$ 的阶与纯级数估计相同。(i)–(iii) 的其余论证分别照 Newey（1997）定理 1 和 Newey（1995）定理 4.1，正文没有再写。
+
+定理 3.1 的纲要是式 (A.6)–(A.7)：
+
+$$
+\sqrt N\,(\hat\gamma_{IV}-\gamma)=S_{(W-\tilde W),(X-\tilde X)}^{-1}\,\sqrt N\,S_{(W-\tilde W),\,(G-\tilde G)+(U-\tilde U)}.
+$$
+
+四步与定理 2.1 平行。(i) 把 $W=[W-E_{\mathcal{G}}(W)]+E_{\mathcal{G}}(W)$、$X=[X-E_{\mathcal{G}}(X)]+E_{\mathcal{G}}(X)$，交叉矩收到 $\Psi$。(ii)(iii) 逼近误差和 $\tilde U$ 仍是 $o_p(N^{-1/2})$，证明略去，只说与定理 2.1 相同。(iv) 个体和的中心极限定理给出 $N(0,\Lambda)$，同样印成 Levi-Lindberg，同样没有展开 $t\neq s$ 的协方差。合起来即 $\sqrt N\,(\hat\gamma_{IV}-\gamma)\to N(0,\Psi^{-1}\Lambda\Psi^{-1})$。
+
+## 估计与经验
+
+本文没有估计表，也没有数值模拟或经验样本。可以实施的步骤只在正文里。静态、外生情形：对每个 $i$ 做一阶差分得到 $Y_{it}$、$X_{it}$；选定 $K$ 和基 $p^K$，按式 (5) 构造差分设计矩阵 $P$；用广义逆做 $M=P(P'P)^-P'$，再按式 (10) 把 $Y-\tilde Y$ 对 $X-\tilde X$ 回归得到 $\hat\gamma$；按式 (12) 收回 $\hat\beta$，从而 $\hat g(z)=p^K(z)'\hat\beta$，$\hat G=\hat g(z_{it})-\hat g(z_{i,t-1})$。方差用定理 2.1(ii) 的 $\hat\Phi$、$\hat\Omega$，残差是 $\hat U_{it}=Y_{it}-X_{it}'\hat\gamma-\hat G(Z_{it})$。内生情形把式 (10) 换成式 (14)，基和 $\hat g$ 的公式不变，只是 $\hat\beta$ 改用 $\hat\gamma_{IV}$，方差改用定理 3.1(ii)。
+
+正文没有给出 $K$ 的选择、幂级数或样条的具体形式，也没有说明广义逆在零列上取哪一个解。$T$ 固定这一渐近意味着公式面向个体很多、时期很少的微观面板；没有数值例子说明 $T$ 要小到什么程度。
+
+## 文献谱系
+
+可加部分线性的级数估计是本文直接扩展的对象。Li（2000）用级数估计可加部分线性模型，并给出参数分量的有效估计；本文第 1 节和第 4 节都把自己的定理说成该文的推广。Li（2000）限于独立观测，且回归元外生。本文改动的是个体内相关，以及参数部分可以含滞后被解释变量。附录里 $\hat g$ 的速率不重新证明，而是接到 Newey 之后再说明 $X(\hat\gamma-\gamma)$ 不改变阶。
+
+同一模型的面板前作是 Li and Stengos（1996）。他们用核工具变量估计部分线性固定效应模型里的 $\gamma$。本文第 2 节用它作对照：核条件期望做在 $(z_{it},z_{i,t-1})$ 上，维数高于 $z_{it}$，可加限制被丢掉；他们得到 $G$ 而没有 $g$。式 (10) 的级数残差回归就是用来替换那套核工具变量的。
+
+可加结构的核估计用来说明本文为什么不走核。Linton and Nielsen（1995）用边际积分估计有结构的非参数回归。Newey（1994）是偏均值的核估计，引言把它和边际积分放在一起。Tjøstheim and Auestad（1994）用非参数方法识别非线性时间序列；引言拼作 Tojstheim，文献表拼作 Tjstheim，篇名印成 Prejections。这三篇的角色相同：可加模型可以躲开维数灾难，但路线是核，不是本文的级数。Fan and Li（1996，未发表稿）与 Fan、Härdle and Mammen（1998）给出可加部分线性或低维可加分量的核理论；正文强调二者都没有允许不同可加函数共享变量，所以覆盖不了 $g(z_{it})-g(z_{i,t-1})$ 这种重叠。Sperlich、Tjøstheim and Yang（1999）处理可加模型里的交互项，当时尚待刊于 *Econometric Theory*，但没有线性参数分量。这三篇合在一起，是「核渐近还没有覆盖本文这个重叠的部分线性模型」的理由。
+
+级数逼近的速率来自 Newey，不在本文重新证明。Newey（1997）给出级数估计的收敛速率和渐近正态；引理 A.1、A.5 以及定理 2.2(i) 直接调用其定理 1。Newey（1995）定理 4.1 提供 $\hat\beta$ 里 $D_{1N}$ 的阶，以及定理 2.2(ii)(iii) 的论证。假设 2.2、2.3 的原始条件（何种幂级数、何种样条使最小特征值和 $\zeta_0(K)$ 成立）也只指向 Newey（1997），没有写出来。Dechevsky and Penez（1997）只在引言出现一次，说明级数便于做保形或可加限制；参考文献印 Penez，篇名是形状保持的概率小波逼近。它不进入假设或证明。
+
+参数动态面板不是技术来源。Baltagi（1995）是面板教科书，第 3 节末用它指向滞后被解释变量的参数估计，本文没有引用其中的公式。
+
+勘注：文献表把 Nielsen 印成 Nielson（Linton and Nielsen，1995；引言拼写是 Nielsen）。Tjøstheim 的两种拼法见上。这些拼写差异不改变各篇在论证里的角色。
+
+## 明确不覆盖
+
+渐近只有 $T$ 固定、$N\to\infty$。没有 $T\to\infty$，也没有 $N$ 与 $T$ 同时变大。固定效应只有个体单向效应，没有时期效应，也没有随机效应。面板在记号上是平衡的；差分后的缺期没有单独处理。
+
+内生性只进入 $x$。$z$ 必须严格外生，第 3 节重申非参数部分是外生变量的函数。没有给滞后 $y$ 构造具体工具变量，只假定存在使 $E(U\mid W)=0$ 且 $\Psi$ 正定的 $W$。$g$ 的形状限制、单调性或保形，引言提到级数做得到，定理没有加。
+
+$K$ 的数据驱动选择、交叉验证，以及幂级数与样条谁更合适，都不在文内。假设 2.2、2.3 不是原始条件。广义逆在常数列上的取值没有约定，$g$ 的水平标准化也没有写。定理 2.2 因此不能按字面理解成未经标准化的 $g$ 已经一致。
+
+方差公式没有个体内聚类，也没有把 $U_{it}$ 的移动平均协方差写进 $\Omega$ 或 $\Lambda$。没有有效性下界，没有和 Li（2000）的有效估计做方差比较。没有设定检验，没有核估计量的平行渐近。引理 A.6 证明了有界 $T\times T$ 矩阵可以被 $CI_T$ 控住，但后文没有使用。
+
+没有蒙特卡洛，没有经验样本，因此没有系数、标准误或带宽、项数可供核对。第 4 节只重述摘要里的两句结论：参数分量 $\sqrt N$ 正态，未知函数达到标准非参数速率，并说这对微观面板有用。
+
+## 阅读路径
+
+先读第 1 节对 Li and Stengos（1996）和 Li（2000）的两句对照，再读式 (1)–(5) 与定义 2.1，确认估计的是同一个 $g$ 的差分而不是 $2k_2$ 维的无结构函数。假设 2.2(ii) 与 2.3(ii) 决定后面所有 $o_p(N^{-1/2})$。估计量只看式 (10) 和 (12)。
+
+定理按 2.1、2.2、3.1 的顺序读。定理 2.1 要看的是 $\Phi$ 的正定和 $\epsilon_{it}=X_{it}-h(Z_{it})$ 这一定义，不是摘要里的 “root $N$ normality” 五个字。定理 2.2 的三行速率与 $g$ 是否已标准化要一起看。动态模型只增加式 (13)–(15) 和 $\Psi$；若 $W=X$，不必另读一遍证明。
+
+附录不必逐行演算。引理 A.4 和 A.5 是偏差与投影方差的来源，定理 2.1 证明的 (i)–(iv) 是它们如何进入夹心公式。定理 2.2 只需要看式 (A.5) 为什么 $D_{2N}(\hat\gamma-\gamma)$ 比 $\sqrt{K/N}$ 小。引理 A.6 可以跳过。第 4 节没有新命题。
+
+## 术语对照
+
+| 中文 | English |
+|---|---|
+| 部分线性模型 | partially linear model |
+| 半参数 | semiparametric |
+| 固定效应 | fixed effects |
+| 级数方法 | series method |
+| 可加模型 | additive model |
+| 可加函数类 | additive class of functions |
+| 一阶差分 | first difference |
+| 严格外生 | strictly exogenous |
+| 维数灾难 | curse of dimensionality |
+| 边际积分 | marginal integration |
+| 广义逆 | generalized inverse |
+| 工具变量 | instrumental variable |
+| 幂级数 | power series |
+| 样条 | splines |
+| 滞后被解释变量 | lagged dependent variable |
+| 投影 | projection |
+| 欠光滑 | undersmoothing（$\sqrt N\,K^{-\delta}\to 0$ 所要求的偏差阶；正文未用该英文） |
+
+## 来源定位
+
+PDF 为 `papers/baltagi-2002-series-estimation-of-partially-linear-panel-data.pdf`，共 14 页，期刊页码 103–116。模型为式 (1)–(4)，可加类为定义 2.1，差分基为式 (5)，投影为式 (6)–(7)，假设 2.1–2.3 在第 2 节。静态估计量为式 (8)–(12)。定理 2.1 与定理 2.2 在第 2 节末（期刊页 108）。动态模型为式 (13)，工具变量估计量为式 (14)–(15)，定理 3.1 在第 3 节（期刊页 109）。第 4 节是结论，无新公式。引理 A.1–A.6 与定理证明在附录 A，式 (A.1)–(A.8)；中心极限定理的印刷拼写为 Levi-Lindberg。

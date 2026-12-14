@@ -1,0 +1,8 @@
+---
+title: "Annals of Economics and Finance 精读站"
+lang: zh-CN
+---
+
+本站为《经济学与金融学年刊》（Annals of Economics and Finance）本地持有的论文逐篇写中文精读笔记。书目覆盖 2000–2026 年 560 篇；其中 559 篇有 PDF，558 篇进入笔记队列。Chenggang Xu（2024）*Communist Totalitarianism with Chinese Characteristics* 在书目中、文件夹里没有 PDF。2014 年 *Editorial Notes* 只有一页编辑说明，不单写笔记。
+
+PDF 在 `papers/`（不入库）。笔记按 [体例](docs/writing.qmd) 写，列表在 [笔记](notes/index.qmd)。术语以 [术语表](glossary.qmd) 为准。

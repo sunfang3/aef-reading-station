@@ -1,0 +1,198 @@
+---
+title: "无形资本与总量价格粘性"
+subtitle: "An, Annals of Economics and Finance (2025)"
+description: "在 An（2009，2022）内生的不调价比例上，把规模报酬写入不调价的利润损失，对均衡比例做关于规模报酬的比较静态。命题 1 表明该导数的符号不确定，根源是战略互补；无形资本只作为提高规模报酬的文献前提出现，不进入厂商问题。"
+date: 2025-05-01
+categories: [AEF2025, 价格粘性, 无形资本]
+paper-id: an-2025-intangible-capital-returns-to-scale-and
+lang: zh-CN
+---
+
+## 导览
+
+| 项目 | 内容 |
+|---|---|
+| 作者 | Zhiyong An（Fiscal Affairs Department, International Monetary Fund, Washington, DC 20431, USA；邮箱 zan2@imf.org）。脚注声明文中观点不必代表 IMF、其执行董事会或 IMF 管理层 |
+| 出处 | *Annals of Economics and Finance*，第 26 卷第 1 期，期刊页 377–388。刊头印 “ANNALS OF ECONOMICS AND FINANCE 26-1, 377–388 (2025)”，与卷 26 期 1 一致 |
+| DOI | 官方记录未见 DOI。首页版权行印 1529-7373/2025，这是刊号而不是 DOI。原文：<http://aeconf.com/Articles/May2025/aef260109.pdf> |
+| 日期 | 2025-05-01（期次为 2025 年 5 月，日未知，取该月 1 日）。PDF 元数据的 CreationDate 为 2025-04-14，不是发行日 |
+| 页数 | 12（`pdfinfo`；与期刊页 377–388 一致） |
+| 分类 | 关键词：Aggregate Price Stickiness; Intangible Capital; Returns to Scale。JEL：E3, E5 |
+
+PDF 首页标题是 *Intangible Capital, Returns to Scale and Aggregate Price Stickiness*，作者仅 Zhiyong An，与指定篇名一致。这不是他 2009 年的 *Aggregate Price Stickiness*，也不是 2022 年的利润税文章。全文是静态比较静态的理论短文，接在 [An（2009）](an-2009-aggregate-price-stickiness.qmd) 与 An（2022）之后：前两篇分别把货币冲击后不调价的厂商比例内生，再讨论利润税税率对该比例的影响；本文只多做一个关于规模报酬的比较静态。无形资本不作为存量进入厂商问题，只通过“无形资本可以提高规模报酬”这一文献前提，连到该比较静态上。第 1 节提出问题。第 2 节复述总量价格粘性文献以及前两篇的结论。第 3 节重写均衡方程并给出唯一的编号命题。第 4 节重述三条教训。没有估计表，也没有数值算例。
+
+## 问题与模型
+
+### 第 1 节：波动，而不是增长核算
+
+第 1 节把问题从增长核算转到波动。十九世纪到大约三十年前，企业投资主要是厂房设备一类实物资本（physical capital）。近三十年，数据、软件、专利与版权、品牌和组织资本（organizational capital）等无形资本（intangible capital）成为资本存量里越来越大的部分（Corrado et al.，2013）。麦肯锡全球研究院（McKinsey Global Institute）的数字放在第 1 节正文，见下文「估计与经验」；脚注 1 给出网页与访问日 2023 年 5 月 28 日，并称 2020 年数字化加快后无形资本投资似乎再次跃升，这一句没有另给来源。
+
+无形资本与实物资本的差别，本文采用文献里的一条共同前提，而不在模型里推导：无形资本使用上的非竞争性（nonrivalry in use）使它比实物资本更可扩展（scalable），因而可以提高规模报酬（returns to scale）。机床不能同时用在两处工厂，设计蓝图、数据或软件可以（Haskel and Westlake，2018；Crouzet et al.，2022）。数据与规模报酬的关系由 Newman（2014）、Begenau、Farboodi and Veldkamp（2018）、Jones and Tonetti（2020）强调。Chiavari（2021）与 Lashkari、Bauer and Boussard（2021）被引来说明规模报酬已经上升，数字同样见「估计与经验」。
+
+既有增长核算把无形资本加进 Solow（1957）的框架，用来解释增长（如 Corrado、Hulten and Sichel，2009）。本文改问波动：上升中的无形资本，经由规模报酬这一渠道，如何影响新凯恩斯模型里的总量价格粘性（aggregate price stickiness）。方法是在 An（2009，2022）上对规模报酬做比较静态（comparative statics）。摘要与第 1 节预告的结论是：影响在理论上不确定，原因是战略互补（strategic complementarity）；财政与货币政策可以通过改变并协调各自对总量价格粘性的影响，来应对无形资本的上升、稳定经济。战略互补在脚注 2 里沿用 Cooper and John（1988）的定义：决策者的最优策略正向依赖于其他决策者的策略。在本文的环境里，这句话是：货币供给冲击后保持价格不变的厂商比例越高，个别厂商越没有调价激励。
+
+后文三步的分工，第 1 节末段写的是：先评述总量价格粘性文献，再做理论分析，最后简短结论。对应印出的第 2、3、4 节。
+
+### 第 2 节与第 3.1–3.2 节：被复述的环境与均衡方程 (1)
+
+第 2 节与第 3.1–3.2 节不证明新命题，而是把本文要对其做比较静态的对象写清楚。价格粘性（price stickiness）在多数凯恩斯模型里缺少微观基础。新凯恩斯文献用两条平行的路补这个基础：小菜单成本（small menu costs；Mankiw，1985）与近似理性（near-rationality；Akerlof and Yellen，1985）。Blanchard and Kiyotaki（1987）与 Ball and Romer（1989，1990，1991）沿近似理性推进；差别是他们从基本优化假设推出结果，从而可以做显式福利计算。综述是 Rotemberg（1987）与 Blanchard（1990）。脚注 4 沿 An（2009，2022）把这两条路统称为调价障碍（price-adjustment barrier）：按定义它们通向同一处。
+
+这一支文献被第 2 节概括成三个共同特征。第一，厂商同质。第二，个别厂商面对二阶的、从而“小”的调价障碍时，货币供给变动可以对实际变量产生一阶的、从而“大”的效应。第三，货币供给冲击之后保持价格不变的厂商比例 \(\beta\) 是外生的：初始均衡里每家厂商都已按利润最大化定价；冲击之后，比例 \(\beta\) 不改价，比例 \(1-\beta\) 改收新的最优价格。Akerlof and Yellen 取一般的参数 \(\beta\)，Mankiw、Blanchard and Kiyotaki 以及 Ball and Romer 取 \(\beta=1\)。无论哪一种，\(\beta\) 都外生。第 2 节认为 \(\beta\) 按其定义就是总量价格粘性的指标，因而应当内生，再通过它的性质刻画总量价格粘性。
+
+An（2009）做的两件事，第 2 节与第 3.2 节都复述，证明不在本文。第一，在近似理性模型里引入调价障碍的分布，从而内生 \(\beta\)。厂商不再同质：厂商 \(i\) 的障碍 \(c_i>0\)，全体 \(\{c_i\}\) 服从某个分布，该分布是共同知识。累积分布函数（cumulative distribution function）\(F\) 一阶可微且严格递增，因而 \(F(0)=0\)，\(F'>0\)。脚注 5 说明 Dotsey、King and Wolman（1999）在动态一般均衡里内生过类似参数，但没有用来刻画总量价格粘性。第二，内生 \(\beta\) 有三条性质，其中 \(\varepsilon\) 是货币供给的比例变动，即货币供给从 \(m\) 变为 \(m(1+\varepsilon)\)：
+
+(a) \(\lim_{\varepsilon\to 0}\beta(\varepsilon)=1\)。冲击最终很小时，不调价的比例趋于 1。
+
+(b) \(\left.\mathrm{d}\beta/\mathrm{d}\varepsilon\right|_{\varepsilon=0}=0\)。于是很小的 \(\varepsilon\) 满足 \(\beta(\varepsilon)-\beta(0)=\beta(\varepsilon)-1\) 与 \(\varepsilon^2\) 同阶；正文的写法是 \(\beta(\varepsilon)-1\propto\varepsilon^2\)。含义是：冲击很小时几乎全部厂商不改价，改价比例只是冲击的二阶量，对小冲击而言粘性在这个意义上很显著。
+
+(c) 不能排除 \(\beta\) 的多重均衡值。理由是冲击后个别厂商不改价的利润损失随 \(\beta\) 上升而下降，即战略互补。多重均衡进一步被写成厂商之间可能协调失灵（coordination failure），因而用价格粘性解释波动的模型（Mankiw，1985；Akerlof and Yellen，1985）与用协调失灵解释波动的模型（Diamond，1982）可以相容。这三条在 [An（2009）笔记](an-2009-aggregate-price-stickiness.qmd) 里对应命题 1–3。本文第 3.2 节只列出它们，没有重证。
+
+第 3.1 节把被保留的近似理性环境写成可以接上损失函数的形式。厂商数目固定、彼此相同，处于垄断竞争（monopolistically competitive economy）。销量取决于实际总需求，以及自身价格相对总价格的位置。初始均衡里，每家厂商在自身价格不影响对手价格、也不影响总价格的假设下选择价格以最大化利润，即伯特兰最大化者（Bertrand maximizer）。然后货币供给按比例变动 \(\varepsilon\)。若一家厂商不改价，利润损失为 \(L(\varepsilon,\beta)\)。Akerlof and Yellen 给出两条性质：\(\lim_{\varepsilon\to 0}L(\varepsilon,\beta)=0\)，以及 \(\left.\partial L(\varepsilon,\beta)/\partial\varepsilon\right|_{\varepsilon=0}=0\)。后一条加上泰勒展开，意味着小冲击下损失只是 \(\varepsilon\) 的二阶量，所以不改价虽次优，从个别厂商看仍近似理性。
+
+勘注：第 3.1 节接着把 Ball and Romer（1991）的另外两条性质印成 \(\left.\partial L/\partial\varepsilon\right|_{\varepsilon=0}=0\) 与 \(\left.\partial L/\partial\varepsilon\right|_{\varepsilon>0}<0\)。第一条与刚刚归于 Akerlof and Yellen 的导数重复；两条的分母都印成对 \(\varepsilon\)。紧接着的文字却说：不改价的利润损失随保持价格不变的厂商比例上升而下降。那是对 \(\beta\) 的导数。An（2009）里由 Ball and Romer 借入的两条是 \(\left.\partial L/\partial\beta\right|_{\varepsilon=0}=0\) 与 \(\left.\partial L/\partial\beta\right|_{\varepsilon>0}<0\)。后文命题 1 的证明使用的也是 \(\partial L/\partial\beta<0\)。下面按文字与后文证明读，把印出的两个 \(\partial\varepsilon\) 视为 \(\partial\beta\) 的排印错误。
+
+第 3.2 节把内生 \(\beta\) 写成均衡方程。管理者对他人定价持有理性预期：比例 \(\beta\) 保持原最优价格，比例 \(1-\beta\) 改收新最优价格。与预期一致的规则是阈值比较：若 \(L(\varepsilon,\beta)>c_i\) 则改价，否则不改。障碍低于损失的厂商比例是 \(F(L)\)，按 \(\beta\) 的定义这也是改价比例，于是
+
+\[
+1-\beta=F\bigl(L(\varepsilon,\beta)\bigr). \tag{1}
+\]
+
+由 (1) 解出的 \(\beta=\beta(\varepsilon)\) 就是内生的总量价格粘性。第 3.2 节没有把 (1) 解成闭式，也没有重写 An（2009）三条性质的证明，只说它们建立在 Akerlof and Yellen 与 Ball and Romer 给出的损失的四条性质上。
+
+### 第 3.3 节：利润税与方程 (2)
+
+An（2022）在 An（2009）上加入利润税（profit taxation）。税率 \(t\) 对所有厂商相同且为常数。脚注 7 说明这一假设抽掉了现实中的不对称：利润税通常不允许亏损立即抵扣；Kleven and Kreiner（2003，p. 1127）也把 \(t\) 当作常数。损失改记为 \(L(\varepsilon,\beta,t)\)，均衡方程改为
+
+\[
+1-\beta=F\bigl(L(\varepsilon,\beta,t)\bigr). \tag{2}
+\]
+
+由此 \(\beta=\beta(\varepsilon,t)\)。因为政府分担利润损失，多出一条性质 \(\partial L(\varepsilon,\beta,t)/\partial t<0\)：税率越高，厂商自己承担的不调价损失越小。An（2022）据此证明 \(\partial\beta(\varepsilon,t)/\partial t\) 的符号在理论上不确定。第 3.3 节只复述这一命题及其三条含义，不重证。
+
+三条含义是：(1) 不同意 Kleven and Kreiner（2003，p. 1128）的结论“对利润征税提高价格刚性的程度”。他们把税制放进 Blanchard and Kiyotaki（1987）与 Ball and Romer（1989，1990，1991）的框架，但沿用外生的 \(\beta=1\)；An（2022）认为该结论错在没有内生总量价格粘性，分析因此不完整。(2) 也与旧凯恩斯的想法不一致：税收通过在高涨时压低有效需求、在衰退时提高有效需求，充当自动稳定器（automatic stabilizers）。An（2022）只看税收的供给方效应，所以利润税是稳定器（\(\partial\beta/\partial t<0\)）还是不稳定器（\(\partial\beta/\partial t>0\)）不确定；传统凯恩斯理论则只看需求方。(3) 因为内生的 \(\beta\) 同时依赖 \(t\) 与 \(\varepsilon\)，财政与货币政策可以协调各自对总量价格粘性的影响以稳定经济。第 2 节说这一协调渠道大体被既有研究忽略：McKay and Reis（2016）把不完全市场模型与新凯恩斯周期模型合并，并用美国数据校准税收与转移支付对周期动态的作用，但沿 Calvo（1983）假定厂商按外生概率修订价格，从而排除了该渠道。
+
+第 2 节末段把这条线放进更宽的对照里。大衰退之后，文献从代表性主体新凯恩斯（Representative Agent New Keynesian, RANK）框架转向异质主体新凯恩斯（Heterogeneous Agents New Keynesian, HANK）框架（Oh and Reis，正文作 2016；McKay and Reis，2016；Guerrieri and Lorenzoni，2017；Kaplan、Moll and Violante，2018）。脚注 6 指出这支文献的评述是 Galí（2018），主体多半是家庭异质性；例外是 Ottonello and Winberry（2020），讨论厂商财务异质性对货币政策传导的含义。An（2009，2022）与本文要强调的是另一类厂商异质性（firm heterogeneity）：调价障碍的分布。第 4 节把这一点写成第一条一般教训。
+
+### 第 3.4 节前半：规模报酬进入损失
+
+第 3.4 节的新设定只有一步。Akerlof and Yellen 的经济是垄断竞争，损失因而会依赖规模报酬；An（2009，2022）是该模型的扩展，同一理由适用。损失从 An（2022）的 \(L(\varepsilon,\beta,t)\) 再写成 \(L(\varepsilon,\beta,t,\gamma)\)，其中 \(\gamma\) 表示规模报酬。对应 (2) 的均衡方程是
+
+\[
+1-\beta=F\bigl(L(\varepsilon,\beta,t,\gamma)\bigr). \tag{3}
+\]
+
+由此 \(\beta=\beta(\varepsilon,t,\gamma)\)。Blanchard and Kiyotaki（1987）被引来支持一条附加性质：\(\partial L(\varepsilon,\beta,t,\gamma)/\partial\gamma<0\)。本文没有复述他们的公式，也没有给出 \(\gamma\) 的生产函数定义；\(\gamma\) 只作为损失的一个自变量出现。无形资本的存量、非竞争性约束和厂商之间的无形资本差异都不在 (3) 里。
+
+## 识别或主要命题
+
+本文编号命题只有第 3.4 节的命题 1。对象是由 (3) 定义的均衡不调价比例 \(\beta(\varepsilon,t,\gamma)\)，不是就业、福利或无形资本存量。证明使用的假设是：第 3.2 节的 \(F'>0\)；\(\partial L/\partial\beta<0\)，即战略互补，正文在证明里直接使用，没有在含 \(t\) 与 \(\gamma\) 的损失上重证；以及刚刚引入的 \(\partial L/\partial\gamma<0\)。本文没有证明 (3) 对每个 \((\varepsilon,t,\gamma)\) 都有解，也没有给出闭式。求导默认所讨论的那一支均衡对 \(\gamma\) 可微，并且下面的分母不为零。
+
+### 命题 1
+
+命题 1：\(\partial\beta(\varepsilon,t,\gamma)/\partial\gamma\) 的符号在理论上不确定。
+
+证明按正文的顺序，并把印错的下标单独标出。对 (3) 两边对 \(\gamma\) 求导：
+
+\[
+-\frac{\partial\beta}{\partial\gamma}
+=
+F'\left(
+\frac{\partial L}{\partial\beta}\frac{\partial\beta}{\partial\gamma}
++
+\frac{\partial L}{\partial\gamma}
+\right).
+\]
+
+整理后再写成正文的形式：
+
+\[
+\frac{\partial\beta(\varepsilon,t,\gamma)}{\partial\gamma}
+=
+-\frac{F'}{1+F'\dfrac{\partial L(\varepsilon,\beta,t,\gamma)}{\partial\beta}}
+\times
+\frac{\partial L(\varepsilon,\beta,t,\gamma)}{\partial\gamma}. \tag{*}
+\]
+
+\(F'>0\)，\(\partial L/\partial\gamma<0\)，所以 \(-F'\times\partial L/\partial\gamma>0\)。在分母不为零时，\(\partial\beta/\partial\gamma\) 的符号与分母 \(1+F'\times\partial L/\partial\beta\) 的符号相同。又因为 \(\partial L/\partial\beta<0\)，\(F'\times\partial L/\partial\beta\) 为负，这个分母可以大于零，也可以小于零：模型没有进一步限制 \(\lvert F'\times\partial L/\partial\beta\rvert\) 与 1 的大小。因此 \(\partial\beta/\partial\gamma\) 的符号不确定。
+
+读 (∗) 时，两条曲线的斜率说明分母为什么会变号。(3) 的左端 \(1-\beta\) 对 \(\beta\) 的斜率是 \(-1\)。右端 \(F(L)\) 对 \(\beta\) 的斜率是 \(F'\times\partial L/\partial\beta<0\)，与左端同向下降。\(\gamma\) 上升在给定 \(\beta\) 时压低 \(L\)，从而把右端向下移动。交点向哪一侧移动，取决于右端是否比左端更陡，也就是 \(1+F'\times\partial L/\partial\beta\) 的符号。这不是正文另写的定理，而是 (∗) 的直接含义。分母等于零时，这一支上的导数没有定义；正文只写大于零与小于零两支，没有单列等于零。An（2009）已经说明不能排除多重均衡，所以这里的导数至多是局部一支上的比较静态。本文没有把这一点写进命题 1。
+
+勘注：正文在给出 (∗) 之后，把符号所依赖的式子印成 \(1+F'\times\partial L/\partial\gamma\)，并且两个分情形也写成对 \(\gamma\) 的偏导：若该式大于零则 \(\partial\beta/\partial\gamma>0\)，若小于零则 \(\partial\beta/\partial\gamma<0\)。这与 (∗) 的分母不一致。段末「因为」句又改回 \(1+F'\times\partial L/\partial\beta\) 的符号不确定，并据此得到命题 1。按 (∗) 与段末那一句，分情形里的 \(\partial\gamma\) 是 \(\partial\beta\) 的排印错误。下面的含义按改正后的分母理解。若误按印出的 \(\partial L/\partial\gamma\) 去判断，则条件里的那一项恒为负的方向由 \(\partial L/\partial\gamma<0\) 决定，分情形不再是“理论上不确定”的来源，与命题陈述矛盾。
+
+命题 1 的文字结论是：更高的规模报酬对总量价格粘性的影响在理论上不确定。正文接着比较 An（2022）。两篇证明相似，是因为符号都卡在 \(1+F'\times\partial L/\partial\beta\) 上（2022 年的损失不带 \(\gamma\)）。这个式子的符号之所以不定，又是因为 \(\partial L/\partial\beta<0\)。因此，规模报酬的不确定与利润税的不确定，最终都来自同一条战略互补：不调价的厂商越多，个别厂商越没有调价激励。
+
+命题 1 在第 3.4 节被写成两条含义，二者都不是另起的编号命题。
+
+(a) 上升的无形资本经由规模报酬影响总量价格粘性，这一影响在理论上不确定。这里用的是第 1 节的文献前提，不是 (3) 里推出来的映射：无形资本上升可以提高 \(\gamma\)。再与命题 1 合在一起，对 \(\beta\) 的影响就不确定。不确定的链条在正文里写了两步：先是 \(\partial\beta/\partial\gamma\) 的符号不定，再把这一不定追到战略互补。模型里没有“无形资本上升多少、\(\gamma\) 上升多少”的式子。
+
+(b) 财政与货币政策可以改变并协调各自对总量价格粘性的影响，以应对上升的无形资本、稳定经济。依据只是 \(\beta=\beta(\varepsilon,t,\gamma)\)，以及无形资本可以提高规模报酬。\(\varepsilon\) 是货币供给冲击，\(t\) 是利润税税率。正文没有写出政策目标、福利函数或工具规则，也没有说 \(t\) 或 \(\varepsilon\) 应当往哪一边动。
+
+第 4 节把全文收成三条教训，不增加命题。第一，新凯恩斯模型里厂商异质性应得到相应的注意；这里的异质仍是调价障碍的分布，并用来对照第 2 节所说的、以家庭异质性为主的 HANK 文献。第二，重复含义 (b)。第三，上升的无形资本对总量价格粘性与经济波动的影响本质上是经验问题，需要经验分析。本文自己没有做这个经验分析。
+
+## 估计与经验
+
+本文没有数据、估计量、校准或数值算例，也没有表和图。(3) 与命题 1 都停在符号上。\(m\)、\(\varepsilon\)、\(t\)、\(\gamma\) 与 \(F\) 都没有赋值。
+
+第 1 节引用的两个数量不是本文的估计，这里只按正文的样本范围转述。麦肯锡全球研究院：到 2019 年，无形资本约占美国与十个欧洲经济体全部投资的 40%，相对 1995 年上升 29%（正文写 *up 29 percent*，没有写成百分点）。出处是脚注 1 的网页，访问日为 2023 年 5 月 28 日，不是本文的表。Chiavari（2021）的工作论文：1980 年至 2014 年，美国各行业内部的平均厂商级规模报酬上升约 5%。Lashkari、Bauer and Boussard（2021）只用法国数据说明信息与通信技术的采用带来更高的规模报酬，正文没有给数字。这些数字支持“规模报酬已经上升”的叙述，不进入命题 1 的证明。
+
+## 文献谱系
+
+**本文要对其做比较静态的两篇前作。** An（2009）提供均衡方程 (1)、\(F\) 的假设，以及 \(\beta(\varepsilon)\) 的三条性质。本文第 2 节与第 3.2 节整段复述，不重证；协调失灵与 Diamond（1982）的相容性也是在复述 (c)，不是新命题。An（2022）提供方程 (2)、\(\partial L/\partial t<0\)，以及 \(\partial\beta/\partial t\) 符号不确定的命题和它的三条政策含义。本文的证明结构与那一条命题相同，只是把比较静态的对象从 \(t\) 换成 \(\gamma\)，并在含义里加上无形资本这一外部前提。
+
+**损失性质与外生 \(\beta\) 的来源。** Akerlof and Yellen（1985）是第 3.1 节的全部环境：固定数目的厂商、垄断竞争、伯特兰定价、外生 \(\beta\)，以及 \(L\) 对小的 \(\varepsilon\) 只是二阶。本文保留这些假设，再沿用前两篇把 \(\beta\) 内生。Mankiw（1985）是小菜单成本那一条平行思路，并在第 2 节里作为取 \(\beta=1\) 的例子；本文没有使用他的线性需求算例。Blanchard and Kiyotaki（1987）在本文有两个角色：一是与 Ball and Romer 一起，代表从优化假设出发、从而可以算福利的扩展，并且在主模型里把 \(\beta\) 取为 1；二是第 3.4 节把 \(\partial L/\partial\gamma<0\) 归于他们。后一个角色没有页码或公式。Ball and Romer（1989，1990，1991）被第 3.1 节用来支撑损失随不调价比例下降；1991 年是其中被点名给出导数的一篇。勘注已说明印出的分母与这一角色不符。Rotemberg（1987）与 Blanchard（1990）只是这支文献的综述。Calvo（1983）只在批评 McKay and Reis 时出现：外生的调价概率关掉了 \(\beta\) 对政策变量的依赖。Dotsey、King and Wolman（1999）用来划界，说明动态一般均衡里内生定价状态并不等于刻画总量价格粘性。Cooper and John（1988）只提供战略互补的定义；本文把它对上 \(\partial L/\partial\beta<0\)，没有使用他们的一般协调模型。
+
+**被 An（2022）反驳、又在本文第 2 节与第 3.3 节重述的税收文献。** Kleven and Kreiner（2003）的角色是一个对照结论：在外生 \(\beta=1\) 下，利润税提高价格刚性。本文不重新计算他们的模型，只沿 An（2022）说该结论不完整。自动稳定器是传统凯恩斯理论的需求方想法，用来对照 An（2022）只看供给方、因而符号不确定。McKay and Reis（2016）的角色是：即便合并了不完全市场与新凯恩斯周期、并用美国税收转移系统做了校准，只要定价沿 Calvo 外生，就看不到 \(\beta(\varepsilon,t)\) 这一协调渠道。
+
+**HANK 作为对照，而不是本文的模型。** Oh and Reis、McKay and Reis（2016）、Guerrieri and Lorenzoni（2017）、Kaplan、Moll and Violante（2018）代表从 RANK 到 HANK 的转向，重点是家庭异质。Galí（2018）是脚注 6 给出的评述。Ottonello and Winberry（2020）是这支文献里讨论厂商财务异质性与货币政策投资渠道的例外；本文用它说明“厂商异质”已经有人做，但那种异质不是调价障碍的分布。勘注：正文第 2 节把 Oh and Reis 印成 2016，参考文献的年份是 2012，题目是 *Targeted Transfers and the Fiscal Response to the Great Recession*。笔记按参考文献的 2012 年识别这篇，不把 2016 当作另一篇文章。
+
+**只为第 1 节提供前提、不进入 (3) 的无形资本文献。** Corrado et al.（2013）说明无形资本已是资本存量的重要部分。Haskel and Westlake（2018）与 Crouzet、Eberly、Eisfeldt and Papanikolaou（2022）提供非竞争性因而可扩展、从而规模报酬更高的前提。Newman（2014）、Begenau、Farboodi and Veldkamp（2018）、Jones and Tonetti（2020）把数据与规模报酬上升连在一起。Chiavari（2021）与 Lashkari、Bauer and Boussard（2021）提供规模报酬已经上升的经验叙述，分别用美国部门内的厂商级变化和法国的信息与通信技术采用；二者都是工作论文，本文不复述其识别。Corrado、Hulten and Sichel（2009）加上 Solow（1957），用来标明前人做的是增长核算，本文改做波动。这些文献都不给出 \(L\) 对 \(\gamma\) 的导数。
+
+## 明确不覆盖
+
+无形资本没有作为状态变量、投资或生产要素进入厂商问题。(3) 里与无形资本有关的只有参数 \(\gamma\)，而且 \(\gamma\) 上升来自第 1 节的文献前提，不是均衡条件推出来的。没有非竞争性的资源约束，没有数据、软件或组织资本的积累方程，也没有厂商之间无形资本存量的异质。厂商除 \(c_i\) 外沿用近似理性模型的同质设定，数目固定，没有进入和退出。
+
+命题 1 不选出 \(\partial\beta/\partial\gamma\) 的符号，不给出使分母大于零或小于零的 \(F\) 与 \(L\)，也不处理分母为零。它不构造多重均衡，不在多支均衡之间做选择或福利比较，也不重证 An（2009）的极限、零导数和二阶阶数。\(\partial L/\partial\beta<0\) 与 \(\partial L/\partial\gamma<0\) 都是借入的：前者在含 \(t\)、\(\gamma\) 的损失上没有重证，后者没有 Blanchard and Kiyotaki 的公式。利润税的三条含义属于 An（2022），本文没有重证 \(\partial\beta/\partial t\)。
+
+含义 (b) 与第 4 节的政策句子没有政策实验。没有福利函数，没有说稳定经济是指压低 \(\beta\) 还是提高 \(\beta\)，也没有财政工具与货币工具的反应函数。脚注 7 已经抽掉亏损不能立即抵扣，本文不再把不对称税制放回来。
+
+模型仍是静态局部均衡。没有跨期定价，没有卡尔沃式的时间依赖规则作为本文自己的定价机制，也没有状态依赖的动态一般均衡。HANK 文献只作对照：没有异质家庭、不完全市场或金融资产。第 4 节说影响“本质上是经验问题”，但全文没有回归、校准或模拟。第 1 节的 40%、29% 与约 5% 是外文的转述，不能当作本文对命题 1 的数量检验。
+
+## 阅读路径
+
+先读第 1 节最后两段，确认比较静态的对象是规模报酬，无形资本只通过“可以提高 \(\gamma\)”进入。第 2 节是谱系而不是新证明：An（2009）的 (a)(b)(c) 与 An（2022）的三条含义要分开，不要把它们当成本文的命题。第 3.1 节的 Ball and Romer 导数按文字读成对 \(\beta\)，不要按印出的 \(\partial\varepsilon\) 使用；这一节的二阶损失只说明近似理性仍被保留。第 3.2–3.3 节核对 (1) 与 (2)，以及 \(\partial L/\partial t<0\) 和脚注 7 的常数税率。命题证明全在第 3.4 节：先看 (3) 和 \(\partial L/\partial\gamma<0\)，再按 (∗) 的分母 \(1+F'\times\partial L/\partial\beta\) 读命题 1，分情形里印成 \(\partial\gamma\) 的下标按勘注改回。含义 (a)(b) 紧挨证明，第 4 节不增加数学。参考文献里的 Oh and Reis 年份以条目上的 2012 为准。
+
+## 术语对照
+
+| 中文 | English |
+|---|---|
+| 无形资本 | intangible capital |
+| 实物资本 | physical capital |
+| 组织资本 | organizational capital |
+| 使用上的非竞争性 | nonrivalry in use |
+| 可扩展 | scalable |
+| 规模报酬 | returns to scale |
+| 总量价格粘性 | aggregate price stickiness |
+| 价格粘性 | price stickiness |
+| 价格刚性 | price rigidity |
+| 小菜单成本 | small menu costs |
+| 近似理性 | near-rationality |
+| 调价障碍 | price-adjustment barrier |
+| 战略互补 | strategic complementarity |
+| 协调失灵 | coordination failure |
+| 垄断竞争 | monopolistic competition |
+| 伯特兰最大化者 | Bertrand maximizer |
+| 累积分布函数 | cumulative distribution function |
+| 货币供给冲击 | money supply shock |
+| 利润税 | profit taxation |
+| 自动稳定器 | automatic stabilizers |
+| 比较静态 | comparative statics |
+| 代表性主体新凯恩斯 | Representative Agent New Keynesian (RANK) |
+| 异质主体新凯恩斯 | Heterogeneous Agents New Keynesian (HANK) |
+| 厂商异质性 | firm heterogeneity |
+| 状态依赖定价 | state-dependent pricing |
+
+总量价格粘性、调价障碍、近似理性、战略互补的中文与 2009 年笔记相同。价格刚性只用于 Kleven and Kreiner 的引文，不与价格粘性互换。
+
+## 来源定位
+
+笔记依据 `papers/an-2025-intangible-capital-returns-to-scale-and.pdf`（12 页，期刊页 377–388）。均衡关系是 (1)–(3)。命题 1 在第 3.4 节；笔记中的 (∗) 是该节证明里整理后的导数，原文没有另给编号。第 3.1 节 Ball and Romer 两条性质的分母印成 \(\partial\varepsilon\)，命题 1 分情形把分母里的 \(\partial\beta\) 印成 \(\partial\gamma\)，均已在正文标明。第 1 节的投资份额与规模报酬增幅没有表号。参考文献中 Corrado、Hulten and Sichel（2009）的作者名印成 Caril；Crouzet et al.（2022）的刊名印成 *Journal of Economic Perspective*。Oh and Reis 正文作 2016、参考文献作 2012。

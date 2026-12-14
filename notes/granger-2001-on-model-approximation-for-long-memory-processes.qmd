@@ -1,0 +1,157 @@
+---
+title: "长记忆被 ARMA 近似成单位根"
+subtitle: "Granger, Annals of Economics and Finance (2001)"
+description: "平稳长记忆序列若用 ARMA(1,q) 近似，矩方法在 q 很大时把自回归系数配成 1。拟合出的单位根与分数积分数据生成过程的方差和相关图并不相同。"
+date: 2001-05-01
+categories: [AEF2001, 长记忆, 单位根]
+paper-id: granger-2001-on-model-approximation-for-long-memory-processes
+lang: zh-CN
+---
+
+## 导览
+
+| 项目 | 内容 |
+|---|---|
+| 作者 | Clive W. J. Granger（Department of Economics, University of California, San Diego, La Jolla, CA 92093-0508；E-mail: cgranger@weber.ucsd.edu） |
+| 出处 | *Annals of Economics and Finance*，第 2 卷，2001 年 5 月。PDF 刊头印期刊页码 97–100。首页未印期号；链接路径 `May2001` 与文件名 `aef020105` 对应第 1 期 |
+| DOI | 官方记录未见 DOI。正文链接 <http://aeconf.com/Articles/May2001/aef020105.pdf>。首页下方 1529-7373/2001 是刊号，不是 DOI |
+| 日期 | 2001-05-01（发行月为 2001 年 5 月，日未知，取该月 1 日） |
+| 页数 | 4（`pdfinfo`） |
+
+本文是纪念 G. S. Maddala 的短文。第 1 节只说明动机：真实数据生成过程（data generating process）常常落在所考虑的模型类之外，拟合模型的性质可以和数据不符。后文把这件事收成一条具体的警示：长记忆（long memory）序列用自回归移动平均（autoregressive moving average, ARMA）去近似，一致的矩方法会把自回归系数推到单位根（unit root）。
+
+## 问题与模型
+
+### 长记忆
+
+第 2 节设 $X_t$ 平稳、方差为 1，谱（spectrum）为 $f(w)$。刊出的（2.1）是
+
+$$
+f(w)=1+c\sum_{j=0}^{\infty}\rho_j e^{ijw},\qquad c=\frac1\pi,
+$$
+
+其中 $\rho_j=\mathrm{corr}(X_t,X_{t-j})$。长记忆指 $w\to 0$ 时 $f(w)\to\infty$。
+
+勘注：（2.1）是单边复指数，求和从 $j=0$ 起，前面又单独加 1，与通常的实值偶谱
+
+$$
+\frac{1}{2\pi}\Bigl(1+2\sum_{j=1}^{\infty}\rho_j\cos(jw)\Bigr)
+$$
+
+不一致。后文不用这个印刷式的具体系数，只用零频率处无界。
+
+正文说，经过简单的仿射变换之后，
+
+$$
+f(0)=\lim_{m\to\infty}\sum_{j=0}^{m}\rho_j,\tag{2.2}
+$$
+
+因此长记忆意味着自相关（autocorrelation）序列发散。再设 $\rho_k>0$，且 $\rho_{k+1}\neq\rho_k$，使自相关随滞后下降但仍为正。发散的必要条件被写成
+
+$$
+\lim_k\frac{\rho_{k+1}}{\rho_k}=1.\tag{2.3}
+$$
+
+极限符号下只印了 $k$，含义是滞后趋于无穷；若正项递减且比值极限存在，比值小于 1 时级数收敛，所以发散要求该极限为 1。零频率谱无界的长记忆过程都满足（2.3）。
+
+例子是纯分数单位根过程，即分数积分（fractionally integrated）过程 $I(d)$：
+
+$$
+(1-B)^d X_t=\varepsilon_t,
+$$
+
+$\varepsilon_t$ 独立同分布，$B$ 是后向算子（backward operator）。对很大的正 $k$，$\rho_k\sim c\,k^{2d-1}$（Beran，1994）。这里的 $c$ 是衰减常数，不是（2.1）里的 $1/\pi$。该序列满足（2.3）。任意 ARIMA$(p,d,q)$ 在 $|d|<1/2$ 时同样满足；此处 $d$ 是分数，过程仍然平稳。
+
+勘注：摘要把生成机制写成 “fraction integrated”，即 fractionally integrated 的排印；并说 $d$ 可以小于 $1/2$。第 2 节的平稳范围是 $|d|<1/2$。第 4 节口头把结论说到 $0<d<1$，已超出平稳自相关的设定。
+
+### 用来近似的 ARMA(1,$q$)
+
+第 3 节用 ARMA$(1,q)$ 近似上述平稳、零均值的长记忆过程：
+
+$$
+X_t=\varphi X_{t-1}+\varepsilon_t+\theta_1\varepsilon_{t-1}+\cdots+\theta_q\varepsilon_{t-q}.\tag{3.1}
+$$
+
+系数用矩方法（method of moments）或尤尔–沃克方程（Yule–Walker equations）：方程乘以 $X_{t-k}$ 再取期望，$k=1,\ldots,q+1$。前几个方程因移动平均（moving average）项而非线性；最后一个滞后把这些项消掉。
+
+勘注：滞后从 1 到 $q+1$，共 $q+1$ 个矩条件，与 $(\varphi,\theta_1,\ldots,\theta_q)$ 的个数相同。正文写成 “$q$ equations”。末项期望印成 $\varphi E[X_{i-1},X_{t-q-1}]$，下标 $i$ 无定义，按滞后应为 $t-1$。
+
+按这个矩条件，$\rho_{q+1}=\varphi\rho_q$，因而
+
+$$
+\hat\varphi=\frac{\hat\rho_{q+1}}{\hat\rho_q}.
+$$
+
+## 识别或主要命题
+
+正文没有编号定理。第 4 节把第 3 节的论证称为 theorem，并称之为 “the proof”。对象、假设和结论如下。
+
+对象是平稳、零均值、方差为 1 的长记忆序列，自相关为正且随滞后下降，因而服从（2.3）。纯 $I(d)$ 与 $|d|<1/2$ 的 ARIMA$(p,d,q)$ 都在这个类里。拟合类是（3.1），$q$ 大但有限。估计只用自相关的一致估计代入上述矩条件，不讨论其他目标函数。
+
+结论：$\hat\varphi$ 渐近地满足 $\hat\varphi\simeq 1$。有限 $q$ 的移动平均里不能有恰好抵消该自回归根的单位根，但可以有一个大根。因此拟合模型在自回归部分带单位根，而数据生成过程可以只是 $|d|<1/2$ 的平稳分数积分。第 4 节把同一句话再说成：长记忆数据上拟合的 ARMA$(1,q)$ 会给出渐近的精确单位根，大样本下则是近单位根；于是 $I(d)$、$0<d<1$，会被分析 “发现” 为 $I(1)$。
+
+$I(1)$ 与 $0<d<1$ 的 $I(d)$ 都在零频率有无穷峰，这一条主导性质相同。其余性质不同：估计相关图（correlogram）的形状，以及方差随时间的扩张。正文称，$I(1)$ 的方差与 $t^2$ 成比例，$I(1/2)$ 与 $\log t$ 成比例，$0<d<1/2$ 时方差收到常数。所以单位根拟合的性质不同于数据生成过程；报告 “找到了单位根” 并不表示序列具有单位根过程的全部性质。
+
+勘注：$I(1/2)$ 后的问号是原文所印。从固定原点截断的随机游走，方差与 $t$ 成比例，不是 $t^2$；非平稳分数积分常见的阶是 $t^{2d-1}$。原文未推导，只说 “it is well known”。
+
+第 4 节补了两句推广，都没有另写矩条件。$p$ 固定、$q$ 增大的 ARMA$(p,q)$ 有类似但更复杂的论证。ARMA$(2,1)$
+
+$$
+(1-\alpha B)(1-\beta B)X_t=(1-\gamma B)\varepsilon_t
+$$
+
+被写成
+
+$$
+(1-\alpha B)X_t=(1-\gamma B)(1-\alpha B)^{-1}\varepsilon_t,
+$$
+
+从而看成带约束的 ARMA$(1,q)$。
+
+勘注：前式若约去 $(1-\beta B)$，右边应是 $(1-\gamma B)(1-\beta B)^{-1}\varepsilon_t$；若约去 $(1-\alpha B)$，左边应留下 $(1-\beta B)$。原文左右都写成 $\alpha$。意图只是说明 ARMA$(2,1)$ 可看成约束的 ARMA$(1,\infty)$。
+
+文末又说第 2 节的结果虽窄，但可代表一类情形：数据有长记忆式性质，模型类却不包含它，于是单位根被 “找到”，而数据里看不到单位根那种发散的方差。
+
+勘注：定义在第 2 节，矩条件在第 3 节，单位根含义在第 4 节。文末写的 “Section 2” 与这三分法不一致。
+
+## 估计与经验
+
+本文没有估计表，也没有模拟。唯一的数字是转述，不是检验。Bollerslev、Engle and Nelson（1994）对时变波动率 $\sigma_t$ 的对数拟合 ARMA$(1,q)$（$q=1,2,3,4,5$）和 ARMA$(2,1)$。Granger 只引用其中 ARMA$(2,1)$ 的第一个自回归系数，三组长的日股票指数，样本期 1885–1914、1925–1952、1953–1990，系数依次为 0.964、0.951、0.970。指数名称正文未给。作者写明这些数不是对上述结论的检验，只是与之相容。
+
+## 文献谱系
+
+- Beran（1994）只提供纯 $I(d)$ 的自相关阶 $\rho_k\sim c k^{2d-1}$，用来核对（2.3）。书名在参考文献里印成 *Statistics for long-memory statistics*；通行书名是 *Statistics for Long-Memory Processes*（Chapman and Hall，1994）。
+- Bollerslev、Engle and Nelson（1994）是第 4 节的数值旁证，角色是报告波动率对数上接近 1 的自回归系数，不进入矩条件的推导。出处是 *Handbook of Econometrics* 第 IV 卷第九章。
+- Granger and Hyung（2000）用来说明偶尔的随机突变也可以带有长记忆式性质。该工作纸不在第 3 节的假设里，突变过程也没有被写成 ARMA 近似的对象。非线性过程同样只被一句话带过。
+
+## 明确不覆盖
+
+矩方法以外的估计，包括极大似然，只被猜想会得到类似结果，没有论证。$q$ 必须多大、$\hat\varphi-1$ 的速率和极限分布都没有。移动平均根只断言有限 $q$ 时不能精确抵消，可以有大根，没有根的界。
+
+第 3 节依赖平稳序列的自相关。$1/2\le d<1$ 时普通自相关不是同一对象，第 4 节的 $0<d<1$ 是口头延伸。结构突变和非线性不在这条近似结论的假设中。三组指数系数不是本文的检验，也没有 $d$ 的估计或长记忆检验。
+
+## 阅读路径
+
+四页。先读第 2 节的（2.3）和 $I(d)$ 的幂律自相关，再读第 3 节为何最后一个矩条件只留下 $\hat\varphi=\hat\rho_{q+1}/\hat\rho_q$。第 4 节前半是这条结论的含义，后半的 ARMA$(2,1)$ 改写和三组系数是旁证，不是另一定理。
+
+## 术语对照
+
+| 中文 | English |
+|---|---|
+| 长记忆 | long memory |
+| 谱 | spectrum |
+| 自相关 | autocorrelation |
+| 分数积分 | fractionally integrated |
+| 分数单位根过程 | fractional unit root process |
+| 后向算子 | backward operator |
+| 自回归移动平均 | autoregressive moving average (ARMA) |
+| 矩方法 | method of moments |
+| 尤尔–沃克方程 | Yule–Walker equations |
+| 移动平均 | moving average |
+| 单位根 | unit root |
+| 数据生成过程 | data generating process (DGP) |
+| 相关图 | correlogram |
+
+## 来源定位
+
+PDF 为 `papers/granger-2001-on-model-approximation-for-long-memory-processes.pdf`。谱与自相关：（2.1）–（2.3），第 2 节。近似方程：（3.1），第 3 节；$\hat\varphi=\hat\rho_{q+1}/\hat\rho_q$ 在第 99 页、无编号。单位根含义、方差阶和 ARMA$(2,1)$ 改写在第 4 节。三组系数 0.964、0.951、0.970 在第 100 页正文，无表。

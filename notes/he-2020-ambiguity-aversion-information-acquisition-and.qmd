@@ -1,0 +1,503 @@
+---
+title: "模糊厌恶、信息获取与市场不透明"
+subtitle: "He, Huang, Zhang, Annals of Economics and Finance (2020)"
+description: "透明交易者对额外投资机会收益的标准差持区间信念，并按最大最小期望效用交易。提高信息获取成本降低不透明交易者比例并降低福利；降低市场不透明对股权溢价的方向依相关系数与均值之积而变，但福利一致上升。"
+date: 2020-11-01
+categories: [AEF2020, 模糊厌恶, 信息获取, 市场不透明]
+paper-id: he-2020-ambiguity-aversion-information-acquisition-and
+lang: zh-CN
+---
+
+## 导览
+
+| 项目 | 内容 |
+|---|---|
+| 作者 | 何俊勇（Junyong He），北京第二外国语学院经济学院（School of Economics, Beijing International Studies University, Beijing 100024, China），电邮 junyong.he@163.com；Helen Hui Huang，里贾纳大学工商管理学院（Faculty of Business Administration, University of Regina, Regina, SK, S4S 0A2, Canada），电邮 helen.huang@uregina.ca；张顺明（Shunming Zhang），通讯作者，中国人民大学中国财政金融政策研究中心（China Financial Policy Research Center, Renmin University of China, Beijing 100872, China），电邮 szhang@ruc.edu.cn。姓名与单位以 PDF 首页脚注为准。资助为加拿大社会科学与人文研究理事会洞察发展基金 430-2012-0698，以及国家自然科学基金 71573220、71773123 |
+| 出处 | *Annals of Economics and Finance*，第 21 卷第 2 期，期刊页 263–329。首页刊头印 `21-2, 263–329 (2020)`。`21-2` 是卷—期，不是把期号印成卷号；官方卷次仍是第 21 卷第 2 期。偶数页眉为三位作者姓名，奇数页眉为篇名缩写 AMBIGUITY AVERSION, INFORMATION ACQUISITION |
+| DOI | 官方记录未见 DOI。首页版权行印有 `1529-7373/2020`，是期刊标识加年份，不是 DOI。全文链接：<http://aeconf.com/Articles/Nov2020/aef210202.pdf> |
+| 日期 | 2020 年 11 月（YAML 写作 2020-11-01；日未知）。依据是官方路径 `Nov2020` 与刊头年份 2020。PDF 创建时间为 2020-11-16，不是发行日 |
+| 页数 | 67（`pdfinfo`）。期刊页 263–329 与此一致 |
+| 题名 | PDF 首页英文题与给定题名一致：*Ambiguity Aversion, Information Acquisition, and Market Opacity*。三位作者均印出。不是 Huang、Wang 与 Zhang（2021）的异质信念与质量逃亡，也不是 Huang、Zhang 与 Zhu（2017）的相关性模糊 |
+| 分类号 | JEL D81、G11。关键词：理性预期均衡；信息不对称；转换收益；股权溢价；福利函数 |
+
+本文在 Easley、O’Hara 与 Yang（2014）的两期股票—债券市场上，把模糊的对象改成额外投资机会收益的标准差，并把该机会与股票噪声项的相关系数从正数扩到 $(-1,1)$。事前相同的连续统交易者可支付信息获取成本成为不透明交易者，否则保持透明。不透明交易者没有模糊、按期望效用对股票和额外机会做均值—方差配置；透明交易者只交易股票和债券，对标准差持一个包含真值的区间，按 Gilboa 与 Schmeidler（1989）的最大最小期望效用决策。给定不透明者比例，定理 1 给出三类理性预期均衡：透明者做空、不参与、做多。命题 2 说明，只要不透明者的净财富严格为正，其相对资本资产定价模型的超额收益严格为正，透明者的超额收益为零。命题 3–4 给出由转换收益等于信息成本决定的内点交易者分布。第 5 节比较两种监管：提高信息获取成本（命题 5–6），以及用披露规则缩小模糊区间、即降低市场不透明（命题 7–9）。全文无估计、无校准、无图。
+
+## 问题与模型
+
+### 第 1 节要分开的两件事
+
+第 1 节。作者要解释的不是某一市场的溢价数字，而是两条监管通过透明者的模糊如何传到价格和福利。第一条是提高获取私有信息的成本，使多数人保持信息不占优。第二条是加强披露、收紧上市标准，缩小透明者感知的标准差区间，即降低市场不透明。引言预告的方向是：提高信息成本会减少不透明者比例、提高股权溢价、降低总福利，因而只靠提高成本限制知情者是低效的；降低不透明对不透明者比例和股权溢价的方向依情形而变，但总福利一致上升。后文命题 5 对股权溢价的单调性并不总是「提高成本则溢价上升」，引言和第 6 节的这一句比命题更强，见下文勘注。
+
+与 Easley、O’Hara 与 Yang（2014）的两点差别写在第 1 节末。其一，模糊的来源：既不是资产支付本身（Zhang and Zhu, 2016），也不是公开基本面信号（Illeditsch, 2011），也不是不知情者对知情者交易策略系数的模糊（Easley, O’Hara and Yang, 2014），而是额外投资机会收益的标准差或方差。其二，相关系数不再限制为正。文中还把不透明者比作机构、透明者比作个人：机构付费收集公司特定信息，并把它做成个人不能进入的直接投资、外汇或其他机会。这是解释性对应，模型里没有单独的机构部门。
+
+### 资产、禀赋与两类交易者
+
+第 2 节。市场环境沿 Easley、O’Hara 与 Yang（2014）。风险资产（股票）价格为 $\tilde p$，未来价值
+
+$$
+\tilde v = v + \tilde\theta_O + \tilde\theta_T + \tilde\varepsilon, \tag{1}
+$$
+
+其中 $v>0$，$\tilde\theta_O\sim N(0,\sigma_{\theta O}^2)$，$\tilde\theta_T\sim N(0,\sigma_{\theta T}^2)$，$\tilde\varepsilon\sim N(0,\sigma_\varepsilon^2)$，三个标准差都严格为正，三者相互独立。股票被看成市场组合的代理。无风险资产（债券）价值恒为 1，供给完全有弹性，收益率等于 0。
+
+连续统交易者事前相同。每人禀赋一股股票、没有债券。效用是常绝对风险厌恶（constant absolute risk aversion）系数为 1 的负指数效用 $u(w)=-e^{-w}$。进入市场前人人都是透明交易者（transparent trader）。支付成本 $c>0$ 可以成为不透明交易者（opaque trader）。$c$ 解释为信息获取成本（information acquisition cost），也可以理解成组建团队、把私有信息做成额外机会的费用。不透明者比例记为 $\mu\in(0,1)$，透明者为 $1-\mu$。
+
+$\tilde\theta_T$ 是公共信息，两类人都看得到；$\tilde\theta_O$ 是只有不透明者看得到的私有信息。所有不透明者面对同样的额外投资机会（extra investment opportunities），其总收益为 $1+\tilde\eta$，$\tilde\eta\sim N(m,\sigma_\eta^2)$，$\sigma_\eta>0$。$\tilde\varepsilon$ 与 $\tilde\eta$ 的相关系数为 $\rho\in(-1,1)$。Easley、O’Hara 与 Yang（2014）把 $\rho$ 限制在 $(0,1)$，并把额外机会的期望收益设成 0；本文保留非零的 $m$，所以 $\rho m$ 的符号会进入需求和价格。
+
+### 模糊：标准差的区间
+
+第 2.1 节。透明者不知道 $\sigma_\eta$，但相信它落在包含真值 $\hat\sigma_\eta$ 的区间上，不能在区间上指定唯一先验。记
+
+$$
+\sigma_\eta\in[\underline\sigma_T,\overline\sigma_T],
+\qquad
+0<\underline\sigma_T<\overline\sigma_T,
+\qquad
+\underline\sigma_T\le\hat\sigma_\eta\le\overline\sigma_T,
+$$
+
+并取对称宽度
+
+$$
+\underline\sigma_T\equiv\hat\sigma_\eta-\Delta\sigma,
+\qquad
+\overline\sigma_T\equiv\hat\sigma_\eta+\Delta\sigma.
+$$
+
+$\Delta\sigma$ 是外生的模糊程度，也是市场不透明（market opacity）或披露规则的指标：$\Delta\sigma$ 大则区间宽、不透明高，透明者更不愿意交易；$\Delta\sigma$ 小则相反。模型要求下界严格为正，所以 $\Delta\sigma$ 不能大到使 $\hat\sigma_\eta-\Delta\sigma\le 0$，这一点后文导数没有再写成约束。
+
+偏好是 Gilboa 与 Schmeidler（1989）的最大最小期望效用（maxmin expected utility）。作者明确说，这一设定不能像 Klibanoff、Marinacci 与 Mukerji（2005）的光滑模糊那样把模糊本身和模糊态度分开。第 2.1 节声称，换到光滑模糊之后，关于信息获取和多重均衡的结论不受影响，但正文没有给出光滑模糊下的均衡，也没有构造给定 $(c,\Delta\sigma)$ 的多重均衡；命题 4 反而给出内点 $\mu^*$ 的唯一性。这句话没有对应的正式命题。
+
+时序是：先决定是否支付 $c$；开市前透明者只看 $\tilde\theta_T$，不透明者看 $\{\tilde\theta_T,\tilde\theta_O\}$ 并把它做成额外机会；然后交易，不透明者还投资额外机会；最后收到组合支付并消费。一个经济是八元组
+
+$$
+\mathcal E=(v,\sigma_{\theta O},\sigma_{\theta T},\sigma_\varepsilon,\hat\sigma_\eta,\Delta\sigma,\rho,c).
+$$
+
+后文关心的政策参数是 $\Delta\sigma$ 和 $c$。第 3 节把 $\mu$ 当作给定，第 4 节再让 $\mu$ 内生。
+
+## 识别或主要命题
+
+### 不透明者的需求
+
+第 3.1 节。不透明者在交易阶段没有模糊，但仍有风险。禀赋一股并支付 $c$ 之后，期末财富是
+
+$$
+\tilde W_O=(\tilde p-c)+(\tilde v-\tilde p)D_O+\tilde\eta Z_O. \tag{2}
+$$
+
+在 $(\tilde p,\tilde\theta_O,\tilde\theta_T)$ 条件下，均值—方差目标的一阶条件给出最优策略（3）：
+
+$$
+\begin{aligned}
+D_O^*
+&=
+\frac{1}{1-\rho^2}
+\left(
+\frac{v+\tilde\theta_O+\tilde\theta_T-\tilde p}{\sigma_\varepsilon^2}
+-
+\frac{\rho m}{\sigma_\varepsilon\sigma_\eta}
+\right),
+\\
+Z_O^*
+&=
+\frac{1}{1-\rho^2}
+\left(
+\frac{m}{\sigma_\eta^2}
+-
+\frac{\rho(v+\tilde\theta_O+\tilde\theta_T-\tilde p)}{\sigma_\varepsilon\sigma_\eta}
+\right).
+\end{aligned}
+$$
+
+$1/(1-\rho^2)$ 是 Easley、O’Hara 与 Yang（2014）里的有效风险容忍系数。因为 $m$ 不必为 0，股票需求还要减去 $\rho m/((1-\rho^2)\sigma_\varepsilon\sigma_\eta)$。$\rho m>0$ 时，额外机会与股票噪声同向且期望收益为正，对冲使不透明者少持有股票；$\rho m<0$ 时方向相反。额外机会只通过 $\rho$ 进入股票需求。只要 $\tilde p$ 不是恰好使括号为零，$Z_O^*$ 不为零。
+
+### 透明者的需求
+
+第 3.2 节。对每一个先验 $\sigma_\eta$，透明者猜想价格
+
+$$
+\tilde p=v+\tilde\theta_O+\tilde\theta_T-f(\sigma_\eta), \tag{4}
+$$
+
+$f(\sigma_\eta)$ 由均衡内生，并且就是该先验下感知的股权溢价（equity premium）：$E_{\sigma_\eta}[\tilde v-\tilde p]$。在这个猜想下，给定 $\sigma_\eta$，条件期望 $E_{\sigma_\eta}[\tilde v\mid\tilde p,\tilde\theta_T]=\tilde p+f(\sigma_\eta)$，条件方差是 $\sigma_\varepsilon^2$，与 $\sigma_\eta$ 无关。因此模糊不进入股票的条件方差，只进入「哪一个溢价是最坏情形」。给定先验之后，价格把 $\tilde\theta_O+\tilde\theta_T$ 完全揭示出来，剩余风险只是 $\tilde\varepsilon$。
+
+预算是 $\tilde W_T=\tilde p+(\tilde v-\tilde p)D_T$，式 (5)。决策是
+
+$$
+\max_{D_T}\min_{\sigma_\eta\in[\underline\sigma_T,\overline\sigma_T]}
+E_{\sigma_\eta}\bigl[-e^{-\tilde W_T}\mid\tilde p,\tilde\theta_T\bigr].
+$$
+
+记 $\underline f=\min f(\sigma_\eta)$，$\overline f=\max f(\sigma_\eta)$。因为目标对 $f(\sigma_\eta)D_T$ 取最小：做空时（$D_T<0$）最坏的是最大溢价 $\overline f$，做多时最坏的是最小溢价 $\underline f$。式 (6) 因此是
+
+$$
+\min_{\sigma_\eta}
+\Bigl(f(\sigma_\eta)D_T-\tfrac12\sigma_\varepsilon^2 D_T^2\Bigr)
+=
+\begin{cases}
+\overline f\, D_T-\tfrac12\sigma_\varepsilon^2 D_T^2, & D_T<0,\\
+0, & D_T=0,\\
+\underline f\, D_T-\tfrac12\sigma_\varepsilon^2 D_T^2, & D_T>0.
+\end{cases}
+$$
+
+解出需求（7）：
+
+$$
+D_T^*(\tilde p,\tilde\theta_T)
+=
+\begin{cases}
+\overline f/\sigma_\varepsilon^2, & \text{若 }\overline f<0,\\
+0, & \text{若 }\underline f\le 0\le\overline f,\\
+\underline f/\sigma_\varepsilon^2, & \text{若 }0<\underline f.
+\end{cases}
+$$
+
+只有当全体先验下的溢价都为负时才做空，仓位用最不负的那个溢价，所以做空是保守的；只有当全体先验下的溢价都为正时才做多，仓位用最小溢价。中间地带是投资组合惰性（portfolio inertia）：价格落在非平凡区间内时，严格偏好零持仓而不是非零持仓。作者把它追溯到 Dow 与 Werlang（1992）以及 Mukerji 与 Tallon（2003），并指出 Easley、O’Hara 与 Yang（2014）的需求里也有惰性，但他们把这一情形排除在均衡之外。本文保留它，并在定理 1 的类型 [2] 里让它成为均衡。做空能出清，是因为不透明者可以用额外机会对冲，即使股票上亏损，额外机会上仍可能赚钱。Condie 与 Ganguli（2015）被用来说明：多重先验、Choquet 期望效用这一类具有次可加概率的偏好会产生惰性；Klibanoff、Marinacci 与 Mukerji（2005），Maccheroni、Marinacci 与 Rustichini（2006），以及 Hansen 与 Sargent（2007）的光滑或稳健偏好不产生惰性。
+
+### 定理 1：三类理性预期均衡
+
+第 3.3 节。市场出清是人均供给为 1：
+
+$$
+\mu D_O(\tilde p,\tilde\theta_O,\tilde\theta_T)+(1-\mu)D_T(\tilde p,\tilde\theta_T)=1. \tag{8}
+$$
+
+把 (3) 和 (7) 代入，并对 $\rho m$ 的符号讨论 $f$ 在区间端点取最大或最小。$\rho m<0$ 时，$f(\sigma_\eta)=\rho m\,\sigma_\varepsilon/\sigma_\eta+\text{与 }\sigma_\eta\text{ 无关的项}$ 随 $\sigma_\eta$ 递增，最大值在 $\overline\sigma_T$、最小值在 $\underline\sigma_T$；$\rho m>0$ 时方向相反。$\rho m\ge 0$ 时做空会要求 $\overline f<0$，与 $f$ 在相应端点的符号矛盾，故做空只可能出现在 $\rho m<0$。
+
+**定理 1**（第 3.3 节）。假设 $0<\mu<1$。存在理性预期均衡（rational expectations equilibrium），价格为 $\tilde p=v+\tilde\theta_O+\tilde\theta_T-f(\sigma_\eta)$，$f$ 分三类。
+
+- 类型 [1]，透明者做空。条件是 $\rho m/(1-\rho^2)<-\sigma_\varepsilon\overline\sigma_T/\mu$。此时
+
+$$
+f(\sigma_\eta)
+=
+\rho m\frac{\sigma_\varepsilon}{\sigma_\eta}
++
+\frac{1-\rho^2}{\mu+(1-\rho^2)(1-\mu)}
+\left(
+\sigma_\varepsilon^2-(1-\mu)\rho m\frac{\sigma_\varepsilon}{\overline\sigma_T}
+\right). \tag{19}
+$$
+
+- 类型 [2]，透明者不交易。条件是 $-\sigma_\varepsilon\overline\sigma_T/\mu\le \rho m/(1-\rho^2)\le -\sigma_\varepsilon\underline\sigma_T/\mu$。此时
+
+$$
+f(\sigma_\eta)
+=
+\rho m\frac{\sigma_\varepsilon}{\sigma_\eta}
++
+\frac{(1-\rho^2)\sigma_\varepsilon^2}{\mu}. \tag{20}
+$$
+
+- 类型 [3]，透明者做多。条件是 $-\sigma_\varepsilon\underline\sigma_T/\mu<\rho m/(1-\rho^2)$。若其中 $\rho m<0$，常数项用下界 $\underline\sigma_T$（因为最小值在下界）；若 $\rho m\ge 0$，常数项用上界 $\overline\sigma_T$（最小值在上界）。式 (21) 是
+
+$$
+f(\sigma_\eta)
+=
+\rho m\frac{\sigma_\varepsilon}{\sigma_\eta}
++
+\frac{1-\rho^2}{\mu+(1-\rho^2)(1-\mu)}
+\left(
+\sigma_\varepsilon^2-(1-\mu)\rho m\frac{\sigma_\varepsilon}{\sigma^\star}
+\right),
+$$
+
+其中 $\rho m<0$ 时 $\sigma^\star=\underline\sigma_T$，$0\le\rho m/(1-\rho^2)$ 时 $\sigma^\star=\overline\sigma_T$。
+
+三类条件按 $\rho m/(1-\rho^2)$ 相对 $-\sigma_\varepsilon\overline\sigma_T/\mu$ 与 $-\sigma_\varepsilon\underline\sigma_T/\mu$ 的位置划分，等号放在不交易，所以给定 $\mu$ 和其余参数，至多落入一类。定理写的是存在；第 6 节把这说成「三类中恰有一类」。刊印时 $\sigma_T$ 的上、下划线很小，上面的端点分配按第 3.3 节的极值讨论：$\rho m<0$ 时 $f$ 在较大的标准差上更大。
+
+**附注 1**。$f$ 是 $1/\sigma_\eta$ 的线性函数，斜率是 $\rho m\sigma_\varepsilon$。给定 $\sigma_\varepsilon$，$|\rho m|$ 衡量股权市场对模糊宽度的敏感程度，$\rho m$ 的符号决定模糊把价格往哪边推。
+
+**附注 2**。惰性可以是均衡结果，这一点不同于 Easley、O’Hara 与 Yang（2014）。
+
+**附注 3** 给出均衡持仓，后文命题 5 的直觉依赖这里。类型 [1]：$D_T^*=\overline f/\sigma_\varepsilon^2<0$，不透明者吸收全部股票且
+
+$$
+D_O^*=\frac1\mu\bigl(1-(1-\mu)D_T^*\bigr)>\frac1\mu>1.
+$$
+
+类型 [2]：$D_T^*=0$，$D_O^*=1/\mu>1$。类型 [3] 且 $\rho m<0$：$D_T^*>0$，并且 $1/((1-\rho^2)+\rho^2\mu)<D_O^*<1/\mu$。类型 [3] 且 $\rho m\ge 0$ 时，以 $\rho^2\sigma_\varepsilon\overline\sigma_T$ 为界：$\rho m=0$ 则 $D_O^*=1/((1-\rho^2)+\rho^2\mu)$；$0<\rho m<\rho^2\sigma_\varepsilon\overline\sigma_T$ 则 $1<D_O^*<1/((1-\rho^2)+\rho^2\mu)$；相等则 $D_O^*=1$；$\rho m$ 更大则 $D_O^*<1$，不透明者净卖出股票，透明者的多头超过人均禀赋。也就是说，额外机会的期望收益与相关系数之积足够大时，知情者不是股票的净买方。
+
+### 命题 1：给定 $\mu$，模糊宽度与股权溢价
+
+第 3.4 节。外部计量经济学家在真值 $\hat\sigma_\eta$ 下计算股权溢价 $\mathrm{EP}\equiv E_{\hat\sigma_\eta}[\tilde v-\tilde p]=f(\hat\sigma_\eta)$，式 (22) 是定理 1 的三支在 $\sigma_\eta=\hat\sigma_\eta$、$\underline\sigma_T=\hat\sigma_\eta-\Delta\sigma$、$\overline\sigma_T=\hat\sigma_\eta+\Delta\sigma$ 处的值。类型 [1] 的溢价为负，股票被高估；类型 [3] 的溢价为正。
+
+**命题 1**（第 3.4 节）。固定 $\mu\in(0,1)$，并保持均衡类型不变。对象是 $\mathrm{EP}$ 对 $\Delta\sigma$ 的偏导，式 (23)。
+
+- [1] 透明者做空，$\rho m/(1-\rho^2)<-\sigma_\varepsilon(\hat\sigma_\eta+\Delta\sigma)/\mu$ 时，$\partial\mathrm{EP}/\partial\Delta\sigma<0$。缩小模糊提高溢价。因为溢价为负，价格向基本面靠拢。
+- [2] 透明者不交易，$-\sigma_\varepsilon(\hat\sigma_\eta+\Delta\sigma)/\mu\le\rho m/(1-\rho^2)\le-\sigma_\varepsilon(\hat\sigma_\eta-\Delta\sigma)/\mu$ 时，$\partial\mathrm{EP}/\partial\Delta\sigma=0$。只有不透明者持有全部股票，透明者的信念不直接进入价格。$\Delta\sigma$ 若变得足够大，会改变类型，这一条就不再适用。
+- [3] 透明者做多，$-\sigma_\varepsilon(\hat\sigma_\eta-\Delta\sigma)/\mu<\rho m/(1-\rho^2)$ 时，$\partial\mathrm{EP}/\partial\Delta\sigma>0$。缩小模糊降低正的溢价，价格同样向基本面靠拢。
+
+命题 1 的条件本身含有 $\Delta\sigma$，所以它是类型内部的局部比较。作者强调的一致结论只是：在类型不变时，降低不透明使价格偏离基本面更少，而不是溢价的符号永远朝同一个方向变。
+
+### 命题 2：事后期权的阿尔法
+
+第 3.5 节用 Sharpe（1964）的资本资产定价模型（capital asset pricing model）衡量信息的事后价值。市场超额收益把股票当成市场组合，无风险利率按第 2 节是 0：
+
+$$
+\tilde R_M=\frac{\tilde v}{\tilde p}-1=\frac{\tilde\varepsilon+f(\sigma_\eta)}{\tilde p}.
+$$
+
+正文括号写「in excess of the interest rate (which is normalized to 1)」。债券价值被正规化成 1，收益率是 0，超额收益是相对零利率，不是相对数值 1。这是用词笔误，计算按收益率为 0。
+
+透明者的超额收益是 $\tilde R_T=\tilde R_M D_T$。在真值 $\hat\sigma_\eta$ 下，$\beta_T=D_T$，市场调整后的收益 $\alpha_T=E[\tilde R_T\mid\tilde p]-\beta_T E[\tilde R_M\mid\tilde p]=0$。他们只持有债券和市场组合，不能跑赢市场。
+
+不透明者把 (3) 代回 (2)，再除以净投入资本 $\tilde p-c$。附录 A1 算出
+
+$$
+\beta_O
+=
+\frac{\tilde p}{\tilde p-c}\frac{\mathrm{EP}}{\sigma_\varepsilon^2},
+\qquad
+\alpha_O
+=
+\frac{1}{1-\rho^2}\frac{1}{\tilde p-c}
+\left(
+\frac{\rho f(\hat\sigma_\eta)}{\sigma_\varepsilon}-\frac{m}{\hat\sigma_\eta}
+\right)^2.
+$$
+
+贝塔在价格 $\tilde p$ 上计算，因为计量经济学家看得到价格。由定理 1，括号里的差不为零。
+
+**命题 2**（第 3.5 节，证明在附录 A1）。在理性预期均衡下，若净财富 $\tilde p-c>0$，则不论哪一类均衡，$\alpha_O$ 严格为正。
+
+对象是不透明者均衡组合相对 CAPM 的截距。结论是信息优势表现为正的阿尔法，条件只是净财富为正，不要求他们是股票的净买方。透明者的阿尔法恒为 0。
+
+### 命题 3 与命题 4：转换收益与交易者分布
+
+第 4 节让交易者在开市前比较成为不透明者与保持透明的事前效用，只讨论内点 $\mu^*\in(0,1)$。把 (3) 代回 (2)，得到不透明者在已知 $\sigma_\eta$ 时的间接效用 $V_{O1}$，式 (24)。成为不透明者的事前效用 $V_{O0}$ 仍是这个间接效用在 $[\underline\sigma_T,\overline\sigma_T]$ 上的最小值，式 (25)：交易阶段模糊已经解除，所以线性的禀赋折扣和二次的交易利益放在同一个最小值算子里。透明者在类型决策和交易两个阶段都面对模糊，事前效用 $V_{T0}$ 对 $-f(\sigma_\eta)$ 和 $f(\sigma_\eta)^2/(2\sigma_\varepsilon^2)$ 使用两个分开的最小值，式 (27)。
+
+$f$ 有两个角色。线性项 $-f$ 是持有一股禀赋时、溢价造成的财富折扣。二次项是将来交易的感知利益：不透明者的二次项还含对冲项 $-2\rho m\, f(\sigma_\eta)/(\sigma_\varepsilon\sigma_\eta)$ 和 $m^2/\sigma_\eta^2$，透明者只有 $f^2/(2\sigma_\varepsilon^2)$。类型 [1] 股票被严格高估，类型 [3] 与 Easley、O’Hara 与 Yang（2014）类似；类型 [2] 透明者不交易，二次交易利益对他们不起作用，溢价只作为禀赋折扣进入。
+
+转换收益（switching benefit）$B(\mu)$ 定义成两类事前确定性等值之差，式 (28)，分 $\overline f<0$、$\underline f\le 0\le\overline f$、$0<\underline f$ 三支。附录 A2 利用定理 1 中 $f(\sigma_\eta)-\rho m\sigma_\varepsilon/\sigma_\eta$ 与 $\sigma_\eta$ 无关，把最小值算出来，得到式 (29) 和命题 3 的式 (30)。
+
+**命题 3**（第 4 节，证明在附录 A2）。对象是 $B:[0,1]\to\mathbb R$。结论：$B$ 非负、连续、严格递减。式 (30) 按 $\rho m<0$、$0\le\rho m\le\rho^2\sigma_\varepsilon\overline\sigma_T$、$\rho^2\sigma_\varepsilon\underline\sigma_T<\rho m<\rho^2\sigma_\varepsilon\overline\sigma_T$、$\rho^2\sigma_\varepsilon\overline\sigma_T\le\rho m$ 分叉；$\rho m<0$ 时还按 $\mu$ 相对 $(1-\rho^2)\sigma_\varepsilon\overline\sigma_T/(-\rho m)$ 和 $(1-\rho^2)\sigma_\varepsilon\underline\sigma_T/(-\rho m)$ 分叉，这三档分别对应做空、不交易和做多。每一支都是若干 $(\rho\sigma_\varepsilon-m/\sigma)^2$ 项的差，除以 $2\bigl((1-\rho^2)+\rho^2\mu\bigr)$ 或 $2\mu^2$。严格递减是后面唯一内点的根据。
+
+记 $\overline c=B(0+)$，$\underline c=B(1-)$。内点要求 $B(\mu^*)=c$，即对支付 $c$ 与否无差异。
+
+**命题 4**（第 4 节，证明在附录 A3）。当 $\underline c<c<\overline c$ 时，存在唯一的内点分布 $0<\mu^*<1$。对象是成本区间长度 $\overline c-\underline c$ 对 $\Delta\sigma$ 的导数。
+
+- [1] $\rho m<0$ 时，$\partial(\overline c-\underline c)/\partial\Delta\sigma>0$，区间随模糊变宽。
+- [2] $0<\rho m<\rho^2\sigma_\varepsilon\overline\sigma_T$ 时，同样 $\partial(\overline c-\underline c)/\partial\Delta\sigma>0$。
+- [3] $\rho^2\sigma_\varepsilon\overline\sigma_T<\rho m$ 时，$\partial(\overline c-\underline c)/\partial\Delta\sigma<0$，区间随模糊变窄。
+
+附录 A3 的情形 4 比命题正文多两个边界：$\rho m=0$ 以及 $\rho m=\rho^2\sigma_\varepsilon\overline\sigma_T$ 时，区间长度对 $\Delta\sigma$ 的导数为 0。命题 4 的三条都是严格不等号，没有写这两条。命题后面用附注 3 解释：$\rho m$ 小而不透明者净买入时，他们承担市场风险，模糊越大、信息优势的价值区间越宽；$\rho m$ 大到他们净卖出时，他们不愿意承担市场风险，模糊变大反而缩小使 $B(\mu)=c$ 有内点解的成本区间。
+
+### 命题 5 与命题 6：信息获取成本
+
+第 5 节把监管收成两个参数。提高 $c$ 被说成限制对冲基金式知情者的经营成本；缩小 $\Delta\sigma$ 被说成加强发行人和交易信息的披露。比较的三个对象是均衡比例 $\mu^*$、均衡股权溢价 $\mathrm{EP}^*$ 和福利 $\mathrm{WEL}^*$。
+
+第 5.1.1 节。$B$ 的函数形式不含 $c$，均衡只是 $B(\mu^*)=c$。式 (29) 对 $\mu^*$ 求导，四支都严格为负：做空支是 $-\rho^2(1-\rho^2)\bigl(\rho\sigma_\varepsilon-m/\overline\sigma_T\bigr)^2/\bigl[(1-\rho^2)+\rho^2\mu^*\bigr]^3$，不交易支是 $-(1-\rho^2)\sigma_\varepsilon^2/\mu^{*3}$，做多的两支结构相同。因此 $\partial B/\partial\mu^*<0$。$c$ 上升时，$\mu^*$ 必须下降才能回到 $B(\mu^*)=c$。这不是单独编号的命题，而是第 5.1.1 节的直接结论：提高信息成本降低不透明者比例。
+
+第 5.1.2 节。$c$ 只通过 $\mu^*$ 影响 $\mathrm{EP}^*$。附录 A4 对三类分别求导。
+
+**命题 5**（第 5.1.2 节，证明在附录 A4）。固定透明者感知的 $\Delta\sigma$。
+
+- [1] 若 $\rho m<\rho^2\sigma_\varepsilon(\hat\sigma_\eta+\Delta\sigma)$，则 $\partial\mathrm{EP}^*/\partial\mu^*<0$。增加不透明者比例降低股权溢价。
+- [2] 若 $\rho^2\sigma_\varepsilon(\hat\sigma_\eta+\Delta\sigma)<\rho m$，则 $\partial\mathrm{EP}^*/\partial\mu^*>0$。增加不透明者比例提高股权溢价。
+
+直觉接附注 3。前一支 $D_O^*>1$：不透明者相对一股禀赋是净买方，透明者是净卖方。$c$ 下降使 $\mu^*$ 上升，股票总需求上升，价格上升，溢价下降。后一支 $D_O^*<1$ 而 $D_T^*>1$：不透明者净卖出。$\mu^*$ 上升减少股票总需求，价格下降，溢价上升。因此「提高 $c$ 因而降低 $\mu^*$」在 [1] 中提高溢价，在 [2] 中降低溢价。
+
+第 5.1.3 节。福利沿 Easley、O’Hara 与 Yang（2014），用透明者事前均衡效用的确定性等值，并减去常数 $v-\tfrac12(\sigma_{\theta O}^2+\sigma_{\theta T}^2)$。因为透明者对折扣和交易利益使用两个分开的最小值，式 (31) 在做空时两项都取最大溢价（全体溢价为负时，平方最小的是最接近零的 $\overline f$），做多时线性项取最大溢价、二次项取最小溢价：
+
+$$
+\mathrm{WEL}^*
+=
+\begin{cases}
+-\overline f^*+(\overline f^*)^2/(2\sigma_\varepsilon^2),
+& \text{做空},\\
+-\overline f^*,
+& \text{不交易},\\
+-\overline f^*+(\underline f^*)^2/(2\sigma_\varepsilon^2),
+& \text{做多}.
+\end{cases}
+$$
+
+线性项是溢价对禀赋财富的折扣，二次项是将来交易的利益。不交易时二次项消失，福利只剩 $-\overline f^*$。做空时 $\overline f^*$ 上升（没那么负）既加重相对折扣、又缩小 $|\overline f^*|$ 因而缩小交易利益。做多时 $\underline f^*$ 上升增加二次项，$\overline f^*$ 上升则只加重折扣。附录 A5 给出闭式 (32)。式 (33) 在四支上都有 $\partial\mathrm{WEL}^*/\partial\mu^*>0$。
+
+**命题 6**（第 5.1.3 节，证明在附录 A6）。固定 $\Delta\sigma$。对象是福利对不透明者比例的导数。结论：$\partial\mathrm{WEL}^*/\partial\mu^*>0$，福利随不透明者比例上升。
+
+因此提高 $c$ 降低 $\mu^*$，从而降低总福利，这一方向在命题 6 下是统一的。对溢价则不是：第 5.1.3 节正文写「对均衡股权溢价有不同影响，但总是降低社会福利」。引言和第 6 节却写提高信息成本会提高股权溢价。以后者为笔误，以前面的命题 5 为准：只有 $\rho m<\rho^2\sigma_\varepsilon\overline\sigma_T$ 时，提高 $c$ 才提高溢价；$\rho m$ 更大时，提高 $c$ 降低溢价。两种情形福利都下降，所以「只用提高信息成本来限制知情者」在福利标准下仍然是有害的。反过来，降低 $c$ 提高 $\mu^*$ 并提高福利；溢价是否下降仍看命题 5 的两支。
+
+### 命题 7：披露与不透明者比例
+
+第 5.2 节固定 $c\in(\underline c,\overline c)$，让 $\Delta\sigma$ 变化，$\mu^*$ 由 $B(\mu^*,\Delta\sigma)=c$ 内生。式 (34) 是把 $\underline\sigma_T=\hat\sigma_\eta-\Delta\sigma$、$\overline\sigma_T=\hat\sigma_\eta+\Delta\sigma$ 代入后的转换收益。直接效应是区间端点改变 $B$；间接效应是知情优势被削弱后，人们支付 $c$ 的意愿改变。等收益曲线 $B=\text{常数}$ 给出 $\partial\mu^*/\partial\Delta\sigma$。
+
+做空，式 (35)：$\partial\mu^*/\partial\Delta\sigma<0$。缩小 $\Delta\sigma$ 提高 $\mu^*$。股票被严重高估，透明者按 $\overline f<0$ 做空；不透明下降后他们少做空、期末所得变少，因而更愿意付费去获得额外机会，以便对冲空头。作者把这比作学习是策略互补（Barlevy and Veronesi, 2000; Mele and Sangiorgi, 2015）：价格越极端，剩下的透明者越难判断高价来自基本面还是过热，获取信息的激励越强。
+
+不交易，式 (36)：$\partial\mu^*/\partial\Delta\sigma=-( \hat\sigma_\eta+\Delta\sigma)^3 m^2/((1-\rho^2)\sigma_\varepsilon^2\mu^{*3})<0$。惰性下「不交易就没有交易利得」，缩小不透明同样提高付费激励。
+
+做多且 $\rho m<0$ 时出现阈值。定义
+
+$$
+M_1^{\mathrm{BF}}(\mu^*,\Delta\sigma)
+=
+\frac{\rho^2\sigma_\varepsilon(\hat\sigma_\eta-\Delta\sigma)}
+{\bigl[(1-\rho^2)+\rho^2\mu^*\bigr]^2
+\left(
+\dfrac{(\hat\sigma_\eta-\Delta\sigma)^3}{(\hat\sigma_\eta+\Delta\sigma)^3}+1-(1-\rho^2)
+\right)}.
+$$
+
+人口比例与
+
+$$
+\mu^\dagger
+=
+1-
+\frac{(\hat\sigma_\eta-\Delta\sigma)^3}
+{\rho^2\bigl[(\hat\sigma_\eta-\Delta\sigma)^3+(\hat\sigma_\eta+\Delta\sigma)^3\bigr]}
+$$
+
+比较，决定这一支里导数怎么签。情形 3.1.1：$\mu^*\le\mu^\dagger$ 时，$-\sigma_\varepsilon(\hat\sigma_\eta-\Delta\sigma)/\mu^*<\rho m/(1-\rho^2)<0$ 已经落在 $-M_1^{\mathrm{BF}}$ 的右侧，故 $\partial\mu^*/\partial\Delta\sigma>0$。提高不透明增加付费激励，也就是降低不透明减少 $\mu^*$。$\mu^*>\mu^\dagger$ 时，导数与 $\rho m/(1-\rho^2)+M_1^{\mathrm{BF}}$ 同号：小于 $-M_1^{\mathrm{BF}}$ 则 $\partial\mu^*/\partial\Delta\sigma<0$，降低不透明增加付费激励；大于则导数为正，降低不透明减少 $\mu^*$。$\rho m$ 较大的一侧，披露削弱不透明者优势的效应占优，透明者可以靠价格免费搭乘，类似 Grossman 与 Stiglitz（1980）。$\rho m$ 较小、$\mu^*$ 又较大的一侧，降低不透明提高付费激励，和做空、不交易两支一样。$\mu^*\le\mu^\dagger$ 的做多支则整段都是 $\partial\mu^*/\partial\Delta\sigma>0$，降低不透明减少 $\mu^*$。第 5.2.1 节在阈值之后的文字把「左侧」说成缩小不透明仍愿意付费，和情形 3.1.1 的导数符号不完全同一套分界，下面的命题 7 按分情形的符号，不按这句综述。
+
+$\rho m\ge 0$ 再分三段。$0\le\rho m\le\rho^2\sigma_\varepsilon(\hat\sigma_\eta-\Delta\sigma)$ 以及 $\rho^2\sigma_\varepsilon(\hat\sigma_\eta-\Delta\sigma)<\rho m<\rho^2\sigma_\varepsilon(\hat\sigma_\eta+\Delta\sigma)$ 时，式 (38)、(39) 都给出 $\partial\mu^*/\partial\Delta\sigma>0$：降低不透明减少愿意付费的人，价格更有信息含量，透明者持有中等多头并免费搭乘。这是最接近 Easley、O’Hara 与 Yang（2014）的一段。$\rho m$ 不低于 $\rho^2\sigma_\varepsilon(\hat\sigma_\eta+\Delta\sigma)$ 时，阈值换成 $M_2^{\mathrm{BF}}(\mu^*,\Delta\sigma)$，定义在式 (40)：它把 $\rho^2\sigma_\varepsilon(\hat\sigma_\eta+\Delta\sigma)$ 乘上一项含 $\bigl[(1-\rho^2)+\rho^2\mu^*\bigr]^2/( (1-\rho^2)(\hat\sigma_\eta-\Delta\sigma)^2 )$ 的正的因子。$\rho m<M_2^{\mathrm{BF}}$ 时 $\partial\mu^*/\partial\Delta\sigma>0$；相等则为 0；$\rho m$ 更大则 $\partial\mu^*/\partial\Delta\sigma<0$。最右侧透明者持有最大的多头，股票被严重低估，他们为了对冲多头而更愿意付费，再次是策略互补。作者用衰退或未被完全观察到的股票超额供给来解释这一支。
+
+**命题 7**（第 5.2.1 节）。固定 $c$。对象是 $\mu^*$ 对 $\Delta\sigma$ 的导数。以 $\mu^\dagger$ 把不透明者比例分成小、大两段，每段再按 $\rho m$ 分成三支。
+
+- [1] $\mu^*\le\mu^\dagger$。[1.1] $\rho m\le -(1-\rho^2)\sigma_\varepsilon(\hat\sigma_\eta-\Delta\sigma)/\mu^*$ 时 $\partial\mu^*/\partial\Delta\sigma<0$；[1.2] 该上界与 $M_2^{\mathrm{BF}}$ 之间时 $\partial\mu^*/\partial\Delta\sigma>0$；[1.3] $\rho m>M_2^{\mathrm{BF}}$ 时 $\partial\mu^*/\partial\Delta\sigma<0$。
+- [2] $\mu^*>\mu^\dagger$。[2.1] $\rho m<-(1-\rho^2)M_1^{\mathrm{BF}}$ 时导数为负；[2.2] $-(1-\rho^2)M_1^{\mathrm{BF}}<\rho m<M_2^{\mathrm{BF}}$ 时导数为正；[2.3] $\rho m>M_2^{\mathrm{BF}}$ 时导数为负。
+
+命题之后的文字把这三档读成：$\rho m$ 小，对应做空、不参与和小多头，降低不透明增加获取信息的激励；$\rho m$ 中等，对应中等多头，降低不透明减少不透明者比例，学习是策略替代；$\rho m$ 大，对应最大多头，降低不透明再次增加获取信息的激励。正文引用的三组经验事实都不是本文的估计：Coval、Jurek 与 Stafford（2009）发现高级担保债务凭证分层显著高估；Henderson 与 Pearson（2011）报告一只零售结构化股权产品的价格几乎比公允价值高 8%；Célérier 与 Vallée（2013）报告欧洲结构化产品以溢价交易，且越复杂溢价越明显。它们只用来说明「复杂资产在 2007 年前可以以溢价而不是折价交易」。
+
+刊印的比较符号有一处是缺失的字形，印成字母 S：「$\partial\mu^*/\partial\Delta\sigma\ \mathrm{S}\ 0$ 当且仅当 $\rho m/(1-\rho^2)\ \mathrm{S}\ -M_1^{\mathrm{BF}}$」。紧接着的 [3.1.2.1]–[3.1.2.3] 把三个方向写全了，上面的命题 7 用的是这些分情形，不把 S 当成参数。
+
+### 命题 8：披露与股权溢价
+
+第 5.2.2 节。$\Delta\sigma$ 影响 $\mathrm{EP}^*$ 有两条通道：$\mu^*$ 固定时，端点 $\underline\sigma_T$、$\overline\sigma_T$ 直接进入式 (22)；$\Delta\sigma$ 还通过命题 7 的 $\mu^*$ 间接进入。总效应是二者之和。
+
+做空：式 (35) 代入后 $\partial\mathrm{EP}^*/\partial\Delta\sigma=-(1-\rho^2)\rho m/\bigl(\rho^2(\hat\sigma_\eta+\Delta\sigma)^2\bigl((1-\rho^2)+\rho^2\mu^*\bigr)\bigr)>0$。降低不透明提高 $\mu^*$，而不透明者大量买入（$D_O^*>1/\mu^*>1$），负的溢价上升，即高估减轻。不交易：由式 (36)，$\partial\mathrm{EP}^*/\partial\Delta\sigma=(1-\rho^2)\sigma_\varepsilon^2(-\partial\mu^*/\partial\Delta\sigma)/\mu^{*2}>0$，同样是更多不透明者压低高估程度。
+
+做多且 $\rho m<0$ 时，阈值换成
+
+$$
+M_1^{\mathrm{EP}}(\mu^*,\Delta\sigma)
+=
+\frac{\rho^2\sigma_\varepsilon/(\hat\sigma_\eta-\Delta\sigma)^2}
+{\dfrac{(1-\rho^2)+\rho^2\mu^*}{(\hat\sigma_\eta+\Delta\sigma)^3}
++
+\dfrac{\rho^2\mu^*}{(\hat\sigma_\eta-\Delta\sigma)^3}}.
+$$
+
+刊印的「当且仅当」把两个比较符号印成方向相反的 S 与 T，紧接着的三款把方向写明了：$\rho m/(1-\rho^2)<-M_1^{\mathrm{EP}}$ 时 $\partial\mathrm{EP}^*/\partial\Delta\sigma>0$，降低不透明降低溢价；大于该阈值时导数为负，降低不透明提高溢价。阈值左侧不透明者几乎买入全部股票，右侧 $1<D_O^*<1/\mu^*$，只买入较小头寸。
+
+$\rho m\ge 0$ 的前两段，$0\le\rho m<\rho^2\sigma_\varepsilon(\hat\sigma_\eta+\Delta\sigma)$，都有 $\partial\mathrm{EP}^*/\partial\Delta\sigma<0$：降低不透明减少不透明者，而他们本来只买较小头寸，总需求下降，正的溢价上升、价格下降。最后一段 $\rho m\ge\rho^2\sigma_\varepsilon(\hat\sigma_\eta+\Delta\sigma)$ 用 $M_2^{\mathrm{EP}}(\mu^*,\Delta\sigma)$，定义在式 (40) 之后：
+
+$$
+M_2^{\mathrm{EP}}(\mu^*,\Delta\sigma)
+=
+\frac{\rho^2}{1-\rho^2}\sigma_\varepsilon(\hat\sigma_\eta+\Delta\sigma)^3
+\left(
+\frac{(1-\rho^2)+\rho^2\mu^*}{(\hat\sigma_\eta-\Delta\sigma)^2}
++
+\frac{2(1-\rho^2)+\rho^2\mu^*}{(\hat\sigma_\eta+\Delta\sigma)^2}
+\right).
+$$
+
+$\rho m<M_2^{\mathrm{EP}}$ 时 $\partial\mathrm{EP}^*/\partial\Delta\sigma>0$，降低不透明降低溢价，此时不透明者只小幅净卖出，$1-\rho^2(1-\mu^*)\bigl(1+(\hat\sigma_\eta+\Delta\sigma)^2/(\hat\sigma_\eta-\Delta\sigma)^2\bigr)/(1-\rho^2)<D_O^*\le 1$。$\rho m>M_2^{\mathrm{EP}}$ 时导数为负，降低不透明提高溢价，不透明者大幅净卖出，$D_O^*$ 低于上述下界，透明者持有很大的多头。
+
+**命题 8**（第 5.2.2 节）。固定 $c$。对象是 $\mathrm{EP}^*$ 对 $\Delta\sigma$ 的导数。四个区间：
+
+- [1] $\rho m/(1-\rho^2)<-M_1^{\mathrm{EP}}(\mu^*,\Delta\sigma)$ 时，$\partial\mathrm{EP}^*/\partial\Delta\sigma>0$。降低不透明降低溢价，价格更接近价值。透明者做空、不持有或只持很小的多头，不透明者大量买入。
+- [2] $-M_1^{\mathrm{EP}}<\rho m/(1-\rho^2)<\rho^2\sigma_\varepsilon(\hat\sigma_\eta+\Delta\sigma)/(1-\rho^2)$ 时，$\partial\mathrm{EP}^*/\partial\Delta\sigma<0$。降低不透明提高溢价、压低价格。透明者小幅做多，不透明者小幅买入。
+- [3] $\rho^2\sigma_\varepsilon(\hat\sigma_\eta+\Delta\sigma)\le\rho m<M_2^{\mathrm{EP}}$ 时，$\partial\mathrm{EP}^*/\partial\Delta\sigma>0$。降低不透明降低溢价、抬高价格。不透明者小幅净卖出。
+- [4] $M_2^{\mathrm{EP}}<\rho m$ 时，$\partial\mathrm{EP}^*/\partial\Delta\sigma<0$。降低不透明提高溢价、压低价格。不透明者大幅净卖出。
+
+命题 8 前面的情形小结把最后一段的阈值印成 $M_2^{\mathrm{BF}}$，而推导和命题 8 用的是 $M_2^{\mathrm{EP}}$。$M_2^{\mathrm{BF}}$ 是命题 7 里决定 $\mu^*$ 导数的阈值，不是溢价导数的阈值。以命题 8 为准。
+
+### 命题 9：披露与福利
+
+第 5.2.3 节把福利对 $\Delta\sigma$ 的导数在每一类里算完。做空：$\partial\overline f/\partial\Delta\sigma>0$，因而
+
+$$
+\frac{\partial\mathrm{WEL}^*}{\partial\Delta\sigma}
+=
+\left(-1+\frac{\overline f}{\sigma_\varepsilon^2}\right)\frac{\partial\overline f}{\partial\Delta\sigma}<0.
+$$
+
+不交易：$\partial\overline f/\partial\Delta\sigma>0$，福利只含 $-\overline f$，导数同样为负。做多且 $\rho m<0$，以及 $\rho m\ge 0$ 的三段，正文都得到 $\partial\mathrm{WEL}^*/\partial\Delta\sigma<0$。作者的读法是：即使某一支里降低不透明会提高股权溢价，这个对福利不利的力量也被「价格更接近价值、交易机会或禀赋折扣改善」盖过。因此披露在他们算出的所有情形里都提高事前福利。
+
+**命题 9**（第 5.2.3 节）。固定 $c$，并设 $0<\mu^*<1$。对象是福利对模糊宽度的导数。结论：$\Delta\sigma$ 下降一致地提高福利，$\partial\mathrm{WEL}^*/\partial\Delta\sigma<0$。
+
+第 6 节把监管含义收成两句。提高信息获取成本降低不透明者比例并降低总福利；是否提高股权溢价要看命题 5，结论正文却写成溢价一律上升，与命题 5 的第二支冲突。降低市场不透明可以在不同的 $\rho m$ 区间里增加或减少不透明者、降低或提高股权溢价，但命题 9 说福利一律上升。因而在这个福利标准下，同时降低信息成本和降低不透明，比单独提高信息成本更说得通。这里的福利是透明者的确定性等值，不是两类人效用的加权和，也没有把 $c$ 的资源消耗单独写成社会成本项；$\mu$ 上升会提高这个指标，是因为价格和交易机会的改善进了透明者的事前效用。
+
+## 估计与经验
+
+本文没有估计、没有样本、没有校准，也没有图或数值表。附录 A1–A6 是命题 2–6 的证明和福利的闭式，不是数据附录。
+
+正文里唯一的具体百分数来自转述，不是本模型的解：第 5.2.1 节引用 Henderson 与 Pearson（2011），称一只零售结构化股权产品的价格几乎比公允价值高 8%。Coval、Jurek 与 Stafford（2009）只被说成「显著高估」，没有写出他们的样本期或幅度。这些句子用来给「$\rho m$ 很小、资产被极端高估」提供背景，不进入任何命题的假设。
+
+可以核对的数量关系都是符号和阈值，不是拟合值。例如命题 1 在类型不变时，$\partial\mathrm{EP}/\partial\Delta\sigma$ 在做空时为负、不交易时为 0、做多时为正；命题 6 的 $\partial\mathrm{WEL}^*/\partial\mu^*$ 在式 (33) 的四支里都为正；命题 9 的 $\partial\mathrm{WEL}^*/\partial\Delta\sigma$ 在第 5.2.3 节的各类里都为负。没有一组参数被代入这些式子算出溢价或福利的水平。
+
+## 文献谱系
+
+文献按它在论证里的位置分簇，不按年份罗列。
+
+**模型母体。** Easley、O’Hara 与 Yang（2014）提供市场结构、两类交易者、转换收益和以透明者确定性等值衡量的福利；本文改模糊的对象、保留惰性均衡，并把 $\rho$ 扩到全区间、$m$ 不必为 0。Zhang 与 Zhu（2016）被说成把透明者的模糊放在额外机会的期望收益上，是同一模板的另一支。Shi 与 Zhang 在正文作 2016、在参考文献作 2018，加入第三类不完全知情者；本文没有第三类。Grossman 与 Stiglitz（1980）是「信息有成本、价格部分揭示、获取信息的收益随知情者变多而下降」的参照；Hellwig（1980）、Diamond 与 Verrecchia（1981）是噪声理性预期里价格汇总信息的经典形式。本文在给定先验时，价格把 $\tilde\theta_O+\tilde\theta_T$ 完全写进 (4)，剩余风险只是 $\tilde\varepsilon$，所以不是他们那种由供给噪声造成的部分揭示。
+
+**模糊下的价格与参与。** Gilboa 与 Schmeidler（1989）是透明者的偏好。Dow 与 Werlang（1992）、Mukerji 与 Tallon（2003）提供投资组合惰性。Epstein 与 Schneider（2008）让投资者对信号精度持区间并用最坏精度评估，得到对坏消息反应更强；本文的区间加在额外机会的标准差上，不在信号精度上。Caskey（2009）用光滑模糊说明模糊厌恶者可能偏好加总信息、价格对公开信息反应不足。Condie 与 Ganguli（2009，2011a，2011b，2015）讨论模糊厌恶、惰性与部分揭示均衡是否还能存在；本文引用它们来支持「惰性可以阻止价格揭示信息」，但自己的价格函数 (4) 在每个先验下仍把私有信息写进价格。Illeditsch（2011）的模糊信息造成对消息敏感、对价格不敏感的惰性，并放大波动。Ui（2011）在 CARA–正态下把股权溢价拆成风险溢价和模糊溢价，并联系有限参与。Ju 与 Miao（2012）用递归模糊效用讨论脆弱信念。Watanabe（2015）让投资者对资产供给模糊。Ozsoylev 与 Werner（2011）把模糊连到市场深度和流动性。Mele 与 Sangiorgi（2015）说明厌恶不确定性时，降低风险的信息价值随知情者变多而下降，降低模糊的信息价值可以上升，从而获取信息可以是策略互补；命题 7 的小 $\rho m$ 和大 $\rho m$ 两支直接用这个对照，中等 $\rho m$ 则回到 Grossman–Stiglitz 式的免费搭乘。Huang、Zhang 与 Zhu（2017）是相关性模糊下的有限参与，被附注 2 当作惰性文献，不是本文的均衡。
+
+**理性预期均衡的技术文献。** Allen 与 Jordan（1998）是均衡存在性的综述，只作背景。Breon-Drish（2010，2015）放松基本面与供给的联合正态，并给出连续均衡的存在与唯一性条件；本文仍用正态，没有用他们的构造。Vives（2014）讨论大型市场里完全揭示悖论。Banerjee 与 Green（2015）让一部分投资者不确定别人是在交易信息还是噪声，价格对消息非线性、不对称。Rahi 与 Zigrand（2015）给出包含 CARA–正态传统的竞争性理性预期框架。这些文章说明本文自居的方法论位置，证明本身是第 3.3 节的逐情形出清，不是引用他们的定理。
+
+**信息获取是战略替代还是互补。** Barlevy 与 Veronesi（2000）声称知情者变多可能使价格更难读；Chamley（2008）指出该文信息价值的表达式有误，用正确表达式后他们的例子里学习仍是战略替代。正文一处把 Chamley 印成 Champley。Garcia 与 Vanden（2009）把知情者设立基金当作出售信息，基金规模由信息获取内生。Van Nieuwerburgh 与 Veldkamp（2010）讨论信息获取与投资不足分散。Goldstein 与 Yang（2015）说明信息多样性提高价格信息含量，知情者的规模和构成都重要。Colombo、Femminis 与 Pavan（2014）、Caplin 与 Dean（2015）、Huang（2015，期权市场对信息获取的影响）只出现在引言的名单里，不进入均衡。本文的 $B(\mu)$ 严格递减，所以在 $\Delta\sigma$ 固定时获取信息是战略替代；$\Delta\sigma$ 内生地改变 $\mu^*$ 时，命题 7 允许互补。
+
+**决策论对照，用来划定惰性。** Schmeidler（1989）的 Choquet 期望效用和 Simonsen 与 Werlang（1991）的次可加概率被用来说明哪些偏好产生惰性。光滑模糊、变分偏好和 Hansen–Sargent 稳健控制被用来说明哪些偏好不产生惰性。Knight（1921）只在引言里区分风险与模糊。
+
+**把两类人说成个人与机构的经验文献，不提供识别。** Hsieh 与 Klenow（2009）说明资源误配可以造成中印相对美国的全要素生产率差距，用来动机「信息不对称有总产出成本」，本文没有工厂数据。Holland 与 Doran（1998）支持机构在公司特定信息上占优。Kaniel、Saar 与 Titman（2008）以及 Kaniel、Liu、Saar 与 Titman（2012）被脚注用来承认个人投资者有时是知情的，模型仍把透明者写成只有公共信息。Kyle（1985）和 Black（1986）是「把个人当成噪声交易者」的对照；本文的透明者不是噪声交易者，他们的零阿尔法来自只交易债券和股票。Khwaja 与 Mian（2011）只提供引言里「市场要在不确定性与报酬之间平衡」一句。
+
+## 明确不覆盖
+
+模型是一期、一种股票、一种债券、连续统事前相同的交易者，供给人均为一股，无风险利率外生为 0，绝对风险厌恶外生为 1。没有跨期学习，没有生产，没有卖空约束；做空在类型 [1] 是均衡行为。
+
+模糊只加在额外机会收益的标准差上，且区间关于真值对称。透明者不对 $m$、不对 $\rho$、不对 $\tilde v$ 的均值、也不对别人的策略系数持有区间。不透明者在交易阶段使用单一的 $\sigma_\eta$，但事前价值仍对该参数取最小，并不是用真实分布取期望。
+
+给定一个先验，价格函数 (4) 把 $\tilde\theta_O+\tilde\theta_T$ 完全写进价格，条件方差恒为 $\sigma_\varepsilon^2$。因此本文不处理供给噪声造成的部分揭示，也不处理「价格对知情者的私有信息完全不敏感」的极端。惰性来自透明者对溢价区间的最大最小，不是来自交易限制。
+
+福利是透明者事前效用的确定性等值，减去与配置无关的常数 $v-\tfrac12(\sigma_{\theta O}^2+\sigma_{\theta T}^2)$。它不是不透明者与透明者的人口加权效用，也没有把总的信息支出 $\mu c$ 写成单独的社会资源损失。命题 6 说 $\mu^*$ 上升提高这个指标，不能直接读成「知情者越多、扣除全部信息成本后的社会剩余越大」。
+
+命题 4 的唯一性是 $B$ 严格递减时 $B(\mu)=c$ 的唯一根。第 2.1 节关于光滑模糊和多重均衡的那一句没有证明。命题 7–9 都是在均衡类型和 $\rho m$ 区间内部求导；$\Delta\sigma$ 的大变化会切换类型，导数符号不能跨过阈值外推。没有存在性以外的全局比较静态定理。
+
+没有数据、没有工具变量、没有结构估计。结构化产品高估的 8% 是 Henderson 与 Pearson（2011）的结果。监管句子是在这个福利定义下的模型比较，不是对某次披露改革或对冲基金监管的评估。
+
+## 阅读路径
+
+先读第 2 节的 (1)、(4) 和标准差区间，确认模糊不进条件方差、只进溢价的最坏端点。再读第 3.2 节的 (6)、(7)，分清做空用 $\overline f$、做多用 $\underline f$。定理 1 的三类和附注 3 的持仓是后面所有导数的索引：先看 $\rho m/(1-\rho^2)$ 落在哪一段，再看 $D_O^*$ 大于 1 还是小于 1。
+
+命题 1 是 $\mu$ 外生时的溢价。命题 2 独立，只说明净财富为正时阿尔法的符号。第 4 节可以只抓命题 3 的单调性和命题 4 的唯一内点，式 (30) 的六支不必逐项展开，除非要核对某个 $\rho m$ 区间的 $\overline c-\underline c$。
+
+第 5.1 节先读「$B$ 不含 $c$ 所以 $c$ 上升则 $\mu^*$ 下降」，再读命题 5 的两支和命题 6。不要用第 6 节「溢价一律上升」代替命题 5。第 5.2 节先读命题 7 后面的三段文字（$\rho m$ 小、中、大），再回到命题 7、8 的阈值；命题 9 是披露比较里唯一不分支的结论。附录只在要核对阿尔法平方项、转换收益的最小值或 $\partial\mathrm{WEL}^*/\partial\mu^*>0$ 时再翻。
+
+## 术语对照
+
+| 中文 | English |
+|---|---|
+| 模糊厌恶 | ambiguity aversion |
+| 信息获取成本 | information acquisition cost |
+| 市场不透明 | market opacity |
+| 透明交易者 | transparent trader |
+| 不透明交易者 | opaque trader |
+| 额外投资机会 | extra investment opportunities |
+| 最大最小期望效用 | maxmin expected utility |
+| 多重先验 | multiple priors |
+| 理性预期均衡 | rational expectations equilibrium |
+| 股权溢价 | equity premium |
+| 投资组合惰性 | portfolio inertia |
+| 转换收益 | switching benefit |
+| 福利函数 | welfare function |
+| 常绝对风险厌恶 | constant absolute risk aversion |
+| 有效风险容忍系数 | effective risk tolerance coefficient |
+| 资本资产定价模型 | capital asset pricing model |
+| 市场出清 | market clearing |
+| 披露 | disclosure |
+| 策略互补 / 策略替代 | strategic complement / strategic substitute |
+| 免费搭乘 | free-ride |
+
+术语表目前没有上表这些词。本文专用、不必先写入术语表的还有：类型 [1][2][3] 均衡，感知溢价 $f(\sigma_\eta)$，模糊宽度 $\Delta\sigma$，以及阈值函数 $M_1^{\mathrm{BF}}$、$M_2^{\mathrm{BF}}$、$M_1^{\mathrm{EP}}$、$M_2^{\mathrm{EP}}$。
+
+## 来源定位
+
+笔记依据 `papers/he-2020-ambiguity-aversion-information-acquisition-and.pdf`，共 67 页。价值与价格：(1)、(4)、(8)。不透明者需求 (3)，透明者目标 (6) 与需求 (7)。三类均衡是定理 1 的 (19)–(21)，持仓在附注 3。外生 $\mu$ 下的溢价是 (22)、(23) 与命题 1。阿尔法在第 3.5 节和附录 A1，命题 2。转换收益 (28)–(30)，命题 3（附录 A2）与命题 4（附录 A3）。信息成本的比较是第 5.1 节、命题 5（附录 A4）与命题 6（附录 A5 的福利闭式、附录 A6）。披露的比较是第 5.2 节的 (34)–(40) 与命题 7–9。结论在第 6 节。
+
+勘注集中在这里，正文对应处只保留结论、不重复排印过程。式 (6)、(7) 的上下端点以期刊页 275–277 的版面为准：做空用最大溢价，做多用最小溢价。第 3.5 节把无风险利率说成正规化成 1，第 2 节写的是债券价值为 1、收益率为 0。命题 4 的正文漏了附录 A3 里 $\rho m=0$ 和 $\rho m=\rho^2\sigma_\varepsilon\overline\sigma_T$ 时区间长度对 $\Delta\sigma$ 的导数为 0。命题 8 之前的情形 3.2.3 把溢价阈值印成 $M_2^{\mathrm{BF}}$，命题本身用 $M_2^{\mathrm{EP}}$。比较符号 S 是缺失字形，方向由紧随的分情形给出。Shi 与 Zhang 正文作 2016、参考文献作 2018。结论把 Gilboa 与 Schmeidler 印成 Smeidler。引言和第 6 节写提高信息成本一律提高股权溢价，与命题 5 的第二支不一致。参考文献里 Mele 与 Sangiorgi（2015）的卷次印成 28、页 1533–1567，正文只按 2015 年引用。

@@ -1,0 +1,388 @@
+---
+title: "收入不确定下的最优税收"
+subtitle: "Dai, Annals of Economics and Finance (2011)"
+description: "个人按前景理论、政府按期望效用，在外生参照收入下给出非线性税的一阶方法充分条件。条件打算把 Oswald、Tuomala 的效用相互依赖接到收入风险上，并把 Kanbur、Pirttila、Tuomala 的可分价值函数扩到含收入与努力交叉项的情形；全文没有边际税率的数值。"
+date: 2011-05-01
+categories: [AEF2011, 最优税收, 前景理论]
+paper-id: dai-2011-optimal-taxation-under-income-uncertainty
+lang: zh-CN
+---
+
+## 导览
+
+| 项目 | 内容 |
+|---|---|
+| 作者 | Xianhua Dai 一人。School of Law and Business, Wuhan Institute of Technology, 430205, P. R. China。电邮 `xhrdai@gmail.com`。首页标题后没有星号。后页也没有星号脚注。致谢单独成第 5 节，不是星号所指的内容 |
+| 出处 | *Annals of Economics and Finance*，第 12 卷第 1 期，期刊页 121–138。首页刊头印 `ANNALS OF ECONOMICS AND FINANCE 12-1, 121–138 (2011)`。刊头的 `12-1` 与官方第 12 卷第 1 期一致，没有卷期冲突。版权行印 `1529-7373/2011`。运行页眉是 *OPTIMAL TAXATION UNDER INCOME UNCERTAINTY* 与 *XIANHUA DAI* |
+| 书目题名 | 印出的英文标题是 *Optimal Taxation under Income Uncertainty*。与目录字符串一致。paper-id 不改 |
+| DOI | 官方记录未见 DOI。页 121 下方的 `1529-7373/2011` 是刊号片段，不是 DOI。原文 URL：<http://aeconf.com/Articles/May2011/aef120108.pdf> |
+| 日期 | 2011 年 5 月（YAML 记该月 1 日；日未知。URL 路径为 `May2011`。PDF 元数据的 CreationDate 是 2011-05-14，是排版日期，不是发行日） |
+| 页数 | 18（`pdfinfo`；与期刊页 121–138 的页数一致） |
+| 分类号 | 关键词：Optimal taxation; Income uncertainty; Moral hazard; Expected utility theory; Prospect theory; Risk aversion; Loss aversion。JEL：D81、H21 |
+
+本文是道德风险（moral hazard）下的非线性税，不是技能筛选，也没有估计。事前相同的人选择努力，毛收入随努力随机实现。个人用前景理论（prospect theory, PT）评估税后收入相对外生参照收入的偏离，政府用期望效用理论（expected utility theory, EUT）评估同一个偏离。第 3 节的定理 1 给出一阶方法（first-order approach, FOA）对放松规划成立的充分条件，并写出边际税率（marginal tax rate, MTR）。可分时交叉项消失，作者说公式退回 Kanbur、Pirttila and Tuomala（2008）；损失域上的可分情形又被说成一阶方法无效。全文没有表、图或数值。
+
+这位 Xianhua Dai 不是 `notes/dai-2012-stochastic-versions-of-turnpike-theorems-in-the.qmd` 的 Darong Dai，不是 `notes/dai-2016-the-impact-of-internet-sales-tax-in-a-search.qmd` 与 `notes/dai-2025-labor-market-implications-of-pension-reform.qmd` 的 Tiantian Dai，也不是 `notes/dai-2022-an-analytical-case-study-of-government-policy.qmd` 的 Hongwei Dai。`dai-2020` 与 `dai-2026` 的英文名是 Darong Dai，单位和电邮都不是武汉工程大学的 `xhrdai@gmail.com`。这几篇不合并。参考文献里的 Dai（2010）是作者自己的拍卖会议论文，不是上述任何一篇。
+
+姓名拼写以印本为准。摘要、正文和参考文献都写 Kanbur, Pirttila, and Tuomala，Pirttila 没有分音符。参考文献写全名 Jukka Pirttila。摘要和正文把 Camerer 的合作者写成 Lowenstein，参考文献写成 Loewenstein。Ljunqvist 在正文和参考文献里都少一个 g。Atkinson and Stiglitz 的刊名和书名都印成 Pubic Economics。这些不另造一条文献。
+
+下面几处会改变“推广了谁”能不能按摘要来读。后文展开，这里只作索引。
+
+1. 摘要把 Oswald（1983）和 Tuomala（1990）放在“没有效用相互依赖的常规设定”里，并说本文把他们推广到带有效用相互依赖的最优税收。第 1 节和第 4 节的写法相反：这两篇是没有收入不确定、但带有效用相互依赖（嫉妒）的常规模型，本文是在收入不确定下重做相互依赖。参考文献中 Oswald 的题名是利他、嫉妒与最优非线性税，与第 1 节一致，与摘要那半句不一致。
+2. 相互依赖在模型里只是参照收入 \(\bar x\) 的口头来源。拉格朗日明确把 \(\bar x\) 当成外生。规划里没有别人的平均结果，也没有习惯存量。
+3. Kanbur、Pirttila and Tuomala（2008）的可分结果是：一阶方法的充分条件，以及低收入上的最优边际税率在前景理论下倾向于低于期望效用。本文只接前一半，而且只在交叉导数为零时说公式退化。后一半没有重算。第 4 节把边际税率如何随风险厌恶或损失厌恶改变留成未解。
+4. 引言用“从高技能转向低技能”描述税收目的。第 2 节的规划没有技能分布。收入差来自给定努力下的抽签，预算是期望税收为零。这是保险，不是米尔利斯式的技能再分配。
+5. 引言说个人对损失比收益更敏感。假设 4 只规定收益域凹、损失域凸、参照点上二阶导为零，没有写出参照点两侧一阶导的跳跃。目标（10）对客观密度 \(f\) 积分，没有概率加权。
+
+## 问题与模型
+
+### 第 1 节：两条文献，以及参照点从哪里来
+
+第 1 节先把收入不确定下的最优税收放进委托–代理。政府是委托人，事前相同、技能不被他人观察到的个人是代理人，政府能用税收，代理人的效用在收入不确定下随机依赖于努力。点名的是 Mirrlees（1971, 1974, 1976）、Atkinson and Stiglitz（1976, 1980）和 Golosov、Kocherlakota and Tsyvinski（2003）。紧接着的目的句仍是米尔利斯的：在只能观察收入、不能观察技能时，把资源从高技能有效地转向低技能。这句和第 2 节的信息结构不是同一个问题。第 2 节写明，收入差不来自先天技能，而来自任一给定努力水平下的随机实现；政府和个人看到同一个 \((z,y)\) 分布。
+
+期望效用被写成收益、发生概率和风险厌恶的函数。前景理论作为替代，依赖结果相对参照点的偏离，而不是结果的绝对水平，并且个人是损失厌恶的。引文是 Kahneman and Tversky（1979）和 Tversky and Kahneman（1992），经验支持再引 Kahneman and Tversky（1979）与 Camerer and Lowenstein（2003）。Maskin and Riley（1984）和 Dai（2010）被放在“前景理论用到别处、例如有效拍卖”。参考文献里 Maskin and Riley 的题目是风险厌恶买方的最优拍卖，不是前景理论。
+
+作者要做的是：在上述经验共识下把前景理论的元素放进收入不确定的税收，得到收入与努力上一般价值函数的一阶方法充分条件。参照收入由什么决定被当成前景理论的关键。一种可能是拿自己的事后结果和别人结果的均值比，这被说成接近没有收入不确定时的效用相互依赖或嫉妒，即 Oswald（1983）和 Tuomala（1990）。本文因此声称在收入不确定下分析效用相互依赖，从而推广 Kanbur、Pirttila and Tuomala（2008）。若参照点是过去的消费，则 Kanbur 等（2008）和本文都会像习惯形成，例子是 Ljunqvist and Uhlig（2000）与 Carroll、Overland and Weil（2000）。后文没有把 \(\bar x\) 写成滞后消费或别人的均值，这两句都停留在动机。
+
+Kanbur、Pirttila and Tuomala（2008）的角色在第 1 节被说清楚：个人按前景理论行动时，他们给出收入与努力可分函数的一阶方法充分条件，并发现低收入上的最优边际税率在前景理论下倾向于低于期望效用。本文要构造非线性税的帕累托规划，把充分条件扩到包括不可分函数，然后再检查“个人用前景理论、政府用期望效用”这一组合。这后一步就是第 2 节的维持假设，不是另一组对照计算。
+
+行为公共经济学被用来定位：个人偏好与社会偏好不同。O’Donoghue and Rabin（2003）是对有害品的家长式税收，Sheshinski（2003）是限制有缺陷的个人选择可以改进福利，Kanbur、Pirttila and Tuomala（2006）是非福利主义最优税收。这三篇不进入第 3 节的公式。
+
+### 第 2 节：密度、参照收入和两套价值函数
+
+个人按前景理论决策，政府按期望效用决策。前景理论的价值函数定义在相对参照点的偏离上，收益侧一般凹、损失侧一般凸，损失侧比收益侧更陡（Kahneman and Tversky, 1979）。形式假设没有把“更陡”写成一阶导。
+
+毛收入 \(z\) 随机依赖于努力 \(y\)。\(f(z,y)\) 与 \(F(z,y)\) 是给定努力时收入的密度和分布。写法比照 Kanbur、Pirttila and Tuomala（2008）。
+
+**假设 1。** 对象是 \(f\) 与 \(F\)。对一切 \(z\)、\(y\)，\(f(z,y)>0\)，\(\int f(z,y)\,dz=1\)，且 \(F(z,y)>0\)。
+
+**假设 2。** \(f\) 与 \(F\) 对每个收入和努力二次连续可微，并且 \(F_{yy}(z,y)>0\)。\(F_{yy}>0\) 被称作分布函数凸性条件（convexity of the distribution function condition, CDFC），出处是 Mirrlees（1976）、Rogerson（1985）、Jewitt（1988）、Alvi（1997）。
+
+似然比（likelihood ratio）定义为
+
+\[
+g(z,y)=\frac{f_y(z,y)}{f(z,y)}.
+\]
+
+**假设 3。** \(\partial g(z,y)/\partial z>0\)。这被称作单调似然比条件（monotone likelihood ratio condition, MLRC），出处与分布函数凸性条件相同。假设 3 没有给 \(g\) 本身的符号。低 \(z\) 上 \(f_y/f\) 可以为负。
+
+税后收入 \(x=z-T(z)\)。\(\bar x\) 是个人的外生参照收入。已实现偏离是 \(\tilde x=x-\bar x\)。参照可以来自历史，也可以来自与他人比较。后文的数学只用外生这一个性质。
+
+个人被说成对收入和努力是风险厌恶的，价值又依赖于收益和损失，并且对损失比对收益更损失厌恶。价值函数 \(e(x-\bar x,y)\) 的曲率是假设 4。正文在这里把损失域的凸性仍叫成风险厌恶；凸性是损失域上的风险喜爱。勘注只记下这个用词，不改假设 4 的不等式。
+
+**假设 4。** 对象是 \(e(\tilde x,y)\) 对 \(\tilde x\) 的导数。
+
+\[
+\frac{\partial e}{\partial\tilde x}>0,
+\]
+
+\[
+\frac{\partial^2 e}{\partial\tilde x^2}>0\quad(\forall x<\bar x),\qquad
+\frac{\partial^2 e}{\partial\tilde x^2}=0\quad(x=\bar x),\qquad
+\frac{\partial^2 e}{\partial\tilde x^2}<0\quad(\forall x>\bar x).
+\]
+
+式（1）–（4）就是这四行。收益域凹、损失域凸，参照点上二阶导为零。
+
+收入与努力可加可分时，努力的单位选合适之后可以写成 \(e(x-\bar x,y)=\tilde e(x-\bar x)-y\)，而不损失一般性。这一阶段不设努力的参照点：作者认为努力参照点不能沿可加可分的价值函数改变工作方式，一般不可分写法更复杂，例子是 Alvi（1997）。因为少干或多干相对参照努力都可能带来损失，本文把参照点只放在收入上。
+
+**假设 5。** 为了数学上简单，并使一阶方法至少在参照收入以上、包括不可分价值函数时能用：
+
+\[
+\frac{\partial e(\tilde x,y)}{\partial y}<0,\qquad
+\frac{\partial^2 e(\tilde x,y)}{\partial\tilde x\,\partial y}\ge 0.
+\]
+
+式（5）、（6）。努力的边际价值为负；税后偏离上升不会使努力的边际痛苦加重。后一句是交叉偏导非负，不是可分情形的性质。可分时这个交叉偏导是零。
+
+个人损失厌恶的程度定义为曲率比
+
+\[
+\delta_e=\frac{\partial^2 e(\tilde x,y)/\partial\tilde x^2}{\partial e(\tilde x,y)/\partial\tilde x}.
+\]
+
+损失域上 \(\delta_e>0\)，收益域上 \(\delta_e<0\)。它是带符号的曲率，不是 Kahneman–Tversky 那个衡量损失侧斜率比收益侧更陡的系数。后文仍把 \(\delta_e\) 叫成损失厌恶。
+
+**假设 6。** 按作者所说的经验事实：
+
+\[
+\frac{\partial\delta_e}{\partial y}>0\ (x<\bar x),\qquad
+\frac{\partial\delta_e}{\partial y}=0\ (x=\bar x),\qquad
+\frac{\partial\delta_e}{\partial y}<0\ (x>\bar x).
+\]
+
+式（7）–（9）。
+
+个人选努力以最大化价值的期望，式（10）：\(\int e(x-\bar x,y)f(z,y)\,dz\)。
+
+**假设 7。** 式（11）：\(y\in\arg\max_t\int e(x-\bar x,t)f(z,t)\,dz\)。
+
+**假设 8。** 人口足够大、状态独立同分布时，预算是式（12）：\(\int(z-x)f(z,y)\,dz=0\)。因为 \(z-x=T(z)\)，这是期望税收为零，没有正的收入要求。
+
+在式（11）和式（12）下，政府最大化式（13）：\(\int v(x-\bar x)f(z,y)\,dz\)。政府的载体也是 \(\tilde x\)，不是绝对消费。函数形式仍是对客观密度取期望，所以作者把它叫期望效用；损失厌恶没有安在政府身上。
+
+**假设 9。** 式（14）、（15）：\(dv(\tilde x)/d\tilde x>0\)，\(d^2v(\tilde x)/d\tilde x^2\le 0\)。政府在参照点两侧都是弱凹的。后文引理的证明把二阶导写成严格小于零。
+
+政府可以使用非线性税。一段重复了“从高技能到低技能”的目的句，然后定义：若没有另一种税收使政府和个人都得到更高的期望价值，则该税收帕累托最优。紧接着的正式规划只最大化政府的期望价值。个人的期望价值不在目标里，也没有参与约束。
+
+**定义 2.1。** 税收 \(T\) 是帕累托最优的，若它解
+
+\[
+\max_T\int v(x-\bar x)f(z,y)\,dz
+\]
+
+受约束于式（17）的预算 \(\int(z-x)f\,dz=0\)，以及式（18）的个人最优努力。式（16）是目标。
+
+**定义 2.2。** 规划（16）–（18）称为帕累托优化规划。后文有时称为未放松规划。
+
+激励约束（19）是一整族约束：对每个努力 \(t\)，式（20）要求 \(y\) 的期望价值不低于 \(t\)。若能把（19）换成激励相容个人的驻点条件
+
+\[
+\int\bigl[e_y(x-\bar x,y)f(z,y)+e(x-\bar x,y)f_y(z,y)\bigr]dz=0,
+\]
+
+即式（21），就可以用一阶方法计算。\(e_y\) 与 \(f_y\) 是对第二个自变量 \(y\) 的偏导。用（21）代替（19）会扩大约束集，因为收进来的是全部驻点，不只是全局最大。得到的规划（22）–（24）称为放松规划。
+
+**定义 2.3。** 放松后的帕累托优化规划是：目标仍是式（22），即（16）；预算是式（23），即（17）；激励约束换成式（24），即（21）。
+
+## 识别或主要命题
+
+第 3 节先说明，即使在期望效用下，未放松规划与放松规划的解也不必相同。Mirrlees（1975, 1976, 1997）、Rogerson（1985）、Jewitt（1988）和 Alvi（1997）被用来支持这一点。放松规划的必要条件甚至可以不是未放松规划的必要条件。一阶方法会给出局部而非全局最优（Mirrlees, 1975, 1997）。期望效用里可分效用的充分条件是单调似然比和分布函数凸性，但即使在期望效用、可分效用下也还没有充分必要条件。因此在前景理论里处理含不可分价值函数的帕累托规划被说成困难所在。参考文献中的 Mirrlees（1975, 1999）是 1999 年发表的道德风险笔记；正文的 1997 是另一条，诺贝尔演讲。两处年份不是同一篇文章。
+
+乘数 \(\lambda\) 给预算（23），\(\alpha\) 给激励一阶条件（24）。拉格朗日是式（25）：
+
+\[
+\mathcal L=\int\Bigl\{v(\tilde x)f+\alpha\Bigl[e_y f+e\,f_y\Bigr]+\lambda(z-x)f\Bigr\}dz.
+\]
+
+\(\bar x\) 外生时，它依赖于 \(T\)、\(y\)、\(\lambda\)、\(\alpha\)。对 \(x\) 逐点求导，并用 \(g=f_y/f\)，得到式（26）：
+
+\[
+\frac{dv}{d\tilde x}+\alpha g\frac{\partial e}{\partial\tilde x}+\alpha\frac{\partial^2 e}{\partial\tilde x\,\partial y}=\lambda.
+\]
+
+这一步的理由是：对税后收入求导时，\(\alpha e f_y\) 贡献 \(\alpha e_{\tilde x}f_y\)，除以 \(f\) 之后成为 \(\alpha g e_{\tilde x}\)；\(\alpha e_y f\) 贡献交叉导数 \(\alpha e_{y\tilde x}\)。两边除以 \(v'\) 得到式（27）：
+
+\[
+1+\alpha g\frac{e_{\tilde x}}{v'}+\alpha\frac{e_{\tilde x y}}{v'}=\frac{\lambda}{v'}.
+\]
+
+**引理 1。** 假设沿用式（27），\(\lambda\) 不随 \(z\) 变。对象是政府效用 \(v(\tilde x)\) 与 \(1/v'\)、以及似然比加权的个人边际价值之间的协方差。结论是式（28）：
+
+\[
+\operatorname{Cov}\Bigl(v,\frac{1}{v'}\Bigr)
+=\frac{\alpha}{\lambda}\Biggl[
+\operatorname{Cov}\Bigl(v,\,g\frac{e_{\tilde x}}{v'}\Bigr)
++\operatorname{Cov}\Bigl(v,\,\frac{e_{y\tilde x}}{v'}\Bigr)
+\Biggr].
+\]
+
+证明把（27）除以 \(\lambda\)，乘上 \(f\)，在支集 \([\underline z,\bar z]\) 上积分，再用（27）把被积函数换成与均值的偏离，从而写成协方差。式（31）是整理后的同一恒等式。这里的非机械步骤只是：\(\lambda\) 提出之后，左边 \(\operatorname{Cov}(v,1/v')\) 的符号由假设 9 的凹性决定，右边则把 \(\alpha/\lambda\) 和两个渠道绑在一起。可分时第二项为零，见推论 1。
+
+**推论 1。** 对象是可分价值函数 \(e(x-\bar x,y)=\tilde e(x-\bar x)-y\)。此时式（33）是 \(\partial e/\partial y=-1\)，式（34）是 \(\partial^2 e/(\partial y\,\partial\tilde x)=0\)。代入引理 1，第二项协方差消失，式（32）只剩似然比那一项，前面仍有 \(\alpha/\lambda\)。
+
+**引理 2。** 对象是激励乘数 \(\alpha\)。结论：\(x<\bar x\) 时 \(\alpha>0\) 平凡成立；\(x>\bar x\) 时，若政府风险厌恶与个人损失厌恶的某个组合小于 \(-dv/d\tilde x\)，则 \(\alpha>0\) 也成立。
+
+证明先把式（26）除以 \(\partial e/\partial\tilde x\)，乘 \(f\) 再积分，得到式（35），然后说插入引理 1 的 \(\lambda\) 并重排，得到协方差恒等式（36）–（39）。凹性被用来得到式（40）：\(\operatorname{Cov}(v,1/v')>0\)。这里证明把假设 9 的 \(v''\le 0\) 写成 \(v''<0\)。
+
+损失厌恶和后来才出现的政府曲率在这一证明里已经使用。\(\delta_e\) 有定义。\(\delta_v\) 没有定义行；它到引理 4 的证明里才被写成 \(v''=-\delta_v v'\)，也就是政府的绝对风险厌恶 \(-v''/v'\)。式（41）在 \(x>\bar x\) 上把三阶交叉导数
+
+\[
+\frac{\partial^3 e}{\partial\tilde x^2\partial y}
+=\frac{\partial\delta_e}{\partial y}\frac{\partial e}{\partial\tilde x}+\delta_e\frac{\partial^2 e}{\partial\tilde x\,\partial y}
+\]
+
+判成 \(\le 0\)。式（42）是引理 2 那句“组合”的显示形式：
+
+\[
+v(\tilde x)\,\delta_v(\tilde x)+v(\tilde x)\,\delta_e(\tilde x,y)<-\frac{dv}{d\tilde x}.
+\]
+
+\(x<\bar x\) 时同一三阶导数被判成 \(\ge 0\)，式（43）；组合不等式反向为式（44），并被说成平凡大于 \(-v'\)。两种情形都推出式（45）大于式（46），因而 \(\alpha>0\)。
+
+勘注：式（42）和（44）的左边是效用水平乘曲率，右边是边际效用。两边量纲不同。不能把它们读成已经化简的阿罗–普拉特比较。引理的口头结论与印出的（42）一致，所以口头结论带着同一个问题。
+
+**引理 3。** 对象是已实现偏离对毛收入的导数 \(d\tilde x/dz\)。把式（26）对 \(z\) 求导并整理，得到式（47）：
+
+\[
+\frac{d\tilde x}{dz}
+=-\frac{\alpha\,(\partial g/\partial z)\,(\partial e/\partial\tilde x)}
+{\alpha\,\partial^3 e/(\partial\tilde x^2\partial y)+d^2v/d\tilde x^2+\alpha g\,\partial^2 e/\partial\tilde x^2}.
+\]
+
+证明是式（48）到（49），与（47）相同。求导时 \(g\) 通过毛收入 \(z\) 进入，\(\tilde x\) 通过税后日程进入，所以分子是 \(\partial g/\partial z\) 而不是 \(\partial g/\partial\tilde x\)。分母里的三阶项 \(\partial^3 e/(\partial\tilde x^2\partial y)\) 只在收入与努力不可分时存在。这是相对可分公式多出来的一项。
+
+**推论 2。** 可分时式（51）是 \(\partial^3 e/(\partial\tilde x^2\partial y)=0\)。代入（47）得到式（50）：分母只剩 \(v''+\alpha g\,\partial^2 e/\partial\tilde x^2\)，分子不变。
+
+**引理 4。** 对象仍是 \(d\tilde x/dz\)。结论是式（52）：\(x>\bar x\) 时 \(d\tilde x/dz>0\) 平凡成立；\(x<\bar x\) 时，若政府的风险厌恶充分压过个人损失厌恶与其对努力的偏导的组合，则 \(d\tilde x/dz>0\)。
+
+证明把引理 3 重写成式（54）。用到的恒等式是 \(v''=-\delta_v v'\)、\(\partial^2 e/\partial\tilde x^2=\delta_e\partial e/\partial\tilde x\)，以及三阶导数按 \(\delta_e\) 的乘积规则展开，再加上式（26）。分子是 \(\alpha(\partial g/\partial z)(\partial e/\partial\tilde x)\)。分母是
+
+\[
+\delta_v\frac{dv}{d\tilde x}-\delta_e\Bigl(\lambda-\frac{dv}{d\tilde x}\Bigr)-\alpha\frac{\partial\delta_e}{\partial y}\frac{\partial e}{\partial\tilde x}.
+\]
+
+假设 3、4、9 给出 \(\partial g/\partial z>0\)、\(e_{\tilde x}>0\)、\(v'>0\)。证明接着说，由式（26）和引理 2 的 \(\alpha>0\) 就有式（58）：\(\lambda-v'>0\)。这一步并不一般地成立。式（26）只给出 \(\lambda-v'=\alpha(g e_{\tilde x}+e_{\tilde x y})\)。\(\alpha>0\) 且 \(e_{\tilde x y}\ge 0\) 还不够，因为假设 3 允许 \(g\) 为负，负的似然比可以压过交叉项。勘注：式（58）多写了一步。
+
+在接受式（58）的前提下，收益域 \(x>\bar x\) 有 \(\delta_e<0\)、\(\partial\delta_e/\partial y<0\)、\(\delta_v>0\)，分母三项都使 \(d\tilde x/dz>0\)，所以说成平凡。损失域 \(x<\bar x\) 有 \(\delta_e>0\)、\(\partial\delta_e/\partial y>0\)，后两项把分母往下拉。单调性需要式（60）：
+
+\[
+\delta_v(\tilde x)\frac{dv}{d\tilde x}
+-\delta_e(\tilde x,y)\Bigl(\lambda-\frac{dv}{d\tilde x}\Bigr)
+-\alpha\frac{\partial\delta_e}{\partial y}\frac{\partial e}{\partial\tilde x}>0.
+\]
+
+印本把第一项的 \(dv/d\tilde x\) 写成 \(dv(\tilde x,y)/d\tilde x\)。\(v\) 的自变量里没有 \(y\)。条件的内容是政府的风险厌恶项必须盖过损失域上为正的 \(\delta_e\) 和 \(\partial\delta_e/\partial y\)。这就是定理 1 在 \(x<\bar x\) 上写出的那一句。
+
+**引理 5。** 对象是 \(\alpha/\lambda\)。结论分两款。（1）\(x<\bar x\) 时 \(\alpha/\lambda>0\) 平凡成立。（2）\(x>\bar x\) 时，若政府风险厌恶充分压过“损失厌恶与对努力的偏导”的组合，并且压过“损失厌恶与 \(\partial g/\partial\tilde x\)”的组合，则 \(\alpha/\lambda>0\)。
+
+证明又用 \(\operatorname{Cov}(v,1/v')>0\)。损失域上，由 \(v'>0\)、\(e_{\tilde x}>0\)、\(\delta_e>0\)、\(\delta_v>0\) 写出式（63）：
+
+\[
+\frac{\partial g}{\partial\tilde x}+g\delta_e+g\delta_v>0,
+\]
+
+于是 \(v\) 与 \(g e_{\tilde x}/v'\) 同向协变，该协方差为正。收益域上 \(\delta_e<0\)，同一不等式要靠风险厌恶压过损失厌恶和 \(\partial g/\partial\tilde x\)，即式（64），协方差才为正。交叉项同样处理：损失域上式（65）
+
+\[
+\frac{\partial\delta_e}{\partial y}\frac{\partial e}{\partial\tilde x}
++\delta_e\frac{\partial^2 e}{\partial\tilde x\,\partial y}
++\delta_v\frac{\partial^2 e}{\partial\tilde x\,\partial y}>0
+\]
+
+被说成平凡，从而 \(v\) 与 \(e_{\tilde x y}/v'\) 的协方差为正；收益域上要式（66）这同一个组合为正，才有这个协方差。再按引理 1，两个协方差之和为正就推出 \(\alpha/\lambda>0\)。损失域因此被说成平凡；收益域要把上面两道压过条件都放上。
+
+勘注有两处。第一，式（63）、（64）里的导数是 \(\partial g/\partial\tilde x\)。\(g\) 在定义里是 \((z,y)\) 的函数，引理 3 用的是 \(\partial g/\partial z\)。正文没有给出从 \(z\) 换到 \(\tilde x\) 的链式法则。第二，\(g\) 的符号未定。把 \(\partial g/\partial\tilde x+g\delta_e+g\delta_v\) 的符号当成 \(g e_{\tilde x}/v'\) 随 \(\tilde x\) 上升的符号，要先把负的 \(g\) 排除掉，假设里没有这一步。
+
+**引理 6。** 对象是边际税率。由 \(\tilde x=x-\bar x\)、\(x=z-T(z)\) 和式（47），
+
+\[
+\mathrm{MTR}\equiv\frac{dT}{dz}=1-\frac{d\tilde x}{dz},
+\]
+
+因而式（68）、并在证明里写成式（71）：
+
+\[
+\mathrm{MTR}
+=1+\frac{\alpha\,(\partial g/\partial z)\,(\partial e/\partial\tilde x)}
+{\alpha\,\partial^3 e/(\partial\tilde x^2\partial y)+d^2v/d\tilde x^2+\alpha g\,\partial^2 e/\partial\tilde x^2}.
+\]
+
+它不是独立于引理 3 的另一条税率公式。只要引理 4 的 \(d\tilde x/dz>0\)，边际税率就小于 1。正文没有给出它大于零或小于零的一般符号，也没有对收入求导。
+
+**推论 3。** 可分且 \(\partial^3 e/(\partial\tilde x^2\partial y)=0\) 时，式（72）的分母去掉三阶项：
+
+\[
+\mathrm{MTR}
+=1+\frac{\alpha\,(\partial g/\partial z)\,(\partial e/\partial\tilde x)}
+{d^2v/d\tilde x^2+\alpha g\,\partial^2 e/\partial\tilde x^2}.
+\]
+
+作者把这一退化说成回到 Kanbur、Pirttila and Tuomala（2008）。本文没有把他们的“低收入边际税率在前景理论下更低”写成推论。
+
+**引理 7。** 对象是政府的期望价值 \(\int v(x-\bar x)f(z,y)\,dz\)，变量是努力 \(y\)。结论：该期望价值对 \(y\) 凹。
+
+证明用分部积分，式（74）、（75）：
+
+\[
+\int v f\,dz
+=\bigl[v(\tilde x)F(z,y)\bigr]_{\underline z}^{\bar z}
+-\int\frac{dv}{d\tilde x}\frac{d\tilde x}{dz}F(z,y)\,dz
+=v\bigl(\tilde x(\bar z)\bigr)-\int v'\frac{d\tilde x}{dz}F\,dz.
+\]
+
+凹性的理由只写了一句：分布函数凸性条件 \(F_{yy}>0\)。这是政府目标对 \(y\) 的凹性，不是个人期望价值对 \(y\) 的二阶条件。边界项写成上端的 \(v(\tilde x(\bar z))\)，用的是下端 \(F=0\)、上端 \(F=1\)。假设 1 却要求对一切 \(z\) 都有 \(F(z,y)>0\)。两处对分布函数下端的说法不一致。
+
+**定理 1。** 假设 1–9 全部成立。对象是收入不确定下的非线性税：政府按期望效用决策，个人按前景理论决策。结论：一阶方法对放松规划（22）–（24）在下列两款下有效，并且边际税率由式（76）给出。（76）与引理 6 的（68）是同一式。
+
+（1）\(x<\bar x\)，并且政府的风险厌恶充分压过个人损失厌恶与其对努力的偏导的组合。
+
+（2）\(x>\bar x\)，并且三件事同时成立：政府风险厌恶与个人损失厌恶的组合小于 \(-dv/d\tilde x\)；政府风险厌恶充分压过损失厌恶与对努力的偏导的组合；政府风险厌恶充分压过损失厌恶与 \(\partial g/\partial\tilde x\) 的组合。
+
+证明说，回想引理 7 之后，下面三条就够了。（i）\(\alpha>0\)，因而对一切收入，激励约束（22）成立。（ii）\(\lambda>0\)，因而预算（23）成立。（iii）个人要付出努力 \(y\)，已实现收入必须随毛收入上升，即 \(d\tilde x/dz>0\)。这三条分别由引理 2、4、5 保证。边际税率再由引理 6 给出，印成式（77），与（76）相同。
+
+把引理和定理对在一起，两款的分工是：损失域上引理 2 和引理 5 被说成平凡，定理只留下引理 4 的单调性条件，即式（60）那一类比较。收益域上引理 4 被说成平凡，定理留下引理 2 的式（42）和引理 5 的两道压过条件。定理（2）仍把“压过对努力的偏导”再写一遍；在引理 4 里这一句的非平凡区域是损失域，不是收益域。收益域上把它再列一次，是把已经称为平凡的不等式又写进充分条件，不增加新的限制，但也说明定理没有逐条改写引理的区域。
+
+证明里的方程编号是错的。式（22）是政府目标，不是激励约束；激励约束是式（24）。\(\alpha>0\) 表示放松约束上的乘数为正，并不等于未放松规划里的全局激励约束已经成立。引理 7 给的是政府目标对努力凹，Usual 的一阶方法还要求个人问题的驻点是全局最大。个人价值在损失域是凸的，假设 4 恰好在 \(x<\bar x\) 上拿掉了“对收入凹”这一条。定理用政府风险厌恶去压个人曲率，替代的是税率公式里的分母符号，不是个人期望价值的二阶导数。因此定理 1 证明的是：在这些符号条件下，放松规划的一阶条件有正乘数，并且税后偏离对毛收入递增。它没有证明放松规划的解就是未放松规划的解。
+
+定理之后的两段把不可分和可分分开。充分条件复杂，是因为收入与努力的交叉项还在，而且损失厌恶与政府风险厌恶在不可分价值函数的整个收入区域上不好比。可分例子 \(e=\tilde e(x-\bar x)-y\) 使 \(\partial^2 e/(\partial y\,\partial\tilde x)=0\)，公式退化为 Kanbur、Pirttila and Tuomala（2008）。另一段专写 \(x<\bar x\)：按假设 4，政府和个人的价值函数对 \(\tilde x\) 都是凸的，所以规划（22）–（24）相对难处理；若再可分，一阶方法对最优非线性税无效，政府可以改用随机税表，见 Arnott and Stiglitz（1988）。
+
+这后一段和假设 9 冲突。假设 9 规定政府的 \(v\) 在两侧都弱凹，只有个人的 \(e\) 在损失域凸。把政府也说成凸，超出了假设 4 的主语。它也和定理 1 的第（1）款并排：定理允许损失域在风险厌恶压过曲率时使用一阶方法，这段却说可分且 \(x<\bar x\) 时一阶方法无效。可分时 \(\partial\delta_e/\partial y=0\)，式（60）变成 \(\delta_v v'-\delta_e(\lambda-v')>0\)。损失域 \(\delta_e>0\)，这项为负，大的 \(\delta_v\) 仍可能使它为正。作者没有证明这个不等式在可分损失域必定失败，只是另写了一句无效，并指向随机化。随机税表在本文里没有构造。
+
+### 第 4 节：比较静态留成未解
+
+第 4 节把结果概括成三句。第一句是：用 Kahneman and Tversky（1979）的前景理论写下收入不确定的税收，并对包括不可分在内的一般价值函数得到一阶方法的充分条件。第二句是推广 Oswald（1983）和 Tuomala（1990）：本文在收入不确定下分析了效用相互依赖，而这两篇是没有收入不确定的常规设定。第三句是推广 Kanbur、Pirttila and Tuomala（2008）：他们只有可分价值函数，本文包括可分和不可分。
+
+未解的有三件，都没有再给公式。边际税率怎样随风险厌恶或损失厌恶改变是一个挑战，因为拉格朗日乘数和价值函数会随参数一起变。边际税率随收入上升还是下降，符号一般含糊；作者写，就其所知，前景理论价值函数的三阶导数还没有直觉。最后把动态最优税收和动态委托–代理的联系留到前景理论、尤其是不同的损失厌恶态度之下。那一句回顾的是只对税收工具和冲击作很少限制的做法，没有在本文写出动态规划。
+
+## 估计与经验
+
+本文没有估计表，没有校准，没有数值例子，也没有参数化的 \(e\)、\(v\) 或 \(f\)。边际税率只停在式（68）、（72）和（76）。第 4 节明确不给出它相对风险厌恶、损失厌恶或收入的符号。Arnott and Stiglitz（1988）的随机税表没有在本文算出。因此没有可以核对的样本或数量。
+
+## 文献谱系
+
+文献按它在哪一节进入论证来分。只出现在参考文献、正文没有点名的 Holmstrom（1979），不单列；它是道德风险与可观察性的标准出处，本文的似然比没有引用这一篇。
+
+收入不确定下的税收骨架来自第 1 节的三篇，但它们都不提供本文的参照点。Mirrlees（1971, 1974, 1976）被同时用于技能不可观察、收入而非技能可观察，以及后文的分布函数凸性和单调似然比。1976 年那篇在第 2 节是条件的出处，在第 1 节是被替代的期望效用税收。Atkinson and Stiglitz（1976, 1980）只承担“直接税与间接税、以及公共经济学讲义里的最优税”这一角色，参考文献把 Public 印成 Pubic。Golosov、Kocherlakota and Tsyvinski（2003）在引言里代表动态的间接税和资本税，在第 4 节的未解问题里又被致谢说成龚六堂提示的文献。本文没有动态激励约束。
+
+一阶方法的技术出处是同一组。Mirrlees（1975, 1999）和正文中的 Mirrlees（1997）用来说明一阶方法可能只是局部最优。Rogerson（1985）是委托–代理的一阶方法。Jewitt（1988）是为该方法辩护的充分条件；引理 1 的协方差写法标明跟随 Jewitt（1988）、Laffont and Martimort（2002）和 Kanbur、Pirttila and Tuomala（2008）。Alvi（1997）有两个角色：一阶方法向更一般情形的推广，以及不可分表述比可分更复杂的例子。Laffont and Martimort（2002）只出现在引理 1 的这句“跟随”里，没有单独的公式。
+
+前景理论本身只提供曲率的方向和“损失更敏感”的句子。Kahneman and Tversky（1979）是假设 4 的口头来源，也是第 4 节说本文所应用的理论。Tversky and Kahneman（1992）在引言里代表累积前景理论，模型里没有概率加权。Camerer and Loewenstein（2003）只提供“有经验支持”；正文拼成 Lowenstein。Maskin and Riley（1984）和 Dai（2010）被引言放进前景理论的拍卖应用。前者的题目是风险厌恶买方的最优拍卖，角色是被点名，不是被嵌入税收公式。Dai（2010）是作者自己的会议论文，同样不进入定理 1。
+
+直接被推广的三篇要分开看。Oswald（1983）的印本题名是利他、嫉妒与最优非线性税。Tuomala（1990）是《最优所得税与再分配》。第 1 节把它们当作没有收入不确定的效用相互依赖。摘要另写它们没有效用相互依赖。模型没有嫉妒的形式导数，所以这两篇的角色是参照点的解释，不是被嵌套的一阶条件。Kanbur、Pirttila and Tuomala（2008）的题目是道德风险、所得税与前景理论，刊于 *Scandinavian Journal of Economics* 110, 321–337。它的角色有三条：密度假设的写法来源；可分价值函数上已有的一阶方法充分条件，以及低收入边际税率在前景理论下倾向于更低这一结果。本文的推论 1–3 和定理后的可分段声称接上第一条数学结论。第二条结果没有在式（72）之后再推导。2006 年的综述只在第 1 节标记非福利主义行为公共经济学，不提供充分条件。
+
+习惯形成是反事实。Ljunqvist and Uhlig（2000）和 Carroll、Overland and Weil（2000）只说明：若参照点改成过去的消费，本文会像赶超别人或习惯形成下的税收与储蓄。印本把 Ljungqvist 写成 Ljunqvist。它们不进入假设 1–9。
+
+损失域上的退路是 Arnott and Stiglitz（1988）：不对称信息下的随机化。第 3 节末只用它支持“可分且低于参照收入时，政府可以改用随机税表”。本文没有随机税表的最优性条件。
+
+行为公共经济学的另外两篇只给字段，不给公式。O’Donoghue and Rabin（2003）是罪恶税所说明的最优家长主义。Sheshinski（2003）是用政策影响个人选择概率的工作论文。政府在本文是期望效用、个人是前景理论，偏好确实不同，但税收工具不是对有害品的矫正税，也没有选择概率的政策变量。
+
+## 明确不覆盖
+
+本文不处理技能分布，也不把税收写成从高技能向低技能的转移。引言那句目的没有对应的技能类型。预算是期望税收为零，没有公共品、没有收入要求 \(R>0\)，也没有政府自己的消费。
+
+参照收入外生。别人的平均收入、嫉妒的强度、过去消费和习惯存量都没有状态变量。因此它不是 Oswald 或 Tuomala 的模型再加上一个冲击，也不是 Ljunqvist–Uhlig 或 Carroll–Overland–Weil 的习惯模型。效用相互依赖只在第 1 节和第 4 节的句子里。
+
+没有概率加权，没有参照点两侧边际价值的跳跃，也没有努力的参照点。损失厌恶在公式里是 \(\delta_e=e_{\tilde x\tilde x}/e_{\tilde x}\)，不是一个单独的损失厌恶系数。政府按假设 9 在两侧都弱凹，第 3 节末却把政府在损失域说成凸。那一句不能当成假设。
+
+定理 1 没有证明一阶条件对个人是全局最优，也没有比较前景理论与期望效用下的边际税率。Kanbur 等人关于低收入税率更低的结论不是本文的定理。边际税率对风险厌恶、损失厌恶和收入的导数被第 4 节明确留下。可分损失域上的随机税表只有文献指向，没有构造。
+
+没有动态激励相容、没有资本税、没有 Golosov、Kocherlakota and Tsyvinski（2003）的政策规则。第 4 节最后一句只说这种联系值得讨论。
+
+没有数据、没有模拟、没有数值例。式（42）的量纲问题和式（58）的符号缺口都没有用例子检查。
+
+## 阅读路径
+
+先读第 1 节对 Oswald、Tuomala 和 Kanbur、Pirttila and Tuomala（2008）的两句，再对照摘要。摘要说前两篇没有效用相互依赖；第 1 节说它们有相互依赖、但没有收入不确定。以第 1 节和 Oswald 的题名为准，并把 \(\bar x\) 外生记下，否则会把定义 2.3 读成嫉妒的均衡。
+
+然后读第 2 节的假设 1–9 和定义 2.1–2.3。需要留下的符号是 \(g=f_y/f\)、\(\tilde x=x-\bar x\)、\(\delta_e=e_{\tilde x\tilde x}/e_{\tilde x}\)，以及个人在损失域凸、政府两侧弱凹。假设 4 没有一阶导的跳跃。
+
+第 3 节按引理 1、推论 1、引理 2–5、引理 6、推论 2–3、引理 7、定理 1 的顺序读。一阶条件是式（26）。不可分相对可分多出来的项是式（26）的 \(\alpha e_{\tilde x y}\) 和式（47）、（68）分母里的 \(\alpha\partial^3 e/(\partial\tilde x^2\partial y)\)。定理 1 的两款不要脱离引理的区域：损失域的实质限制是引理 4 的式（60），收益域的实质限制是引理 2 的式（42）和引理 5 的式（64）、（66）。证明把式（22）叫成激励约束，阅读时改回式（24）。
+
+最后读定理后面的可分段和第 4 节。可分且交叉导数为零时，作者认为退回 2008 年那篇；损失域再可分时，又说一阶方法无效。第 4 节没有把这个冲突算完，也比较不出边际税率的方向。
+
+## 术语对照
+
+| 中文 | English | 备注 |
+|---|---|---|
+| 期望效用理论 | expected utility theory (EUT) | 本文把它用在政府身上；载体仍是 \(\tilde x\) |
+| 前景理论 | prospect theory (PT) | 正式用上的是参照依赖和二阶导变号，不是概率加权 |
+| 一阶方法 | first-order approach (FOA) | 用驻点条件（21）代替全局激励约束（19） |
+| 分布函数凸性条件 | convexity of the distribution function condition (CDFC) | 假设 2：\(F_{yy}>0\) |
+| 单调似然比条件 | monotone likelihood ratio condition (MLRC) | 假设 3：\(\partial g/\partial z>0\) |
+| 似然比 | likelihood ratio | \(g=f_y/f\)；\(g\) 本身无符号 |
+| 参照收入 | reference income | \(\bar x\)，外生 |
+| 已实现偏离 | change over the income after tax | \(\tilde x=x-\bar x\)；原文的 change over |
+| 损失厌恶程度 | degree of loss aversion | 印本的 \(\delta_e=e_{\tilde x\tilde x}/e_{\tilde x}\)；不是斜率比 |
+| 风险厌恶 | risk aversion | 证明里 \(\delta_v=-v''/v'\)；假设 9 只写 \(v''\le 0\) |
+| 边际税率 | marginal tax rate (MTR) | \(dT/dz=1-d\tilde x/dz\) |
+| 效用相互依赖 | utility interdependence | 亦称嫉妒；只解释 \(\bar x\)，不进规划 |
+| 可加可分价值函数 | additively separable value function | \(e=\tilde e(\tilde x)-y\) |
+| 不可分价值函数 | inseparable value function | 保留 \(e_{\tilde x y}\) 与三阶交叉导数 |
+| 放松规划 | relaxed Pareto-optimization program | 定义 2.3，式（22）–（24） |
+| 未放松规划 | unrelaxed Pareto-optimization program | 定义 2.2，式（16）–（18） |
+| 道德风险 | moral hazard | 关键词；收入差来自给定努力的抽签 |
+
+## 来源定位
+
+笔记依据 `papers/dai-2011-optimal-taxation-under-income-uncertainty.pdf`，18 页。刊头、作者、单位与电邮在期刊页 121。第 1 节在页 121–123。假设 1–3 在页 123–124，假设 4–5 与 \(\delta_e\) 的定义在页 124–125，假设 6–9 与式（10）–（15）在页 125–126。定义 2.1–2.3 与式（16）–（24）在页 126–127。式（25）–（27）与引理 1 在页 128。推论 1、引理 2 与式（32）–（39）在页 129。式（40）–（46）在页 130。引理 3、推论 2、引理 4 的陈述在页 131。引理 4 的证明与式（53）–（61）在页 132。引理 5 在页 133–134。引理 6、推论 3 在页 134–135。引理 7 与定理 1 的陈述在页 135。定理 1 的证明、式（77）和可分段在页 136。第 4 节在页 136–137。第 5 节致谢与基金号 2009y068、[2010]609 在页 137。参考文献在页 137–138。公式以文本层为准；页图像上的希腊字母和波浪号在渲染中容易丢失，不据此改写（26）、（47）和（68）的系数。

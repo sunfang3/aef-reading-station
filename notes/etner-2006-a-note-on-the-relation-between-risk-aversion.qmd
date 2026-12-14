@@ -1,0 +1,165 @@
+---
+title: "风险厌恶、跨期替代与不确定性消解时序"
+subtitle: "Etner, Annals of Economics and Finance (2006)"
+description: "在 Epstein–Zin 递归效用下，对不确定性消解时序的偏好等价于边际效用增益与绝对风险厌恶的比较，不必事先限定常替代弹性或常相对风险厌恶。时间可加特例收回用替代弹性倒数与相对风险厌恶比较的刻画。"
+date: 2006-11-01
+categories: [AEF2006, 递归效用, 风险厌恶, 跨期替代]
+paper-id: etner-2006-a-note-on-the-relation-between-risk-aversion
+lang: zh-CN
+---
+
+## 导览
+
+| 项目 | 内容 |
+|---|---|
+| 作者 | Johanna Etner（GAINS, Université du Maine, and EUREQua, Paris 1；下一行印 University of Maine, France）。首页电邮 johanna.etner@univ-lemans.fr。单位以 PDF 首页为准。勘注：电邮域名为勒芒大学，与法国 Université du Maine 一致，不是美国缅因大学 |
+| 出处 | *Annals of Economics and Finance*，2006 年 11 月，第 7 卷第 2 期，期刊页 251–256。勘注：PDF 刊头印 “ANNALS OF ECONOMICS AND FINANCE 2, 251–256 (2006)”，卷号不是 7；页码 251–256 与六页 PDF 一致。本笔记按本期目录使用第 7 卷第 2 期 |
+| DOI | 官方记录未见 DOI。首页未印 DOI。页脚 1529-7373/2006 是刊号，不是 DOI。原文：<http://aeconf.com/Articles/Nov2006/aef070202.pdf> |
+| 日期 | 2006-11-01（期次为 2006 年 11 月，日未知，取该月 1 日）。PDF 元数据 CreationDate 为 2006-11-14 |
+| 页数 | 6（`pdfinfo`；与期刊页 251–256 一致） |
+| 分类 | 首页印 JEL D81、D9。关键词：Risk aversion；Intertemporal substitution；Timing of the resolution of uncertainty |
+
+PDF 标题 *A Note on the Relation between Risk Aversion, Intertemporal Substitution and Timing of the Resolution of Uncertainty* 与书目题一致，就是这篇短文。全文只有一个编号结果，即第 3 节命题 1。它在 Epstein and Zin（1989）的递归表示里，把对不确定性消解时序的偏好写成边际效用增益与绝对风险厌恶的逐点比较；时间可加时，该比较收回 Epstein and Zin 用替代弹性倒数与相对风险厌恶作出的刻画。没有估计、没有数值算例。
+
+## 问题与模型
+
+第 1 节的目标不是再一次把风险厌恶和跨期替代拆开，而是说明：二者经由不确定性消解的时序（timing of the resolution of uncertainty）仍连在一起，而且这一联系不必把效用写成常替代弹性（constant elasticity of substitution, CES），也不必把相对风险厌恶（relative risk aversion）限制为常数。引言里的金融与宏观文献只说明递归效用（recursive utility）已被使用，不进入后文推导。
+
+第 2 节直接采用 Epstein and Zin（1989）。设 \(D\) 是未来消费上的概率分布集，偏好定义在彩票上。递归表示为
+
+\[
+\forall t,\quad U_t \equiv W\bigl(c_t,\, V^{-1}\bigl(E\bigl[V(\tilde U_{t+1})\bigr]\bigr)\bigr). \tag{1}
+\]
+
+勘注：(1) 的印刷式没有把期望和 \(V^{-1}\) 的括号写全，只排成 \(W\, c_t,\, V^{-1}\, E V\, \tilde U_{t+1}\)；上式是按确定性等价的通常读法补出的括号。\(W:\mathbb{R}_+^2\to\mathbb{R}\) 对两个自变量递增、二次可微且凹，在 Koopmans（1960）的用语里是聚合函数（aggregator function）。\(\tilde U_{t+1}:D\to\mathbb{R}\) 是未来随机效用。\(V:\mathbb{R}\to\mathbb{R}\) 递增、二次可微且凹。\(E\) 是以 \(t\) 期信息为条件的数学期望。
+
+与之等价的 Kreps and Porteus 聚合函数 \(f:\mathbb{R}_+\times\mathbb{R}\to\mathbb{R}\) 定义为
+
+\[
+f(c_t,m)=V\bigl(W\bigl(c_t,\, V^{-1}(m)\bigr)\bigr). \tag{2}
+\]
+
+正文把 (2) 称为 Kreps and Porteus（1979）的聚合函数。勘注：参考文献只列他们 1978 年的 *Econometrica* 论文，没有 1979 年条目。
+
+Johnsen and Donaldson（1985）被用来说明这一表示给出时间一致的偏好。Epstein and Zin（1989）被用来说明 (1)、从而 (2) 把两类偏好分开：\(V\) 表示风险偏好，确定性等价（certainty equivalent）的水平被作者说成度量风险厌恶的强度；\(W\) 定义在确定的消费向量上，表示跨期替代（intertemporal substitution）。\(U\) 则被称作即时效用。后文实际使用的风险厌恶指标不是确定性等价的水平，而是 \(V\) 的 Arrow–Pratt 曲率。
+
+## 识别或主要命题
+
+第 3 节先写三个局部指标，再给出唯一的命题。期望效用框架里，风险厌恶由凹的 \(V\) 表示。Arrow（1971）与 Pratt（1964）的绝对风险厌恶（absolute risk aversion）是
+
+\[
+\forall h\in\mathbb{R},\quad R_a(h)=-\frac{V''(h)}{V'(h)}. \tag{3}
+\]
+
+令 \(h\equiv V^{-1}(m)\)，定义 \(H:\mathbb{R}_+^2\to\mathbb{R}\)，\(H(c_t,h)\equiv V\circ W(c_t,h)\)。当期消费与未来确定性等价效用之间的替代弹性（elasticity of substitution）写成
+
+\[
+\forall (c_t,h)\in\mathbb{R}_+\times\mathbb{R},\quad
+e=\frac{\partial (h/c_t)}{\partial \mathrm{MRS}}\times\frac{\mathrm{MRS}}{h/c_t}, \tag{4}
+\]
+
+其中 \(\mathrm{MRS}\) 是效用 \(H\) 下 \(c_t\) 与 \(h\) 的边际替代率。正文没有把 \(\mathrm{MRS}\) 写成 \(H_1/H_2\)，只说 (5) 容易按 Kihlstrom and Mirman（1974）得到：
+
+\[
+\forall (c,h)\in\mathbb{R}_+\times\mathbb{R},\quad
+e(c,h)=\frac{H_1(c,h)}{h\left(H_{12}(c,h)-H_1(c,h)\dfrac{H_{22}(c,h)}{H_2(c,h)}\right)}. \tag{5}
+\]
+
+\(H_1\)、\(H_2\) 分别是 \(H\) 对第一、第二自变量的一阶导数，\(H_{12}\) 是交叉二阶导数，\(H_{22}\) 是对第二自变量的二阶导数。\(e>0\) 时，当期消费与未来确定性等价效用被看成互补；\(e<0\) 时被看成替代。假设 \(H_{22}<0\)、\(H_2>0\)，则 \(H_{12}>0\) 是 \(e>0\) 的充分条件，不是必要条件。
+
+若 \(H\) 时间可加可分（time additively separable），则 \(H_{12}=0\)，(5) 变成
+
+\[
+e(c,h)=-\left(h\frac{H_{22}(c,h)}{H_2(c,h)}\right)^{-1}. \tag{6}
+\]
+
+勘注：(6) 把 \(-1\) 次方排在分式旁，分母里的 \(h\) 是否进入该次方要靠后文核对。第 255 页写时间可加时 \(\mathrm{MGU}=1/(e\times h)\)。这只与「\(-1\) 次方作用在整个 \(h H_{22}/H_2\) 上」一致，因为此时 \(e=1/(h\,\mathrm{MGU})\)。该式还要求 \(h\neq 0\)，而 (4)、命题 1 把 \(h\) 放在全体实数上；\(H\) 的定义域又印成 \(\mathbb{R}_+^2\)。三处定义域并不相同。
+
+再定义边际效用增益（marginal gain of utility）
+
+\[
+\forall (c,h)\in\mathbb{R}_+\times\mathbb{R},\quad
+\mathrm{MGU}(c,h)=-\frac{H_{22}(c,h)}{H_2(c,h)}. \tag{7}
+\]
+
+作者把它解释为：确定性等价效用上升时，未来期效用的边际增益；并按假设认为它为正。用 (7) 改写 (5)，
+
+\[
+e=\frac{1}{h\left(\dfrac{H_{12}}{H_1}+\mathrm{MGU}\right)}.
+\]
+
+在分母不为零且 \(h>0\) 时，\(e\) 对 \(\mathrm{MGU}\) 的依赖是严格递减的，所以「弹性越大，\(\mathrm{MGU}\) 越小」来自这个代数，而不另需要函数形式。正文却是先假定 \(e\) 随 \(\mathrm{MGU}\) 单调变化，再断言弹性越大则 \(\mathrm{MGU}\) 越小，并补充说时间可加或 CES 时单调性成立。
+
+\(e>0\) 即 \(H_{12}/H_1>H_{22}/H_2\)。作者说，这表示确定性等价效用上升时，当期边际效用的增益高于未来期边际效用的损失。同一不等式等价于 \(W_{12}/W_1>W_{22}/W_2\)。理由是复合函数把 \(V\) 的曲率消掉：\(H_1=V'W_1\)，\(H_2=V'W_2\)，\(H_{12}=V''W_1W_2+V'W_{12}\)，\(H_{22}=V''W_2^2+V'W_{22}\)，于是
+
+\[
+\frac{H_{12}}{H_1}-\frac{H_{22}}{H_2}=\frac{W_{12}}{W_1}-\frac{W_{22}}{W_2}.
+\]
+
+因此互补性虽然同时涉及 \(V\) 与 \(W\)，其符号只用 \(W\) 的对数导数就能判断。若确定性等价效用与当期消费互补，确定性等价上升会提高当期边际效用，并且当期效用的相对变动 \(\Delta W_1/W_1\) 大于第二期效用的相对变动 \(\Delta W_2/W_2\)。这里的「大于」就是上面的不等式；因为 \(W\) 对第二自变量凹，\(W_{22}/W_2\) 为负，所以它弱于「增益的幅度大于损失的幅度」。
+
+不确定性消解时序由 \(f\) 对 \(m\) 的曲率刻画。按 Kreps and Porteus（1978）：偏好早消解（early resolution）当且仅当 \(f\) 对 \(m\) 凸，偏好晚消解（late resolution）当且仅当 \(f\) 对 \(m\) 凹，对时序无差异当且仅当 \(f\) 对 \(m\) 线性。
+
+命题 1 的对象是满足第 2 节光滑性与凹性、从而 \(H_2>0\) 的递归偏好。对一切 \((c,h)\in\mathbb{R}_+\times\mathbb{R}\)：
+
+- (i) 偏好晚消解，当且仅当 \(\mathrm{MGU}(c,h)>R_a(h)\)；
+- (ii) 偏好早消解，当且仅当 \(\mathrm{MGU}(c,h)<R_a(h)\)；
+- (iii) 对消解时序无差异，当且仅当 \(\mathrm{MGU}(c,h)=R_a(h)\)。
+
+证明只比较 \(\partial^2 f/\partial m^2\) 的符号。由 \(f(c,m)=H(c,V^{-1}(m))\) 和 \(h=V^{-1}(m)\)，
+
+\[
+\frac{\partial f}{\partial m}=\frac{H_2(c,h)}{V'(h)},\qquad
+\frac{\partial^2 f}{\partial m^2}=\frac{1}{[V'(h)]^2}\left(H_{22}(c,h)-H_2(c,h)\frac{V''(h)}{V'(h)}\right).
+\]
+
+\(V\) 递增，所以 \([V']^2>0\)，二阶导数的符号就是括号的符号。括号为负等价于 \(H_{22}/H_2<V''/V'\)；两边乘 \(-1\) 并反过来，即 \(\mathrm{MGU}(c,h)>R_a(h)\)。括号为正、为零分别给出 (ii) 与 (iii)。因此命题比较的是同一个 \(h\) 上的两个正数：左边可以依赖当期消费 \(c\)，右边只依赖 \(V\) 在 \(h\) 处的曲率。全称量词使这三条既是逐点曲率陈述，也是「在整个定义域上都成立则代理人具有相应的整体时序偏好」。
+
+直觉与弹性读法仍在第 3 节，没有另编编号。风险厌恶相对 \(\mathrm{MGU}\) 很大时，确定性等价上升带来的边际效用增益不足以补偿风险厌恶，代理人希望尽早知道随机变量的实现，因而偏好早消解。反过来，边际效用增益相对风险厌恶很大时，代理人宁愿等待，以保留未来效用仍可能上升的「错觉」，因而偏好晚消解。
+
+用弹性转写时，正文只给出方向性的说法，而不是第二条等价命题。若 \(\mathrm{MGU}\) 较小，则 \(H_{12}/H_1+\mathrm{MGU}\) 也较小，甚至为负，\(e\) 就相对较大。设 \(R_r\) 表示相对风险厌恶。作者写：弹性为正且偏好早消解时，可能得到 \(1/e<R_r\)；弹性为负时，这个不等式很容易得到。后一句是因为 \(e<0\) 使 \(1/e<0\)，只要 \(R_r>0\) 不等式就成立，并不需要再用早消解。正文没有写出 \(R_r\) 的定义。
+
+时间可加是写明了的极端情形：\(\mathrm{MGU}=1/(e h)\)。偏好晚消解的代理人满足 \(1/e>R_r\)。与 (i) 对齐的读法是 \(R_r(h)=h R_a(h)=-h V''(h)/V'(h)\)：因为 \(1/(e h)>R_a(h)\) 两边同乘 \(h>0\) 就是 \(1/e>h R_a(h)\)。作者说这就回到 Epstein and Zin 的刻画。早消解在同一读法下是 \(1/e<R_r\)，但正文只把晚消解当作例子写出。
+
+第 4 节把上述关系说成一般化：效用形式没有被指定为某一族，相对风险厌恶也不必是常数，三个概念中知道两个就能定出第三个。需要分清层次。命题 1 本身确实不使用 CES，也不使用常相对风险厌恶（constant relative risk aversion）；它只把消解时序和 \(\mathrm{MGU}\) 与 \(R_a\) 的比较绑在一起，而 \(\mathrm{MGU}\) 仍通过 \(H=V\circ W\) 依赖跨期替代。替代弹性要成为这组关系里的第三者，还要用 \(e=1/[h(H_{12}/H_1+\mathrm{MGU})]\)，以及作者对单调性的讨论。结论由此提醒：递归效用虽然把风险厌恶和跨期替代写成不同的函数，消费决策里解释二者的角色时仍须计入消解时序，不能把分开表示理解成二者互不影响。
+
+## 估计与经验
+
+本文没有数据、估计量、校准或数值算例，也没有表格。Epstein and Zin（1991）只在引言中被称作支持这种偏好处理的经验研究，正文不报告他们的样本或数字。
+
+## 文献谱系
+
+递归表示这一支提供命题所用的对象，而不是待推广的结论。Kreps and Porteus（1978）给出消解时序的概念，以及 \(f\) 对第二自变量凸、凹、线性分别对应早消解、晚消解和无差异；命题 1 的证明就是在 (2) 上使用这一曲率准则。正文另把 (2) 称作 Kreps and Porteus（1979）的聚合函数，参考文献未列该年文献。Koopmans（1960）只提供聚合函数这个名称。Epstein and Zin（1989）提供 (1) 以及「\(V\) 管风险、\(W\) 管跨期替代」的分工，是第 2 节的模型来源。Johnsen and Donaldson（1985）只被用来支持该表示的时间一致性，正文没有复述他们的公理。Epstein and Zin（1991）只作为经验上使用过这类偏好的旁证。
+
+被推广的特殊情形是另一支。Epstein and Zin（1989）、Farmer（1990）和 Weil（1990）已经在 CES 与常相对风险厌恶下，把消解时序、风险厌恶和跨期替代连在一起。本文的命题去掉这两个函数形式限制；时间可加极端情形再声称回到 Epstein and Zin 的 \(1/e\) 与 \(R_r\) 比较。勘注：参考文献把 Farmer（1990）的篇名印成 “Rince preferences”，即 RINCE 偏好一文；卷页印作 *Quarterly Journal of Economics* 420, 29–42，Weil（1990）紧接着印成同卷 43–60。
+
+风险度量这一支提供 (3) 和 (5) 的形式来源。Arrow（1971）与 Pratt（1964）提供绝对风险厌恶 \(R_a\)。Kihlstrom and Mirman（1974）提供多种商品下替代弹性的写法，正文说 (5)「容易核对」，没有重证。勘注：参考文献把该文的 *Journal of Economic Theory* 卷号印成 81，页 361–388；页码与 1974 年文章相符，卷号与通常著录的第 8 卷不同。
+
+引言中的应用文献不进入模型。Campbell and Viceira（2002）、Garcia, Luger and Renault（2003）代表金融里使用递归效用的工作；Weil（1989）、Obstfeld（1994）、Tallarini（2000）、Epaulard and Pommeret（2003）代表宏观里的使用。Blundell and Stoker（1999）与 Eeckhoudt, Gollier and Treich 被用来说明消解时序会影响消费。勘注：正文引作 Eeckhoudt, Gollier and Treich（2004），参考文献记为 2005 年 *European Economic Review* 49, 531–807。这些文献在本文中都只说明题目的动机。
+
+## 明确不覆盖
+
+命题 1 不给出消费或资产需求的闭式，也不比较早消解与晚消解下的储蓄水平；引言点名的消费时序论文没有被放进模型。全文没有无穷期均衡、增长或资产定价方程。偏好表示当作已知，不重新公理化。\(W\) 只有当期消费和未来确定性等价两个自变量，没有习惯、闲暇或劳动。Kihlstrom and Mirman 的弹性公式、以及 \(e\) 对 \(\mathrm{MGU}\) 单调除时间可加与 CES 之外还对哪些 \(H\) 成立，都没有证明。\(R_r\) 没有单独的定义式。多期信息树、逐步消解和一次性消解的差别也不在本文构造；时序偏好只通过 \(f\) 对 \(m\) 的二阶导数进入。
+
+## 阅读路径
+
+先读第 1 节最后一段的目标：联系要对任意效用形式和任意相对风险厌恶成立，而不是只在 CES 与常相对风险厌恶下成立。再读第 2 节的 (1)、(2)，分清 \(V\)、\(W\) 与 \(f\)。第 3 节按 (3)、\(H\)、(7)、(5) 的顺序读；命题 1 只需 (2)、(3)、(7) 和 \(f\) 对 \(m\) 的二阶导数，弹性公式是后半段才用到的。证明之后先看时间可加下的 \(1/e>R_r\)，再看第 4 节怎样把「三个概念知二定一」说成对消费决策解释的限制。参考文献与正文年份不一致之处，以第 3 节的数学陈述为准，不以书目页码为准。
+
+## 术语对照
+
+| 中文 | English | 备注 |
+|---|---|---|
+| 不确定性消解时序 | timing of the resolution of uncertainty | 早消解、晚消解、无差异分别对应 \(f\) 对 \(m\) 凸、凹、线性 |
+| 递归效用 | recursive utility | 正文用 Epstein and Zin（1989）的表示 (1) |
+| 聚合函数 | aggregator function | \(W\) 用 Koopmans（1960）的名称；\(f\) 是 Kreps–Porteus 聚合函数 |
+| 确定性等价 | certainty equivalent | \(h=V^{-1}(m)\)，\(m\) 是未来效用的确定性等价 |
+| 绝对风险厌恶 | absolute risk aversion | (3) 的 \(R_a\)；正文亦写作 Ra |
+| 相对风险厌恶 | relative risk aversion | 符号 \(R_r\)，正文无定义式 |
+| 替代弹性 | elasticity of substitution | (4)–(6) 的 \(e\)，自变量是当期消费与未来确定性等价效用 |
+| 边际效用增益 | marginal gain of utility | (7) 的 \(\mathrm{MGU}\)；本文自造的比较对象，不是 Arrow–Pratt 系数 |
+| 时间可加可分 | time additively separable | \(H_{12}=0\) 的情形 |
+| 早消解 / 晚消解 | early resolution / late resolution | 见命题 1 |
+
+## 来源定位
+
+笔记依据 `papers/etner-2006-a-note-on-the-relation-between-risk-aversion.pdf`。模型 (1)、(2) 在期刊页 252；绝对风险厌恶 (3)、替代弹性 (4)–(6) 与 \(\mathrm{MGU}\) 的 (7) 在页 253；用 \(\mathrm{MGU}\) 重写的弹性式、命题 1 及其二阶导数证明在页 254；早消解与晚消解的直觉、\(1/e\) 与 \(R_r\) 的读法、时间可加特例以及第 4 节结论在页 255。全文无表。刊头卷号与第 7 卷第 2 期不一致，已记在来源表。

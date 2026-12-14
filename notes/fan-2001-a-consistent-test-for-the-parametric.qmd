@@ -1,0 +1,397 @@
+---
+title: "风险函数参数形式的一致检验"
+subtitle: "Fan、Rilstone, Annals of Economics and Finance (2001)"
+description: "在随机右删失下，用参数风险与边界核风险的加权平方距离做设定检验，并在欠光滑下给出原假设的渐近正态与对固定备择的一致性。"
+date: 2001-05-01
+categories: [AEF2001, 设定检验, 持续期模型]
+paper-id: fan-2001-a-consistent-test-for-the-parametric
+lang: zh-CN
+---
+
+## 导览
+
+| 项目 | 内容 |
+|---|---|
+| 作者 | Yanqin Fan（Department of Economics, University of Windsor, Windsor, Ontario N9B 3P4, Canada；通讯作者）；Paul Rilstone（Department of Economics, York University, North York, Ontario M3J 1P3, Canada） |
+| 出处 | *Annals of Economics and Finance*，第 2 卷第 1 期，2001 年 5 月。PDF 刊头印期刊页码 77–96；书目元数据无期刊页码，页码取自 PDF。刊头未单印期号，期次按书目与网址 `aef020104` |
+| DOI | 官方记录未见 DOI。正文链接 <http://aeconf.com/Articles/May2001/aef020104.pdf>。首页印 ISSN 样式编号 1529-7373/2001，不是 DOI |
+| 日期 | 2001-05-01（发行月为 2001 年 5 月，日未知，取该月 1 日） |
+| 页数 | 20（`pdfinfo`） |
+
+本文在持续期数据的随机右删失下，检验条件风险函数是否属于某个有限维参数族。距离用的是参数估计与边界核估计的加权平均平方差，零分布来自退化 U 统计量，备择下该距离的概率极限为正，因而检验一致。全文无数据、无模拟。JEL 分类号为 C14、C52。
+
+## 问题与模型
+
+第 1 节说明，当时一致设定检验的主体是密度和回归，抽样是独立或至少平稳的；Hart（1997）综述的是这一支。持续期分析里直接设定的通常是风险，不是密度，也不是生存函数或累积风险。作者因此把检验对象放在条件风险上，并写明协变量可以有一部分未被观测。后一句只是口头允许：模型里没有脆弱性（frailty）积分，检验的仍是给定已观测协变量 $X$ 的条件风险。
+
+已有的持续期检验在第 1 节被分成三类，都不是对全部固定备择一致的。Nakamura and Walker（1994）是综述。似然比、沃尔德与拉格朗日乘数检验用的是极大似然，但只对所嵌套的参数方向有力。条件矩检验（conditional moment test）比纯似然检验稳，却只使用有限个矩，总可以构造它没有效力的备择；Horowitz and Neumann（1992）是比例风险上的广义矩变体。基于卡普兰–迈耶估计量（Kaplan–Meier estimator）的残差图最常见，估计量本身可看成极大似然并有某些最优性，但统计性质难算，而且是为无条件模型设计的，接到带协变量的条件模型上很别扭，本身也不是一次检验。
+
+光滑检验不能直接搬过来，第 1 节列了三条理由。第一，持续期模型设定的是风险而不是密度。第二，持续期数据常有删失，已有密度或回归检验不允许。第三，持续期非负，普通核在左端点有边界效应（boundary effect）；作者认为这一点在当时的设定检验文献里没有被明确处理。本文用 Müller（1991）的边界核（boundary kernel）补这一条。
+
+第 2 节建立观测机制。$T^\ast$ 是持续期变量（duration variable），协变量 $X\in\mathbb{R}^l$。给定 $X=x$，$T^\ast$ 有条件密度 $f(\cdot\mid x)$、条件生存函数（survivor function）$F(\cdot\mid x)$ 和条件风险函数（hazard function；正文亦称 hazard rate，下文称风险函数）$\lambda(\cdot\mid x)$。删失变量（censoring variable）$\tau$ 有条件密度 $g(\cdot\mid x)$ 和条件生存函数 $G(\cdot\mid x)$。观测是 $n$ 个独立同分布的三元组 $\{t_i,d_i,x_i\}_{i=1}^n$，其中 $t_i=\min(t_i^\ast,\tau_i)$，$d_i=I\{t_i^\ast\le\tau_i\}$。正文写「为简单起见考虑随机删失，因而 $T^\ast$ 与 $\tau$ 独立」。勘注：式 (1) 的分解用的是 $G(t\mid x)$，对应的是给定 $X$ 之后的独立；无条件独立既不由该分解推出，也不能代替它。下文按式 (1) 理解为给定协变量后的随机右删失（random right censoring）。
+
+参数族为 $\{\lambda_0(\cdot\mid x,\beta):\beta\in B\}$，$B\subset\mathbb{R}^p$。勘注：正文印刷为 $\beta\in B\in\mathbb{R}^p$，把参数空间写成元素而不是子集。假设是
+
+$$
+H_0:\ P\big(\lambda(T^\ast\mid X)=\lambda_0(T^\ast\mid X,\beta_0)\big)=1
+\quad\text{对某个 }\beta_0\in B,
+$$
+
+$$
+H_A:\ P\big(\lambda(T^\ast\mid X)=\lambda_0(T^\ast\mid X,\beta)\big)<1
+\quad\text{对一切 }\beta\in B.
+$$
+
+原假设下，持续期的条件密度和条件生存函数落入与 $\lambda_0(\cdot\mid x,\beta_0)$ 对应的参数形式 $f_0$、$F_0$，并且 $\lambda_0=f_0/F_0$，
+
+$$
+f_0(t\mid x,\beta_0)=\lambda_0(t\mid x,\beta_0)\exp\Big(-\int_0^t\lambda_0(s\mid x,\beta_0)\,ds\Big).
+$$
+
+检验不直接比较 $\lambda$ 与 $\lambda_0$ 的函数距离，因为删失下 $f(\cdot\mid x)$ 和 $F(\cdot\mid x)$ 不能从观测样本单独估计。设 $T$ 与 $t_i$ 同分布，$h_1(t,x)$ 是 $(T,X)$ 在 $d=1$ 上的联合子密度。给定协变量后独立，则 $h_1(t,x)=f(t\mid x)G(t\mid x)f(x)$，$f(x)$ 是 $X$ 的密度。$T$ 在给定 $x$ 时的条件生存函数是 $F(t\mid x)G(t\mid x)$。记 $h_2(t,x)=F(t\mid x)G(t\mid x)f(x)$，则
+
+$$
+\lambda(t\mid x)=\frac{h_1(t,x)}{h_2(t,x)}=\frac{f(t\mid x)}{F(t\mid x)}. \tag{1}
+$$
+
+$h_1$、$h_2$ 只依赖可观测的 $(T,X,d)$，因而可以核估计。式 (2) 是 $h_1$ 的留一核估计。光滑参数（smoothing parameter）$\gamma=\gamma_n\to 0$，$K_2$ 是 $l$ 维核，
+
+$$
+\hat h_1(t,x)=\frac{1}{(n-1)\gamma^{l+1}}\sum_{j\neq i}d_j\,K_{1t}\Big(\frac{t-t_j}{\gamma}\Big)K_2\Big(\frac{x-x_j}{\gamma}\Big). \tag{2}
+$$
+
+时间方向的核随 $t$ 是否落在左边界带 $[0,\gamma)$ 而换：
+
+$$
+K_{1t}(z)=
+\begin{cases}
+K_{1+}(1,z), & \gamma\le t<\infty,\\
+K_{1+}(t/\gamma,z), & 0\le t<\gamma,
+\end{cases} \tag{3}
+$$
+
+$K_{1+}$ 是第 3 节假设 (K1) 里的 $m$ 阶边界核。$h_2$ 是生存型的量，式 (4) 对时间核先从 $t$ 积到 $\infty$：
+
+$$
+\hat h_2(t,x)=\frac{1}{(n-1)\gamma^{l+1}}\sum_{j\neq i}\Big[\int_t^\infty K_{1t}\Big(\frac{u-t_j}{\gamma}\Big)\,du\Big]K_2\Big(\frac{x-x_j}{\gamma}\Big). \tag{4}
+$$
+
+非参数风险是两者之比，
+
+$$
+\hat\lambda(t\mid x)=\frac{\hat h_1(t,x)}{\hat h_2(t,x)}. \tag{5}
+$$
+
+在正则条件下 $\hat h_1$、$\hat h_2$ 分别一致于 $h_1$、$h_2$，故 $\hat\lambda$ 一致于 $T^\ast$ 的条件风险。$\hat h_2$ 比 $\hat h_1$ 收敛快，因为式 (4) 对时间核做了积分，这与分布函数的核估计快于密度核估计是同一件事。附录式 (A.1) 把这一积分写成
+
+$$
+\hat h_2(t,x)=\frac{1}{(n-1)\gamma^l}\sum_{j\neq i}\Big[1-\bar K_{1t}\Big(\frac{t-t_j}{\gamma}\Big)\Big]K_2\Big(\frac{x-x_j}{\gamma}\Big),
+$$
+
+其中 $\bar K_{1t}((t-t_j)/\gamma)=\int_{-\infty}^{(t-t_j)/\gamma}K_{1t}(u)\,du$，且 $\bar K_{1t}(-\infty)=0$。分母从 $\gamma^{l+1}$ 降到 $\gamma^l$，多出来的一阶 $\gamma$ 来自 $du=\gamma\,dv$。后文 $S_4$、$S_5$ 比 $S_1$ 少掉的正是这个积分带来的 $\gamma$ 或 $\gamma^2$。
+
+参数一侧假定 $X$ 的密度不依赖 $\beta_0$。原假设下 $\beta_0$ 由极大似然估计量 $\hat\beta$ 做 $\sqrt n$ 一致估计，参数风险为 $\lambda_0(t\mid x,\hat\beta)$，并由此得到 $f_0(t\mid x,\hat\beta)$ 与 $F_0(t\mid x,\hat\beta)$。删失数据的对数似然在正文里没有写开；假设 (P) 只用一个笼统的得分，见下节勘注。
+
+第 2.2 节把距离定义在样本点上，而不是 Fan（1994）那种 $l+1$ 维积分。对任意 $\beta$，
+
+$$
+S(\beta)=\frac1n\sum_{i=1}^n\big[\lambda_0(t_i\mid x_i,\beta)-\hat\lambda_i\big]^2\big[\hat h_2(t_i,x_i)\big]^2 w_i d_i, \tag{6}
+$$
+
+$\hat\lambda_i=\hat\lambda(t_i\mid x_i)$，$w_i=w(t_i,x_i)>0$。权函数用来把功效指向不同的 $(t,x)$ 区域。乘 $[\hat h_2]^2$ 是为了消掉 $\hat\lambda_i$ 的分母，技术分析因此只碰到 $\hat h_1$ 与 $\hat h_2$，不碰到它们的商。只有 $d_i=1$ 的点进入和式；删失点仍通过核估计进入 $\hat h_1$（作为核的加项，且只在 $d_j=1$ 时）和 $\hat h_2$（积分核，不乘 $d_j$）。
+
+在正则条件下，
+
+$$
+S(\hat\beta)\to\int\int\big[\lambda_0(t\mid x,\beta^\ast)-\lambda(t\mid x)\big]^2 h_2^2(t,x)\,w(t,x)\,h_1(t,x)\,dt\,dx
+$$
+
+依概率成立。$\beta^\ast$ 在原假设下等于 $\beta_0$，在备择下是 White（1982）意义下的概率极限，也就是假设 (P) 里的伪真值。被积函数非负，而且在 $w h_1$ 给出的测度上为零当且仅当原假设成立。因此以 $S(\hat\beta)$ 大为拒绝方向，可以得到对 $H_A$ 一致的检验。极限里的 $h_1$ 来自：和式是在 $d_i=1$ 的样本点上平均，$(T,X)$ 在未删失集合上的子密度正是 $h_1$。若风险只在 $h_1=0$ 或 $w=0$ 的区域上偏离参数族，这个极限可以是零，一致性并不覆盖那种偏离。
+
+为分离估计量的收敛速度，第 3 节引入
+
+$$
+\bar S(\beta)=\frac1n\sum_{i=1}^n\Big[\lambda_0(t_i\mid x_i,\beta)-\frac{\hat h_1(t_i,x_i)}{h_2(t_i,x_i)}\Big]^2\big[h_2(t_i,x_i)\big]^2 w_i d_i. \tag{7}
+$$
+
+$S$ 与 $\bar S$ 的差别只是把 $\hat h_2(t_i,x_i)$ 换成真值 $h_2(t_i,x_i)$。直观上 $\hat h_2$ 快于 $\hat h_1$，所以 $S(\beta_0)$ 与 $\bar S(\beta_0)$ 的零分布只在中心项上不同；$\hat\beta$ 又快于两个核估计，所以 $S(\hat\beta)$ 与 $S(\beta_0)$ 的零分布相同。后一句话在定理 3.1 之前只说「沿 Fan（1994）可以证明」，本文没有展开 $\hat\beta-\beta_0$ 进入 $S$ 的泰勒余项。
+
+## 识别或主要命题
+
+本节的对象不是回归系数的识别，而是 $S(\hat\beta)$ 在原假设下的渐近分布，以及由此学生化得到的检验对固定备择是否一致。假设写在第 3.1 节，命题与定理在第 3.2–3.3 节，三个引理在附录。
+
+**(f)** $F(t\mid x)$、$G(t\mid x)$、$f(x)$ 及其对 $t$ 和（或）$x$ 的直到 $m$ 阶偏导数在 $\mathbb{R}_+\times\mathbb{R}^l$ 上有界且一致连续，$m$ 为正整数。权函数 $w(t,x)$ 李普希茨连续。
+
+**(K1)** $K_{1+}(q,z)$ 的支撑是 $[0,1]\times[-1,q]$。固定 $q$ 时，$K_{1+}(q,\cdot)$ 在 $[-1,q]$ 上是 $m$ 阶核：
+
+$$
+\int_{-1}^{q} z^i K_{1+}(q,z)\,dz=
+\begin{cases}
+1, & i=0,\\
+0, & 0<i<m,\\
+(-1)^m m!\,k_{mq}, & i=m.
+\end{cases}
+$$
+
+存在有限的 $L,C>0$，使 $\sup_{z,q}|K_{1+}(q,z)|<C$，并且对一切 $z_1,z_2\in[-1,q]$，$\sup_q|K_{1+}(q,z_1)-K_{1+}(q,z_2)|\le L|z_1-z_2|$。$K_{1+}(1,z)$ 就是 $[-1,1]$ 上的普通 $m$ 阶核，用在内点 $t\ge\gamma$；近端点用 $q=t/\gamma<1$，核的右端收到 $q$ 而不是 1。这是 Müller（1991）的构造，用来抵消持续期非负造成的边界偏差。
+
+**(K2)** $K_2$ 在 $\mathbb{R}^l$ 上有界、对称，$\int|K_2(u)|\,du<\infty$，且 $\|u\|^l|K_2(u)|\to 0$（$\|u\|\to\infty$）。它也是 $m$ 阶的：对非负整数 $i_1,\ldots,i_l$，
+
+$$
+\int u_1^{i_1}\cdots u_l^{i_l}K_2(u)\,du=
+\begin{cases}
+1, & i_1=\cdots=i_l=0,\\
+0, & 0<\sum_j i_j<m,\ \text{或}\ \sum_j i_j=m\ \text{但每个 }i_j<m,\\
+(-1)^m m!\,k_m, & \sum_j i_j=m\ \text{且某个 }i_j=m.
+\end{cases}
+$$
+
+总阶为 $m$ 的矩还可积，$k_m$ 不依赖于哪个坐标达到阶 $m$。因此偏差里只出现各坐标的纯 $m$ 阶偏导，混合偏导被矩条件消掉。正文没有要求 $K_2$ 是乘积核。
+
+**(G)** $\gamma\to 0$，$n\gamma^{l+1}\to\infty$，并且 $n\gamma^{(l+1)/2+2m}\to 0$。前两条是 $l+1$ 维核密度型估计的通常条件，最后一条是欠光滑（undersmoothing）：它强于均方误差最优带宽。若 $\gamma$ 取密度估计的最优阶 $n^{-1/(l+1+2m)}$，则 $n\gamma^{(l+1)/2+2m}$ 以 $n$ 的正次方发散，(G) 不成立。作者明确说，这里的「最优」是对核估计而不是对检验而言；估计上最优的光滑程度不必对检验最优。Fan（1994）对密度设定分别做了欠光滑、过光滑和最优光滑三种检验，Hong（2000）对回归用最优光滑。本文只做欠光滑这一支。
+
+**(P)** 存在 $\beta^\ast\in B$，使 $\hat\beta\to\beta^\ast$ 几乎必然，并且
+
+$$
+\hat\beta-\beta^\ast=\frac1n A(\beta^\ast)^{-1}\sum_{i=1}^n D\log f(t_i\mid x_i,\beta^\ast)+o_p(n^{-1/2}),
+$$
+
+其中 $D\log f$ 是 $\log f(t_i\mid x_i,\beta)$ 对 $\beta$ 的 $p\times 1$ 一阶导数在 $\beta^\ast$ 处的值，$A(\beta^\ast)=E[D^2\log f(t_i\mid x_i,\beta^\ast)]$，$D^2$ 是二阶导数。原始条件指向 White（1982）。勘注有两处。第一，一阶条件的泰勒展开是 $0\approx\text{得分}+(\text{海森})(\hat\beta-\beta^\ast)$，因而 $\hat\beta-\beta^\ast$ 应等于 $-A^{-1}$ 乘平均得分；正文印刷成正号。第二，得分写成 $D\log f(t_i\mid x_i,\beta^\ast)$，既没有删失观测的 $\log F_0$ 项，也与第 2 节里 $f$ 表示协变量密度、$f_0$ 表示持续期密度的记号不一致。本文只把 (P) 当作 $\sqrt n$ 展开的简写，用来说明估计 $\beta$ 不影响 $S(\hat\beta)$ 的零分布；符号错误本身不改变「该项更快」这一速率结论，但得分的具体形式并没有在删失似然下核对。
+
+原假设下记 $h_1(t,x,\beta_0)=f_0(t\mid x,\beta_0)G(t\mid x)f(x)$，$h_2(t,x,\beta_0)=F_0(t\mid x,\beta_0)G(t\mid x)f(x)$，此时 $\lambda=h_1(\cdot,\beta_0)/h_2(\cdot,\beta_0)$。令 $E_i$ 为给定 $(t_i,x_i)$ 的条件期望，式 (7) 拆成
+
+$$
+\begin{aligned}
+\bar S(\beta_0)
+&=\frac1n\sum_i\big[\hat h_1(t_i,x_i)-E_i\hat h_1(t_i,x_i)\big]^2 w_i d_i\\
+&\quad+\frac2n\sum_i\big[\hat h_1-E_i\hat h_1\big]\big[E_i\hat h_1-h_1(t_i,x_i,\beta_0)\big]\\
+&\quad+\frac1n\sum_i\big[E_i\hat h_1-h_1(t_i,x_i,\beta_0)\big]^2 w_i d_i\\
+&\equiv S_1+2S_2+S_3.
+\end{aligned} \tag{8}
+$$
+
+勘注：式 (8) 的排印与上式不完全相同。刊印的第一项只有 $d_i$、未见 $w_i$，第二项的乘积后未见 $w_i d_i$，第三项则有 $w_i d_i$。式 (9) 起把 $S_1$ 重新写成带 $w_i d_i$ 的和。按式 (7)，三项都应带 $w_i d_i$；下文按带权理解。作者把此后出现的项分成三类：仅含 $\hat h_1$ 的随机波动（$S_1$）；随机波动与偏差的交叉（$S_2$）；仅含偏差（$S_3$）。在 (G) 下 $S_1$ 支配 $S_2$，渐近方差由 $S_1$ 给出，$S_3$ 进入中心。
+
+**命题 3.1**（第 3.2 节）。假设 (f)、(K1)、(K2)、(G)，且 $H_0$ 成立。则
+
+$$
+n\gamma^{(l+1)/2}\big[\bar S(\beta_0)-c_1(n)\big]\to N(0,2\sigma^2)
+$$
+
+依分布成立。中心与方差常数为
+
+$$
+c_1(n)=\frac{1}{n\gamma^{l+1}}\Big[\int_{-\infty}^{\infty}K_2^2(x)\,dx\Big]
+\int_0^{\infty}\Big\{\Big[\int_{-1}^{t/\gamma}K_{1t}^2(s)\,ds\Big]
+\Big[\int w(t,x)h_1^2(t,x)\,dx\Big]\Big\}\,dt,
+$$
+
+$$
+\begin{aligned}
+\sigma^2
+&=\Big\{\int\int w^2(t,x)h_1^4(t,x)\,dt\,dx\Big\}
+\Big\{\int_0^{\infty}\big[K_{1+}\ast K_{1+}(1,s)\big]^2\,ds\Big\}\\
+&\quad\times\Big\{\int\big[K_2\ast K_2(y)\big]^2\,dy\Big\},
+\end{aligned}
+$$
+
+卷积 $K_{1+}\ast K_{1+}(1,s)=\int_{-1}^{1}K_{1+}(1,t_2)K_{1+}(1,s+t_2)\,dt_2$，$K_2\ast K_2(y)=\int K_2(x)K_2(y+x)\,dx$。
+
+对象是 $\bar S(\beta_0)$，不是最终用到的 $S(\hat\beta)$。$c_1(n)$ 是核的对角项带来的中心，阶为 $(n\gamma^{l+1})^{-1}$。$S$ 的标准差阶为 $(n\gamma^{(l+1)/2})^{-1}$。两者之比是 $\gamma^{-(l+1)/2}\to\infty$，所以不减去 $c_1(n)$，标准化后的统计量会发散，极限不可能是 $N(0,2\sigma^2)$。方差常数里的 $h_1^4$ 来自退化 U 统计量的两两乘积：每个核偏差已经带一个 $h_1$，平方再对样本点平均又带一个 $h_1$。
+
+证明分三步，结构对应 Fan（1994）推论 2.4(c2)，但项更多。
+
+（i）$S_1$ 的极限。记 $K_{1i,ij}=K_{1t_i}((t_i-t_j)/\gamma)$，$K_{2ij}=K_2((x_i-x_j)/\gamma)$，$K_{i,ij}=K_{1i,ij}K_{2ij}$。式 (9) 把 $S_1$ 分成三重和 $S_{11}$ 与对角和 $S_{12}$。$S_{11}$ 写成三阶 U 统计量，
+
+$$
+S_{11}=\frac{1}{3\gamma^{2(l+1)}}U_{n1},\qquad
+U_{n1}=\binom{n}{3}^{-1}\sum_{i<j<k}H_{n1}(z_i,z_j,z_k), \tag{10--11}
+$$
+
+$z_i=(t_i,x_i,d_i)$，核 $H_{n1}$ 是三个观测指标轮换后的乘积，见式 (12)。因为 $E[H_{n1}(z_1,z_2,z_3)\mid z_1]=0$，$U_{n1}$ 退化。按 Fan and Li（1996）引理 B.4 的证明，Hoeffding 投影落到两两项上：
+
+$$
+S_{11}=\frac{2}{n(n-1)\gamma^{2(l+1)}}\sum_{i<j}\bar H_{n1}(z_i,z_j)+o_p\big((n\gamma^{(l+1)/2})^{-1}\big), \tag{13}
+$$
+
+其中 $\bar H_{n1}$ 是对第三个点关于子密度 $h_1$ 积分后的核，条件期望 $e_1(t,x)=E[d_1 K_{1t}((t-t_1)/\gamma)K_2((x-x_1)/\gamma)\mid t_2=t,x_2=x]$ 已从核里减去，且 $e_1=O(\gamma^{l+1})$。$\sum_{i<j}\bar H_{n1}$ 的条件期望为零。Hall（1984）定理 1 给出它渐近正态，均值为零、方差为 $2^{-1}n^2 E[\bar H_{n1}^2]$，所需的矩条件
+
+$$
+\frac{E[\bar G_{n1}^2(z_1,z_2)]+n^{-1}E[\bar H_{n1}^4(z_1,z_2)]}{\{E[\bar H_{n1}^2(z_1,z_2)]\}^2}\to 0
+$$
+
+（$\bar G_{n1}(x,y)=E[\bar H_{n1}(x,z_1)\bar H_{n1}(y,z_1)]$）正文说与 Hall（1984）类似、证明省略。引理 A.1 给出 $E[\bar H_{n1}^2]=\gamma^{3(l+1)}\sigma^2+o(\gamma^{3(l+1)})$。代回系数后，$S_{11}$ 渐近正态，均值为零，方差为 $(n^2\gamma^{l+1})^{-1}[2\sigma^2+o(1)]$。对角项 $S_{12}=c_1(n)+o_p((n\gamma^{(l+1)/2})^{-1})$，论证说与 Fan（1994）相同、从略。合起来即 $n\gamma^{(l+1)/2}(S_1-c_1(n))\to N(0,2\sigma^2)$。
+
+（ii）$S_2$ 的阶。引理 A.2(i) 给出 $\hat h_1$ 的偏差 $\gamma^m b_1(t,x)+o(\gamma^m)$，
+
+$$
+b_1(t,x)=k_{mq}\frac{\partial^m h_1(t,x)}{\partial t^m}+k_m\sum_{i=1}^l\frac{\partial^m h_1(t,x)}{\partial x_i^m},
+$$
+
+$q=t/\gamma$（当 $t<\gamma$）或 $q=1$（当 $t\ge\gamma$）。于是 $S_2=\gamma^m U_{n2}$，见式 (14)。$U_{n2}$ 不是退化的，形态接近 Powell、Stock and Stoker（1989）加权平均导数里的 U 统计量。他们的引理 2.1 给出 $U_{n2}=O_p(n^{-1/2})$，故 $S_2=O_p(\gamma^m n^{-1/2})$。与 $S_1$ 的波动 $(n\gamma^{(l+1)/2})^{-1}$ 相比，比值是 $(n\gamma^{l+1+2m})^{1/2}$，由 (G) 的最后一条趋于零。所以 $S_2=o_p((n\gamma^{(l+1)/2})^{-1})$，不进入极限方差。
+
+（iii）$S_3=O_p(\gamma^{2m})$。同样由 (G)，$n\gamma^{(l+1)/2}\cdot\gamma^{2m}=n\gamma^{(l+1)/2+2m}\to 0$，偏差平方被标准化后消失，不需要把它留在中心里。这就是欠光滑相对最优光滑的作用：最优带宽下这一项与标准化后的波动同阶或更大，极限会多一个非零的偏倚均值，Fan（1994）因此要另做统计量。
+
+**命题 3.2**（第 3.2 节）。$H_0$ 以及 (f)、(K1)、(K2)、(G) 下，
+
+$$
+n\gamma^{(l+1)/2}\big[S(\beta_0)-c(n)\big]\to N(0,2\sigma^2),
+$$
+
+其中 $c(n)=c_1(n)+c_2(n)-2c_3(n)$，$c_1$ 与 $\sigma^2$ 同命题 3.1，
+
+$$
+c_2(n)=\frac{1}{n\gamma^l}\Big[\int K_2^2(x)\,dx\Big]
+E\big[\{f(x_1)-h_2(t_1,x_1)\}\lambda^2(t_1\mid x_1,\beta_0)w_1 d_1\big], \tag{16}
+$$
+
+$$
+c_3(n)=\frac{1}{2n\gamma^l}\Big[\int K_2^2(x)\,dx\Big]
+E\big[h_1(t_1,x_1)\lambda(t_1\mid x_1,\beta_0)w_1 d_1\big]. \tag{17}
+$$
+
+对象换成 $S(\beta_0)$，仍用真参数 $\beta_0$，尚未代入 $\hat\beta$。证明把 $S(\beta_0)-\bar S(\beta_0)$ 拆成式 (15) 的 $S_4,\ldots,S_9$，并按与 $S_1,S_2,S_3$ 相同的三类处理。
+
+仅随机波动：$S_4-c_2(n)=O_p(\gamma^2(n\gamma^{(l+1)/2})^{-1})=o_p((n\gamma^{(l+1)/2})^{-1})$。$S_4$ 只来自 $\hat h_2$ 的随机部分，本应类似 $S_1$，但 $\hat h_2$ 的积分使波动多一个 $\gamma^2$，标准化后小于 $S_1$ 的波动，只通过 $c_2(n)$ 进入中心。证明是引理 A.3。交叉项 $S_5-c_3(n)=O_p(\gamma(n\gamma^{(l+1)/2})^{-1})$，多出来的一阶 $\gamma$ 同样来自 $\hat h_2$ 的积分；它也只留下中心 $-2c_3(n)$。
+
+随机与偏差的交叉：$S_6=O_p(\gamma^m n^{-1/2})$，是 $\hat h_1$ 的随机部分乘 $\hat h_2$ 的偏差，用引理 A.2(ii) 和 Powell、Stock and Stoker（1989）引理 2.1。$S_7$ 同阶，是 $\hat h_2$ 的随机部分乘 $\hat h_1$ 的偏差。二者在 (G) 下都是 $o_p((n\gamma^{(l+1)/2})^{-1})$。
+
+仅偏差：$S_8$ 与 $S_9$ 都是 $O_p(\gamma^{2m})$，同样被 (G) 吃掉。
+
+因此 $S(\beta_0)$ 与 $\bar S(\beta_0)$ 共享方差 $2\sigma^2$，中心从 $c_1$ 改成 $c_1+c_2-2c_3$。$c_2$、$c_3$ 的阶是 $(n\gamma^l)^{-1}$，比 $c_1$ 少一个 $\gamma^{-1}$，但相对标准差并不总是消失：比值的阶是 $\gamma^{(1-l)/2}$。$l=0$ 时它趋于零，$l=1$ 时与标准差同阶，$l\ge 2$ 时比标准差还大。多协变量时不能只中心化 $c_1$。
+
+**定理 3.1**（第 3.2 节）。$H_0$ 以及 (f)、(K1)、(K2)、(G)、(P) 下，$n\gamma^{(l+1)/2}[S(\hat\beta)-c(n)]$ 的渐近分布是 $N(0,2\sigma^2)$，$c(n)$ 与 $\sigma^2$ 由命题 3.1、3.2 定义。另外 $\hat c(n)-c(n)=o_p(1)$，$\hat\sigma^2-\sigma^2=o_p(1)$，其中 $\hat c=\hat c_1+\hat c_2-2\hat c_3$，
+
+$$
+\begin{aligned}
+\hat c_1(n)
+&=\frac{1}{n^2\gamma^{l+1}}\Big[\int K_2^2(x)\,dx\Big]\\
+&\quad\times\sum_{i=1}^n\Big[\int_{-1}^{t_i/\gamma}K_{1t_i}^2(s)\,ds\Big]w(t_i,x_i)\hat h_1(t_i,x_i)\,d_i,
+\end{aligned}
+$$
+
+$$
+\hat c_2(n)
+=\frac{1}{n^2\gamma^l}\Big[\int K_2^2(x)\,dx\Big]
+\sum_{i=1}^n\big[\{\hat f(x_i)-\hat h_2(t_i,x_i)\}\hat\lambda^2(t_i\mid x_i)w_i d_i\big],
+$$
+
+$$
+\hat c_3(n)
+=\frac{1}{2n^2\gamma^l}\Big[\int K_2^2(x)\,dx\Big]
+\sum_{i=1}^n\big[\hat h_1(t_i,x_i)\hat\lambda(t_i\mid x_i)w_i d_i\big],
+$$
+
+$$
+\begin{aligned}
+\hat\sigma^2
+&=\Big(\frac1n\sum_{i=1}^n w^2(t_i,x_i)\hat h_1^3(t_i,x_i)\,d_i\Big)
+\Big\{\int_0^{\infty}\big[K_{1+}\ast K_{1+}(1,s)\big]^2\,ds\Big\}\\
+&\quad\times\Big\{\int\big[K_2\ast K_2(y)\big]^2\,dy\Big\}.
+\end{aligned}
+$$
+
+$\hat f(x_i)$ 是协变量密度 $f(x_i)$ 的核估计。正文没有再写这个核的阶和带宽；它只出现在 $\hat c_2$ 里。
+
+从总体矩到样本矩的幂次是配套的，不是排印笔误。$(1/n)\sum g(t_i,x_i)d_i$ 估计 $\int g h_1$。$c_1$ 里的 $h_1^2$ 用 $\hat h_1$ 的一次方去配另一个 $h_1$；$\sigma^2$ 里的 $h_1^4$ 用 $\hat h_1^3$。$\hat c_2$、$\hat c_3$ 的分母是 $n^2\gamma^l$ 而不是 $n\gamma^l$，因为前面已有一个 $1/n$ 的平均。中心估计里的 $\lambda$ 用的是非参数 $\hat\lambda$，不是 $\lambda_0(\cdot\mid\hat\beta)$。原假设下两者都一致于同一个 $\lambda$，定理把代入误差写成 $o_p(1)$。
+
+勘注：定理写的是 $\hat c(n)-c(n)=o_p(1)$。统计量还要乘 $n\gamma^{(l+1)/2}$，而 $c_1(n)$ 与 $S$ 的标准差之比趋于无穷。要让学生化统计量仍以 $N(0,1)$ 为极限，需要的是 $n\gamma^{(l+1)/2}(\hat c-c)=o_p(1)$，不是 $\hat c-c=o_p(1)$。方差估计写成 $\hat\sigma^2-\sigma^2=o_p(1)$ 则是够的，因为它在分母里，相对误差 $o_p(1)$ 不改变极限方差。$\hat\beta$ 与 $\beta_0$ 可互换这一步只引用 Fan（1994），没有在本文写出。
+
+**第 3.3 节的检验统计量**没有另编为定理。由定理 3.1，
+
+$$
+\hat T=\frac{n\gamma^{(l+1)/2}\big[S(\hat\beta)-\hat c(n)\big]}{\sqrt{2\hat\sigma}}. \tag{18}
+$$
+
+正文声称原假设下 $\hat T\to N(0,1)$，并据此做单侧渐近检验：水平 $\alpha$ 下，当 $\hat T>z_\alpha$ 时拒绝 $H_0$，$z_\alpha$ 是标准正态的上侧 $\alpha$ 分位数。单侧是因为备择下 $S(\hat\beta)$ 的极限非负，统计量只向 $+\infty$ 偏。权函数 $w$ 不改变这个方向，只改变哪些偏离被积进极限。
+
+勘注：定理 3.1 把分子的极限方差写成 $2\sigma^2$，又给出 $\hat\sigma^2-\sigma^2=o_p(1)$。与此配套的分母应是 $\sqrt{2\hat\sigma^2}$。式 (18) 印刷为 $\sqrt{2\hat\sigma}$，平方落在根号里的 $\hat\sigma$ 上，而不是 $\hat\sigma$ 本身带平方。定理 3.2 又写 $\hat\sigma=O_p(1)$，用的是没有平方的符号。按印刷的式 (18)，即使 $\hat\sigma\to\sigma$，分子极限方差为 $2\sigma^2$ 时，$\hat T$ 的极限方差是 $\sigma$ 而不是 1。正文没有解释 $\sigma$ 与 $\sigma^2$ 的符号切换。
+
+**定理 3.2**（第 3.3 节）。假设 (f)、(K1)、(K2)、(G)、(P) 成立，则上述检验一致。
+
+这里不加上 $H_0$。证明说是直接的、因而省略，依据是备择下 $\hat\sigma=O_p(1)$，并且
+
+$$
+S(\hat\beta)\to\int\int\big[\lambda_0(t\mid x,\beta^\ast)-\lambda(t\mid x)\big]^2 h_2^2(t,x)\,w(t,x)\,h_1(t,x)\,dt\,dx
+$$
+
+依概率成立，右边为正。于是分子是 $n\gamma^{(l+1)/2}$ 乘一个正的常数。由 (G) 的 $n\gamma^{l+1}\to\infty$ 得 $n\gamma^{(l+1)/2}=(n\gamma^{l+1})^{1/2}\to\infty$，而 $\hat c(n)\to 0$，故 $\hat T\to+\infty$。一致性因此是：只要上面积分严格为正，拒绝概率趋于 1。它不是对一切与 $H_0$ 不相交的备择都自动成立；偏离若被 $w h_1$ 积掉，积分可以是零。证明也没有给出局部备择下的功效或检测边界。
+
+附录在第 3 节全部假设下给三个引理，并约定 $A\approx B$ 表示 $A/B=1+o_p(1)$。附录标题印成 “ASSUMPTIONS”，内容是引理。
+
+**引理 A.1**。$E[\bar H_{n1}(z_1,z_2)^2]=\gamma^{3(l+1)}\sigma^2+o(\gamma^{3(l+1)})$，$\sigma^2$ 与 $\bar H_{n1}$ 的定义同命题 3.1 与式 (13)。这是命题 3.1 里 $S_{11}$ 方差常数的来源。证明先把四重积分里的 $e_1=O(\gamma^{l+1})$ 丢掉，再做变量替换 $t_1=(t-u)/\gamma$。主项用内点核 $K_{1+}(1,\cdot)$；宽度与 $\gamma$ 同阶的边界带被放进余项。勘注：命题 3.1 把 $[K_{1+}\ast K_{1+}(1,s)]^2$ 从 $0$ 积到 $\infty$，引理 A.1 末步在丢掉边界带之后把对应的卷积平方从 $0$ 积到 $1$。$K_{1+}(1,\cdot)$ 的支撑是 $[-1,1]$，卷积的支撑在长度不超过 $4$ 的区间上，与「积到 $\infty$」并不冲突，但与「只积到 $1$」并不相同。正文没有说明这两个积分限为何给出同一个 $\sigma^2$。检验统计量里用的是命题 3.1 的印刷公式。
+
+**引理 A.2**。令 $q=t/\gamma$（$0\le t<\gamma$）或 $q=1$（$\gamma\le t<\infty$）。在 (K1)、(K2) 下（附录同时维持第 3 节全部假设），
+
+$$
+\begin{aligned}
+E[\hat h_1(t,x)]-h_1(t,x)
+&=\gamma^m\Big[k_{mq}\partial_t^m h_1(t,x)+k_m\sum_{i=1}^l\partial_{x_i}^m h_1(t,x)\Big]+o(\gamma^m),\\
+E[\hat h_2(t,x)]-h_2(t,x)
+&=\gamma^m\Big[k_{mq}\partial_t^m h_2(t,x)+k_m\sum_{i=1}^l\partial_{x_i}^m h_2(t,x)\Big]+o(\gamma^m).
+\end{aligned}
+$$
+
+(i) 说是直接的泰勒展开，不写。(ii) 从式 (A.1) 出发，把 $E[K_2((x-x_1)/\gamma)]$ 展成 $f(x)+\gamma^m k_m\sum_i\partial_{x_i}^m f(x)+o(\gamma^m)$，再对 $\bar K_{1t}$ 那一项分部，使 $K_{1t}$ 作用到 $1-F G$ 上，最后并成 $h_2=FGf$ 的同样微分算子，见式 (A.2)。这个偏差同时喂给 $S_2$、$S_3$、$S_6$–$S_9$。
+
+**引理 A.3**。$S_4-c_2(n)=O_p(\gamma^2(n\gamma^{(l+1)/2})^{-1})$，$S_4$ 由式 (15) 定义，$c_2$ 由式 (16) 定义。证明把 $S_4$ 拆成 $S_{41}+S_{42}$。$S_{41}=(3\gamma^{2l})^{-1}U_{n4}$ 是退化 U 统计量，$E[H_{n4}\mid z_i]=0$。与 $U_{n1}$ 同样投影后，$E[\bar H_{n4}^2]=O(\gamma^{3(l+1)})$，故 $\mathrm{Var}(S_{41})=O(\gamma^4(n^2\gamma^{l+1})^{-1})$，标准差就是引理所写的阶。中心来自 $E(S_{42})$。因为 $\psi(t,x)=\gamma^l E[\hat h_2(t,x)]=O(\gamma^l)$，把它放进核只贡献更低阶。剩下的期望经过式 (A.6)–(A.7)：时间方向积分核的平方积出因子 $1-F(t_1\mid x_1)G(t_1\mid x_1)$，再乘 $f(x_1)$ 得 $f(x_1)-h_2(t_1,x_1)$，协变量核留下 $\int K_2^2$，这就是 $c_2(n)$ 里的 $\{f-h_2\}$。勘注：正文写 “Like $S_{21}$”，但全文只定义了 $S_{11}$、$S_{12}$，没有 $S_{21}$。从上下文看指的是 $S_{11}$ 的退化 U 统计量投影。
+
+第 4 节把本文放进光滑检验一类，并承认统计量依赖 $\gamma$ 的选取。自适应且对风险函数速率最优的版本，可以沿 Horowitz and Spokoiny（2000）对回归的做法来做，正文明确留给以后，没有构造。
+
+## 估计与经验
+
+本文没有估计表，没有模拟，也没有数值例子。$S(\hat\beta)$、$\hat c_1(n)$、$\hat c_2(n)$、$\hat c_3(n)$、$\hat\sigma^2$ 和 $\hat T$ 都只以公式出现，没有任何样本、带宽或分位数被赋成数字。实施时要选的是：参数族 $\lambda_0(\cdot\mid x,\beta)$、边界核 $K_{1+}$ 与协变量核 $K_2$、它们的公共阶 $m$、满足 (G) 的 $\gamma$、权 $w$，以及协变量密度的核估计 $\hat f$。这些选择都没有数据驱动的规则。临界值是标准正态上侧分位数，不是自助法临界值。
+
+可以算的对象只有第 3 节已经写出的那些。原假设下用 $\hat T$ 对 $z_\alpha$ 做单侧比较；备择下定理 3.2 只保证积分距离为正时 $\hat T$ 依概率趋于正无穷，没有给出有限样本的水平或功效。
+
+## 文献谱系
+
+持续期里已有、但本文认为不够用的检验。Nakamura and Walker（1994）提供模型评价的综览，角色是把似然比、沃尔德、拉格朗日乘数和残差分析放在同一张清单上，本文不沿用其中任何一个统计量。条件矩检验在第 1 节被当作「比似然检验稳、但仍只检验有限个矩」的对照，用来说明为什么需要一致检验。Horowitz and Neumann（1992）是这个对照的具体文献：他们对比例风险做广义矩设定检验，本文不检验比例风险约束，也不使用他们的矩条件。卡普兰–迈耶残差被明确排除：它不是检验，而且难于接到条件模型。
+
+密度与回归上的光滑设定检验，是统计量形态的来源，但都不能直接用于带删失的风险。Fan（1994）用核方法检验参数密度，是距离、$S_1$–$S_3$ 分解、欠光滑与中心项 $c_1(n)$ 的模板；命题 3.1 的证明结构写明对应其推论 2.4(c2)，$\hat\beta$ 不影响零分布也只引用该文。本文与它的差别是对象从密度换成风险，并加入删失与边界核，而且只做 Fan（1994）三种光滑情形中的欠光滑。Fan and Li（1996）检验遗漏变量和半参数函数形式；本文借用的是其引理 B.4 对退化 U 统计量的投影，不是他们的回归检验统计量。Hall（1984）定理 1 把积分平方误差的中心极限定理用到 $\sum_{i<j}\bar H_{n1}$ 上，矩条件的验证被省略。Powell、Stock and Stoker（1989）引理 2.1 只用于非退化的 $U_{n2}$ 以及 $S_6$，也就是偏差与随机项的交叉，不估计平均导数本身。
+
+同一类文献在第 1 节被点名，角色都是「已有的比较参数拟合与非参数拟合的检验，但不能处理风险、删失和边界」：Aït-Sahalia、Bickel and Stoker（1994）的回归拟合优度；Gozalo（1993）的回归函数一致检验；Härdle and Mammen（1993）比较非参数与参数回归；Hong and White（1995）的级数回归设定检验；Horowitz and Härdle（1994）的参数对半参数备择；Wooldridge（1992）与 Yatchew（1992）的函数形式检验；Zheng（1996）经由非参数估计的函数形式检验；Li and Wang（1998）的参数回归自助法检验。Hong（2000）更具体：它说明回归设定可以用最优光滑来做，用来反衬本文 (G) 选择的是估计意义下的欠光滑。Hart（1997）是这一支的专著，只在开头作为密度和回归检验的背景。
+
+边界、伪真值，以及没有做的推广。Müller（1991）提供式 (3) 的边界核；正文不重新证明边界核的极小极大性质，只引用其定义并在 (K1) 里写下 $m$ 阶矩。White（1982）为 (P) 和备择下的 $\beta^\ast$ 提供拟极大似然的概率极限，本文不讨论误设下方差矩阵的三明治形式。Horowitz and Spokoiny（2000）是第 4 节唯一指向的未完成方向：自适应、速率最优的回归检验。本文没有把他们的检验搬到风险上。参考文献里 Horowitz and Härdle（1994）的作者缩写印成 J. T. Horowitz，同页 Horowitz and Neumann（1992）与 Horowitz and Spokoiny（2000）则是 J. L.；这是著录不一致，不影响引用的角色。
+
+## 明确不覆盖
+
+本文不检验生存函数或累积风险的参数形式，尽管第 1 节承认那两个对象在原则上也可以做。不建立不可观测异质性的积分似然，第 1 节那句「协变量可以未被观测」没有对应的脆弱性模型。不处理 $T^\ast$ 与 $\tau$ 给定 $X$ 后仍相关的删失，也不估计删失分布本身；$\tau$ 的条件生存函数 $G$ 被吸收进 $h_1$、$h_2$，不是参数。
+
+不给出局部备择的功效、检测边界，或与条件矩检验、似然比检验的渐近相对效率。定理 3.2 的一致性还依赖加权积分严格为正，不覆盖只在 $w=0$ 或没有未删失观测的区域上发生的误设。不讨论时间变化的协变量、离散持续期、相依样本，或删失变量与持续期竞争进入的风险集合。
+
+带宽只留在 (G) 的不等式里。没有交叉验证，没有 Horowitz and Spokoiny（2000）型的自适应程序，也没有自助法。Li and Wang（1998）的自助法只出现在参考文献里。过光滑与估计最优光滑下的另外两个极限，Fan（1994）做过，本文没有做。式 (18) 分母的印刷与定理 3.1 的 $2\sigma^2$ 如何同时成立，正文没有讨论。
+
+没有蒙特卡罗，没有经验样本，因此不能从本文读出实际水平或某个持续期数据集上的判断。
+
+## 阅读路径
+
+先读第 1 节的三条障碍（设定的是风险、有删失、持续期非负），再读第 2 节到式 (1) 和式 (6)。式 (6) 乘 $[\hat h_2]^2$、并且只在 $d_i=1$ 上平均，这两点决定了后面所有中心项的形状。概率极限里的权重 $h_2^2 w h_1$ 就是定理 3.2 能看见的备择。
+
+第 3 节开头用 $\bar S$ 解释为什么可以先丢掉 $\hat h_2$ 和 $\hat\beta$。假设只需要看清 (G) 比均方误差最优带宽更严，以及 (K1) 在 $t<\gamma$ 时把核支撑收到 $q=t/\gamma$。命题 3.1 的三步是全文的证明骨架：退化 U 统计量给方差，对角项给 $c_1$，交叉项和纯偏差被欠光滑吃掉。命题 3.2 是同一骨架在 $S-\bar S$ 上再走一遍，要记住 $l\ge 1$ 时 $c_2$、$c_3$ 不能省略。定理 3.1 与式 (18) 是可以用的统计量；读的时候对照分母 $\sqrt{2\hat\sigma}$ 与极限方差 $2\sigma^2$ 是否同一件事。定理 3.2 很短，但一致性的真正条件是那段积分，不是定理陈述里的「一致」两个字。
+
+附录只需在核对常数时进入。引理 A.2 是偏差的公共来源。引理 A.1 与命题 3.1 的积分上限不完全同一，引理 A.3 解释 $c_2$ 里为什么出现 $f-h_2$。第 4 节只保留一个结论：检验仍然依赖 $\gamma$，自适应版本没有做。
+
+## 术语对照
+
+| 中文 | English |
+|---|---|
+| 风险函数 | hazard function / hazard rate |
+| 持续期变量 | duration variable |
+| 生存函数 | survivor function |
+| 删失变量 | censoring variable |
+| 随机右删失 | random right censoring |
+| 边界效应 | boundary effect |
+| 边界核 | boundary kernel |
+| 光滑参数 | smoothing parameter |
+| 欠光滑 | undersmoothing |
+| 权函数 | weighting function |
+| 条件矩检验 | conditional moment test |
+| 退化 U 统计量 | degenerate U-statistic |
+| 光滑检验 | smoothing test |
+| 卡普兰–迈耶估计量 | Kaplan–Meier estimator |
+| 伪真值 | pseudo-true value（$\beta^\ast$，经由 White 1982） |
+
+## 来源定位
+
+PDF 为 `papers/fan-2001-a-consistent-test-for-the-parametric.pdf`，共 20 页，刊头页码 77–96。假设 $H_0$、$H_A$ 在第 2 节。风险的可估表示是式 (1)，核估计是式 (2)–(5)，距离是式 (6)，技术对照是式 (7)。假设 (f)、(K1)、(K2)、(G)、(P) 在第 3.1 节。分解 (8)、(9) 与命题 3.1 在期刊页 84–87；式 (15)–(17) 与命题 3.2 在页 87–89；定理 3.1 的插入估计量在页 89–90；式 (18) 与定理 3.2 在页 90。引理 A.1–A.3 与式 (A.1)–(A.7) 在页 91–96。第 4 节在页 90，只讨论光滑参数与未做的自适应推广。

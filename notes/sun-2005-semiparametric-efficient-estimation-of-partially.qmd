@@ -1,0 +1,368 @@
+---
+title: "部分线性分位数回归的半参数有效估计"
+subtitle: "Sun, Annals of Economics and Finance (2005)"
+description: "用检查函数而不是逐点斜率的平均，给部分线性分位数回归一个不必修剪的 √n 初值。一步估计量的渐近分布沿用 Lee（2003）定理 5，小样本只在该文的正态设计上比较带宽敏感性。"
+date: 2005-05-01
+categories: [AEF2005, 分位数回归, 半参数估计]
+paper-id: sun-2005-semiparametric-efficient-estimation-of-partially
+lang: zh-CN
+---
+
+## 导览
+
+| 项目 | 内容 |
+|---|---|
+| 作者 | Yiguo Sun（Department of Economics, University of Guelph, Guelph, ON, Canada N1G 2W1）。首页邮箱印为 yisun@uoguelph.ca |
+| 出处 | *Annals of Economics and Finance*，第 6 卷，期刊页码 105–127（2005）。刊头只印 “6, 105–127 (2005)”，未印期号；官方链接路径为 May2005 的 `aef060107`，对应第 6 卷第 1 期 |
+| DOI | 官方记录未见 DOI。正文链接 <http://aeconf.com/Articles/May2005/aef060107.pdf>。首页下方 1529-7373/2005 是刊号，不是 DOI |
+| 日期 | 2005-05-01（发行月为 2005 年 5 月，日未知，取该月 1 日） |
+| 页数 | 23（`pdfinfo`；与期刊页 105–127 一致） |
+
+本文估计部分线性分位数回归（partially linear quantile regression）里的有限维斜率。Lee（2003）先把每个样本点上的局部斜率做平均，得到平均分位数回归（average quantile regression, AQR），再做一步半参数有效估计；平均对离群点和带宽（bandwidth）敏感，而且要在 $Z$ 的紧子集上修剪（trimming）。Sun 把局部多项式只用来估计未知函数，第二步用检查函数（check function）对斜率做一次全局分位数回归，称为分位型分位数回归（quantile-based quantile regression, QQR）。定理 1 给逐点非参数速率，定理 2 给 QQR 的 $\sqrt n$ 渐近正态。QQR 本身达不到 Newey 意义下的半参数有效界；把它代进 Lee 的一步更新后，渐近分布被断言与 Lee 的定理 5 相同，证明从略。第 3 节只用 Lee 的模拟设计、$n=100$、1000 次重复，比较带宽常数网格上的均方根误差和平均绝对偏差，没有实测数据。关键词为 Partially linear quantile regression、local polynomial regression。JEL 为 C13、C14。版权行为北京大学出版社，2005。
+
+PDF 标题为 *Semiparametric Efficient Estimation of Partially Linear Quantile Regression Models*，与指定论文是同一篇。这不是本站另一篇 Sun（2003）关于均衡存在与零贝塔定价的文章。
+
+## 问题与模型
+
+### 为什么不用条件均值，也不把局部斜率拿来平均
+
+第 1 节的出发点是：条件均值回归只描述平均响应。残差一旦有异方差（heteroscedasticity），不同概率水平上的条件分位数曲线形状不同，只看平均会漏掉这些差别。参数分位数回归的动机被归到 Koenker and Bassett（1978, 1982）、Newey and Powell（1990）和 Powell（1984）；经验例子指向 Buchinsky（1994）以及 *Empirical Economics* 2001 年第 26 卷的专刊。完全非参数的条件分位数估计被列成一串对照，不在本文实施：Bhattacharya and Gangopadhyay（1990）的核与 $k$ 近邻（参考文献把 Gangopadhyay 印成 Gangopadtyay）、Koenker、Ng and Portnoy（1994）的分位数光滑样条、Hall、Wolff and Yao（1999）与 Cai（2002）的加权 Nadaraya–Watson、Fan、Hu and Truong（1994）的局部线性，以及 Yu and Jones（1998）的双核。半参数延伸包括 Khan（2001）的分位数指标模型、He and Shi（1996）与 Lee（2003）的部分线性分位数回归，以及 Chen and Khan（2001）的删失回归。本文只做 Lee 那一支，而且只改初值。
+
+作者的判断是：一步有效估计量的有限样本表现取决于 $\sqrt n$ 初值。样本均值比中位数更怕离群点，样本量小时尤其如此，所以把逐点斜率做平均的 AQR 可能不是好初值，一步估计量会被连带拖累。第 3 节的模拟被用来确认这个猜想。QQR 不设修剪，并且被声称对离群点和带宽选择都不那么敏感。全文四节：第 2 节估计与渐近，第 3 节模拟，第 4 节结论，证明全部放在附录。
+
+### 模型、局部多项式与两步估计
+
+分位水平 $\alpha\in(0,1)$。观测模型是式 (1)：
+
+$$
+Y_i=X_i'\beta_{\alpha,0}+\theta_\alpha(Z_i)+V_i,\qquad E_\alpha(V_i\mid X_i,Z_i)=0,
+$$
+
+$i=1,\ldots,n$。$X_i\in\mathbb{R}^k$，$\beta_{\alpha,0}$ 为 $k\times 1$；$Z_i\in\mathbb{R}^d$，$\theta_\alpha(\cdot)$ 形式未知。式 (2) 把条件分位数写成
+
+$$
+E_\alpha(V\mid x,z)=\inf\{v:\Pr(V\le v\mid X=x,Z=z)\ge\alpha\}.
+$$
+
+因此式 (1) 说的是：$Y$ 在 $(X,Z)=(x,z)$ 处的条件 $\alpha$ 分位数等于 $x'\beta_{\alpha,0}+\theta_\alpha(z)$。识别上有两句散文，没有单独的识别定理。第一，$Z$ 不含 $X$ 的任何分量；知道 $Z=z$ 不能算出 $x$ 的精确值。否则线性部分可以吸进 $\theta_\alpha$。第二，$X$ 和 $Z$ 都不含常数 1，任何常数都进 $\theta_\alpha(\cdot)$。斜率里没有截距，函数的水平与截距也不分开。
+
+勘注：式 (1) 的参数是 $\beta_{\alpha,0}$，紧接着的正文写成 “$\beta_0$ is a $k\times 1$ vector”。后文定理又回到 $\beta_{\alpha,0}$。
+
+在 $z_i$ 处把 $\theta_\alpha$ 展开到 $p$ 阶。$\tau_i=(\tau_i^{1\prime},\ldots,\tau_i^{p\prime})'$ 收集 $\theta_\alpha$ 在 $z_i$ 处直到 $p$ 阶的全体偏导数，特别地 $\tau_i^1$ 是梯度 $\nabla_z\theta_\alpha(z_i)$。勘注：梯度符号在版面上印成类似 “$5_z$”。$r$ 阶互不相同的偏导数有 $m_r$ 个，$m=\sum_{r=1}^p m_r$，所以 $\tau_i$ 是 $m\times 1$，水平项 $\theta_\alpha(z_i)$ 不在 $\tau_i$ 里面。$w_{ij}$ 是对应的泰勒单项式，其一阶块就是 $Z_j-z_i$。式 (3) 写成 $\theta_\alpha(Z_j)=\theta_\alpha(z_i)+\tau_i'w_{ij}+o(\|Z_j-z_i\|^p)$。$p=0,1,2$ 分别是局部常数、局部线性、局部二次，多元情形被说成 Fan、Hu and Truong（1994）局部线性的推广。
+
+QQR 的第一步在每个样本点 $i$ 解式 (4)：
+
+$$
+\min_{a_{i0},a_{i1},\beta_\alpha}\sum_{j=1}^n\rho_\alpha\bigl(Y_j-X_j'\beta_\alpha-a_{i0}-a_{i1}'w_{ij}\bigr)\,K_i\bigl(H^{-1}(Z_j-z_i)\bigr).
+$$
+
+$a_{i1}$ 为 $m\times 1$。带宽矩阵 $H=\mathrm{diag}(h_1,\ldots,h_d)$。乘积核（product kernel）只作权重，$K(H^{-1}u)=\prod_{j=1}^d k(u_j/h_j)$，目标函数里没有 $|H|^{-1}$，因为正的常数因子不改变argmin。检查函数 $\rho_\alpha(u)=u\bigl(\alpha-I(u\le 0)\bigr)$。留一（leave-one-out）：$j=i$ 时权重为 0。解记为 $(\tilde a_{i0},\tilde a_{i1},\tilde\beta_{\alpha,i})$，并令 $\tilde\theta_\alpha(z_i)=\tilde a_{i0}$。这一步的目的是一致地估计 $\theta$，尽管目标函数里同时出现局部的 $\beta_\alpha$。附录说明每个 $i$ 上 $\tilde\beta_{\alpha,i}$ 以非参数速率趋于 $\beta_{\alpha,0}$。
+
+和第二步的差别是本文相对 Lee 的全部改动。Lee 的 AQR 是式 (18) 那种平均：
+
+$$
+\hat\beta_{\alpha,\mathrm{AQR}}=\frac{\sum_{i=1}^n\tau_z(Z_i)\tilde\beta_{\alpha,i}}{\sum_{i=1}^n\tau_z(Z_i)},
+$$
+
+$\tau_z(z)=I(z\in\mathcal{Z})$，$\mathcal{Z}\subset\mathbb{R}^d$ 为紧集，用来切掉 $Z$ 尾部上极不稳定的 $\tilde\beta_{\alpha,i}$。修剪集合怎么选，正文说没有理论指导。QQR 不平均这些 $\tilde\beta_{\alpha,i}$，而把第一步的 $\tilde\theta_\alpha(Z_i)$ 当作已生成的回归元，解全局检查函数问题 (5)：
+
+$$
+\hat\beta_{\alpha,\mathrm{QQR}}=\arg\min_{\beta_\alpha\in\Theta}\sum_{i=1}^n\rho_\alpha\bigl(Y_i-X_i'\beta_\alpha-\tilde\theta_\alpha(Z_i)\bigr).
+$$
+
+检查函数对应的是分位数而不是均值，所以这一步扮演 Lee 的平均所扮演的角色，但不需要 $\tau_z$。附录给出 $\hat\beta_{\alpha,\mathrm{QQR}}-\beta_{\alpha,0}=O_p(n^{-1/2})$，定理 2 再把这项收成渐近正态。
+
+斜率估完以后，未知函数可以再做一次局部线性分位数回归，即式 (6)：把 $\hat\beta_{\alpha,\mathrm{QQR}}$ 代入，对 $(b_{i0},b_{i1})$ 最小化带核权重的检查函数，$b_i$ 为 $(d+1)\times 1$，估计量是 $\hat\theta_\alpha(z_i)=\hat b_{i0}$。式 (6) 固定用局部线性，与第一步的阶 $p$ 不必相同。后文定理不再给这个插入 $\sqrt n$ 斜率之后的 $\hat\theta_\alpha$ 单独速率。
+
+### 光滑类与假设 1–6
+
+$\|A\|=[\mathrm{tr}(AA')]^{1/2}$，$|A|$ 在方阵时是行列式。光滑类 $S_l(\mathcal{Z})$：$\mathcal{Z}\subset\mathbb{R}^d$ 为凸集，$l=[l]+\gamma$，$[l]$ 为非负整数，$0<\gamma<1$；$[l]$ 阶偏导数满足式 (7) 的 Lipschitz 条件，指数为 $\gamma$，常数为 $M$。$D^sg$ 是多重指标 $s=(s_1,\ldots,s_d)$ 上的偏导数，$s=\sum s_i$。
+
+假设 1。$\{(Y_i,X_i,Z_i)\}_{i=1}^n$ 独立同分布，联合分布 $F$ 支在 $\mathbb{R}\times\mathbb{R}^k\times\mathbb{R}^d$ 上。$Y\mid X,Z$ 与 $Z$ 都连续分布。
+
+假设 2。$f_v(v\mid x,z)$、$F_v(v\mid x,z)$ 是 $V$ 在 $(X,Z)=(x,z)$ 处的条件密度和分布函数。对一切 $x,z$，$f_v(0\mid x,z)>0$ 且 $F_v(0\mid x,z)=\alpha$。后一句把式 (1) 的条件分位数钉在 0，前一句保证这个分位数在局部是唯一的。$f(z\mid x)$ 是 $Z\mid X=x$ 的条件密度。$f_v$、$f(z\mid x)$ 及其一、二阶偏导数连续且几乎必然一致有界。
+
+假设 3。要么 $\theta_\alpha\in S_{p+1}(\mathcal{Z})$ 且对 $0\le s\le p+1$，$\Pr(\|D^s\theta_\alpha\|\le M)=1$；要么对某个 $\gamma\in(0,1)$，$\theta_\alpha\in S_{p+\gamma}(\mathcal{Z})$。勘注：附录 (A.4) 的泰勒余项按 $p+1$ 阶导数写，定理里的带宽指数也是 $p+1$。第二支只给 Hölder 阶 $p+\gamma$，正文没有改写相应的余项阶。
+
+假设 4。$K(u)=\prod_{j=1}^d k(u_j)$，$k\ge 0$，对称，支撑在 $[-1,1]$，式 (8) 要求 $\int_{-1}^1 k(u_1)\,du_1=1$ 且 $\int K^2=R(K)<\infty$。有界支撑只是为了简化证明，不是实质限制。$\omega$ 是 $m\times d$ 的非负整数矩阵，记录 $w_{ij}$ 里每个单项式的次数；$\omega^r$ 为 $m_r\times d$，每行分量之和等于 $r$。$\lambda(K)$ 与 $\mu(K)$ 是核的矩，式 (9)–(10)：$\lambda(K)$ 为 $m\times 1$，$\mu(K)$ 为 $m\times m$ 对称阵。对称核使奇次矩为零：若 $\omega^r_j$ 有奇分量，则相应的 $\lambda$ 分量为 0；若 $\omega^r_l+\omega^t_{l'}$ 有奇分量，则相应的 $\mu$ 块为 0。
+
+式 (11) 定义局部设计矩阵。对 $z\in\mathcal{Z}$，
+
+$$
+S(z)=E\left[f_v(0\mid X,Z)\,f(Z\mid X)
+\begin{pmatrix}
+1 & \lambda(K)' & X'\\
+\lambda(K) & \mu(K) & \lambda(K)X'\\
+X & X\lambda(K)' & XX'
+\end{pmatrix}
+\,\middle|\, Z=z\right].
+$$
+
+括号内是 $(1+m+k)$ 维的局部多项式设计，权重是残差密度乘 $Z$ 对 $X$ 的条件密度。它是第一步目标函数海塞的概率极限，见附录引理 1。
+
+假设 5。$0<\mathrm{var}(V)<\infty$，$E\|X\|^4<\infty$。$E[XX'f_v(0\mid X,Z)]$ 有限且非奇异。$S(z)$ 在每个 $z\in\mathcal{Z}$ 上是有限且非奇异的 $(m+k+1)$ 阶方阵。非奇异的 $E[XX'f_v]$ 是定理 2 里 $\sqrt n$ 斜率可估的满秩条件；它还没有把 $X$ 对 $Z$ 做有效残差化，见下文与式 (16) 的对比。
+
+假设 6。$n\to\infty$ 时 $\|H\|\to 0$，$n^v|H|\to\infty$，并且 $\sqrt n\,\|H\|^{p+1}\to 0$。其中 $p+1>d/(2v)$，$0<v<\tfrac12-\tfrac1{2+\delta}$，且对某个 $\delta>0$ 有 $E\|X\|^{2+\delta}<\infty$。三条带宽要求分别是：带宽趋于 0、有效局部样本量 $n|H|$ 以某种正幂趋于无穷、以及第一步偏差经过 $\sqrt n$ 之后消失。最后一条就是欠光滑（undersmoothing）。$v$ 的上界来自附录 (A.8) 对 $\max_i\|X_i\|/\sqrt n$ 的控制，需要比二阶更高的矩。
+
+正文另说：所提估计量可以扩到 $Z$ 同时含离散变量与连续变量，但没有写出离散核或相应假设。
+
+## 识别或主要命题
+
+参数与函数的分离靠第 2 节开头的两句限制，而不是一条命名的识别定理。条件 $\alpha$ 分位数的线性部分是 $X'\beta_{\alpha,0}$，其余一切只依赖 $Z$ 的函数都在 $\theta_\alpha$ 里。$Z$ 不能决定 $X$，否则 $\beta_{\alpha,0}$ 可以改写进 $\theta_\alpha$ 而不改变条件分位数。常数进 $\theta_\alpha$，所以 $\beta_{\alpha,0}$ 不含截距。假设 2 的 $F_v(0\mid x,z)=\alpha$ 与 $f_v(0\mid x,z)>0$ 使这个分位数表达与式 (1) 一致，并且分位数在 0 处是局部唯一的。假设 5 的 $E[XX'f_v(0\mid X,Z)]$ 非奇异，使第二步检查函数在 $\beta_{\alpha,0}$ 处的海塞可逆；有效得分非退化则是另一条件，见式 (16) 之前的 $E[S_\alpha S_\alpha']$。
+
+### 定理 1：第一步的逐点速率
+
+对象是式 (4) 在每个样本点 $i$ 的解：局部斜率 $\tilde\beta_{\alpha,i}$、水平 $\tilde\theta_\alpha(z_i)=\tilde a_{i0}$，以及 $\tilde\theta_\alpha$ 的 $r$ 阶偏导数，$r=1,\ldots,p$。假设是假设 1–5，外加 $\|H\|\to 0$、$n|H|\to\infty$，以及
+
+$$
+\sqrt{n|H|}\,\|H\|^{p+1}=O(1).
+$$
+
+结论是式 (12)–(14)：
+
+$$
+\tilde\beta_{\alpha,i}=\beta_{\alpha,0}+O_p\bigl(n^{-1/2}|H|^{-1/2}\bigr),
+$$
+
+$$
+\tilde\theta_\alpha(z_i)=\theta_\alpha(z_i)+O_p\bigl(n^{-1/2}|H|^{-1/2}\bigr),
+$$
+
+$r$ 阶偏导数的误差是
+
+$$
+O_p\left(n^{-1/2}\prod_{i=1}^d h_i^{-1/2-\omega_{ij}^r}\right)
+=O_p\left((n|H|)^{-1/2}\prod_{i=1}^d h_i^{-\omega_{ij}^r}\right).
+$$
+
+水平与局部斜率的速率都是局部样本量的平方根倒数 $(n|H|)^{-1/2}$。导数每升高一个多重指标 $\omega$，就再乘相应的 $h_i^{-\omega}$。最后一条带宽条件允许最优带宽：偏差项 $\sqrt{n|H|}\,\|H\|^{p+1}$ 可以停在常数阶，不必趋于 0。因此定理 1 不要求欠光滑。
+
+注 2.1。若使用 $p$ 阶局部多项式，最优带宽是 $h_i\sim n^{-1/(2(p+1)+d)}$，$i=1,\ldots,d$。这是定理 1 允许、定理 2 不允许的那一档，见注 2.2。
+
+### 定理 2：QQR 的 $\sqrt n$ 渐近正态
+
+对象是式 (5) 的 $\hat\beta_{\alpha,\mathrm{QQR}}$。假设是假设 1–6 全部成立。结论是式 (15)：
+
+$$
+\sqrt n\bigl(\hat\beta_{\alpha,\mathrm{QQR}}-\beta_{\alpha,0}\bigr)\xrightarrow{d} N(0,\Omega_0),
+$$
+
+$\Omega_0=C^{-1}DC^{-1}$，$C=E[XX'f_v(0\mid X,Z)]$，
+
+$$
+D=\alpha(1-\alpha)\,E\left[\bigl(X_1-E[\tilde X_2\mid X_1,Z_1]\bigr)\bigl(X_1-E[\tilde X_2\mid X_1,Z_1]\bigr)'\right],
+$$
+
+其中第二份独立副本进入
+
+$$
+\tilde X_2=X_2\,f_v(0\mid Z_1,X_2)\,f(Z_1\mid X_2)\,e_1'S(Z_1)^{-1}\bigl(1,\lambda(K)',X_1'\bigr)'.
+$$
+
+$e_1$ 是在附录里写明的 $(m+k+1)\times 1$ 向量 $(1,0,\ldots,0)'$，用来从局部设计的逆里取出水平分量。$D$ 不是 $\alpha(1-\alpha)E[XX']$：第一步估计 $\theta$ 的误差留在影响函数里，$\tilde X_2$ 就是这份误差经过局部设计 $S(Z_1)$ 之后、再对 $(X_1,Z_1)$ 取条件期望的那一项。海塞 $C$ 仍然是 $E[f_v XX']$，没有把 $X$ 对 $Z$ 投影掉。
+
+注 2.2。定理 2 要求 $h_i\sim n^{-\alpha}$（这里的 $\alpha$ 是带宽指数，不是分位水平），并且
+
+$$
+\frac{1}{2(p+1)}<\alpha<\frac{v}{d}.
+$$
+
+区间非空正好是假设 6 的 $p+1>d/(2v)$。最优指数 $1/(2(p+1)+d)$ 严格小于下界 $1/(2(p+1))$，所以最优带宽不满足定理 2。欠光滑 $\sqrt n\,\|H\|^{p+1}\to 0$ 的作用是：第二步用 $\tilde\theta_\alpha$ 替换 $\theta_\alpha$ 时，条件偏差必须比 $n^{-1/2}$ 更小。勘注：注 2.2 把带宽下标的范围印成 $i=1,\ldots,n$；带宽只有 $d$ 个分量，应为 $i=1,\ldots,d$。
+
+方差估计写在定理 2 之后，但模拟没有用。$\hat C$ 是 $n^{-1}\sum_i X_iX_i'\hat f_v(0\mid X_i,Z_i)$。$\hat D$ 把 $E[\tilde X_2\mid X_1,Z_1]$ 换成样本分割（sample splitting）估计。作者明确说不再讨论这条线，因为 QQR 主要是一步有效估计量的初值。贡献被概括成：不必修剪，并且对离群点和第一步带宽都不那么敏感；这种稳定性被期望传递给由它出发的一步估计量。
+
+### 第 2.1 节：有效界与一步更新（本文不编号）
+
+第 2.1 节没有新的定理编号。作者先声明，上面的 QQR 在 Newey（1990, 1994）的意义下不是半参数有效的。Lee（2003）给出的半参数有效界是式 (16)：
+
+$$
+V_B=\alpha(1-\alpha)\left\{E\bigl[f_v^2(0\mid X,Z)\,XX'\bigr]
+-E\left[\frac{E[f_v^2(0\mid X,Z)\,X\mid Z]\,E[f_v^2(0\mid X,Z)\,X'\mid Z]}{E[f_v^2(0\mid X,Z)\mid Z]}\right]\right\}^{-1},
+$$
+
+前提是有效得分的二阶矩 $E[S_\alpha S_\alpha']$ 非奇异。$\beta_\alpha$ 的有效得分是式 (17)：
+
+$$
+S_\alpha(Y,X,Z,\theta_a,\beta_\alpha)=\frac{f_v(0\mid X,Z)}{\alpha(1-\alpha)}\bigl[\alpha-I(Y-\theta_a(Z)-X'\beta_\alpha\le 0)\bigr]\bigl[X-T(Z)\bigr],
+$$
+
+$$
+T(Z)=\frac{E[f_v^2(0\mid X,Z)\,X\mid Z]}{E[f_v^2(0\mid X,Z)\mid Z]}.
+$$
+
+和定理 2 对照：有效得分把 $X$ 换成 $X-T(Z)$，$T(Z)$ 是以 $f_v^2$ 为权重的 $X$ 对 $Z$ 的回归；QQR 的海塞只含 $E[f_v XX']$。这是两式并排就能看见的差别。本文没有证明 $\Omega_0-V_B$ 半正定，非有效性是通过引用 Lee 的界来声明的。
+
+Lee 的一步估计量是式 (19)。先取 AQR 为初值，再做一次牛顿型更新：
+
+$$
+\hat\beta^*_{\alpha,\mathrm{AQR}}=\hat\beta_{\alpha,\mathrm{AQR}}+\left[\sum_{i=1}^n\frac{\partial\hat S_\alpha(\hat\beta_{\alpha,\mathrm{AQR}})}{\partial\beta_\alpha}\right]^{-1}\sum_{i=1}^n\hat S_\alpha(\hat\beta_{\alpha,\mathrm{AQR}}).
+$$
+
+平滑得分 $\hat S_\alpha$ 是式 (20)：用核估计 $\hat f_v(0\mid X,Z)$ 和 $\hat T(Z)$ 替换未知函数，并把示性函数换成平滑函数 $J$，
+
+$$
+\hat S_\alpha(\beta_\alpha)=\frac{\hat f_v(0\mid X,Z)}{\alpha(1-\alpha)}\left[\alpha-1+J\left(\frac{Y-\hat\theta_a(Z)-X'\hat\beta_\alpha}{j_n}\right)\right]\bigl[X-\hat T(Z)\bigr].
+$$
+
+因为 $I(u\le 0)=1-I(u>0)$，所以 $\alpha-I(u\le 0)=\alpha-1+I(u>0)$。$J$ 是这个示性函数的平滑，尺度为 $j_n$。式 (21) 印成
+
+$$
+J(x)=\begin{cases}
+0, & v<-1,\\
+0.5+\dfrac{15}{16}x-\dfrac{2}{3}x^3+\dfrac{1}{5}x^5, & |v|\le 1,\\
+1, & v>1.
+\end{cases}
+$$
+
+勘注有两处。第一，自变量写 $x$、条件写 $v$。第二，多项式在端点对不上阶梯：把 $x=1$ 代入得 $1/2+15/16-2/3+1/5=233/240\neq 1$，$x=-1$ 时得 $7/240\neq 0$。因此印出的 $J$ 在 $|v|=1$ 处不连续地跳到 0 和 1。若本意是双权核 $(15/16)(1-u^2)^2$ 的原函数，三次项与五次项的系数应是 $5/8$ 与 $3/16$，端点才是 0 和 1。正文没有说明 $J$ 的来源。
+
+勘注：式 (19) 在雅可比逆与得分之间用的是加号。式 (17) 的得分对 $\beta$ 的导数，在分布意义下含有 $f_v(X-T(Z))X'$ 这一块，期望里可以是正定的信息矩阵；把 $S(\beta)=0$ 的牛顿步写成初值减去 $J^{-1}S$，才与这个符号一致。本文写的是加上。作者说 $\hat\beta^*_{\alpha,\mathrm{QQR}}$ 的渐近结果与 Lee（2003）定理 5 相同，证明省略，假设与证明都请读者去看 Lee。因此「达到有效界」不是本篇证明的命题，更新方向的符号也应与 Lee 的定理 5 核对，而不能只按这里的加号实施。$\hat\beta^*_{\alpha,\mathrm{QQR}}$ 的定义就是在式 (19) 里把初值从 $\hat\beta_{\alpha,\mathrm{AQR}}$ 换成 $\hat\beta_{\alpha,\mathrm{QQR}}$。作者预期第二步的有限样本表现依赖第一步：平均比分位数准则更怕极端的 $\tilde\beta_{\alpha,i}$，修剪能去掉一部分，但修剪函数没有选择理论。
+
+### 附录：定理 1 与定理 2 的论证
+
+附录先给两条反复使用的恒等式。(A.1) 是检查函数的 Knight 分解：对 $x\neq 0$，
+
+$$
+\rho_\alpha(x-y)-\rho_\alpha(x)=y\bigl[\alpha-I(x<0)\bigr]+\int_0^y\bigl[I(x\le t)-I(x\le 0)\bigr]\,dt.
+$$
+
+(A.2) 说 $\sum_{i=1}^n I(V_i=0)=O(1)$ 几乎必然成立，因为 $V\mid X,Z$ 连续，再加大数律。后文记 $E(\cdot\mid\mathcal{I}_i)=E(\cdot\mid X_i,Z_i)$。
+
+定理 1 的证明在一个固定点 $(x_0,z_0,y_0)$ 上做，论证跟随 Fan、Hu and Truong（1994）。令 $Q$ 为对角阵，对角元是各单项式对应的带宽乘积，例如一阶块是 $(h_1,\ldots,h_d)$。把局部参数偏差放大成
+
+$$
+\tilde\delta_n=\sqrt{n|H|}\begin{pmatrix}\tilde a_0-\theta_\alpha(z_0)\\ Q(\tilde a_1-\tau_0)\\ \hat\beta_\alpha-\beta_{\alpha,0}\end{pmatrix},
+$$
+
+它最小化凸准则 $\hat G_n(\delta)$。该准则等于其条件期望加上鞅差线性项，余项 $R_n(\delta)$ 在给定 $\delta$ 时为 $o_p(1)$；余项的二阶矩用 (A.1) 收成 $o(t^2)$。泰勒余项 $\zeta_i=\theta_\alpha(z_0)+\tau_0'w_{0i}-\theta_\alpha(Z_i)$ 在核支撑内是 $O(\|H\|^{p+1})$，因为核在单位球外为 0，只有 $H^{-1}(Z_i-z_0)$ 有界的点进和式。把条件期望展开，二次项的矩阵 $S_n$ 趋于 $S(z_0)$，线性项是 $\tilde W_n$。Pollard（1991）的凸性引理把逐点 $o_p(1)$ 加强成 $\delta$ 在紧参数集上的一致 $o_p(1)$，于是
+
+$$
+\tilde\delta_n=-S(z_0)^{-1}\tilde W_n+o_p(1).
+$$
+
+引理 1 在 $\|H\|\to 0$、$n|H|\to\infty$、$\sqrt{n|H|}\,\|H\|^{p+1}=O(1)$ 下证明 $S_n=S(z_0)+o_p(1)$ 且 $\tilde W_n=O_p(1)$，因此 $\tilde\delta_n=O_p(1)$，这就是定理 1 的速率。$S_n$ 的收敛是核加权设计矩阵的期望展开到 $O(\|H\|^2)$，方差是 $O(1/(n|H|))$，并用 $E\|X\|^4<\infty$。$\tilde W_n$ 的期望带有因子 $\sqrt{n|H|}\,\|H\|^{p+1}$，所以该因子保持 $O(1)$ 时线性项不爆炸；方差的主导项是 $\alpha(1-\alpha)$ 乘局部设计。
+
+定理 2 令 $\hat\delta_n=\sqrt n(\hat\beta_\alpha-\beta_{\alpha,0})$，最小化用 $\tilde\theta_\alpha$ 替换 $\theta_\alpha$ 之后的检查函数对比。仍用 (A.1)。条件期望展开成
+
+$$
+\hat Q_n^*(\delta)=\delta'D_n+\delta'C_n\delta/2+r_n(\delta),
+$$
+
+其中
+
+$$
+C_n=n^{-1}\sum_{i=1}^n f_v(0\mid\mathcal{I}_i)\,X_iX_i'\xrightarrow{p} C,
+$$
+
+$D_n$ 包含两部分：普通分位数得分 $n^{-1/2}\sum X_i(\alpha-I(V_i<0))$，以及插入项 $f_v(0\mid\mathcal{I}_i)X_i\bigl(\tilde\theta_\alpha(Z_i)-\theta_\alpha(Z_i)\bigr)$ 减去其条件期望。余项 $r_n$ 要用两件速率杀掉。一件是 $\max_i|\delta'X_i|/\sqrt n=o_p(n^{-v})$，由 (A.8) 在 $0<v<1/2$ 且矩高于 2 时成立。另一件是 $\tilde\theta_\alpha-\theta_\alpha$ 的平均平方，阶为 $\|H\|^{2(p+1)}+1/(n|H|)$。假设 6 的 $\sqrt n\,\|H\|^{p+1}\to 0$ 使条件偏差的贡献是 $o_p(1)$，见 (A.19)。凸性引理再次给出 $\sup|r_n|=o_p(1)$，因而 $\hat\delta_n=-C^{-1}D_n+o_p(1)$。
+
+$D_n$ 不是独立和。$\tilde\theta_\alpha(Z_i)-\theta_\alpha(Z_i)$ 是留一局部回归，写成除 $i$ 以外各点的核加权后，$D_n$ 是对称核 $H_n(A_i,A_m)$ 的 U 统计量，$A_i=(X_i,Z_i,V_i)$，$E[H_n]=0$。在 $n|H|\to\infty$ 时 $E\|H_n\|^2=O(|H|^{-1})=o(n)$。Powell、Stock and Stoker（1989）的引理 3.1 把 U 统计量投影成独立和 $n^{-1/2}\sum r_n(A_i)$，投影的方差趋于 $D$，独立同分布的多元中心极限定理给出 $D_n\to N(0,D)$。这就是 $\Omega_0$ 里那项 $X_1-E[\tilde X_2\mid X_1,Z_1]$ 的来历：它是 Hájek 投影，不是把 $X$ 对 $Z$ 做总体回归。
+
+## 估计与经验
+
+本文没有实测数据，也没有把 $\Omega_0$ 或 $V_B$ 算成数值。第 3 节是与 Lee（2003）相同设计的蒙特卡罗。数据由式 (22) 生成：
+
+$$
+y_i=X_i\beta_0+g(Z_i)+\sigma_0(X_i,Z_i)\bigl(u_i-E_p(u_i)\bigr),
+$$
+
+$u_i$ 独立标准正态。$E_p(u_i)$ 是这个正态律的第 $p$ 分位数，不是样本期望；减去它是为了让误差的该分位数等于 0。分位水平在同一节又记成 $\alpha\in\{0.15,0.25,0.50,0.75,0.85\}$。勘注：第 3 节的 $p$ 与局部多项式的阶 $p$ 同号。后者在模拟里取 2，前者是分位水平。
+
+$\{(X_i,Z_i)\}$ 独立同分布，来自均值 0、方差 1、相关系数 0.5 的联合正态。模拟里的 $X$ 和 $Z$ 都是标量，尽管理论允许 $k$ 与 $d$ 任意。正文没有给出 $\beta_0$ 的数值，因此下文的均方根误差不能换成相对 $\beta_0$ 的百分比。式 (23)–(24) 用 $(i_0,j_0)$ 标记设计：
+
+$$
+\sigma_0(x,z)=\begin{cases}
+1/3, & i_0=1,\\
+C\exp\bigl(0.25(x+z)\bigr), & i_0=2,
+\end{cases}
+\qquad
+g(z)=\begin{cases}
+1+z, & j_0=1,\\
+z+4\exp(-2z^2)/\sqrt{2\pi}, & j_0=2,\\
+\sin(\pi z), & j_0=3.
+\end{cases}
+$$
+
+$i_0=1$ 是同方差，$i_0=2$ 是异方差。$C$ 把 $E[\sigma_0]$ 标准化到 $1/3$，数值没有给出。$j_0$ 只改变 $g$ 的形状。勘注：式 (24) 的根号在版面上靠近 $j_0=1$ 那一行的右端；按分式读，它是 $j_0=2$ 的分母 $\sqrt{2\pi}$。
+
+样本量 $n=100$，重复次数 $m=1000$。核是 Epanechnikov 核，$k(u)=\tfrac34(1-u^2)I(|u|\le 1)$。第一步取 $p=2$，带宽 $h=c\,n^{-2/9}\hat\sigma_z$，$\hat\sigma_z$ 是 $Z$ 的样本标准差。$c$ 在 $[0.5,5.0]$ 上以 $0.15$ 为步长取网格，用来看估计量对带宽的敏感程度，而不是挑选一个数据驱动的 $c$。式 (4) 和 (5) 用 Koenker and d’Orey（1987）的算法。式 (20) 的 $j_n$ 固定为 0.5。$\hat f_v$ 和 $\hat T$ 只说是核估计，没有另给带宽。修剪在模拟里定义了两个版本：$\tau(z)=I[Q_{0.01}(z)\le z\le Q_{0.99}(z)]$，以及同时修剪 $x$ 和 $z$ 的 $\tau(x,z)$，分位点都是样本的 0.01 与 0.99。正文没有写明哪一个估计量用哪一个示性函数。
+
+每个设计、每个 $\alpha$、每个估计量，先在每次重复上算出 $\hat\beta$，再对 1000 次重复算均方根误差与平均绝对偏差：
+
+$$
+\mathrm{RMSE}_\alpha=\left(\frac1m\sum_{j=1}^m(\hat\beta_{\alpha,j}-\beta_{\alpha,0})^2\right)^{1/2},\qquad
+\mathrm{ABIAS}_\alpha=\frac1m\sum_{j=1}^m|\hat\beta_{\alpha,j}-\beta_{\alpha,0}|.
+$$
+
+四个估计量是 $\hat\beta_{\alpha,\mathrm{QQR}}$、$\hat\beta_{\alpha,\mathrm{AQR}}$、$\hat\beta^*_{\alpha,\mathrm{QQR}}$、$\hat\beta^*_{\alpha,\mathrm{AQR}}$。表 1 和表 2 报告的不是某一次 $c$ 的结果，而是这两个统计量在 $c$ 的网格上的最小值、中位数和标准差。表 1 是 RMSE，表 2 是平均绝对偏差。AQR 一步估计量的 RMSE 标准差被说成过大，表 1 不报告，只留最小值和中位数。表 2 的标题是 mean absolute biases；展示公式里的绝对值号在版面上不醒目，下面按标题理解为绝对偏差。
+
+按 $p=2$、$d=1$ 核对注 2.2：欠光滑要求带宽指数大于 $1/(2(p+1))=1/6$，最优指数是 $1/7$。模拟用的 $2/9$ 大于 $1/6$，也大于 $1/7$，因此落在欠光滑一侧，不是注 2.1 的最优带宽。这是由注 2.2 推出的对照，原文没有写这句。假设 6 还要求指数小于 $v/d$。$d=1$ 时需要存在 $v\in(2/9,\,1/2-1/(2+\delta))$。四阶矩（假设 5）对应 $\delta=2$ 时上界是 $1/4>2/9$，区间非空。原文也没有做这个核对。
+
+表 1 里同方差设计的代表性格子如下。设计 $(1,1)$、$\alpha=0.50$：QQR 的 RMSE 最小、中位、标准差为 0.052、0.054、0.005；AQR 为 0.049、0.050、0.794；QQR 的一步估计为 0.052、0.053、0.003；AQR 的一步估计最小与中位都是 0.052。同设计 $\alpha=0.85$：AQR 的 RMSE 标准差升到 3.012，QQR 为 0.006，QQR 的一步估计为 0.005。异方差设计 $(2,1)$、$\alpha=0.50$：QQR 为 0.044、0.046、0.005；AQR 为 0.046、0.049、0.375；QQR 的一步估计为 0.044、0.045、0.003；AQR 的一步估计最小与中位都是 0.045。同是异方差、$\alpha=0.85$ 的设计 $(2,3)$，AQR 的 RMSE 标准差是 4.994，QQR 为 0.013，QQR 的一步估计为 0.008。其余 $\alpha$ 与 $j_0$ 的格子在表 1，数量级相同：AQR 在最有利的 $c$ 上可以略小，但跨 $c$ 的标准差比 QQR 及其一步估计量大一到两个数量级。
+
+正文对表 1 的读法需要改标签才能和式 (23) 对齐。第一段正确：$i_0=1$ 是同方差。这一段说 AQR 达到半参数有效界，理由印成 “$\mathrm{var}(Z\mid X)=0.5$ 是常数”。同方差下 $f_v(0\mid X,Z)$ 不依赖 $(X,Z)$，有效界会简化，这和 Lee 的结果是否使 AQR 本身有效，本文没有再证。勘注：设计给出的是相关系数 0.5。二元标准正态下 $\mathrm{Var}(Z\mid X)=1-0.5^2=0.75$，不是 0.5；联合正态的条件方差对任何相关系数都是常数，所以「等于 0.5」既不是这个设计的条件方差，也不是有效性所需的那条性质。同一段的现象描述与数字一致：同方差时 AQR 的最小 RMSE 最小，但标准差大；QQR 的一步估计有最小的中位数和标准差。AQR 一步估计的 RMSE 标准差被略去。
+
+$j_n=0.5$。作者同意 Lee 的说法：$j_n$ 应随 $n\to\infty$ 趋于 0，但不能小到失控。过小的 $j_n$ 会把 $\sum_i\partial\hat S_\alpha(\hat\beta_{\alpha,\mathrm{AQR}})/\partial\beta_\alpha$ 打成 0，这发生在带宽不合适、AQR 离真值远的时候。QQR 的一步估计对这件事没那么敏感。版面上有一句把 “ill performance” 的主语印成 QQR，后半句又说敏感性来自 AQR 的第一步非参数估计。按前后文，这句话的主语应是 AQR 及其一步估计。同方差下，尽管理论上 AQR 和它的一步估计都有效，额外的非参数估计使两个一步估计量的最小 RMSE 反而不如 AQR。
+
+下一段印成 “When $i_0=1$, i.e. heteroskedastic case”。按式 (23)，异方差是 $i_0=2$。若把这段读成 $i_0=2$，则与表 1 的 $(2,j_0)$ 块一致：两个一步估计都优于各自的初值，最小 RMSE 彼此接近，QQR 的一步估计在不同带宽上最稳。作者因此按 RMSE 把 $\hat\beta^*_{\alpha,\mathrm{QQR}}$ 推荐给做应用的人。这是对网格上的最小 RMSE 与跨带宽标准差而言，不是说每一个 $c$ 都如此，也不是对 $\beta_0$ 未知时的相对误差。
+
+表 2 的平均绝对偏差更小，跨带宽的离散程度也小于表 1 的 RMSE。设计 $(1,1)$、$\alpha=0.50$：QQR 为 0.042、0.043、0.004；AQR 为 0.039、0.040、0.031；QQR 的一步估计为 0.041、0.042、0.003；AQR 的一步估计最小与中位为 0.041、0.042。同设计 $\alpha=0.85$，AQR 的最小与中位仍是四者中最小的一档（0.046 与 0.047），但标准差 0.102，大于 QQR 的 0.005。异方差设计 $(2,1)$、$\alpha=0.85$：QQR 为 0.044、0.046、0.004；AQR 为 0.045、0.049、0.166；QQR 的一步估计为 0.041、0.042、0.004；AQR 的一步估计为 0.041、0.043。这里 QQR 的一步估计在最小、中位和稳定性上都不差于另外三个。
+
+讨论表 2 时正文写 “when $i_0=0$” 和 “when $i_0=1$”。设计里没有 $i_0=0$；$i_0=1$ 已定义为同方差。与数字相符的读法是：同方差（$i_0=1$）下，只要带宽合适，AQR 的最小和中位绝对偏差最小，但跨带宽波动大；异方差（$i_0=2$）下 QQR 的一步估计在最小、中位和标准差上更好。作者的取舍是：分位数回归的用途主要在异方差，所以把 $\hat\beta^*_{\alpha,\mathrm{QQR}}$ 当作推荐的估计量。第 4 节把同一结论再说一遍：相对 Lee 的 AQR，新的 $\sqrt n$ 初值使一步估计在小样本里不必主观选择修剪参数，并且对带宽更稳。结论里的模型名称漏了 quantile，并且把 stable 印成 stabile。
+
+## 文献谱系
+
+参数分位数回归。Koenker and Bassett（1978）提供回归分位数和检查函数，式 (4)–(6) 的目标函数是它的局部与全局形式。Koenker and Bassett（1982）被用来支持「分位数曲线对异方差敏感」这个动机，本文没有做他们的异方差检验。Newey and Powell（1990）是条件分位数限制下线性与第一类删失回归的有效估计，本文只在引言里作为参数理论的来源，有效界本身改引 Lee 与 Newey（1990, 1994）。Powell（1984）是删失回归的最小绝对偏差，不进入估计量。Buchinsky（1994）与 *Empirical Economics* 2001 年第 26 卷专刊只说明参数分位数回归已有经验应用，本文没有工资或类似数据。
+
+非参数条件分位数。Fan、Hu and Truong（1994）是局部多项式分位数回归的直接前身，定理 1 的凸准则展开被写成跟随他们的证明。Bhattacharya and Gangopadhyay（1990）、Koenker、Ng and Portnoy（1994）、Hall、Wolff and Yao（1999）、Cai（2002）、Yu and Jones（1998）用来标出核、近邻、样条、加权核、时间序列与双核这几条路线。Cai（2002）是时间序列，本文假设 1 仍是独立同分布，没有沿那篇文章做相依数据。
+
+半参数分位数，以及本文要替换的初值。Lee（2003）提供 AQR、式 (16)–(21) 的有效界与一步估计、定理 5 的渐近结论，以及第 3 节的全部数据生成设计。本文的新对象只是把式 (19) 的初值换成 QQR，并给出这个初值自己的定理 1–2。He and Shi（1996）是另一类部分线性分位数估计，用二元张量积 B 样条；本文不比较样条，也不用他们的实现。Khan（2001）的分位数指标模型与 Chen and Khan（2001）的部分线性删失回归被放在「半参数分位数已经存在」的名单里，式 (1) 既不是指标模型，也没有删失。
+
+有效性与证明工具。Newey（1990, 1994）定义半参数有效界以及半参数估计量的渐近方差；第 2.1 节说 QQR 达不到这个界时，指的就是这个意义。Pollard（1991）的凸性引理把定理 1 和定理 2 的逐点余项提升成一致余项，并给出 argmin 的线性展开。Powell、Stock and Stoker（1989）引理 3.1 只用于定理 2：$D_n$ 是 U 统计量，投影之后才能用独立和的中心极限定理。Koenker and d’Orey（1987）是求解式 (4) 与 (5) 的计算文献，不进入渐近。
+
+## 明确不覆盖
+
+本文不估计删失、内生 $X$、面板或时间序列；Cai（2002）只出现在引言。离散 $Z$ 被说成可以推广，没有估计量和假设。He and Shi（1996）的样条估计没有进入模拟。
+
+没有识别定理。$Z$ 不能决定 $X$、常数进 $\theta_\alpha$，这两句是散文。$g$ 的水平与斜率里的截距不可分，模拟里的 $g(z)=1+z$ 也含常数，但对象只是 $\beta_0$。
+
+一步有效估计量的极限分布、所需要的假设和 $j_n\to 0$ 的速率都没有证明，全部指向 Lee（2003）定理 5。式 (19) 的加号、式 (21) 在端点不等于 0 和 1，使这一步不能只按本文排印实施。$\hat f_v$ 与 $\hat T$ 的带宽、模拟里 $\tau(z)$ 与 $\tau(x,z)$ 各用于哪一个估计量，都没有写。
+
+方差公式在定理 2 之后停住。样本分割估计 $E[\tilde X_2\mid X_1,Z_1]$ 没有算法，模拟也不报告标准差或覆盖率。$\beta_0$ 的数值、$C$ 的数值、有效界 $V_B$ 的数值都没有。表 1–2 是 1000 次重复之后、再对带宽网格取最小、中位和标准差，不能当成某一次样本的标准误。
+
+式 (6) 在插入 $\sqrt n$ 斜率之后重估 $\theta_\alpha$，没有对应的定理。假设 3 的 Hölder 支 $p+\gamma$ 与附录里 $p+1$ 阶泰勒余项不一致，正文没有分别给速率。最优带宽与定理 2 的欠光滑不能同时成立；模拟用 $n^{-2/9}$ 是欠光滑指数，但不是一个选择带宽的程序。$n$ 只做到 100，没有更大样本，也没有把同方差下「AQR 已经有效」写成可与表 1 对照的数字。
+
+## 阅读路径
+
+1. 第 1 节后半：只读 AQR 为何怕平均、QQR 改的是哪一步。前面的文献名单可以先跳过。
+2. 式 (1)–(2) 与紧随的两句识别限制，再读式 (4)–(5)。式 (6) 是事后估计 $\theta$，不进入定理 2。
+3. 假设 1–2 与假设 5–6 是定理的条件；假设 3–4 与式 (9)–(11) 可以在看附录时再查。定理 1、注 2.1 给出非参数速率和最优带宽；定理 2、注 2.2 说明 $\sqrt n$ 正态必须欠光滑，以及 $\Omega_0$ 为什么不是 $\alpha(1-\alpha)C^{-1}E[XX']C^{-1}$。
+4. 第 2.1 节把式 (16)–(17) 与定理 2 的 $C$ 并排看：有效得分残差化的是 $X-T(Z)$。式 (18)–(20) 是 Lee 的程序；本文只替换初值。式 (21) 先按端点核对再决定是否照印。
+5. 第 3 节先读式 (22)–(24) 和 $n$、$m$、带宽网格，再读表 1–2。讨论 $i_0$ 的段落以式 (23) 为准：$i_0=1$ 同方差，$i_0=2$ 异方差。数字是网格上的最小、中位和标准差。
+6. 附录只需在核对速率时读：定理 1 读到引理 1 与 Pollard（1991）；定理 2 读到 (A.19) 的欠光滑，以及 Powell、Stock and Stoker（1989）引理 3.1 如何产生 $D$。
+
+## 术语对照
+
+| 中文 | English | 备注 |
+|---|---|---|
+| 部分线性分位数回归 | partially linear quantile regression | 式 (1) |
+| 检查函数 | check function | $\rho_\alpha(u)=u(\alpha-I(u\le 0))$ |
+| 分位型分位数回归 | quantile-based quantile regression (QQR) | 式 (5)，本文的初值 |
+| 平均分位数回归 | average quantile regression (AQR) | 式 (18)，Lee（2003）的初值 |
+| 一步半参数有效估计量 | one-step semiparametric efficient estimator | 式 (19) |
+| 半参数有效界 | semiparametric efficient bound | 式 (16)；意义据 Newey |
+| 有效得分 | efficient score | 式 (17) |
+| 局部多项式回归 | local polynomial regression | 阶 $p$；模拟取 $p=2$ |
+| 乘积核 | product kernel | 假设 4 |
+| 留一 | leave-one-out | 式 (4)，$j=i$ 时权重为 0 |
+| 修剪 | trimming | $\tau_z$，以及模拟里的样本分位示性函数 |
+| 欠光滑 | undersmoothing | 注 2.2；$\sqrt n\,\|H\|^{p+1}\to 0$ |
+| 带宽 | bandwidth | $H=\mathrm{diag}(h_1,\ldots,h_d)$；模拟里还有常数 $c$ |
+| 样本分割 | sample splitting | 只出现在 $\hat D$ 的构造，后文未用 |
+| 凸性引理 | convexity lemma | Pollard（1991），附录 |
+| 均方根误差 | root mean squared error (RMSE) | 表 1；先对 1000 次重复，再对 $c$ 的网格汇总 |
+| 平均绝对偏差 | mean absolute bias | 表 2，同上 |
+
+## 来源定位
+
+笔记依据 `papers/sun-2005-semiparametric-efficient-estimation-of-partially.pdf`（23 页，期刊页 105–127）。模型与条件分位数是式 (1)–(2)，泰勒展开是式 (3)，QQR 的两步是式 (4)–(5)，事后的局部线性是式 (6)。光滑类是式 (7)，核与矩是式 (8)–(10)，局部设计是式 (11)。假设 1–6 在第 2 节、定理之前。定理 1 与注 2.1 在期刊页 110，结论为式 (12)–(14)。定理 2 与注 2.2 在期刊页 111，结论为式 (15)。有效界、有效得分、AQR、一步更新与平滑函数是式 (16)–(21)，期刊页 112。模拟设计是式 (22)–(24)，期刊页 113–114；汇总统计是表 1（期刊页 115）与表 2（期刊页 116）。附录恒等式是 (A.1)–(A.2)，引理 1 在期刊页 119–121，定理 2 的 U 统计量投影在期刊页 124–126。Lee（2003）定理 5 的陈述不在本 PDF 内。

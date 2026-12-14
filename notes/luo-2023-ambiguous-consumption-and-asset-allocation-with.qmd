@@ -1,0 +1,487 @@
+---
+title: "未知收入增长下的模糊消费与资产配置"
+subtitle: "Luo, Nie, Wang, Annals of Economics and Finance (2023)"
+description: "在不可保劳动收入与两状态马尔可夫收入增长未知的连续时间 Merton 模型中，递归效用把跨期替代与绝对风险厌恶分开，稳健性偏好再引入模型不确定。有效厌恶系数同时进入预防性储蓄与风险资产的美元需求；PSID 教育分组用来对照这一机制。"
+date: 2023-11-01
+categories: [AEF2023, 消费与资产配置, 稳健性偏好]
+paper-id: luo-2023-ambiguous-consumption-and-asset-allocation-with
+lang: zh-CN
+---
+
+## 导览
+
+| 项目 | 内容 |
+|---|---|
+| 作者 | Yulei Luo，香港大学经济及工商管理学院（Faculty of Business and Economics, University of Hong Kong）；Jun Nie，武汉大学 EMS and IAS（首页如此缩写，未展开）；Haijun Wang，上海财经大学数学学院与上海市金融信息技术研究重点实验室（School of Mathematics and Shanghai Key Laboratory of Financial Information Technology, Shanghai University of Finance and Economics）。单位以 PDF 首页脚注为准。Nie 的电邮印为 jun.nie@kc.frb.org，单位栏并未把该域名写成第二所属机构 |
+| 出处 | *Annals of Economics and Finance*，第 24 卷第 2 期，期刊页 237–275。运行刊头印 `24-2, 237–275 (2023)`，与官方卷 24、期 2 一致，不是把期号误印成卷号 |
+| DOI | 官方记录未见 DOI。首页印 `1529-7373/2023`，是刊号加年份，不是 DOI。原文 URL：<http://aeconf.com/Articles/Nov2023/aef240202.pdf> |
+| 日期 | 2023 年 11 月（YAML 记该月 1 日；日未知。URL 路径为 `Nov2023`） |
+| 页数 | 39（`pdfinfo`） |
+| 分类号 | JEL C61、D81、E21。关键词 Ignorance; Unknown Income Growth; Induced Uncertainty; Strategic Asset Allocation |
+
+PDF 标题为 *Ambiguous Consumption and Asset Allocation with Unknown Markovian Income Growth*，与书目一致。作者是 Yulei Luo、Jun Nie、Haijun Wang，不是土地供给与地方杠杆那篇 Changlin Luo（2023），也不是 Yao Luo（2024）。本文把 Wang（2009）的未知收入增长消费—组合模型改成 Kreps–Porteus / Epstein–Zin 递归效用，并用 Hansen–Sargent 乘数稳健控制加入模型不确定。完全信息下的人力财富分解是命题 1；两类无知同时存在时的消费、预防性储蓄与风险资产美元需求是命题 2；完全信息但仍有模型不确定时的值函数与体制切换的确定性等价人力财富是命题 3。第 4.2–4.3 节用检测错误概率校准稳健性参数，并用收入动态面板研究（Panel Study of Income Dynamics, PSID）的教育分组对照风险资产持有；第 4.4 节把无知的福利损失折成财富。摘要写到均衡资产收益，引言把连续高斯收入增长与一般均衡定价放在一个印成 “Section ??” 的扩展里；刊印正文从第 4.4 节直接进入第 5 节结论，没有这一节。
+
+勘注集中在此，后文引用公式时只在会影响读法的地方再提一次。信念在第 4.2 节多次印成 brief。命题 2 的横截性条件印成 \(\lim_{t\to\infty} E|\exp(-\delta t) J_t|=0\)，第 3.3 节对应的是贴现率 \(\beta\)；\(\delta=\mu_1-\mu_2\) 已用于收入增长落差，两处不是同一个符号。值函数 (31) 方括号内的不耐烦项印成 \((\delta-r)\psi/r^2\)，消费规则 (21) 与命题 3 的 (32) 都是 \((\beta-r)\)。紧接 (21) 的正文把风险资产的财富效应写成 \(\pi^2/(2\tilde\gamma\sigma_e^2)\)，式 (21) 的分母是 \(2r\tilde\gamma\sigma_e^2\)。同页说稳健性把投机需求缩小「一个因子 \(1+\vartheta\)」，式 (27) 的缩小因子是 \(\gamma/\tilde\gamma=\gamma/(\gamma+\vartheta/\psi)\)。式 (26) 把学习引致的预防性储蓄印成不含 \(\delta\) 与 \(\sigma_y\) 的闭式；信念扩散 (7) 的波动率含 \(\delta/\sigma_y\)，\(\delta\to 0\) 时该项应消失。把第 4.2 节的校准代入印刷的 (26)，在 \(p=0.5\)、\(\tilde\gamma=3\) 时约为 \(769\)，而图 3 的纵轴是 \(0\) 到 \(0.2\) 这一量级。定量讨论应读图与正文点出的数字，不能把印刷的 (26) 当成已核对的校准公式。附录 A.1 把预防性储蓄收成 \((r\gamma/2)(1-\rho_{ye}^2)\sigma_s^2\)，\(\sigma_s\) 未定义，也与 (25) 的分母 \(2(r+\rho)^2\) 不一致。附录 A.2 说边界条件属于命题 2，边界写在命题 1。正文有一处把组合对跨期替代弹性的比较静态指到图 4，图 4 是预防性储蓄，对应组合的是图 7。引言脚注把 Brennan（1998）印成 Brennen，把 van Rooij、Lusardi、Alessie 印成 van Rooija、Lusardic、Alessie；正文把 Guiso、Haliassos 与 Jappelli（2002）引成 Luigi、Haliassos 与 Jappelli，因为参考文献把名放在了姓的位置。校准句引用 Luo、Nie、Wang 与 Young（2016），参考文献未列该条。
+
+## 问题与模型
+
+### 两类无知
+
+第 1 节。宏观与金融模型通常假定行为人知道自己用来做决策的模型，包括结构、参数和当前状态。作者用来打破这一假定的事实包括：金融素养调查里不少家庭不知道分散化的基本含义（van Rooij、Lusardi 与 Alessie，2011；文中脚注作 2010 年），Mitchell 与 Lusardi（2014）的三道题在多国都有大量答错，Brennan（1998）强调投资机会集的信息不全，Guvenen（2007）表明个人未必知道自己的收入增长率。Hansen 与 Sargent（2015）把无知收成两类：不知道下一期状态的条件分布，这是模型不确定（model uncertainty, MU）；在已经信任的条件分布里不知道某个响应系数，这是参数不确定（parameter uncertainty, PU）。Bernanke（2007）对政策制定者的划分与此平行：传导机制与参数，以及经济的当前状态。本文的对象是不可保劳动收入下的跨期消费、储蓄与资产配置，不是 Friedman（1953）那种政策微调。
+
+与完全信息理性预期（full-information rational expectations, FI-RE）相比，作者声称要做的两处添加是：对个体收入平均增长率的知识加一条不完全信息约束；再在一组概率模型上做额外的最小化，表示决策者知道参数的概率模型并不唯一。后一步是稳健性偏好（preference for robustness, RB）。文献里给模糊与稳健建模的三条路，脚注 6 点名为 Gilboa 与 Schmeidler（1989）的多重先验、Klibanoff、Marinacci 与 Mukerji（2005）的平滑模糊、以及 Hansen 与 Sargent（2001）的乘数效用与稳健控制。本文走第三条，连续时间的写法来自 Anderson、Hansen 与 Sargent（2003），状态依赖的稳健性参数来自 Maenhout（2004）。
+
+相对 Wang（2009），第 3 节声明的三处推广是：期望效用换成递归效用；除未知收入增长造成的参数不确定外，再加上稳健性造成的模型不确定；除 Wang 的离散马尔可夫收入增长外，还准备讨论连续高斯未知过程。第三点在刊印正文中没有展开，见下文「明确不覆盖」。
+
+### 劳动收入、资产与财富
+
+第 3.1 节。劳动收入 \(y_t\) 是连续时间 AR(1)，即 Ornstein–Uhlenbeck 过程
+
+\[
+dy_t = \bigl(\mu(Z_t)-\rho y_t\bigr)\,dt + \sigma_y\, dB_{y,t}.
+\tag{1}
+\]
+
+\(\sigma_y\) 是单位时间收入变动的无条件波动率。\(\rho>0\) 时收入平稳，偏离稳态是暂时的；\(\rho\le 0\) 时非平稳；\(\rho=0\) 是带漂移的布朗运动。\(\rho\) 越大，\(y\) 越不容易漂离稳态；\(\rho\to\infty\) 时 \(y\) 的方差趋于 0。\(B_{y,t}\) 是完备概率空间 \((\Omega,\mathcal F_t,P)\) 上的标准布朗运动。\(Z_t\) 是右连续马尔可夫链，与 \(B_{y,t}\) 独立，在小区间 \(\Delta t\) 内只取高、低两值。好状态 \(H\) 以强度 \(\lambda_1\) 跳到坏状态 \(L\)，坏状态以强度 \(\lambda_2\) 跳回。于是 \(\mu(Z_t)\) 在 \(Z_t=H\) 时为 \(\mu_1\)，在 \(Z_t=L\) 时为 \(\mu_2<\mu_1\)。转移矩阵为
+
+\[
+P=\begin{bmatrix} 1-\lambda_1\Delta t & \lambda_1\Delta t \\ \lambda_2\Delta t & 1-\lambda_2\Delta t \end{bmatrix},
+\]
+
+两体制的平稳分布是 \(\bigl(\lambda_2/(\lambda_1+\lambda_2),\,\lambda_1/(\lambda_1+\lambda_2)\bigr)\)。
+
+可交易资产有两种。无风险资产利率 \(r\) 为常数。风险资产（市场组合）的瞬时收益是
+
+\[
+dr_t^e=(r+\pi)\,dt+\sigma_e\, dB_{e,t},
+\tag{2}
+\]
+
+\(\pi\) 是市场风险溢价，\(\sigma_e\) 是市场收益的标准差，\(B_{e,t}\) 与劳动收入的布朗运动相关，同期相关系数为 \(\rho_{ye}\)。\(\rho_{ye}=0\) 时劳动收入风险是纯粹特质的；\(\rho_{ye}=1\) 时与市场收益完全相关。Cholesky 分解把 (1) 写成
+
+\[
+dy_t=\bigl(\mu(Z_t)-\rho y_t\bigr)\,dt+\rho_{ye}\sigma_y\, dB_{e,t}+\sqrt{1-\rho_{ye}^2}\,\sigma_y\, dB_{i,t},
+\tag{3}
+\]
+
+\(B_{i,t}\) 与 \(B_{e,t}\) 独立。金融财富 \(w_t\) 的演化是
+
+\[
+dw_t=(rw_t+y_t-c_t)\,dt+\alpha_t\bigl(\pi\, dt+\sigma_e\, dB_{e,t}\bigr).
+\tag{4}
+\]
+
+\(\alpha_t\) 是投入市场组合的财富金额，不是财富份额。绝对风险厌恶下最优 \(\alpha\) 不随财富缩放，后文图与表 4 比较的都是这个美元头寸及其比率。
+
+### 不完全信息与信念
+
+第 3.2 节，跟随 Wang（2009）。投资者观察不到 \(\mu(Z_t)\)，只用已实现的劳动收入更新信念。信息是由 \(y\) 与 \(B\) 生成的增广滤子 \(\{\mathcal F_t^y\}\)，\(\mathcal F_t^y=\sigma(y_s,B_s,s\le t)\)，不含 \(Z_t\) 或 \(\mu(Z_t)\) 的真值。记
+
+\[
+p_t=\Pr(\mu=\mu_1\mid\mathcal F_t^y),
+\]
+
+条件期望 \(\bar\mu=\mu_2+\delta p_t\)，\(\delta=\mu_1-\mu_2>0\)，条件方差 \(\mathrm{Var}(\mu(Z_t)\mid\mathcal F_t^y)=\delta^2 p_t(1-p_t)\)。未预期的收入波动定义新息
+
+\[
+d\hat B_{i,t}=dB_{i,t}+\frac{1}{\sqrt{1-\rho_{ye}^2}\,\sigma_y}(\mu-\bar\mu)\,dt,
+\tag{5}
+\]
+
+\(\hat B_{i,t}\) 对 \(\mathcal F_t^y\) 是布朗运动，且与 \(B_{e,t}\) 独立。收入可改写成以 \(\bar\mu\) 为漂移的 (6)。信念服从
+
+\[
+\begin{aligned}
+dp_t={}&\bigl[\lambda_2-(\lambda_1+\lambda_2)p_t\bigr]dt\\
+&+\sigma_y^{-1}\delta p_t(1-p_t)\Bigl(\rho_{ye}\, dB_{e,t}+\sqrt{1-\rho_{ye}^2}\, d\hat B_{i,t}\Bigr).
+\end{aligned}
+\tag{7}
+\]
+
+脚注 10：在这个模型里收入过程与信念过程完全相关。若 \(\lambda_1=\lambda_2=0\)，未知收入增长是常数，(7) 退化为鞅，即 Wang（2009）的 Model II。学习机制与 Sampson（1994）相同，但 Sampson 是离散时间、绝对风险厌恶的预防性储蓄模型，没有组合选择。
+
+### 递归效用
+
+第 3.3 节。偏好是 Kreps–Porteus / Epstein–Zin 型递归效用，用来把风险态度和跨期替代拆开。对消费—组合流，效用流由
+
+\[
+V(U_t)=\bigl(1-e^{-\beta\Delta t}\bigr)V(c_t)+e^{-\beta\Delta t}V\bigl(\mathrm{CE}_t[U_{t+\Delta t}]\bigr)
+\tag{8}
+\]
+
+递归定义。\(\beta>0\) 是主观贴现率。\(V(c)=(-\psi)\exp(-c/\psi)\)，\(V(U)=(-\psi)\exp(-U/\psi)\)。确定性等价是 \(\mathrm{CE}_t[U_{t+\Delta t}]=G^{-1}\bigl(E_t[G(U_{t+\Delta t})]\bigr)\)，\(G(U)=-\exp(-\gamma U)/\gamma\)。这里 \(\psi>0\) 管跨期替代弹性（elasticity of intertemporal substitution, EIS），\(\gamma>0\) 管绝对风险厌恶系数（coefficient of absolute risk aversion, CARA）。\(\psi\) 大表示更愿意跨期替代消费；\(\gamma\) 大表示更厌恶跨状态的消费波动。\(\psi=1/\gamma\) 时 \(V\) 与 \(G\) 相同，递归效用退回 Caballero（1990）与 Wang（2003，2009）的时间可分期望效用，行为人对不确定性何时消解无差异。\(\gamma>1/\psi\) 偏好早消解，\(\gamma<1/\psi\) 偏好晚消解。
+
+作者不用常数相对风险厌恶，理由写在脚注 4：带随机劳动收入的跨期消费在 CRRA 下没有显式解，消费规则非线性；CRRA 在宏观里常见，主要是为了平衡增长。Kasa 与 Lei（2017）是连续时间 Blanchard–Yaari、CRRA 与财富异质下使用稳健性的近例，本文不走那条路。
+
+在引入稳健性之前，信任模型的投资者最大化 (8)，约束为 (4)、(6)、(7)。值函数猜成 \(J_t=-\alpha_0-\alpha_1 w_t-\alpha_2 y_t-\alpha_1 f(p_t)\)，\(\alpha_0,\alpha_1,\alpha_2\) 待定。Hamilton–Jacobi–Bellman 方程是
+
+\[
+\beta V(J_t)=\sup_{\{c_t,\alpha_t\}}\bigl\{\beta V(c_t)+\mathcal D V(J_t)\bigr\},
+\tag{9}
+\]
+
+\(\mathcal D V\) 是无穷小生成元作用在 \(V(J)\) 上的结果，状态为 \((w,y,f(p))\)，扩散协方差 \(\Sigma\) 由 (10) 给出。\(f(p)\) 在完全信息理性预期下满足非线性常微分方程 (11)，横截性条件 \(\lim_{t\to\infty} E|\exp(-\beta t)V_t|=0\)。附录 A.1 先解的是这一 FI-RE 问题：最优消费与组合的一阶条件是 (A.1)、(A.2)，系数匹配给出 \(\alpha_1=-r\)、\(\alpha_2=-r/(r+\rho)\)。因为值函数对财富的斜率是 \(-r\) 而不是 \(-1\)，投机需求的分母里会出现 \(r\gamma\sigma_e^2\)，而不是 Merton 无劳动收入、相对风险厌恶情形下的 \(\gamma\sigma_e^2\)。
+
+### 把稳健性写进 HJB
+
+第 3.4 节。近似模型（approximating model）是 (4)、(6)、(7)。扭曲模型（distorted model）在漂移上加内生扭曲 \(\upsilon(s_t)\)：
+
+\[
+ds_t=(\Lambda+\Sigma\cdot\upsilon_t)\,dt+\sigma\, dB_t.
+\tag{12}
+\]
+
+稳健控制下的 HJB 是
+
+\[
+\beta V(J_t)=\sup_{\{c_t,\alpha_t\}}\inf_{\upsilon_t}\left\{\beta V(c_t)+\mathcal D V(J_t)+\frac{1}{\vartheta_t}H\right\},
+\tag{13}
+\]
+
+\(H=\upsilon_t^\top\Sigma\upsilon_t/2\) 是相对熵（relative entropy），衡量扭曲模型与近似模型的距离；\(1/\vartheta_t\) 是熵惩罚的权重。\(\vartheta_t=0\) 退回期望效用。这是乘数（惩罚）稳健控制问题。最小化 (15) 的解是 \(\upsilon_t^*=-\vartheta_t V'(J_t)\,\partial J\)，其中 \(\vartheta_t=-\vartheta/V(J_t)>0\)，\(\vartheta\) 为常数。状态依赖的写法是为了在 CARA–高斯环境里保持位似：若 \(\vartheta_t\) 是常数，稳健性的影响会随总财富上升而消退。\(1/V(J_t)\) 沿 Uppal 与 Wang（2003）、Liu、Pan 与 Wang（2005），把相对熵换成与值函数相同的效用单位。更一般的 \(\vartheta_t=-\phi\vartheta/V(J_t)\) 只是把常数重定义为 \(\tilde\vartheta=\phi\vartheta\)，不改变后文的结构。作者还说这一状态依赖规格与 Bhandari、Borovička 与 Ho（2016）用消费者调查和专业预测者调查识别的 AR(1) 模糊冲击相似；那篇的经验结论是模糊冲击是劳动力市场波动的重要来源，本文没有再估计这类冲击。
+
+把 \(\upsilon^*\) 代回 (13)，得到
+
+\[
+\beta V(J_t)=\sup_{\{c_t,\alpha_t\}}\Biggl\{\beta V(c_t)+V'(J_t)\,(\partial J)^\top E[ds_t]-\frac{1}{2}\tilde\gamma\,(\partial J)^\top\Sigma\,\partial J\Biggr\},
+\tag{16}
+\]
+
+有效绝对风险—不确定厌恶系数（effective coefficient of absolute risk-uncertainty aversion）为
+
+\[
+\tilde\gamma\equiv\gamma+\vartheta/\psi.
+\]
+
+没有模型不确定时 \(\vartheta=0\)，\(\tilde\gamma=\gamma\)，预防性储蓄和风险资产需求只靠绝对风险厌恶；一旦 \(\vartheta>0\)，跨期替代弹性通过 \(\vartheta/\psi\) 进入同一个系数。这是后文所有比较静态的共同通道。Hansen 与 Sargent（2007）的论证被用来省略承诺技术：状态是后向的时候，稳健性下承诺技术不影响问题。检测错误概率怎样反推 \(\vartheta\)，放到第 4.2 节。
+
+## 识别或主要命题
+
+本节的「识别」不是计量识别。模型在给定偏好、收入与资产参数后有显式的消费和美元组合规则；命题给出的是这些规则的分解，以及完全信息对照下的值函数。证明分别放在附录 A.2、A.1 和文中所称的在线附录。在线附录不在本 PDF 内。
+
+### 命题 1：不完全信息下的人力财富
+
+对象是劳动收入流在不完全信息下的现值。因为劳动收入风险可以部分被风险资产对冲，风险中性定价用的贴现率不再是 \(r\)。市场的夏普比率为 \(\pi/\sigma_e\)，存在唯一随机贴现因子 \(\zeta_t\)，
+
+\[
+d\zeta_t=-\zeta_t\left(r\,dt+\frac{\pi}{\sigma_e}\,dB_{e,t}\right),\qquad \zeta_0=1.
+\]
+
+人力财富（human wealth）定义为
+
+\[
+h(y_t,p_t)=E_t^P\left[\int_t^\infty\frac{\zeta_s}{\zeta_t} y_s\,ds\Bigm|\mathcal F_t^y\right]=E_t^Q\left[\int_t^\infty e^{-r(s-t)}y_s\,ds\Bigm|\mathcal F_t^y\right],
+\tag{17}
+\]
+
+\(Q\) 是相对 \(P\) 的风险中性测度。写法跟随 Koo（1998）与 Munk、Sørensen（2010）。
+
+命题 1。假设收入与信念在风险中性测度下服从附录 (A.3)、(A.4)（把 (6)、(7) 的市场布朗运动漂移加上 \(\pi/\sigma_e\)），\(h\) 对 \(y\) 与 \(p\) 可加，且 \(y\) 部分对劳动收入是仿射的。则
+
+\[
+h(y,p)=m(y)+n(p),
+\tag{18}
+\]
+
+\[
+m(y)=\frac{1}{r+\rho}\left[y+\frac{1}{r}\left(\mu_2-\frac{\rho_{ye}\sigma_y\pi}{\sigma_e}\right)\right],
+\tag{19}
+\]
+
+\(n(p)\) 满足
+
+\[
+\begin{aligned}
+rn(p)={}&\frac{\delta p}{r+\rho}+\Biggl[\lambda_2-(\lambda_1+\lambda_2)p-\frac{\rho_{ye}\pi}{\sigma_e\sigma_y}\delta p(1-p)\Biggr]n'(p)\\
+&+\frac{1}{2\sigma_y^2}\delta^2 p^2(1-p)^2 n''(p),
+\end{aligned}
+\tag{20}
+\]
+
+边界 \(rn(0)=\lambda_2 n'(0)\)，\(rn(1)=\delta/(r+\rho)-\lambda_1 n'(1)\)。
+
+\(m(y)\) 是把增长率钉在低体制 \(\mu_2\)、并用夏普比率削减与市场相关的那部分收入风险之后的现值。\(n(p)\) 是信念可能升到高体制所带来的追加现值，漂移里已经换成风险中性测度，所以含 \(-\rho_{ye}\pi\delta p(1-p)/(\sigma_e\sigma_y)\)。命题 1 的 \(n\) 还没有绝对风险厌恶，也没有稳健性；它是后文「风险与稳健性中性的学习价值」。证明把 (17) 写成 \(h\) 的微分方程 (A.5)，代入可加猜解。附录在 \(\delta\) 较小时给出 \(n(p_t)\approx n_1(p_t)\delta+n_2(p_t)\delta^2\)，\(n_1\) 对 \(p\) 是仿射的，\(n_2\) 是二次的；\(\lambda_1=\lambda_2=0\) 时另有一列近似式。这些近似没有再代回正文的校准。
+
+### 命题 2：稳健的消费、预防性储蓄与组合
+
+命题 2。在未知收入增长、递归效用与稳健性同时存在时，典型投资者的消费、预防性储蓄与组合为
+
+\[
+c_t^*=r\bigl(w_t+g(y_t)+f(p_t)\bigr)+\frac{(\beta-r)\psi}{r}+\frac{\pi^2}{2r\tilde\gamma\sigma_e^2},
+\tag{21}
+\]
+
+\[
+\Gamma\equiv\Gamma_y+\Gamma_p,
+\tag{22}
+\]
+
+\[
+\alpha=\alpha_s+\alpha_y+\alpha_p,
+\tag{23}
+\]
+
+其中 \(\tilde\gamma=\gamma+\vartheta/\psi\)。低体制已知时的确定性等价人力财富是
+
+\[
+g(y_t)=\frac{1}{r+\rho}\Biggl[y_t+\frac{1}{r}\Biggl(\mu_2-\frac{r\tilde\gamma\sigma_y^2(1-\rho_{ye}^2)}{2(r+\rho)}-\frac{\rho_{ye}\sigma_y\pi}{\sigma_e}\Biggr)\Biggr],
+\tag{24}
+\]
+
+\(f(p_t)\) 是学习的确定性等价财富。标准预防性储蓄与学习引致的预防性储蓄定义为 \(\Gamma_y\equiv r[m(y_t)-g(y_t)]\)、\(\Gamma_p\equiv r[n(p_t)-f(p_t)]\)，并给出
+
+\[
+\Gamma_y=\frac{r\tilde\gamma(1-\rho_{ye}^2)\sigma_y^2}{2(r+\rho)^2}.
+\tag{25}
+\]
+
+(25) 可以直接从 (19) 与 (24) 相减得到：稳健性和风险厌恶只通过 \(\tilde\gamma\) 压低特质收入风险的确定性等价，再乘上年金因子 \(r\)。印刷的 (26) 是
+
+\[
+\Gamma_p=-\frac{r\tilde\gamma(1-\rho_{ye}^2)}{(r+\rho)^2(r+\lambda_1+\lambda_2)\bigl(r+2(\lambda_1+\lambda_2)\bigr)}\Biggl(p_t^2-\frac{r+2\lambda_1}{r+\lambda_1+\lambda_2}p_t-\frac{(r+2\lambda_1)\lambda_2}{(r+\lambda_1+\lambda_2)r}\Biggr).
+\tag{26}
+\]
+
+如上所述，(26) 的印刷式与 \(\delta\to 0\) 的极限以及图 3 的刻度不一致。\(\Gamma_p\) 的定义 \(r[n-f]\) 本身仍有用：\(f\) 由下面的常微分方程决定，\(n\) 由命题 1 决定，二者之差是学习带来的、相对于风险中性人力财富的预防性储蓄。
+
+风险资产的三块需求是
+
+\[
+\alpha_s\equiv\frac{\pi}{r\tilde\gamma\sigma_e^2},
+\tag{27}
+\]
+
+\[
+\alpha_y\equiv-\frac{\rho_{ye}\sigma_y}{\sigma_e(r+\rho)},
+\tag{28}
+\]
+
+\[
+\alpha_p\equiv-\frac{\rho_{ye}}{\sigma_e\sigma_y}\delta p_t(1-p_t)f'(p_t).
+\tag{29}
+\]
+
+\(\alpha_s\) 是标准投机需求，\(\alpha_y\) 是劳动收入对冲需求，\(\alpha_p\) 是学习引致的对冲需求。\(f\) 满足
+
+\[
+\begin{aligned}
+rf(p_t)={}&\frac{\delta}{r+\rho}p_t-\Biggl[\frac{\pi\rho_{ye}}{\sigma_e\sigma_y}+\frac{r\tilde\gamma(1-\rho_{ye}^2)}{r+\rho}\Biggr]\delta p_t(1-p_t)f'(p_t)\\
+&+\bigl[\lambda_2-(\lambda_1+\lambda_2)p_t\bigr]f'(p_t)\\
+&+\frac{1}{2\sigma_y^2}\bigl[\delta p_t(1-p_t)\bigr]^2 f''(p_t)\\
+&-\frac{r\tilde\gamma(1-\rho_{ye}^2)}{2\sigma_y^2}\bigl[\delta p_t(1-p_t)f'(p_t)\bigr]^2,
+\end{aligned}
+\tag{30}
+\]
+
+边界 \(rf(0)=\lambda_2 f'(0)\)，\(rf(1)=\delta/(r+\rho)-\lambda_1 f'(1)\)，\(p\in[0,1]\)。值函数印为
+
+\[
+\begin{aligned}
+&V(w_t,y_t,p_t)=-\frac{\beta\psi}{r}\\
+&\quad\times\exp\Biggl\{-\frac{r}{\psi}\Biggl[w_t+g(y_t)+f(p_t)+\frac{(\delta-r)\psi}{r^2}+\frac{\pi^2}{2r^2\tilde\gamma\sigma_e^2}\Biggr]\Biggr\}.
+\end{aligned}
+\tag{31}
+\]
+
+证明见附录 A.1。附录写的是把 \(\gamma\) 留在 FI-RE 一阶条件里的版本；稳健情形是在 (16) 中用 \(\tilde\gamma\) 替换后得到 (30)。横截性条件在命题 2 中印成含 \(\delta\)，应按第 3.3 节读成 \(\beta\)；(31) 里的 \((\delta-r)\) 同样应读成 \((\beta-r)\)，否则与 (21) 和命题 3 的 (32) 不一致。
+
+(21) 把消费拆成四块：金融财富的年金 \(rw_t\)；不完全信息下、经过风险与稳健性调整的确定性等价人力财富的年金 \(r(g+f)\)；相对不耐烦 \(\psi(\beta-r)/r\)；持有风险资产的财富效应。最后一项在 (21) 中是 \(\pi^2/(2r\tilde\gamma\sigma_e^2)\)。\(g\) 随 \(\vartheta\) 下降，因为 \(\tilde\gamma\) 随 \(\vartheta\) 上升，特质收入被折得更狠。\(f\) 对 \(\vartheta\) 的依赖藏在 (30) 里，正文说不能解析看出方向，留给校准之后的数值解。
+
+第 4.1 节由这些式子直接读出的比较静态，没有另编号，对象仍是命题 2 的需求。稳健性不进入 (28)：收入对冲需求只依赖 \(\rho_{ye}\)、\(\sigma_y\)、\(\sigma_e\)、\(r\) 与 \(\rho\)。稳健性只通过抬高 \(\tilde\gamma\) 缩小 \(\alpha_s\)，从而提高收入对冲相对于投机的比重。学习引致的对冲 (29) 依赖信念 \(p\) 和 \(f'(p)\)；\(\vartheta\) 不在 (29) 的显式位置上，只通过 (30) 里的 \(f'\) 进入。若 \(\rho_{ye}=\pm 1\)，则 \(\tilde\gamma(1-\rho_{ye}^2)=0\)，稳健性对 \(f\) 和 \(\alpha_p\) 的影响消失：收入风险已全部挂在可交易的布朗运动上，没有留下需要用稳健性去惩罚的特质波动。预防性储蓄的标准部分 \(\Gamma_y\) 依赖 \(\tilde\gamma\)、\(\sigma_y^2\) 与 \(\rho_{ye}\)；学习引致部分按定义依赖 \(n-f\)，因而依赖不完全信息。脚注 23 说 \(\Gamma_p/\Gamma_y\) 与 \(\vartheta\) 无关，因为 (25) 与 (26) 里的 \(\tilde\gamma\) 相消。这一比值无关性不依赖 (26) 是否印全：只要 \(n\) 不含 \(\tilde\gamma\)、而 \(f\) 的预防性缺口与 \(\Gamma_y\) 一样对 \(\tilde\gamma\) 线性，比值就与 \(\vartheta\) 无关。图 3 右下方面板把不同 \(\vartheta\) 的 \(\Gamma_p/\Gamma_y\) 画成同一条曲线，是这一说法的数值对应。脚注 20 的句子「RB can directly affect \(\Gamma_p\) indirectly via its impact on \(f(p)\)」只是在说 \(\vartheta\) 通过 \(f\) 进入 \(\Gamma_p\)。
+
+\(\delta\) 较小时，正文把 \(f(p_t)\approx f_1(p_t)\delta+f_2(p_t)\delta^2\)，并称 \(f_2'(p_t)=0\) 当 \(p=0.5\)。这个分解被用来解释第 4.2 节里 \(\alpha_{p,2}/\alpha_{p,1}\) 在 \(p=0.5\) 处为零，推导放在附录 A.1。
+
+### 命题 3：完全信息但仍有模型不确定时的值函数
+
+第 4.4 节先说明：相对 FI-RE，收入增长信息不全会使消费和组合偏离一阶最优路径，因而更精确的收入增长信息提高福利。命题 3 给的不是这个偏离本身，而是「体制 \(Z_t\) 可观察、但模型不确定仍在」的值函数，用来当信息的上界。
+
+命题 3。在完全信息与模型不确定下，
+
+\[
+\begin{aligned}
+&\widetilde V(w_t,y_t;Z_t)=-\frac{\beta\psi}{r}\\
+&\quad\times\exp\Biggl\{-\frac{r}{\psi}\Biggl[w_t+g(y_t)+\phi(Z_t)+\frac{(\beta-r)\psi}{r^2}+\frac{\pi^2}{2\tilde\gamma r^2\sigma_e^2}\Biggr]\Biggr\},
+\end{aligned}
+\tag{32}
+\]
+
+\(\phi(Z_t)\) 是体制切换的确定性等价人力财富。记 \(\phi_1=\phi(H)\)、\(\phi_2=\phi(L)\)，二者联立
+
+\[
+r\phi_1=\frac{\delta}{r+\rho}-\frac{\lambda_1\psi}{r}\Biggl(\exp\Biggl[\frac{r}{\psi}(\phi_1-\phi_2)\Biggr]-1\Biggr),
+\tag{33}
+\]
+
+\[
+r\phi_2=-\frac{\lambda_2\psi}{r}\Biggl(\exp\Biggl[-\frac{r}{\psi}(\phi_1-\phi_2)\Biggr]-1\Biggr).
+\tag{34}
+\]
+
+证明在在线附录，不在本 PDF。高体制的水平项是 \(\delta/(r+\rho)\)，再减去跳到低体制的期权型调整；低体制没有对称的 \(+\delta\) 项，只有跳回高体制的调整。(32) 的不耐烦项是 \((\beta-r)\)，与 (21) 一致，与印刷的 (31) 不一致。
+
+同一初值下 \(\widetilde V(w_0,y_0;Z_0)\ge V(w_0,y_0,p_0)\)。信息价值 \(\Pi\) 定义为：部分信息的投资者要额外拿到多少财富，终身效用才赶上完全信息，
+
+\[
+V(w_0+\Pi,y_0,p_0)=\widetilde V(w_0,y_0;Z_0),
+\tag{35}
+\]
+
+解出 \(\Pi=\phi(Z_0)-f(p_0)\)。\(Z_0\) 仍是马尔可夫链，用部分信息下的分布 \(P(Z_0=H)=p_0\) 取期望：
+
+\[
+\varepsilon=E_Z[\Pi]=\bigl[p_0\phi_1+(1-p_0)\phi_2\bigr]-f(p_0).
+\tag{36}
+\]
+
+第 4.4 节接着把 \(\varepsilon=\varepsilon_0+\varepsilon_L\)：\(\varepsilon_0\) 是令 \(\vartheta=0\) 后的信息价值，\(\varepsilon_L\) 是二者之差，被说成稳健性造成的福利损失。同一段又写 \(\varepsilon_L=n(p_0)-f(p_0)\)，并强调 \(n\) 与 EIS、稳健性无关。这两个说法并不自动相同。第 4.2 节已经把 \(n\) 定义成风险与稳健性都中性的学习价值，而 \(\vartheta=0\) 时 \(\tilde\gamma=\gamma\) 仍留在 (30) 里，所以 \(f|_{\vartheta=0}\) 一般不等于 \(n\)。\(n-f\) 混有绝对风险厌恶造成的缺口，不只是稳健性的增量。后文图 10 的文字解释沿用 \(\varepsilon_L=n-f\) 这一句，没有另行给出 \(\varepsilon_0\) 的数值表。
+
+由 (36) 与图 10，第 4.4 节声称的比较静态是：\(\varepsilon\) 对初始信念 \(p_0\) 凹，信念越靠近体制不确定的内部，信息越值钱；\(p_0=0\) 或 \(1\) 时 \(\varepsilon\) 仍为正，因为即便当前体制已知，未来仍会跳跃，完全信息与「今天已经知道体制、但过滤问题的值函数仍是 \(f\)」并不相同。\(\varepsilon\) 随 EIS 上升。直觉被写成两股力量：EIS 越低，它对模型不确定的放大越强，\(f(p_0)\) 越小；但 \(\phi_1,\phi_2\) 也随 EIS 上升（作者说可由 (33)、(34) 数值验证，细节向通讯作者索取）。净效果是 \(\varepsilon\) 随 EIS 上升。\(\varepsilon\) 的偏态随着 EIS 与稳健性变大而更向左。\(\varepsilon_L/\varepsilon\) 对 \(p_0\) 凸，信念靠近 \(0.5\) 时这一比率更低，靠近 \(0\) 或 \(1\) 时更高；比率随 EIS 下降、随 \(\vartheta\) 上升。引言第三条说福利成本对模型不确定的变化比对参数不确定的变化更敏感。第 4.4 节没有报告 \(\partial\varepsilon/\partial\vartheta\) 与 \(\partial\varepsilon/\partial p\) 的数值，图 10 也没有读出 \(\varepsilon\) 占财富的百分比。摘要和结论里的 “can be very large” 没有对应的表内数字。
+
+## 估计与经验
+
+本文没有结构估计量，也没有标准误。数值部分是校准、常微分方程的数值解，以及 PSID 的分组均值。检测错误概率的操作细节写在在线附录 A，本 PDF 只有结果。
+
+### 检测错误概率与偏好参数
+
+第 4.2 节沿用 Anderson、Hansen 与 Sargent（2003）和 Maenhout（2004）。检测错误概率（detection error probability, DEP）记为 \(q\)：扭曲模型离开近似模型多远仍不至于被统计检验丢掉。\(q\) 低表示行为人愿意丢掉的模型少，近似模型周围的模型云更大，两个模型更容易被区分开。资产收益取自 Campbell（2003）：\(\pi=0.05\)，\(r=0.02\)，\(\sigma_e=0.156\)。劳动收入跟随 Wang（2009）以及文中所引的 Luo、Nie、Wang 与 Young（2016）：\(\lambda_1=\lambda_2=0.03\)，\(\delta=0.05\)，\(\rho=0.0834\)，\(\sigma_y=0.182\)。EIS 取 \(\psi=0.3,0.5,0.8\) 作说明，不估计。正文引用的经验范围是：Vissing-Jørgensen 与 Attanasio（2003）估计跨期替代弹性远大于 1；Hall（1988）与 Campbell（2003）远小于 1；Guvenen（2006）发现持股者大约 \(1.0\)、非持股者大约 \(0.1\)；Crump、Eusepi、Tambalotti 与 Topa（2015）用纽约联储消费者预期调查，总体大约 \(0.8\)。收入与股票收益的相关取 Campbell 与 Viceira（2002）的 \(\rho_{ye}=0.35\)；脚注 22 说明这一相关的经验证据是混合的。
+
+图 1 画 \(q\) 对 \(\vartheta\) 的四块面板，横轴 \(\vartheta\) 从 1 到 4，纵轴 \(q\) 最高约 \(0.4\)。正文读出的数字：\(\gamma=3\)、\(\psi=0.5\) 时，\(\vartheta=1\) 对应 \(q=35\%\)，\(\vartheta=4\) 对应 \(q=18\%\)。两值都被说成落在 Anderson、Hansen 与 Sargent（2003）、Maenhout（2004）以及 Hansen 与 Sargent（2007，第 9 章）认为合理的范围里，因此后文把 \(\vartheta\) 放在 \([1,4]\)。同一 \(\vartheta\) 下 \(q\) 随 \(\psi\) 上升；正文另给一个不写明 \(\vartheta\) 的例子，\(\psi=0.5\) 时 \(q\) 约为 \(20\%\)，\(\psi=0.3\) 时约为 \(10\%\)。右上方面板：绝对风险厌恶不改变 \(\vartheta\) 到 \(q\) 的映射，所以用 DEP 校准 \(\vartheta\) 时 \(\gamma\) 是无关的。下方两块：\(p\) 与 \(\rho_{ye}\) 对这一映射只有很弱的影响。
+
+### 学习价值、预防性储蓄与组合的数值比较
+
+图 2 比较 \(n(p)\) 与 \(f(p)\)。学习价值随「当前是好体制」的概率上升，与 Wang（2009）没有稳健性时的方向一致。因为行为人厌恶风险也厌恶不确定，中性学习价值 \(n(p)\) 高于稳健模型里的 \(f(p)\)；给定 \(p\)，\(f\) 随 \(\vartheta\) 和 \(\gamma\) 下降，随 \(\psi\) 上升，随 \(\rho_{ye}\) 下降。EIS 越低，稳健性被放大得越厉害。\(\rho_{ye}\ne 0\) 时，学习引致的对冲动机越强，\(f\) 越低。
+
+图 3：\(\Gamma_y\) 与 \(\Gamma_p\) 都随 \(\vartheta\) 上升，\(\Gamma_p/\Gamma_y\) 不随 \(\vartheta\) 变。学习引致的预防性储蓄对信念 \(p\) 凹，内部区域高于两端，因为内部的参数不确定 \(\delta^2 p(1-p)\) 更大。它不关于 \(p=0.5\) 对称，而是略向左偏；正文归因于 \(n\) 与 \(f\) 略凸，并说 \(\delta\) 小的时候可以对 (30) 做近似，证明在附录 A.1。图 4：\(\Gamma_y\) 与 \(\Gamma_p\) 都随 \(\psi\) 下降，因为 \(\psi\) 越小，\(\vartheta/\psi\) 对 \(\tilde\gamma\) 的贡献越大。
+
+为了把不完全信息与稳健性拆开，正文写 \(\Gamma_p=\Gamma_{p,1}+\Gamma_{p,2}\)：\(\Gamma_{p,1}\) 是 \(\vartheta=0\) 时的学习引致部分，\(\Gamma_{p,2}\) 是稳健性多出来的部分。图 5：给定 \(p\)，\(\Gamma_{p,2}\) 随 \(\vartheta\) 和 \(\gamma\) 上升、随 \(\psi\) 下降。点出的数字是：\(\vartheta=1\)、\(\gamma=3\)、\(\psi=0.5\) 时两块一样重要；\(\vartheta\) 升到 \(2.5\) 时，\(\Gamma_{p,2}\) 大约是 \(\Gamma_{p,1}\) 的 \(2.7\) 倍。
+
+图 6 固定 \(\psi=0.5\)，画总风险资产需求 \(\alpha\) 与 \(\alpha_p\)。\(\alpha\) 随 \(\vartheta\) 下降。学习对 \(\alpha_p\) 的影响不主要来自 \(\vartheta\) 的显式位置，而来自 \(f'\)。下方面板：\(\alpha_p\) 可以占到总需求的可观份额。正文给出的点是 \(\vartheta=4\)、\(\psi=0.5\)、\(p=0.65\) 时 \(|\alpha_p|/\alpha\) 约为 \(26.5\%\)。该句没有同时写明 \(\gamma\)。图 7 固定 \(\vartheta=2\)，让 \(\psi\) 取 \(0.3,0.5,0.8\)：\(\alpha\) 随 \(\psi\) 上升，理由仍是 \(\vartheta/\psi\)。学习引致的风险资产需求对 \(p\) 凹，\(p>0.5\) 时更高，并且略向右偏，因为 \(f\) 略凸而 (29) 用的是 \(f'\)。正文有一句把「\(\alpha\) 随 \(\psi\) 上升」指到图 4；图 4 的对象是 \(\Gamma\)，这一比较静态对应的是图 7。
+
+平行地，\(\alpha_p=\alpha_{p,1}+\alpha_{p,2}\)。图 8：给定 \(\vartheta\)，比率 \(\alpha_{p,2}/\alpha_{p,1}\) 随 \(p\) 变化；在 \(p=0.5\) 处等于 0，因为 \(f_2'(0.5)=0\)。给定 \(p\)，这一比率在 \(p>0.5\) 时随 \(\vartheta\) 上升，在 \(p<0.5\) 时随 \(\vartheta\) 下降。
+
+这些图都没有在正文里报告坐标的读数表。除了上面写明的 \(35\%\)、\(18\%\)、\(2.7\) 倍和 \(26.5\%\)，其余方向以正文的文字比较静态为准。
+
+### PSID：教育分组与风险资产
+
+第 4.3 节的可检验说法是：更无知的人持有更少的风险资产。第一步不估计模型，而是引用 Mitchell 与 Lusardi（2014）的三道题（复利、通胀、风险）。美国样本中，大学学位答对全部三题的比例是 \(44.3\%\)，上过一些大学是 \(31.3\%\)，只有高中是 \(19.2\%\)，高中以下是 \(12.6\%\)，研究生学位是 \(63.8\%\)。其他国家方向类似。作者把教育读成对模型结构与参数更不无知的代理，不是把答对率映射成 \(\vartheta\)。
+
+第二步用 PSID 的财富、收入与股票持有。附录 A.3：只保留有财富模块的年份，即 1983、1993，以及 2000–2010 的双年；去掉贫困子样本与 Latino 子样本、女性户主、户主或家庭构成发生变化的家庭、教育或地区或收入缺失、丈夫或妻子年龄小于 30 或大于 65、收入为负，并去掉一些异常值。最终样本是 \(5938\) 个不重复家庭、\(18481\) 条观测。财富是六类资产减去债务，再加上房屋净值：农场或企业、支票与储蓄账户、除主要住宅外的房地产、股票（公开交易公司股票、共同基金，以及 IRA 一类投资信托）、车辆、其他资产。房屋净值等于房价减按揭。另构造一个去掉房屋净值的财富。表 3 同时报告两种分母。
+
+表 1 的标题是按教育与收入分位的家庭数，但四行加总等于 \(18481\)，与观测条数相同，大于 \(5938\) 个不重复家庭。因此表 1–3 是观测而不是不重复家庭。收入分位上的观测数为：
+
+| 收入分位 | 高中以下 | 高中及部分大学 | 大学及以上 |
+|---|---:|---:|---:|
+| 0–25 | 1616 | 2525 | 479 |
+| 25–50 | 728 | 2999 | 893 |
+| 50–75 | 366 | 2809 | 1445 |
+| 75–100 | 163 | 1940 | 2518 |
+| 全样本 | 2873 | 10273 | 5335 |
+
+大学及以上集中在收入的上四分位，高中以下集中在下四分位。教育分组与收入构成是混在一起的。
+
+表 2 是股票持有的均值，单位美元：
+
+| 收入分位 | 高中以下 | 高中及部分大学 | 大学及以上 |
+|---|---:|---:|---:|
+| 0–25 | 2601.05 | 4923.80 | 30479.56 |
+| 25–50 | 6108.24 | 12235.73 | 27215.71 |
+| 50–75 | 7268.03 | 10428.84 | 42343.12 |
+| 75–100 | 16550.95 | 31222.16 | 183824.90 |
+| 全样本 | 4875.31 | 13529.19 | 105522.10 |
+
+全样本内，教育越高，股票市值越高；每个收入分位内部也是同一方向。脚注 26 指向 Luo（2016）用消费者金融调查（Survey of Consumer Finances）得到的类似截面，以及 Haliassos 与 Bertaut（1995）：各个收入水平上，至少大学学位者的股市投资份额都明显高于高中以下。由上表全样本三列相除，中等教育相对高中以下约为 \(13529.19/4875.31\approx 2.78\)，大学及以上相对高中以下约为 \(105522.10/4875.31\approx 21.64\)。收入分位内部的大学及以上 / 高中以下没有这么大：最低分位约 \(11.7\)，25–50 约 \(4.5\)，50–75 约 \(5.8\)，最高分位约 \(11.1\)。全样本的 \(21\) 倍掺进了表 1 的收入构成。
+
+表 3 是股票占财富的比例，分「含房屋净值 / 不含房屋净值」：
+
+| 收入分位 | 高中以下 | 高中及部分大学 | 大学及以上 |
+|---|---|---|---|
+| 0–25 | 0.89% / 1.63% | 2.07% / 5.87% | 6.29% / 11.21% |
+| 25–50 | 2.03% / 3.35% | 4.06% / 7.12% | 8.60% / 14.36% |
+| 50–75 | 2.03% / 6.40% | 4.06% / 6.77% | 9.41% / 14.74% |
+| 75–100 | 1.59% / 5.75% | 5.43% / 8.57% | 12.06% / 18.36% |
+| 全样本 | 1.42% / 2.97% | 3.69% / 7.00% | 10.25% / 16.07% |
+
+含房屋净值时，全样本份额比约为 \(3.69/1.42\approx 2.60\) 与 \(10.25/1.42\approx 7.22\)；不含房屋净值时约为 \(2.36\) 与 \(5.41\)。都不是表 2 的 \(21\) 倍。50–75 分位上，高中以下含房屋净值印成 \(2.03\%\)、高中及部分大学含房屋净值印成 \(4.06\%\)，与 25–50 分位的两个对应格子相同，正文没有说明是不是重印。作者的读法是：两种财富定义下，股票财富份额都与教育正相关，因而与「教育较低者面对更大的无知引致不确定、于是少持有股票」相容；这里还假定各组与股票收益的相关 \(\rho_{ye}\) 相同。脚注 27 引 Campbell（2006）：家庭知道自己的局限，会避开自己觉得不能胜任的投资机会。这是解释，不是 PSID 里的变量。
+
+表 4 是一个数值例子，声称在「合理参数」下，模型的风险资产持有比率与数据完全一致。非无知参数沿用上一小节：\(\pi=0.05\)，\(r=0.02\)，\(\sigma_e=0.156\)，\(\lambda_1=\lambda_2=0.03\)，\(\delta=0.05\)，\(\rho=0.0834\)，\(\sigma_y=0.182\)。无知参数设为：高中以下 \(\vartheta=3.92\)、\(p=0.50\)；高中及部分大学 \(\vartheta=3.30\)、\(p=0.50\)；大学及以上 \(\vartheta=1.00\)、\(p=1.00\)。\(p=0.5\) 使两体制信念的方差 \(\delta^2 p(1-p)\) 在 \([0,1]\) 上最大；\(p=1\) 表示大学组对当前体制没有参数不确定。用 (23) 算出的美元头寸，以高中以下为 1：
+
+| | 高中以下 | 高中及部分大学 | 大学及以上 |
+|---|---:|---:|---:|
+| \(\vartheta\) | 3.92 | 3.30 | 1.00 |
+| \(p\) | 0.50 | 0.50 | 1.00 |
+| 基准模型的 \(\alpha\)（归一） | 1 | 2.8 | 21.4 |
+| FI-RE 的 \(\alpha\)（归一） | 1 | 1 | 1 |
+| 数据（归一） | 1 | 2.8 | 21.4 |
+
+正文写中等教育相对低教育在模型里是 \(2.76\)，大学相对低教育是 \(21.4\)，并说两者与全样本的经验对应物完全一致。表 4 印的是 \(2.8\) 而不是 \(2.76\)。表 2 全样本相除约是 \(2.78\) 与 \(21.64\)，与 \(2.8\)、\(21.4\) 接近但不是同一对数字。FI-RE 一行全是 1：若三组只在无知参数上不同、收入过程与偏好相同，关掉无知之后美元头寸没有教育梯度。表 4 没有报告计算 \(\alpha\) 时使用的 \(\gamma\) 与 \(\psi\)。由于 \(\tilde\gamma=\gamma+\vartheta/\psi\)，这两组偏好不报告，(23) 的水平就不确定；表里只给比率。对照的经验对象是全样本美元股票均值的比率，不是表 3 的财富份额，也不是表 2 收入分位内部的比率。CARA 的 \(\alpha\) 不随财富缩放，而表 2 的美元持有随收入分位上升一个数量级。模型用同一条收入过程解释无条件美元比率，等于把构成效应也算进 \(\vartheta\) 与 \(p\)。
+
+图 9 把这一交互单独画出来。纵轴是风险资产持有比率，横轴是 \(p\)。蓝线是 \(\vartheta=1\) 相对 \(\vartheta=2\)，红细虚线是 \(\vartheta=1\) 相对 \(\vartheta=3.5\)，红粗虚线是 \(\vartheta=1\) 相对 \(\vartheta=4\)。蓝线较平；两条红线呈驼峰。脚注 28：\(p=0\) 与 \(p=1\) 没有参数不确定，\(p\) 在开区间内才有正的参数不确定，所以红线在中间达峰。正文的结论是：只有两组的模型不确定程度差得足够大，参数不确定才帮得上相对持有；红粗虚线才能产生表 4 的 \(21.4\)，另外两条产生不了。若 \(p\) 靠近 0 或 1，模型也难产生那么高的比率。因此作者把 MU 与 PU 的交互，而不是单独一种不确定，说成解释相对风险资产持有的关键。图 9 没有再报告除 \(21.4\) 以外的读数。
+
+### 福利图
+
+图 10 上方面板是 \(\varepsilon\) 对初始信念 \(p_0\)，分别变动 \(\psi\in\{0.2,0.5,0.8\}\) 与 \(\vartheta\in\{1.0,2.5,4.0\}\)；下方面板是 \(\varepsilon_L/\varepsilon\)（纵轴标成百分比）对 \(p_0\)。正文只描述形状与方向，见命题 3 之后的比较静态。没有一张表给出 \(\varepsilon\) 的基准数值，也没有把 \(\varepsilon\) 除以样本财富。结论重复的是：在「合理估计和校准」的参数下，普通投资者因无知造成的福利成本可以很大。这个「很大」没有在正文中量化。
+
+## 文献谱系
+
+本文在第 2 节把自己放在两支文献上，并在第 1、3 节把建模选择说完。下面按它实际使用的角色来写，不按参考文献字母序。
+
+无知的分类直接来自 Hansen 与 Sargent（2015）：条件分布未知是模型不确定，已信任的条件分布里有一个系数未知是参数不确定。Hansen 与 Sargent（1995）把稳健性偏好下的模型不确定放进线性二次高斯框架；Hansen 与 Sargent（2007）是稳健控制的书，本文用它省略承诺技术，并用第 9 章为检测错误概率的合理范围背书。Anderson、Hansen 与 Sargent（2003）提供连续时间里用相对熵惩罚扭曲漂移的乘数问题，第 3.4 节的 \(\upsilon_t\) 与检测错误概率校准都从这里来。Bernanke（2007）只作为政策讨论里「结构不确定加上状态不确定」的平行说法，不进入公式。
+
+消费—组合的主干是 Merton（1971）：连续时间、一种无风险资产与一种风险资产。劳动收入不可保、因而有预防性储蓄这一支，经验动机是 Guiso、Jappelli 与 Terlizzese（1996）以及 Guiso、Haliassos 与 Jappelli（2002）记录的美欧家庭组合：股市参与上升，预防性储蓄动机对组合重要。理论前身里，Wang（2009）是最近的一篇：不完全信息下的收入增长均值进入消费、储蓄与资产配置，市场不完全。本文的命题 1–2 是在 Wang 的两状态滤波上加递归效用和稳健性。Viceira（2001）代表「劳动收入不确定决定消费—储蓄—组合、但不区分风险与不确定」的标准写法。Koo（1998）与 Munk、Sørensen（2010）提供人力财富用随机贴现因子表示的 (17)。Caballero（1990）与 Wang（2003）是 CARA 预防性储蓄、且 \(\psi=1/\gamma\) 时递归效用退回的期望效用基准。Sampson（1994）用同样的收入增长学习讨论总财富积累，但是离散时间、没有组合。Brennan（1998）说明风险资产均值收益的不确定会显著改变长期投资者的组合；本文把未知均值从风险溢价换成劳动收入增长，并声明因此可以讨论劳动收入风险与持股的关系。Gennotte（1986）在参考文献中，正文没有用它的组合公式。
+
+稳健组合与资产价格这一支里，Maenhout（2004）给出同质稳健性：模型不确定降低风险资产需求、提高均衡股权溢价，并说明为什么 CRRA 下要把稳健性参数写成状态依赖。Maenhout（2006）处理风险溢价均值回归时的稳健组合，并给出另一套校准稳健性参数的方法；本文的检测错误概率仍沿 2004 年与 Anderson、Hansen、Sargent（2003），未知的是收入增长而不是风险溢价。Garlappi、Uppal 与 Wang（2007）在静态均值—方差问题里允许估计期望收益有多重先验。Liu、Pan 与 Wang（2005）与 Uppal 与 Wang（2003）被用来把相对熵归一到效用单位。Liu（2010）、Ju 与 Miao（2012）、Chen、Ju 与 Miao（2014）是模型不确定或模糊影响组合与资产价格的进一步例子，脚注 7 点名，正文没有沿用他们的收益可预测性或平滑模糊。Collin-Dufresne、Johannes 与 Lochstoer（2016）在一般均衡里学习长期增长与稀有事件的未知参数，说明参数学习可以产生能解释资产价格之谜的宏观风险。本文点名与它的差别是：除参数不确定外还有稳健性，而且市场是不完全的局部均衡，风险溢价与利率外生。
+
+作者自己的相邻工作被用来划界。Luo（2016）在正文中是期望效用、局部均衡下的状态不确定（总财富的值不确定），结论是除非信息处理约束很紧，状态不确定对策略性资产配置不重要；参考文献对应条目印成 Luo（2017），*Management Science* 上的 *Robustly Strategic Consumption-Portfolio Rules with Informational Frictions*。本文改的是更难学习的参数，并放进递归效用，让两类不确定与跨期替代、风险厌恶交互。Luo、Nie 与 Wang（2022）在参考文献中是 *Journal of Economic Theory* 的 *Ignorance, Pervasive Uncertainty, and Household Finance*，刊印正文在陈述命题和表 4 时没有引用它。Kasa 与 Lei（2017）用来说明 CRRA 加稳健性可以做，但会失去本文要的显式解。Kasa（2006）在参考文献中，正文未用。
+
+模糊厌恶的经验与实验动机是 Ahn、Choi、Gale 与 Kariv（2014）：大约 \(40\%\) 的受试者表现出统计上显著的悲观或模糊厌恶；以及 Bhandari、Borovička 与 Ho（2016）的调查模糊冲击。这两篇不提供本文的 \(\vartheta\)。\(\vartheta\) 的范围来自检测错误概率，EIS 的取值范围来自 Hall（1988）、Campbell（2003）、Vissing-Jørgensen 与 Attanasio（2003）、Guvenen（2006）和 Crump 等（2015）。\(\rho_{ye}=0.35\) 来自 Campbell 与 Viceira（2002）。教育与持股的外部截面来自 Mitchell 与 Lusardi（2014）、Haliassos 与 Bertaut（1995）、Campbell（2006）和 Luo（2016）的 SCF 表。Heaton 与 Lucas（2000）、Davis 与 Willen（2000）在参考文献里讨论背景风险与用金融资产对冲劳动收入，正文的对冲需求 (28) 没有引用它们的估计。Chen 与 Epstein（2002）、Cagetti、Hansen、Sargent 与 Williams（2002）、Hansen、Sargent 与 Tallarini（1999）、Hansen、Sargent、Turmuhambetova 与 Williams（2006）列入参考文献，刊印正文没有把它们的定价公式用进来。Epstein 与 Schneider（2010）是脚注 6 的模糊综述。Liptser 与 Shiryaev（2001）是滤波的数学来源，信念方程 (7) 没有逐步引用定理号。
+
+## 明确不覆盖
+
+刊印正文没有一般均衡，也没有内生的利率或股权溢价。摘要第二点写到均衡资产收益，引言把「未知收入增长服从连续高斯过程，并讨论无知的一般均衡资产定价」放在印成 “Section ??” 的一节；第 5 节之前不存在这一节。第 2 节声称离散马尔可夫与连续高斯会带来两类引致不确定的不同交互，从而预防性储蓄和策略性资产配置的含义不同。这个比较没有在正文里做出来。在线附录（检测错误概率的操作、命题 3 的证明、以及脚注 29 所说 \(\phi\) 对 \(\psi\) 的数值细节）不在本 PDF 内。
+
+劳动收入不可保，市场不完全；\(\rho_{ye}=\pm 1\) 只是让特质波动消失、从而使稳健性退出 \(f\) 与 \(\alpha_p\) 的边界，不是完整市场里的或有权益经济。利率、风险溢价和收入参数都是常数或外生的两状态马尔可夫链，没有稀有灾害，没有时变投资机会集。Maenhout（2006）的均值回归风险溢价不在模型里。相对风险厌恶、财富份额、平衡增长路径都没有显式解；脚注 4 把这一点当作选择 CARA 的理由。
+
+PSID 练习不是回归。没有在教育之外控制年龄、财富或风险态度，表 4 也没有使用表 2 的分位内比率。教育只是无知的代理，答对率没有映射成 \(\vartheta\) 或 \(p\)。各组被假定面对同一条收入过程和同一个 \(\rho_{ye}\)。表 4 未报告 \(\gamma\) 与 \(\psi\)。福利没有做成样本内的财富比例，图 10 没有读数表。
+
+模型不处理借贷约束、参与成本、税收、住房作为独立选择变量，以及短售限制。房屋只在表 3 里作为财富分母的两种定义出现。状态不确定与信息处理容量是 Luo（2016/2017）的对象，本文没有再加信道容量约束。多重先验与平滑模糊只在脚注里作为未采用的替代建模出现。
+
+## 阅读路径
+
+先读第 1 节对两类无知的划分和第 3.4 节怎样得到 \(\tilde\gamma=\gamma+\vartheta/\psi\)。这一系数是后文所有「跨期替代只有在稳健性下才进入预防性储蓄和投机需求」的来源。然后读命题 1 的 \(m+n\) 与命题 2 的三块组合 \(\alpha_s+\alpha_y+\alpha_p\)：对冲需求 (28) 不含 \(\tilde\gamma\)，投机需求 (27) 含，学习对冲 (29) 只通过 \(f'\) 含。读 (30) 时注意 \(\rho_{ye}=\pm 1\) 使稳健性退出学习价值。
+
+数值部分先看图 1 的检测错误概率为何把 \(\vartheta\) 放在 \([1,4]\)，再看图 5 的 \(2.7\) 倍和图 6 的 \(26.5\%\)。这两处是正文唯一写明的「稳健性相对于纯学习有多大」的数字。表 4 与图 9 要和表 1–3 一起读：\(21.4\) 对齐的是全样本美元均值比率，不是财富份额，也不是收入分位内部的比率；FI-RE 一行说明梯度完全来自 \((\vartheta,p)\) 的设定。命题 3 与图 10 放在最后。读 (31) 时改用 \((\beta-r)\)，读 (26) 时不要把印刷闭式代进校准。
+
+若只关心与 Wang（2009）的差别，比较对象是：递归效用使 \(\psi\) 不再等于 \(1/\gamma\)，稳健性使有效厌恶变成 \(\tilde\gamma\)，以及表 4 把教育差异加载到 \(\vartheta\) 与 \(p\) 上。连续高斯与一般均衡定价需要另找在线附录或后续工作，不能在这篇刊印稿里补完。
+
+## 术语对照
+
+| 中文 | English |
+|---|---|
+| 无知 | ignorance |
+| 模型不确定 | model uncertainty (MU) |
+| 参数不确定 | parameter uncertainty (PU) |
+| 引致不确定 | induced uncertainty |
+| 稳健性偏好 | preference for robustness (RB) |
+| 近似模型 | approximating model |
+| 扭曲模型 | distorted model |
+| 相对熵 | relative entropy |
+| 完全信息理性预期 | full-information rational expectations (FI-RE) |
+| 递归效用 | recursive utility |
+| 跨期替代弹性 | elasticity of intertemporal substitution (EIS) |
+| 绝对风险厌恶系数 | coefficient of absolute risk aversion (CARA) |
+| 有效绝对风险—不确定厌恶系数 | effective coefficient of absolute risk-uncertainty aversion, \(\tilde\gamma\) |
+| 检测错误概率 | detection error probability (DEP) |
+| 人力财富 | human wealth |
+| 确定性等价人力财富 | certainty equivalent human wealth |
+| 预防性储蓄 | precautionary saving |
+| 策略性资产配置 | strategic asset allocation |
+| 投机需求 | speculation demand |
+| 劳动收入对冲需求 | labor income-hedging demand |
+| 学习引致的对冲需求 | learning-induced hedging demand |
+| 信息价值 | value of information |
+
+术语表里已有的「部分识别」等词本文未用。\(\alpha_t\) 在正文中是投入风险资产的金额，不是组合份额；笔记因此写「美元头寸」或「金额」，不写成份额。
+
+## 来源定位
+
+笔记依据 `papers/luo-2023-ambiguous-consumption-and-asset-allocation-with.pdf`，共 39 页，期刊页 237–275。收入、资产与财富是 (1)–(4)，信念更新是 (5)–(7)，递归效用是 (8)，信任模型的 HJB 是 (9)–(11)，稳健 HJB 与 \(\tilde\gamma\) 是 (13)–(16)。人力财富分解是命题 1 的 (17)–(20)，证明在附录 A.2 的 (A.3)–(A.6)。消费、预防性储蓄与组合是命题 2 的 (21)–(31)，FI-RE 一阶条件在附录 A.1 的 (A.1)、(A.2)。完全信息值函数是命题 3 的 (32)–(34)，信息价值是 (35)–(37)。校准与数值比较是第 4.2 节图 1–8，PSID 是第 4.3 节表 1–4 与图 9，样本筛选在附录 A.3，福利是第 4.4 节图 10。检测错误概率的操作步骤与命题 3 的证明位于正文所称的在线附录，不在该 PDF 中。

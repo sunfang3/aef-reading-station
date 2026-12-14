@@ -1,0 +1,427 @@
+---
+title: "异质总体矩条件模型的有效估计"
+subtitle: "Xiao, Annals of Economics and Finance (2011)"
+description: "把最优估计方程、广义矩估计、经验似然和加权矩法扩到 K 个独立总体、参数仍是共同的 θ₀。定理 1 至 4 给出同一个渐近方差下界；表 1 在两个总体、一万次重复上比较有限样本，小样本里经验似然更靠近真值，样本变大后这一优势反过来。"
+date: 2011-05-01
+categories: [AEF2011, 矩条件模型, 经验似然]
+paper-id: xiao-2011-effcient-estimation-of-moment-condition-models
+lang: zh-CN
+---
+
+## 导览
+
+| 项目 | 内容 |
+|---|---|
+| 作者 | Zhiguo Xiao（星号；School of Management, Fudan University, Shanghai 200433, China）。电邮按首页排印为 `zhiguo xiao@fudan.edu.cn`，`@` 前有空格。星号对应脚注，不是第二作者。首页只有这一位作者 |
+| 与本站其他笔记 | Zhiguo Xiao 不是 `hu-2011-has-china-s-economy-become-more-stable-and` 的 Zhengyan Xiao（中国人民大学应用统计中心，电邮 `zhengyanxiao@gmail.com`），也不是 Le Xia。他与 `luo-2015-selective-disclosure-associated-with` 的通讯作者是同一单位、同一带空格电邮的 Zhiguo Xiao；那篇是选择性披露，本文是矩估计，两篇不合并 |
+| 出处 | *Annals of Economics and Finance*，第 12 卷第 1 期，期刊页 89–107。首页刊头印 `ANNALS OF ECONOMICS AND FINANCE 12-1, 89–107 (2011)`。刊头的 `12-1` 与官方第 12 卷第 1 期一致，没有卷期冲突。后页页眉是 *EFFICIENT ESTIMATION OF MOMENT CONDITION MODELS*，作者行是 *ZHIGUO XIAO* |
+| 书目题名 | 印出的英文标题是 *Efficient Estimation of Moment Condition Models with Heterogenous Populations*。`Efficient` 的 `fi` 是连字。标题和关键词保持 *Heterogenous* 这一拼法。摘要正文写成 heterogeneous。目录字符串是 *Effcient Estimation of Moment Condition Models with Heterogenous Populations*，少了第二个 `f`。paper-id 保留目录拼写，仍是 `xiao-2011-effcient-estimation-of-moment-condition-models`，不改文件名 |
+| DOI | 官方记录未见 DOI。页 89 下方的 `1529-7373/2011` 是刊号片段，不是 DOI。原文 URL：<http://aeconf.com/Articles/May2011/aef120106.pdf> |
+| 日期 | 2011 年 5 月（YAML 记该月 1 日；日未知。URL 路径为 `May2011`。PDF 元数据 CreationDate 是 2011-05-14，是排版日期，不是发行日） |
+| 页数 | 19（`pdfinfo`；与期刊页 89–107 一致） |
+| 分类号 | 关键词：Moment condition models; Heterogenous populations; Optimal estimating equations; Generalized method of moments; Weighted method of moments; Empirical likelihood。JEL：C13、C14 |
+| 资助 | 脚注致谢执行主编和一位审稿人。部分文稿写于作者在 MIT 斯隆管理学院（Sloan School of Management）做访问学者期间。国家自然科学基金 Grant No. 11001059 |
+
+全文有一条引理和五条定理：引理 1，定理 1 至定理 5。式 (1)–(14)，附录另有 (A.1)。没有图。唯一的数值结果是第 5 节表 1。摘要的主张是：矩条件模型的有效估计沿两条路走，一是最优地合并估计方程，二是最优地合并估计量；本文把最优估计方程（optimal estimating equations, OEE）、广义矩估计（generalized method of moments, GMM）、经验似然（empirical likelihood, EL）和加权矩法（weighted method of moments, WMM）扩到异质总体，并用蒙特卡洛比较有限样本。第 6 节把四个达到下界的估计量称作半参数有效（semiparametrically efficient）。这个有效性是定理 1 里线性合并矩条件这一类里的最小渐近方差，另外三个估计量达到同一方差；正文没有从切空间再推一遍半参数效率界。
+
+下面几处会改变公式能不能按字面使用。
+
+1. 定理 3 把球写成 \(B_{\theta_0}=\{\theta:\lVert\theta-\theta\rVert\le n^{-1/3}\}\)。第二个 \(\theta\) 没有下标。证明里同一半径写成 \(\lVert\theta-\theta_0\rVert\le n^{-1/3}\)。
+2. 附录里定理 1 的 \(\Omega_1(\Pi)\) 印成三块之和的乘积，外层没有逆；泰勒展开后的估计方程也是雅可比矩阵直接去乘 \(H(\theta_0)\)，没有印逆。解 \(H(\hat\theta)=0\) 时应左乘雅可比的逆。定理正文只写了下界 \(\Omega^\ast\)，没有把一般权重的夹心公式放在正文。
+3. 附录对定理 2 的收束句是 \(\Omega_2(W)\ge\bigl(\sum_k\alpha_k G_k'W_k G_k\bigr)^{-1}\)。这不是定理正文的 \(\Omega^\ast\)。该不等式也不对一切半正定 \(W\) 成立：把 \(W_k\) 相对 \(\Sigma_k^{-1}\) 缩小，夹心方差可以停在 \(\Omega^\ast\)，而印出的右端会变大。引理 1 若按 \(\Pi_k=G_k'W_k\) 去套，得到的才是 \(\Omega_2(W)\ge\Omega^\ast\)。
+4. 定理 4 对每一个抽出 \(p\) 个矩的子组都写矩估计。假设 4 只保证整组 \(G_k\) 列满秩，不保证每个子组的 \(PG_k\) 可逆。
+
+## 问题与模型
+
+### 第 1 节：同质总体的四种估计，缺一套异质总体理论
+
+第 1 节的问题是：样本并不来自同一个数据生成过程时，过度识别的矩条件怎么有效估计。模型被称作矩条件模型（moment condition models），也叫估计方程模型（estimating equation models）。已有的有效估计分成两类。合并估计方程的一类点名 Godambe（1976）的 OEE、Hansen（1982）的 GMM、Liang and Zeger（1986）的广义估计方程（generalized estimating equations, GEE），以及 Owen（1988）和 Qin and Lawless（1994）的 EL。合并估计量的一类点名 Xiao（2010）的 WMM。这些方法主要是为同质总体（homogeneous population）写的：全部观测来自同一个数据生成过程。
+
+作者认为同质假设在多数应用里够用，但数据常常来自多个来源，例如整群抽样、多中心或多国研究，或者结构与维数不同，例如设计造成或随机缺失造成的不完整纵向数据。引言点名的场合是 Jöreskog（1977）、Muthén（1989）、Muthén et al.（1997）、Girma（2000）和 Shao et al.（2011）。勘注：参考文献只有 Jöreskog（1971），没有 1977 年条目。引言里 homogenous 与 heterogeneous、heterogenous 三种拼法并用；标题用的是 Heterogenous。
+
+已经有的推广被说成零散，而且都没有覆盖一般非线性矩。Wansbeek and Meijer（2000, pp. 217）建议把各子总体的 GMM 目标加权求和，但没有建立渐近正态和渐近有效性。Shao、Xiao and Xu（2011）对带测量误差的线性不平衡面板给出多总体 GMM 的渐近性质，也讨论了把 OEE 用到多个总体，但结果限于一类线性矩。Owen（2001, pp. 223–226）讨论多样本、恰识别矩条件下的假设检验。第 1 节的判断是：OEE、GMM、EL、WMM 在多个总体上的一般理论还没有。本文要补的就是一般非线性矩、异质总体、共同参数这三件事，并证明四个估计量渐近等价。GEE 留到第 6 节，正文不展开。
+
+路线图在第 1 节末。第 2 节是模型和正则条件。第 3 节把四种方法扩到多个样本并证明渐近性质。第 4 节比较四个估计量，并从有限样本偏误的角度讨论。第 5 节是蒙特卡洛。第 6 节是结论。证明都在附录。\(\xrightarrow{p}\) 表示依概率收敛，\(\xrightarrow{d}\) 表示依分布收敛。
+
+### 第 2 节：K 个独立总体、一个共同参数
+
+观测按总体分开。第 \(k\) 个总体有独立观测 \(X_{k,1},\ldots,X_{k,n_k}\in\mathbb{R}^{q_k}\)，分布 \(F_{k,0}\) 未知，支撑是 \(\mathbb{R}^{q_k}\) 的子集 \(\mathcal{X}_k\)。\(k=1,\ldots,K\)。\(q_1,\ldots,q_K\) 和 \(K\) 都是固定的正整数，不随样本量增长。各总体的维数可以不同，所以不能把原始观测直接堆成一个同分布样本。总样本量 \(n=\sum_{k=1}^K n_k\)。
+
+关心的参数 \(\theta_0\) 是 \(\Theta\) 的内点，\(\Theta\) 是 \(\mathbb{R}^p\) 的紧子集。识别写成每个总体自己的矩，而不是只写合并后的矩。式 (1) 是
+
+\[
+E[\psi_k(X_{k,i},\theta)]=0,\qquad k=1,\ldots,K.
+\]
+
+\(\psi_k:\mathbb{R}^{p+q_k}\to\mathbb{R}^{m_k}\) 已知。\(\theta_0\) 是这 \(K\) 组方程的唯一解。并假定 \(m_k\ge p\)：每个总体的矩条件组都是可识别的。勘注：\(m_k\ge p\) 只是矩的个数不少于参数维数。唯一性和下面的假设 4 才把识别说完。\(m_k>p\) 时该总体是过度识别（over-identified），\(m_k=p\) 时是恰识别（just-identified）。后文 \(\lVert\cdot\rVert\) 是欧氏范数。
+
+脚注 1 指出应用里常见的特例：\(\theta=(\theta_1,\ldots,\theta_K)\)，而且 \(\psi_k\) 只通过 \(\theta_k\) 依赖 \(\theta\)。正文的定理不为这个分块参数单写。若矩和参数按总体完全分开，有效估计也不会把各总体的信息加到同一个 \(\theta_0\) 上。下面的下界是为共同 \(\theta_0\) 写的。
+
+八条假设如下。
+
+假设 1。对每个 \(k\) 和每个 \(x_k\in\mathcal{X}_k\)，\(\psi_k(x_k,\theta)\) 在 \(\Theta\) 上对 \(\theta\) 连续可微。
+
+假设 2。对每个 \(k\)，\(E\bigl[\sup_{\theta\in\Theta}\lVert\psi_k(X_{k,i},\theta)\rVert\bigr]<\infty\)。
+
+假设 3。存在 \(\theta_0\) 的邻域 \(U(\theta_0)\) 和可积函数 \(\Psi_1,\ldots,\Psi_K\)，使得在该邻域上 \(\lVert\psi_k\rVert^3\) 被 \(\Psi_k\) 控制。这是三阶矩包络，定理 3 用它控制经验似然的拉格朗日乘子，定理 1、2、4 不引用它。
+
+假设 4。\(G_k=E[\partial\psi_k(X_{k,i},\theta_0)/\partial\theta']\) 存在，且 \(\operatorname{rank}(G_k)=p\)。\(G_k\) 是 \(m_k\times p\)。列满秩是局部识别。它不蕴含每个 \(p\) 行子矩阵可逆。
+
+假设 5。存在邻域 \(V_1(\theta_0)\) 和可积函数 \(\Phi_k\)，控制 \(\partial\psi_k/\partial\theta\)。
+
+假设 6。存在邻域 \(V_2(\theta_0)\) 和可积函数 \(\Upsilon_k\)，二阶导 \(\partial^2\psi_k/\partial\theta\partial\theta'\) 在该邻域连续，并被 \(\Upsilon_k\) 控制。定理 3 的渐近正态才用到它。
+
+假设 7。\(\Sigma_k=E[\psi_k(X_{k,i},\theta_0)\psi_k(X_{k,i},\theta_0)']\) 正定。
+
+假设 8。\(n_k/n\to\alpha_k\in(0,1)\)。每个总体的样本份额既不消失也不独占。第 6 节说这条可以丢掉，见下文。
+
+后文反复出现的下界是
+
+\[
+\Omega^\ast=\Biggl(\sum_{k=1}^K\alpha_k G_k'\Sigma_k^{-1}G_k\Biggr)^{-1}.
+\]
+
+它把各总体的信息 \(\,G_k'\Sigma_k^{-1}G_k\) 按样本份额 \(\alpha_k\) 相加。矩阵不等式 \(A\ge B\) 都指 \(A-B\) 非负定。
+
+## 识别或主要命题
+
+### 引理 1：分块的柯西–施瓦茨
+
+附录先给引理 1，称为矩阵型柯西–施瓦茨不等式的推广。特例写在 Wansbeek and Meijer（2000, pp. 359–360）。对象是两组矩阵：\(C_k\) 为 \(p_k\times q_k\)，\(\Gamma_k\) 为 \(p_k\times p_k\) 且正定，并假定 \(\bigl(\sum_k C_k'\Gamma_k^{-1}C_k\bigr)^{-1}\) 存在。\(\Pi_k\) 为 \(q_k\times p_k\)，并假定 \(\bigl(\sum_k\Pi_k C_k\bigr)^{-1}\) 存在。结论是式 (A.1)：
+
+\[
+\Biggl(\sum_k\Pi_k C_k\Biggr)^{-1}
+\Biggl(\sum_k\Pi_k\Gamma_k\Pi_k'\Biggr)
+\Biggl(\sum_k C_k'\Pi_k'\Biggr)^{-1}
+\ge
+\Biggl(\sum_k C_k'\Gamma_k^{-1}C_k\Biggr)^{-1}.
+\]
+
+等号在 \(\Pi_k=C_k'\Gamma_k^{-1}\) 时成立。证明把各块叠成 \(\Pi\)、\(C\) 和块对角的 \(\Gamma\)，令 \(M=(\Pi C)^{-1}\Pi\)，\(U=\Gamma^{1/2}M'\)，\(V=\Gamma^{-1/2}C\)，则 \(U'V=I\)，因而 \(U'U\ge(V'V)^{-1}\)。勘注：证明里块对角那一组被印成与组合矩阵同名的 \(\Pi\)。按前后文，它是 \(\Gamma\)。定理 1、2、4 的方差下界都引用这一条，而不是各自再证一遍。
+
+### 第 3.1 节与定理 1：线性合并全部矩
+
+OEE 的想法是把全部矩线性合并成一组恰识别的估计方程，并使渐近方差最小。多个总体时，取 \(p\times m_k\) 的系数矩阵 \(\Pi_k\)，解式 (2)：
+
+\[
+\sum_{k=1}^K\Pi_k\sum_{i=1}^{n_k}\psi_k(X_{k,i},\theta)=0.
+\]
+
+解记为 \(\hat\theta_{EE}\)。式 (2) 对第 \(k\) 组用的是矩的和，不是平均。样本更大的总体自动贡献更多项。
+
+定理 1。假设 1、2、4、7、8 成立时，\(n\to\infty\) 有 \(\sqrt{n}(\hat\theta_{EE}-\theta_0)\xrightarrow{d}N(0,\Omega_1(\Pi))\)。对任意 \(\Pi=(\Pi_1,\ldots,\Pi_K)\)，\(\Omega_1(\Pi)\ge\Omega^\ast\)。等号在 \(\Pi_k=G_k'\Sigma_k^{-1}\) 时成立。
+
+可行时，若 \(\tilde\theta\) 是 \(\theta_0\) 的第一步一致估计，则 \(\hat\Pi_k=\hat G_k(\tilde\theta)'\hat\Sigma_k(\tilde\theta)^{-1}\)，其中式 (3)、式 (4) 是
+
+\[
+\hat G_k(\tilde\theta)=\frac1{n_k}\sum_{i=1}^{n_k}\frac{\partial\psi_k(X_{k,i},\tilde\theta)}{\partial\theta},\qquad
+\hat\Sigma_k(\tilde\theta)=\frac1{n_k}\sum_{i=1}^{n_k}\psi_k(X_{k,i},\tilde\theta)\psi_k(X_{k,i},\tilde\theta)'.
+\]
+
+把 \(\Pi_k\) 换成 \(\hat\Pi_k\) 之后的解叫做 OEE 估计量 \(\hat\theta_{OEE}\)。勘注：正文印的是 “If practice” 和 “is call”。
+
+附录的展开是：记 \(H(\theta)=\sum_k\Pi_k\sum_i\psi_k\)，在 \(\theta_0\) 附近
+
+\[
+H(\theta)=H(\theta_0)+\Biggl(\sum_k n_k\Pi_k\frac{\partial\bar\psi_k(\tilde\theta)}{\partial\theta'}\Biggr)(\theta-\theta_0).
+\]
+
+由 \(H(\hat\theta_{EE})=0\) 解出 \(\hat\theta_{EE}-\theta_0\)。按这一步，应左乘括号中雅可比矩阵的逆。印出的等式没有逆，随后的 \(\Omega_1(\Pi)\) 也印成
+
+\[
+\Biggl(\sum_k\alpha_k\Pi_k G_k\Biggr)
+\Biggl(\sum_k\alpha_k\Pi_k\Sigma_k\Pi_k'\Biggr)
+\Biggl(\sum_k\alpha_k\Pi_k G_k\Biggr)'
+\]
+
+而没有外层的逆。与上面的泰勒步骤一致、并且能被引理 1 拿去和下界 \(\Omega^\ast\) 比较的夹心公式是
+
+\[
+\Omega_1(\Pi)
+=
+\Biggl(\sum_k\alpha_k\Pi_k G_k\Biggr)^{-1}
+\Biggl(\sum_k\alpha_k\Pi_k\Sigma_k\Pi_k'\Biggr)
+\Biggl(\sum_k\alpha_k G_k'\Pi_k'\Biggr)^{-1}.
+\]
+
+等号条件 \(\Pi_k=G_k'\Sigma_k^{-1}\) 与引理 1 的等号条件相同。各总体独立，所以合并后的方差是分块相加，交叉项不出现。定理 1、2、4 的证明都从展开直接写渐近正态，没有先单独给一致性定理；一致性被放在展开能够成立的前提里。
+
+### 第 3.2 节与定理 2：各总体的 GMM 目标相加
+
+记 \(\bar\psi_k(\theta)=n_k^{-1}\sum_{i=1}^{n_k}\psi_k(X_{k,i},\theta)\)。\(\hat W_k\) 为 \(m_k\times m_k\) 半正定矩阵，且 \(n_k\to\infty\) 时 \(\hat W_k\xrightarrow{p}W_k\)，\(W_k\) 也半正定。第 \(k\) 个总体的 GMM 目标是式 (5)，\(J_k(\theta)=n_k\bar\psi_k(\theta)'\hat W_k\bar\psi_k(\theta)\)。使用全部样本时，按 Wansbeek and Meijer（2000）把各总体的目标相加：
+
+\[
+J(\theta)=\sum_{k=1}^K J_k(\theta)=\sum_{k=1}^K n_k\bar\psi_k(\theta)'\hat W_k\bar\psi_k(\theta).
+\]
+
+极小点记为 \(\hat\theta_{GMM}\)。前面的 \(n_k\) 乘的是样本平均的二次型，所以大样本总体在目标函数里更重。这与式 (2) 对矩的和而不是平均做线性组合是同一类加权。
+
+定理 2。假设 1、2、4、7、8 成立时，\(\sqrt{n}(\hat\theta_{GMM}-\theta_0)\xrightarrow{d}N(0,\Omega_2(W))\)，
+
+\[
+\Omega_2(W)
+=
+\Biggl(\sum_k\alpha_k G_k'W_k G_k\Biggr)^{-1}
+\Biggl(\sum_k\alpha_k G_k'W_k\Sigma_k W_k G_k\Biggr)
+\Biggl(\sum_k\alpha_k G_k'W_k G_k\Biggr)^{-1}.
+\]
+
+对任意 \(W=(W_1,\ldots,W_K)\)，\(\Omega_2(W)\ge\Omega^\ast\)。等号在每个 \(W_k=\Sigma_k^{-1}\) 时成立。公式里的逆要求 \(\sum_k\alpha_k G_k'W_k G_k\) 可逆；半正定的 \(W_k\) 本身并不保证这一点。等号处的 \(\Sigma_k^{-1}\) 由假设 7 正定，再配合假设 4，信息矩阵可逆。
+
+若 \(\hat\Sigma_k\) 一致估计 \(\Sigma_k\)，例如用式 (4)，则
+
+\[
+\hat\theta_{eGMM}
+=
+\arg\min_{\theta\in\Theta}
+\sum_{k=1}^K n_k\bar\psi_k(\theta)'\hat\Sigma_k^{-1}\bar\psi_k(\theta)
+\]
+
+的渐近方差达到 \(\Omega^\ast\)。正文把它叫做 \(\theta_0\) 的有效 GMM 估计量。所有 \(\hat W_k\) 取单位阵时得到一致估计，可以充当第一步的 \(\tilde\theta\)。
+
+证明的一阶条件是 \(\sum_k n_k(\partial\bar\psi_k/\partial\theta)'\hat W_k\bar\psi_k=0\)。在 \(\theta_0\) 处展开后，导数项依概率收敛到 \(\sum_k\alpha_k G_k'W_k G_k\)；含 \(\bar\psi_k(\theta)\) 再对 \(\theta\) 求导的那一项因为 \(\bar\psi_k\xrightarrow{p}0\) 而消失。这一步用了大数定律、中心极限定理、Slutsky 定理，以及总体之间独立。附录最后一句把下界印成 \(\bigl(\sum_k\alpha_k G_k'W_k G_k\bigr)^{-1}\)，见导览第 3 点。等号情形 \(W_k=\Sigma_k^{-1}\) 写在定理正文，没有写进这句收束。
+
+### 第 3.3 节与定理 3：每个总体一张经验概率，参数仍是一个
+
+EL 的推广是在各自的概率权重上做带矩约束的极大化，\(\theta\) 仍是共同的。对 \(p_{k,i}\) 极大化 \(\prod_k\prod_i(n_k p_{k,i})\)，约束是 \(p_{k,i}\ge 0\)、\(\sum_{i=1}^{n_k}p_{k,i}=1\)，以及 \(\sum_{i=1}^{n_k}p_{k,i}\psi_k(X_{k,i},\theta)=0\)。每个总体有自己的单纯形，矩约束也不跨总体混合；跨总体连在一起的只有 \(\theta\)。
+
+拉格朗日函数印成 \(\sum_{k,i}\log p_{k,i}\) 加上概率约束和矩约束，而不是 \(\log(n_k p_{k,i})\)。\(n_k\) 不依赖 \(p_{k,i}\)，两种目标的一阶条件相同。乘子重新参数化之后，式 (6) 是
+
+\[
+p_{k,i}=\frac{1}{n_k\bigl(1+\lambda_k'\psi_k(X_{k,i},\theta)\bigr)},
+\]
+
+式 (7) 是 \(\sum_{i=1}^{n_k}\psi_k(X_{k,i},\theta)/\bigl(1+\lambda_k'\psi_k(X_{k,i},\theta)\bigr)=0\)。由式 (7)，\(\lambda_k=\lambda_k(\theta)\)。代入之后的目标 \(R(\theta,\lambda)\) 含 \(-\sum_k n_k\log n_k\) 和 \(-\sum_{k,i}\log(1+\lambda_k'\psi_k)\)。轮廓经验对数似然是 \(R(\theta,\lambda(\theta))\)。极大化它等价于极小化
+
+\[
+l_E(\theta)=\sum_{k=1}^K\sum_{i=1}^{n_k}\log\bigl(1+\lambda_k(\theta)'\psi_k(X_{k,i},\theta)\bigr).
+\]
+
+极小点 \(\hat\theta_{EL}\) 称为 EL 估计量。
+
+定理 3。假设 1、3、5、7、8 成立时：（i）以概率 1，\(l_E(\theta)\) 在球 \(B_{\theta_0}\) 的内部某点 \(\hat\theta_{EL}\) 达到极小，并且 \(\hat\theta_{EL}\) 与 \(\hat\lambda_k=\lambda_k(\hat\theta_{EL})\) 满足 \(Q_1(\hat\theta_{EL},\hat\lambda)=0\)、\(Q_2(\hat\theta_{EL},\hat\lambda)=0\)。这里 \(Q_1=-(1/n)\partial R/\partial\lambda\)，\(Q_2=-(1/n)\partial R/\partial\theta\)。\(Q_1\) 是各总体加权矩 \(\sum_i\psi_k/\bigl(n(1+\lambda_k'\psi_k)\bigr)\) 的堆叠，\(Q_2\) 是 \(\sum_i\bigl(\partial\psi_k/\partial\theta\bigr)'\lambda_k/\bigl(n(1+\lambda_k'\psi_k)\bigr)\) 的堆叠。（ii）若再假定假设 6，则 \(\sqrt{n}(\hat\theta_{EL}-\theta_0)\xrightarrow{d}N(0,\Omega^\ast)\)。
+
+勘注：球的印法见导览第 1 点。假设清单没有假设 4，也没有假设 2。极限方差却写成 \(\bigl(\sum_k\alpha_k G_k'\Sigma_k^{-1}G_k\bigr)^{-1}\)，其中 \(G_k\) 来自假设 4。没有列满秩时，这个逆不必存在。
+
+证明说自己是 Qin and Lawless（1994）引理 1 和定理 1 的直接推广，\(\lambda_k\) 的阶则沿用 Owen（1990）。在 \(\lVert\theta-\theta_0\rVert\le n^{-1/3}\) 上一致地有 \(\lambda_k(\theta)=O(n^{-1/3})\)。球面 \(\lVert\theta-\theta_0\rVert=n^{-1/3}\) 上，\(l_E(\theta)\) 的主项至少是 \(C n^{1/3}\)，\(C>0\)；而 \(l_E(\theta_0)=O(\log\log n)\)。因此球面上的目标函数相对 \(l_E(\theta_0)\) 趋向无穷，极小值只能在开球内达到。这一步给出的是 \(n^{-1/3}\) 邻域里的存在性，不是 \(\sqrt{n}\) 展开本身。
+
+第（ii）部分把 \((\theta,\lambda)\) 的一阶条件在 \((\theta_0,0)\) 展开。标准化后的雅可比 \(S_n\) 依概率收敛到分块矩阵 \(S\)：左上块 \(S_{11}=0\)，非对角块是 \((\alpha_1 G_1',\ldots,\alpha_K G_K')\)，右下块是块对角、第 \(k\) 块为 \(\alpha_k\Sigma_k\)。反演之后
+
+\[
+\sqrt{n}(\hat\theta_{EL}-\theta_0)
+=
+\bigl(S_{12}S_{22}^{-1}S_{21}\bigr)^{-1}S_{12}S_{22}^{-1}n^{-1/2}R_\lambda(\theta_0,0)+o_p(1),
+\]
+
+方差正是 \(\Omega^\ast\)。各总体的 \(\Sigma_k\) 留在不同的对角块里，所以异质方差没有被一个共同的 \(\Sigma\) 平均掉。
+
+### 第 3.4 节与定理 4：先做恰识别子估计，再线性合并
+
+第 4 节将说明 OEE、GMM、EL 都是在合并矩条件。WMM 换一条路：合并矩估计量。Xiao（2010）对单一总体提出这个方法，这里扩到多个总体。
+
+第 \(k\) 个总体有 \(m_k\) 个矩。从中取 \(p\) 个，得到恰识别模型，解出一个矩估计。取法有 \(M_k=C_{m_k}^{p}\) 种，于是有 \(M_k\) 个一般并不有效的矩估计 \(\hat\theta_{WMM,l}^{(k)}\)，\(l=1,\ldots,M_k\)。全部总体合计 \(M=\sum_k M_k\) 个。WMM 估计量是式 (8)：
+
+\[
+\hat\theta_{WMM}=\sum_{k=1}^K\sum_{l=1}^{M_k}\Lambda_{k,l}\hat\theta_{WMM,l}^{(k)},
+\]
+
+其中 \(\Lambda_{k,l}\) 为 \(p\times p\)，并且 \(\sum_k\sum_l\Lambda_{k,l}=I_p\)。
+
+定理 4。假设 1、2、4、7、8 成立时，\(\sqrt{n}(\hat\theta_{WMM}-\theta_0)\xrightarrow{d}N(0,\Omega_3(\Lambda))\)。对任意这种 \(\Lambda\)，\(\Omega_3(\Lambda)\ge\Omega^\ast\)。等号在式 (9) 成立：
+
+\[
+\Lambda_{k,l}
+=
+\frac{\alpha_k}{C_{m_k-1}^{p-1}}
+\,\Omega^\ast
+G_k'\Sigma_k^{-1}
+P_{S_l^k}'
+P_{S_l^k}
+G_k.
+\]
+
+\(P_{S_l^k}\) 是第 \(l\) 个 \(m_k\)-select-\(p\) 矩阵，也就是从 \(m_k\) 个矩里抽出第 \(l\) 组 \(p\) 个矩的那个 \(p\times m_k\) 矩阵。正文没有再写它的 0–1 结构。分母上的组合数是 \(C_{m_k-1}^{p-1}\)，不是分子上的 \(C_{m_k}^{p}\)。第一步一致估计 \(\tilde\theta\) 给定时，式 (10) 用 \(n_k/n\)、\(\hat\Omega^\ast(\tilde\theta)\)、\(\hat G_k(\tilde\theta)\) 和 \(\hat\Sigma_k(\tilde\theta)\) 替换总体量，其中
+
+\[
+\hat\Omega^\ast(\tilde\theta)
+=
+\Biggl(\sum_{k=1}^K\frac{n_k}{n}
+[\hat G_k(\tilde\theta)]'[\hat\Sigma_k(\tilde\theta)]^{-1}\hat G_k(\tilde\theta)\Biggr)^{-1}.
+\]
+
+由此得到的 \(\hat\theta_{eWMM}\) 称为有效 WMM 估计量。
+
+证明对每个子估计做泰勒展开：\(P_{S_l^k}\bar\psi_k(\hat\theta_{WMM,l}^{(k)})=0\) 给出
+
+\[
+\hat\theta_{WMM,l}^{(k)}-\theta_0
+=
+-\Biggl(P_{S_l^k}\frac{\partial\bar\psi_k}{\partial\theta'}\Biggr)^{-1}
+P_{S_l^k}\bar\psi_k(\theta_0).
+\]
+
+线性组合之后方差是
+
+\[
+\Omega_3(\Lambda)
+=
+\sum_k\sum_l
+\alpha_k\Lambda_{k,l}
+[P_{S_l^k}G_k]^{-1}
+P_{S_l^k}\Sigma_k P_{S_l^k}'
+[G_k'P_{S_l^k}']^{-1}
+\Lambda_{k,l}'.
+\]
+
+引理 1 给出 \(\Omega_3(\Lambda)\ge\Omega^\ast\)，等号取式 (9)。子组矩阵的逆在证明里直接使用。假设 4 只保证整组 \(G_k\) 列满秩；若某个 \(p\) 行子组掉秩，对应的矩估计和式 (9) 里的逆都没有定义。第 5 节的设计是 \(p=1\)、\(m_k=2\)，每个子组只有一个矩。在该设计的真值上，两个分量的导数都不是零，所以子组可逆，见下节。此时 \(C_{1}^{0}=1\)，两个选择矩阵把 \(2\times 2\) 单位阵拆开，式 (9) 对 \(k,l\) 求和就是 \(\Omega^\ast(\Omega^\ast)^{-1}=I_p\)，与权重约束一致。一般 \(p\) 的组合恒等式，正文没有逐步化简。
+
+### 第 4 节与定理 5：渐近方差相同，线性矩下三个估计量相同
+
+第 4 节先把有效性收束。OEE 在一切线性合并式 (1) 的估计量里渐近方差最小。GMM、EL、WMM 与 OEE 有同一极限分布，所以在这个意义上也有效。四条原则不同，有限样本一般不应相同。线性矩是例外。
+
+定理 5。若每个 \(\psi_k(X_{k,i},\theta)\) 都是 \(\theta\) 的线性函数，则 \(\hat\theta_{OEE}=\hat\theta_{eGMM}=\hat\theta_{eWMM}\)。
+
+证明被说成是矩阵代数，正文省略。EL 不在这个等号里。线性时 \(G_k\) 不依赖 \(\theta\)，OEE 与有效 GMM 解的是同一组方程，所以前一个等号可以从式 (11) 和式 (12) 直接看出。WMM 的等号依赖被省略的代数，笔记不另补证明。
+
+有限样本的比较沿 Newey and Smith（2004），对象是一阶条件，不是新的高阶展开。OEE 满足式 (11)：\(G\) 和 \(\Sigma\) 都固定在第一步 \(\tilde\theta\)，
+
+\[
+\sum_k\sum_i n_k[\hat G_k(\tilde\theta)]'[\hat\Sigma_k(\tilde\theta)]^{-1}\psi_k(X_{k,i},\hat\theta_{OEE})=0.
+\]
+
+有效 GMM 的一阶条件是式 (12)：\(\Sigma\) 仍在 \(\tilde\theta\)，但 \(G\) 取在 \(\hat\theta_{eGMM}\) 自身，
+
+\[
+\sum_k\sum_i n_k[\hat G_k(\hat\theta_{eGMM})]'[\hat\Sigma_k(\tilde\theta)]^{-1}\psi_k(X_{k,i},\hat\theta_{eGMM})=0.
+\]
+
+差别来自有效 GMM 的第二步只更新矩的雅可比，不把 \(\hat\Sigma_k\) 对第二步的 \(\theta\) 再求导。EL 被写成 Newey and Smith（2004）定理 2.3 的直接推广，式 (13) 用经验概率加权：
+
+\[
+\tilde G_k(\theta)=\frac1{n_k}\sum_i\hat p_{k,i}\frac{\partial\psi_k}{\partial\theta},\qquad
+\tilde\Sigma_k(\theta)=\frac1{n_k}\sum_i\hat p_{k,i}\psi_k\psi_k',
+\]
+
+并且这两项都在 \(\hat\theta_{EL}\) 处取值。不可行的理想合并是式 (14)，\(G_k\) 和 \(\Sigma_k\) 用总体真值。正文据此说：\(\tilde G_k(\hat\theta_{EL})\) 和 \(\tilde\Sigma_k(\hat\theta_{EL})\) 是 \(G_k\)、\(\Sigma_k\) 的有效估计，而 OEE 和 GMM 用的插入量不是，所以按 Newey and Smith 的随机高阶展开，EL 的有限样本偏误应更小。WMM 用的第一步信息与 OEE 相同，有限样本表现应与 OEE 接近。这里没有算出 \(O(1/n)\) 的偏误公式。第 5 节的表将表明，这个偏误排序只在最小的样本量上成立。
+
+### 第 6 节：下界还在，但份额条件和检验都没有写完
+
+第 6 节把四个估计量称为半参数有效，含义仍是第 4 节那一句：它们达到线性合并矩条件这一类的方差下界。GEE 没有做。作者认为 GEE 与 OEE 是同一想法，推广是直接的，但没有写出对应的估计方程。假设检验也只说可以由这些结果很容易得到，没有检验统计量。
+
+假设 8 可以被丢掉。若只要求 \(\min_k n_k\to\infty\)，渐近结果仍然成立，渐近协方差要重新定义。重新定义后的矩阵没有印出。因此定理 1 至 4 里带 \(\alpha_k\) 的 \(\Omega^\ast\) 不能直接用到某一组 \(n_k\) 相对 \(n\) 趋于 0 的设计上。
+
+点名的应用场合是整群抽样和不平衡面板。这是适用范围的句子，不是新的定理。模拟被用来确认 Newey and Smith（2004）的小样本偏误优势。作者同时把 EL 在大样本里仍然偏得更慢留作以后的问题，没有在本文解释。
+
+## 估计与经验
+
+本文没有观测数据，也没有估计表以外的校准。第 5 节是蒙特卡洛。设计固定为 \(K=2\) 个独立总体，共同标量参数，真值 \(\theta_0=2\)。总样本量 \(n=150\)、\(600\)、\(1500\)。\(\alpha\) 是第一个总体的观测份额，取 \(1/3\) 或 \(2/3\)。这三个 \(n\) 都能被 3 整除，所以两种份额对应的组样本分别是 \((n_1,n_2)=(50,100)\)、\((100,50)\)，\((200,400)\)、\((400,200)\)，以及 \((500,1000)\)、\((1000,500)\)。每种设计重复 10,000 次。脚注 2 只是引 Altonji and Segal（1996）、Imbens（2002）、Newey and Smith（2004）和 Kitamura（2006），说明文献里 GMM 有有限样本偏误、EL 可以改进 GMM；这些文献不提供表 1 的数字。
+
+第一个总体：\(X_i\) 独立同分布，卡方分布，自由度 \(\theta_0\)。矩函数
+
+\[
+g(x,\theta)=(x-\theta,\; x^2-\theta^2-2\theta)'.
+\]
+
+自由度为 \(\theta\) 的卡方随机变量均值是 \(\theta\)，二阶矩是 \(\theta^2+2\theta\)，所以这组矩在真值处为零。数据只在 \(\theta_0=2\) 上生成；\(\theta_0=2\) 是整数，经典卡方自由度有定义。矩函数本身对非整数 \(\theta\) 仍有定义。
+
+第二个总体：\(Y_i\) 独立同分布，伽马分布，尺度参数 \(\theta_0\)，形状参数 \(1/2\)。矩函数
+
+\[
+h(y,\theta)=\bigl(y-\theta/2,\; y^2-(3/4)\theta^2\bigr)'.
+\]
+
+在 shape–scale 参数化下，均值是 \((1/2)\theta\)，二阶矩是 \((1/2)\theta^2+[(1/2)\theta]^2=(3/4)\theta^2\)。两组分量因此同时在真值处为零，表 1 的估计才会靠向 2。若把尺度误读成速率，均值不再是 \(\theta/2\)，与印出的第一分量不符。第一分量是 \(\theta/2\) 不是 \(\theta^2\)：\(\theta\) 在分子、\(2\) 在分母。第二分量的系数是叠印的分数 \(3/4\)。\(p=1\)、\(m_k=2\)，每个总体两个恰识别子估计。\(g\) 对 \(\theta\) 的导数是 \((-1,-2\theta-2)\)，\(h\) 的导数是 \((-1/2,-(3/2)\theta)\)。在 \(\theta=2\) 处四个数分别是 \(-1\)、\(-6\)、\(-1/2\)、\(-3\)，都不为零。
+
+矩对 \(\theta\) 非线性，定理 5 的相等结论用不上。表 1 里 OEE 和 WMM 接近但不是同一个数，与这一点一致。脚注 3：EL 用 Hansen（2003）`elike` 程序的一个修改算法。每次重复的初值从 \([1.5,2.5]\) 上的均匀分布抽取，区间中心是 \(\theta_0\)。另外三个估计量的初值、优化方式和不收敛次数都没有报告。表头写 GMM、WMM、OEE、EL。按第 4 节的比较对象，GMM 和 WMM 指达到下界的版本，不是单位阵权重的第一步。正文没有单独列出第一步估计。
+
+表 1 的 Estimate 是该设计下的估计均值，正文用它讨论偏误；Std. Err. 是这 10,000 次估计的离散程度，不是均值的标准误。真值是 2。下表“与 2 的差”由 Estimate 减去 2，不是表内另印的一列。六组设计、四个估计量的 Estimate 都低于 2。
+
+| 设计 | 估计量 | Estimate | 与 2 的差 | Std. Err. |
+|---|---|---:|---:|---:|
+| \(n=150\)，\(\alpha=1/3\) | GMM | 1.8780 | −0.1220 | 0.2126 |
+| 同上 | WMM | 1.8608 | −0.1392 | 0.2320 |
+| 同上 | OEE | 1.8599 | −0.1401 | 0.2308 |
+| 同上 | EL | 1.9103 | −0.0897 | 0.1829 |
+| \(n=150\)，\(\alpha=2/3\) | GMM | 1.8929 | −0.1071 | 0.1877 |
+| 同上 | WMM | 1.8659 | −0.1341 | 0.2201 |
+| 同上 | OEE | 1.8750 | −0.1250 | 0.2095 |
+| 同上 | EL | 1.9137 | −0.0863 | 0.1803 |
+| \(n=600\)，\(\alpha=1/3\) | GMM | 1.9712 | −0.0288 | 0.0978 |
+| 同上 | WMM | 1.9725 | −0.0275 | 0.0993 |
+| 同上 | OEE | 1.9716 | −0.0284 | 0.0991 |
+| 同上 | EL | 1.9693 | −0.0307 | 0.1133 |
+| \(n=600\)，\(\alpha=2/3\) | GMM | 1.9720 | −0.0280 | 0.0881 |
+| 同上 | WMM | 1.9711 | −0.0289 | 0.0925 |
+| 同上 | OEE | 1.9722 | −0.0278 | 0.0906 |
+| 同上 | EL | 1.9744 | −0.0256 | 0.1116 |
+| \(n=1500\)，\(\alpha=1/3\) | GMM | 1.9894 | −0.0106 | 0.0612 |
+| 同上 | WMM | 1.9908 | −0.0092 | 0.0613 |
+| 同上 | OEE | 1.9902 | −0.0098 | 0.0613 |
+| 同上 | EL | 1.9762 | −0.0238 | 0.1004 |
+| \(n=1500\)，\(\alpha=2/3\) | GMM | 1.9903 | −0.0097 | 0.0527 |
+| 同上 | WMM | 1.9909 | −0.0091 | 0.0532 |
+| 同上 | OEE | 1.9910 | −0.0090 | 0.0529 |
+| 同上 | EL | 1.9846 | −0.0154 | 0.1028 |
+
+第 5 节对表 1 的读法是：样本量小时四个估计量的偏误都不可忽略；其中 EL 的偏误和方差最小；WMM 与 OEE 彼此很接近，偏误和方差都大于 GMM。样本量增大后，四个估计量的偏误都下降。按偏误消失的速度，WMM 和 OEE 最快，EL 最慢。大样本里 WMM 和 OEE 相对 EL 有更小的偏误和更小的方差。改变 \(\alpha\) 不改变上述形态。勘注：表题中 1500 那一栏印成 Obervations。开头的 “i..e.” 多了一个句点。
+
+对照单元格，这个读法在 \(n=150\) 和 \(n=1500\) 上成立，在 \(n=600\) 上只对了一部分。\(n=150\) 的两种份额里，EL 的绝对偏误约 0.09，小于 GMM 的 0.11 至 0.12，也小于 OEE 和 WMM 的 0.13 至 0.14；EL 的 Std. Err. 约 0.18，也是四个里最小的。\(n=600\)、\(\alpha=1/3\) 时 EL 的绝对偏误 0.0307，已经略大于另外三个的 0.0275 至 0.0288，Std. Err. 0.1133 也大于约 0.098 至 0.099。\(n=600\)、\(\alpha=2/3\) 时 EL 的绝对偏误 0.0256，仍略小于另外三个的约 0.028，但 Std. Err. 0.1116 已经大于 0.0881 至 0.0925。因此“EL 的偏误下降最慢”和“大样本里 WMM、OEE 偏误更小”并不是 \(n=600\) 的每一个单元格都成立；方差上 EL 从 \(n=600\) 起已经更大。\(n=1500\) 时两种份额都是 WMM、OEE、GMM 的绝对偏误约 0.009 至 0.011，EL 为 0.0238 和 0.0154；EL 的 Std. Err. 为 0.1004 和 0.1028，另外三个在 0.0527 至 0.0613。第 4 节预期的“EL 偏误更小”只被 \(n=150\) 的两列，以及 \(n=600\)、\(\alpha=2/3\) 的偏误列支持。第 6 节把小样本优势算作对 Newey and Smith（2004）的确认，并把 EL 偏误在大样本里消失得更慢留作开放问题。表 1 没有均方误差，也没有覆盖率。
+
+## 文献谱系
+
+合并估计方程。Godambe（1976）是引言里 OEE 的出处。参考文献没有这一条，列出的是 Godambe and Heyde（1987）的拟似然与最优估计；正文没有引用 1987 年这篇。Hansen（1982）提供单一总体、过度识别矩的 GMM 大样本理论。本文的定理 2 是把各总体的 GMM 目标相加之后的渐近分布和有效权重，不是把 Hansen 的公式换一个符号。Liang and Zeger（1986）的 GEE 只在引言和第 6 节出现：想法与 OEE 同类，本文没有把相关工作矩阵写出来。Owen（1988）是经验似然比置信区间的来源，Owen（1990）被定理 3 的证明用来控制 \(\lambda_k\) 的阶，Owen（2001, pp. 223–226）是多样本、恰识别矩条件下的检验，不是过度识别矩的估计理论。Qin and Lawless（1994）是带一般估计方程的经验似然；定理 3 明确说自己是该文引理 1 和定理 1 的多总体推广。
+
+合并估计量。Xiao（2010）是单一总体的 WMM，发表在 *Economics Letters*。本文的定理 4 和式 (9)、式 (10) 是把它扩到 \(K\) 个总体，并让权重里出现 \(\alpha_k\) 和各总体自己的 \(G_k\)、\(\Sigma_k\)。定理 5 的三个等号也依赖这一构造在线性矩下与 OEE、有效 GMM 重合；EL 仍然除外。
+
+异质总体上已有的、但作者认为不够一般的工作。Jöreskog 在引言写成 1977 年，参考文献是 1971 年 *Psychometrika* 上的多总体因子分析。角色是“多总体数据并不罕见”的例子，因子模型没有进入式 (1)。Muthén（1989）讨论异质总体里的潜变量，Muthén、Khoo and Gustafsson（1997）是未发表手稿，讨论多总体多层潜变量。二者同样只提供动机。勘注：参考文献里 Khoo 后多了一个句号。Girma（2000）是独立截面时间序列上的拟差分动态模型，不提供本文的估计量。Wansbeek and Meijer（2000）有两个互相分开的角色：第 217 页建议把子总体 GMM 目标加权求和，但没有渐近分布，定理 2 补的就是这一块；第 359–360 页是引理 1 的特例。Shao、Xiao and Xu（2011）是作者参与的线性不平衡面板、协变量测量误差下的多总体 GMM，并讨论了线性矩上的 OEE。本文把对象从那一类线性矩改成式 (1) 的非线性矩，四个方法一起做。
+
+有限样本偏误与计算。Newey and Smith（2004）提供两件事：式 (13) 所依据的定理 2.3，以及“EL 的概率加权 \(G\)、\(\Sigma\) 更有效，因而偏误更小”这一高阶结论。本文没有重推高阶展开。Altonji and Segal（1996）、Imbens（2002）、Kitamura（2006）只在脚注 2 里作为 GMM 偏误和 EL 改进的文献，不进入设计。Hansen（2003）是 EL 计算所用 `elike` 程序的来源；表 1 的 EL 列依赖脚注 3 里的修改算法和 \([1.5,2.5]\) 均匀初值。
+
+## 明确不覆盖
+
+本文不使用任何调查、资产价格或宏观序列。表 1 的数据是卡方与伽马的独立抽取，不是整群抽样或面板的抽样设计，尽管第 6 节把这两种数据算作方法可以用的场合。
+
+它不处理总体之间相关，也不处理总体内部的聚类相关。GEE 的工作相关矩阵没有写出。假设检验、过度识别统计量和置信区间都没有公式，表 1 也没有覆盖率。
+
+脚注 1 的分块参数 \(\theta=(\theta_1,\ldots,\theta_K)\) 没有单独的有效界。若各总体的参数互不相同，\(\Omega^\ast\) 这种把信息加到一个 \(\theta_0\) 上的公式不再是对象。维数 \(q_k\) 允许不同，但模拟里两个总体都是标量观测。
+
+定理 1、2、4 没有单独的一致性命题。定理 3 的存在性只在半径 \(n^{-1/3}\) 的球内。假设 8 被第 6 节说成可以改成 \(\min_k n_k\to\infty\)，新的协方差矩阵没有给出。弱识别、矩的个数随 \(n\) 增长、以及错误地把异质样本当成一个同质样本再做 GMM，都不在文中。
+
+定理 5 的证明省略，而且不包含 EL。第 4 节没有自己的 \(O(1/n)\) 偏误表达式。EL 在 \(n=600\) 和 \(n=1500\) 上离散程度更大、偏误消失更慢，第 6 节把它留作以后要解释的现象，本文没有解释。模拟也没有报告 GMM、OEE、WMM 的数值算法。
+
+## 阅读路径
+
+先看式 (1) 和假设 4、假设 8：每个总体自己识别同一个 \(\theta_0\)，样本份额收敛到 \((0,1)\) 里的 \(\alpha_k\)。下界 \(\Omega^\ast\) 是各总体信息按 \(\alpha_k\) 相加之后的逆。
+
+定理 1 至定理 4 按第 3 节的顺序读。有效权重分别是 \(\Pi_k=G_k'\Sigma_k^{-1}\)、\(W_k=\Sigma_k^{-1}\)、EL 的概率加权，以及式 (9)。比较一般权重的夹心公式时，用引理 1 的等号条件，不要用附录里没有外层逆的那一排 \(\Omega_1(\Pi)\)，也不要用定理 2 证明最后那句把下界印成 \(\bigl(\sum\alpha_k G_k'W_k G_k\bigr)^{-1}\) 的句子。定理 3 的球按证明里的 \(\theta_0\) 读。
+
+第 4 节只加两件事：线性矩下定理 5 的三个等号不含 EL；非线性时比较式 (11)、式 (12)、式 (13)。然后直接看表 1 的 \(n=150\) 和 \(n=1500\)。\(n=150\) 支持第 4 节的偏误排序，\(n=1500\) 支持第 5 节后半段“EL 反而更慢”的句子。\(n=600\)、\(\alpha=2/3\) 的偏误列不要被概括句盖住。
+
+第 6 节不增加估计量。它说明 GEE、检验统计量，以及 \(\min_k n_k\to\infty\) 时的协方差，都还没有写出来。
+
+## 术语对照
+
+| 中文 | English | 备注 |
+|---|---|---|
+| 矩条件模型 | moment condition models | 也称 estimating equation models；式 (1) |
+| 异质总体 | heterogeneous populations | 标题和关键词印 Heterogenous；摘要用 heterogeneous |
+| 同质总体 | homogeneous population | 引言亦印 homogenous-population |
+| 最优估计方程 | optimal estimating equations, OEE | 式 (2)；定理 1 |
+| 广义矩估计 | generalized method of moments, GMM | 式 (5)；有效版本是 \(\hat\theta_{eGMM}\) |
+| 经验似然 | empirical likelihood, EL | 式 (6)、式 (7)；定理 3 |
+| 加权矩法 | weighted method of moments, WMM | 式 (8)；Xiao（2010）的多总体推广 |
+| 广义估计方程 | generalized estimating equations, GEE | Liang and Zeger（1986）；本文没有展开 |
+| 恰识别 | just-identified | \(m_k=p\)，或从 \(m_k\) 个矩中抽出 \(p\) 个 |
+| 过度识别 | over-identified | 引言的 over-identified moment restrictions；模拟里 \(m_k=2>p=1\) |
+| 有效 GMM | efficient GMM | \(\hat\theta_{eGMM}\)；权重 \(\hat\Sigma_k^{-1}\) |
+| 有效 WMM | efficient WMM | \(\hat\theta_{eWMM}\)；权重式 (10) |
+| 选择矩阵 | \(m_k\)-select-\(p\) matrix | \(P_{S_l^k}\)；抽出第 \(l\) 组 \(p\) 个矩 |
+| 半参数有效 | semiparametrically efficient | 第 6 节用语；含义是达到 \(\Omega^\ast\) |
+
+术语表里已有的固定译名，本文没有用到。上表留在本篇，不改术语表。
+
+## 来源定位
+
+本地 PDF：`papers/xiao-2011-effcient-estimation-of-moment-condition-models.pdf`。刊头、标题、星号、单位、电邮、摘要、关键词、JEL 和第 1 节开头在期刊页 89。第 1 节其余部分在页 90。第 2 节、式 (1) 和假设 1–5 在页 91。假设 6–8 与第 3.1 节、定理 1 的开头在页 92。定理 1 的等号条件、式 (3)、式 (4) 和定理 2 在页 93。第 3.3 节、式 (6)、式 (7) 在页 94。轮廓似然和定理 3 的第（i）部分在页 95。定理 3 的第（ii）部分与第 3.4 节、式 (8) 至式 (10) 在页 96。有效 WMM 的定义、第 4 节和定理 5 在页 97。式 (11)–式 (14) 与第 5 节的数据生成在页 98。表 1 与第 5 节的读法在页 99。第 6 节开头和附录引理 1 在页 100。引理 1 的证明、定理 1 的证明和定理 2 证明的开头在页 101。定理 2 证明的其余部分在页 102。定理 2 的收束句和定理 3 证明的前半在页 103。定理 3 证明的后半在页 104。定理 3 的方差结论和定理 4 的证明在页 105。定理 4 的等号条件在页 106。参考文献在页 106–107。
+
+式号以 PDF 印出的 (1)–(14) 与 (A.1) 为准。定理号以 Theorem 1–5 为准，引理号以 Lemma 1 为准。表号以 Table 1 为准。

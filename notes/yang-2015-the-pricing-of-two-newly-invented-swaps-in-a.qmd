@@ -1,0 +1,480 @@
+---
+title: "跳跃扩散下两种新担保互换的定价"
+subtitle: "Yang、Zhang, Annals of Economics and Finance (2015)"
+description: "中小企业现金流服从双指数跳跃扩散时，均衡测度只调整与市场组合相关的布朗运动。股权换担保的违约阈值有显式解；期权换担保的两个违约阈值与行权边界被写成借款人与担保人的纳什均衡。基准算例里期权换担保更早违约，借款人留下的股权价值更低。"
+date: 2015-11-01
+categories: [AEF2015, 担保互换, 跳跃扩散]
+paper-id: yang-2015-the-pricing-of-two-newly-invented-swaps-in-a
+lang: zh-CN
+---
+
+## 导览
+
+| 项目 | 内容 |
+|---|---|
+| 作者 | Zhaojun Yang 与 Chunhong Zhang，两人都印在首页。两人都是 Department of Financial Engineering, Hunan University, Changsha, 410079, China。Yang 的邮箱 zjyang@hnu.edu.cn；Zhang 的邮箱 chhozhang@gmail.com。姓分别是 Yang 与 Zhang。这位 Zhaojun Yang 不是 Hoonsik Yang、Jinqiang Yang、Qingshan Yang 或 Zaifu Yang。这位 Chunhong Zhang 不是 Yan Zhang、Hongliang Zhang、Qi Zhang、Yun (Ivy) Zhang、Bo Zhang 或 Zhixiang Zhang。参考文献里 Yang and Zhang（2013）与 Wang, Yang and Zhang（2015）的 Zhang 印作 H. Zhang；Yang and Zhang（2015）印作 C. Zhang。后一篇与本文第二作者的缩写相同，前两篇不是 |
+| 出处 | *Annals of Economics and Finance*，第 16 卷第 2 期（2015），期刊页码 371–392。首页刊头印 “ANNALS OF ECONOMICS AND FINANCE 16-2, 371–392 (2015)”。这里的 16-2 是该刊卷–期写法，与官方第 16 卷第 2 期一致。版权行 1529-7373/2015，并印 “All rights of reproduction in any form reserved.” |
+| DOI | 官方记录未见 DOI。首页无 DOI。版权行是期刊编号，不是 DOI。全文链接 <http://aeconf.com/Articles/Nov2015/aef160207.pdf> |
+| 日期 | 2015-11-01（书目发行月为 2015 年 11 月，日未知，取该月 1 日）。PDF 元数据 CreationDate 为 2015-10-28，是排版时间，不作为发行日 |
+| 页数 | 22（`pdfinfo`）。期刊页 371–392 共 22 页，与 PDF 页数一致 |
+| 资助 | 首页星号脚注：国家自然科学基金，项目号 71171078、71371068 与 71221001。星号标在题名上，没有另印通讯作者 |
+| 分类 | 关键词：Option-for-guarantee swap; Equity-for-guarantee swap; Guarantee costs; Nash equilibrium。JEL：G12、G23 |
+
+PDF 标题印作 “The Pricing of Two Newly Invented Swaps in a Jump-Diffusion Model”，与编目用的英文题一致。全文没有编号定理、引理或命题。可核对的主张是第 3.1 节的等价鞅测度 (5)、风险中性现金流 (6)、定价方程 (9)–(12) 与 Remark 3.1、Remark 3.2，第 3.2 节的股权价值 (17)、违约阈值 (18)、担保成本公平条件 (33) 与 (35)、行权平滑粘贴 (22)、行权前违约阈值方程 (39) 与 Remark 3.3，以及第 4 节表 1–4。附录 A 证明测度不依赖效用，附录 B 只为 (9) 与 (10) 作鞅论证。若干系数线性方程组排印挤在一起，下文写出能核对的边界与显式阈值，不把无法逐项辨认的系数改写成新的方程组。
+
+## 问题与模型
+
+### 第 1 节：已有定量研究只覆盖扩散下的股权换担保
+
+第 1 节的对象是两类由中国机构设计的担保互换，以及中小企业（small- and medium-sized enterprises, SMEs）现金流带跳跃时，互换里的或有权益和担保成本（guarantee cost）如何定价。制度起点是深圳高新技术投资担保公司（Shenzhen High-Tech Investment Guarantee Corporation, SHTIGC）。正文写，由于中小企业融资困难，该公司设计了股权换担保互换（equity-for-guarantee swap, EGS）和期权换担保互换（option-for-guarantee swap, OGS），两种互换在中国已经出现很久并越来越常见。摘要把发明者写成 Chinese entrepreneurs；正文把发明者写成 SHTIGC。下文按正文的机构表述。
+
+定量文献被收成很窄的一支。正文说，除 Yang and Zhang（2013）、Yang and Zhang（2015）和 Wang, Yang and Zhang（2015）外，没有论文对这两种互换做定量研究，而这三篇只处理 EGS，且进入互换的企业现金流是纯扩散。同节稍后又写，OGS 除 Yang and Zhang（2015）外没有正式研究，尽管实践中 OGS 比 EGS 更流行。两句对 2015 年那篇是否包含 OGS 的说法不一致。勘注：引言先把三篇都写成只研究 EGS，后文又把 Yang and Zhang（2015）当作唯一已有的 OGS 研究。第 5 节用后一种说法，并把它当作对照：那篇假设借款人对特质风险厌恶，本文在风险中性定价下得到相反的借款人排序。本文相对这三篇的改动是两处。第一，现金流从纯扩散改成跳跃扩散（jump-diffusion）。理由是中小企业、尤其是高科技企业会突然上升或意外大幅下降。分布选双指数（double exponential），动机并列 Kou（2002）与 Fidrmuc, Ciaian and Pokrivcak（2013）。第二，因为 OGS 在中国更流行，本文同时定价 OGS 与 EGS；OGS 必须处理担保人与进入互换的企业之间的博弈，所以比 EGS 更难。
+
+Kou（2002）在引言里的作用是说明为什么用双指数跳跃，而不是提供互换合同。该文面对两个经验现象：资产收益比正态分布更尖、两侧尾部更厚且可以不对称，即尖峰厚尾（leptokurtic feature）；期权定价里还有波动率微笑（volatility smile）。模型由布朗运动驱动的连续部分，加上跳跃幅度服从双指数分布的跳跃部分。引言随后点名的技术文献是：Kou and Wang（2003）给出双指数跳跃扩散碰到平坦边界的首达时拉普拉斯变换；Sepp（2004）给双障碍与触碰期权的显式价格；Dao（2003）把 Leland（1994）的公司债、股权与企业价值推广到跳跃扩散；正文印 “Atsuo and Hatsushoge（2009）”，参考文献对应条目是 Suzuki and Sawaki（2009），讨论推迟期权的最优停时；Kou and Wang（2004）讨论同一过程下的期权定价。勘注：Suzuki 与 Sawaki 的名字在引言里被印成 Atsuo and Hatsushoge。这些文献在本文中的角色是说明双指数跳跃既可解又被用于公司证券与最优停时，不是经验估计的来源。
+
+后文结构按引言的预告：第 2 节建模型，第 3 节给两类互换全部或有权益的均衡价格和担保成本，第 4 节做数值，第 5 节作结。
+
+### 第 2 节：三方协议、两类担保成本，以及双指数现金流
+
+企业已经投资一个项目。息税前收益（earnings before interest and tax, EBIT）记为 \(\delta\)，可观察，并且与资本结构无关。现金流是
+
+\[
+d\delta_t=\mu_\delta\,dt+\rho\sigma\,dZ_t^1+\sqrt{1-\rho^2}\,\sigma\,dZ_t^2+d\Bigl(\sum_{i=1}^{N_t}Z_i\Bigr),
+\tag{1}
+\]
+
+\(\delta_0\) 给定，\(t\in[0,\infty)\)。\(\mu_\delta\) 是漂移，\(\sigma\) 是波动率。\(Z=(Z^1,Z^2)\) 是二维标准布朗运动。\(N\) 是强度为 \(\lambda\) 的泊松过程，与 \(Z\) 独立。过滤 \(\mathcal F_t\) 由到 \(t\) 为止的 \(Z^1\)、\(Z^2\)、\(N\) 与已实现跳跃 \(Z_i\) 生成。跳跃 \(Z_i\) 独立同分布，密度
+
+\[
+h(z)=p\eta_1 e^{-\eta_1 z}1_{\{z\ge 0\}}+q\eta_2 e^{\eta_2 z}1_{\{z<0\}},
+\]
+
+\(p,q\ge 0\)，\(p+q=1\)，\(\eta_1,\eta_2>0\)。向上、向下指数分布的均值是 \(1/\eta_1\) 与 \(1/\eta_2\)。勘注：正文把这两个均值印成 \(\eta_1\) 与 \(\eta_2\) 的倒数形式，排版挤成 “\(\eta_1 1\)” 与 “\(\eta_1 2\)” 一类字样。跳跃均值因此是
+
+\[
+\xi\equiv\mathbb E(Z_i)=\frac{p}{\eta_1}-\frac{q}{\eta_2}.
+\]
+
+(1) 把跳跃写成未补偿的计数积分，所以 \(\delta\) 的期望漂移是 \(\mu_\delta+\lambda\xi\)，不是 \(\mu_\delta\)。这一点要到第 3.1 节的永续现金流现值里才用上。
+
+投资者还能进入无风险资产和风险市场组合。无风险利率 \(r>0\)。市场组合 \(M\) 满足
+
+\[
+dM_t/M_t=\mu_m\,dt+\sigma_m\,dZ_t^1.
+\tag{2}
+\]
+
+\(\rho\) 是企业现金流与市场收益的相关系数，\(\rho\sigma\) 是现金流的系统性波动。\(Z^2\) 与泊松跳跃都不进入 \(M\)，所以它们相对这个市场组合是特质风险。后文随机贴现因子只对 \(Z^1\) 定价，用的就是这一条。
+
+资本结构由原所有者选定：股权，加上一张统一公债。正文印 console bond，通作 consol。企业在偿付期内向贷款人支付常数息票 \(b\)。与大企业可以直接发债的常见假设不同，正文假定中小企业违约风险大，不能直接发债。
+
+融资因此改成企业、银行与担保人的三方协议。银行按给定利率贷款，并从企业收到息票 \(b\)。企业违约后，担保人获得企业资产残值，并代替企业向银行支付全部未偿利息和本金。回报方式分成两种。OGS 下，企业交给担保人一份永久美式看涨期权（perpetual American call option），标的是股权的一个比例 \(\phi^o\)，行权价为每股 \(K\)，任何时点都可以行权。这个比例称为担保成本。脚注假定全部股权的股数就是 1，所以 \(K\) 也是买入全部股权的行权价；比例 \(\phi^o\) 再把这份期权缩小。EGS 下，企业在签约当时直接把股权比例 \(\phi^e\) 划给担保人，而不是给一张期权。正文写，OGS 与 Yang and Zhang（2013）的 EGS 类似，差别只在于担保人拿到的是股权价值上的永久美式看涨，而不是一开始就拿到 \(\phi^e\)。
+
+要定的量是：多高的 \(\phi^o\) 或 \(\phi^e\) 才能使协议公平，也就是担保人付出的价值等于担保人得到的价值。税的结构直接采用 Goldstein, Ju and Leland（2001）：利息的个人所得税率 \(\tau_i\)，有效股息税率 \(\tau_d\)，公司利润税率 \(\tau_c\)，亏损完全抵扣。有效税率 \(\tau_f\) 由 \(1-\tau_f=(1-\tau_c)(1-\tau_d)\) 定义。第 2 节不写企业价值或违约规则，只把 \(\phi^e\)、\(\phi^o\)、\(b\)、\(K\) 和这套税法定成后文的合同与会计对象。
+
+## 识别或主要命题
+
+全文没有编号命题。下面按第 3 节的顺序，把作者明确写出的结论标成该节的主张，并写上假设、对象和公式编号。
+
+### 第 3.1 节：测度只惩罚系统性布朗运动
+
+市场是不完全的，随机贴现因子（stochastic discount factor）有无穷多个。正文的选法是单人优化：若选出的是代表性行为人（representative agent），就得到 Ingersoll（2006）、Goetzmann, Ingersoll and Ross（2003）、Yang and Zhang（2013）使用、并且 Merton（1976）本质上也使用的均衡贴现因子。
+
+假设是：代表性行为人只在第 2 节的无风险资产与市场组合上投资，初始财富 \(w_0\)，不直接持有中小企业证券。财富满足
+
+\[
+dW_t=rW_t\,dt+\theta_t(dM_t-rM_t\,dt)-C_t\,dt,
+\tag{3}
+\]
+
+\(\theta_t\) 是市场组合股数，\(C_t\) 是消费。容许策略要求财富始终非负，集合记为 \(\mathcal A(w_0)\)。目标是无限期期望效用
+
+\[
+J(w_0)=\sup_{(\theta,C)\in\mathcal A(w_0)}\mathbb E\Bigl[\int_0^\infty U(t,C_t)\,dt\Bigr].
+\tag{4}
+\]
+
+为了显式解，正文先用相对风险厌恶不变（constant-relative-risk-aversion, CRRA）效用 \(U(t,C_t)=e^{-\Lambda t}C_t^{1-\gamma}/(1-\gamma)\)，\(\Lambda,\gamma>0\)，\(\gamma\neq 1\)。这是无限期 Merton 问题。最优股数与消费是
+
+\[
+\theta_t^\ast=\frac{\mu_m-r}{\sigma_m^2\gamma}\frac{W_t}{M_t},\qquad C_t^\ast=\kappa W_t,
+\]
+
+其中 \(\eta\equiv(\mu_m-r)/\sigma_m\) 是市场夏普比率（Sharpe ratio）。印出的消费财富比是
+
+\[
+\kappa\equiv\gamma^{-1}\bigl[\Lambda+(\gamma-1)r+0.5\eta^2/\gamma\bigr].
+\]
+
+最优财富与贴现因子印成
+
+\[
+W_t^\ast=w_0\exp\Bigl(\gamma^{-1}\eta Z_t^1+\bigl[r-\kappa+0.5\gamma^{-2}\eta^2(2\gamma-1)\bigr]t\Bigr),
+\]
+
+\[
+\pi_t\equiv U_C(t,C_t^\ast)=(\kappa w_0)^{-\gamma}\exp(-\eta Z_t^1-0.5\eta^2 t-rt).
+\]
+
+勘注：把印出的 \(\kappa\) 代回 \(C=\kappa W\) 的边际效用，一般得不到印出的 \(\pi\)。与后两式同时相容的消费率，应把方括号里的夏普项写成 \((\gamma-1)\cdot 0.5\eta^2/\gamma\)，而不是 \(0.5\eta^2/\gamma\)。后文定价不再使用 \(\kappa\)，只用下面的测度 (5)。因此这条排印错误不进入担保成本，但不宜直接引用印出的 \(\kappa\)。
+
+由 Duffie（2001）第 6F 节的命题，\(\pi\) 对应等价鞅测度（equivalent martingale measure）\(\mathbb Q\)，密度过程是
+
+\[
+\psi_t=\exp(rt)\pi_t/\pi_0=\exp(-\eta Z_t^1-0.5\eta^2 t).
+\tag{5}
+\]
+
+\(d\psi_t=-\eta\psi_t\,dZ_t^1\)。用 Protter（1990）第三章定理 20 的 Girsanov–Meyer 定理，现金流在 \(\mathbb Q\) 下改写成
+
+\[
+d\delta_t=\mu\,dt+\rho\sigma\,dZ_t^{\mathbb Q}+\sqrt{1-\rho^2}\,\sigma\,dZ_t^2+d\Bigl(\sum_{i=1}^{N_t}Z_i\Bigr),
+\tag{6}
+\]
+
+\(\mu\equiv\mu_\delta-\rho\sigma\eta\)，\(dZ_t^{\mathbb Q}=dZ_t^1+\eta\,dt\)。跳跃强度 \(\lambda\) 与跳跃分布 \(h\) 都没有改变。风险调整只减去系统性波动乘夏普比率。
+
+对象是这一定价测度是否依赖效用。正文先在 CRRA 下看到价格与风险厌恶系数 \(\gamma\) 无关，再换绝对风险厌恶不变（constant-absolute-risk-aversion, CARA）的指数效用，得到同一个 \(\mathbb Q\)。附录 A 把这件事收成一般陈述。假设是 (4) 里的效用满足正文所称的某些正则条件；这些条件没有逐条列出。对象是 (5) 的测度。结论是：只要最优消费关于市场过滤 \(\mathcal G_t=\sigma\{Z_s^1:0\le s\le t\}\) 可测，贴现因子就只依赖 \(Z^1\)；鞅表示给出 \(d\psi_t=\chi_t\psi_t\,dZ_t^1\)；折现后的 \(M\) 在 \(\mathbb Q\) 下是鞅，迫使 \(\chi_t=-\eta\)。因此不论 (4) 里的 \(U\) 是什么，都得到 (5)。证明用到的经济限制是：代表性行为人的可交易资产只有无风险资产和市场组合，企业跳跃不在他的财富方程里。
+
+Remark 3.1 给的解释是：贴现因子在这里度量的是市场财富水平，而不确定信息里真正进入市场财富的只有布朗运动，不是模型里的跳跃部分。所以均衡价格不依赖行为人的效用。这句话应和附录 A 一起读。不是任意跳跃都不定价，而是 (1) 里的跳跃与 \(Z^2\) 都不驱动 (2)，因而落在 \(\mathcal G_t\) 之外。
+
+任意 \(\mathcal F\) 适应现金流 \(\zeta\) 的均衡价格是
+
+\[
+V_t^\zeta=\mathbb E^{\mathbb Q}\Bigl[\int_t^\infty\exp(-r(s-t))\zeta_s\,ds\Big|\mathcal F_t\Bigr].
+\tag{7}
+\]
+
+公司证券被收成一类。现金流率是企业现金流的线性函数 \(\zeta_t=a_1\delta_t+a_2\)，一直付到首出时 \(\tau_D=\inf\{t:\delta_t\notin D\}\)；在边界上还有一笔与 \(\delta_{\tau_D}\) 有关的一次性支付 \(g(\delta_{\tau_D})\)，此后现金流为零。时间齐次使价格只依赖当前 \(\delta_t=x\)，记为 \(V(x)\)。附录 B 的结论是：\(x\in D\) 时 \(V\) 满足积分–微分方程
+
+\[
+\frac12\sigma^2 V_{xx}(x)+\mu V_x(x)+(a_1 x+a_2)+\lambda\int_{-\infty}^{\infty}\bigl[V(x+z)-V(x)\bigr]h(z)\,dz-rV(x)=0,
+\tag{9}
+\]
+
+边界条件是
+
+\[
+V(x)=g(x),\qquad x\notin D.
+\tag{10}
+\]
+
+附录 B 的论证很短。(10) 被说成显然。(9) 的理由是：把累计折现现金流加上折现价值过程，在碰到 \(\partial D\) 时停下来，这个过程是鞅，因而伊藤–德布林公式下的漂移为零。附录把停时印成 \(T_D\)，正文其他地方用 \(\tau_D\)。
+
+解的形状依赖 Kou and Wang（2003）的特征方程。正文定义
+
+\[
+G(\beta)\equiv\frac12\sigma^2\beta^2+\mu\beta+\lambda\Bigl(\frac{p\eta_1}{\eta_1-\beta}+\frac{q\eta_2}{\eta_2+\beta}-1\Bigr)=r,
+\]
+
+四个根记为 \(\beta_1,\beta_2,-\beta_3,-\beta_4\)，满足
+
+\[
+0<\beta_1<\eta_1<\beta_2<\infty,\qquad 0<\beta_3<\eta_2<\beta_4<\infty.
+\]
+
+若 \(\lambda=0\)，只剩两个根。正文把漂移 \(\mu\) 在这个特例里又写成 \(\beta\)，与根的未知数撞车。按二次方程，应是
+
+\[
+\beta_1=\frac{-\mu+\sqrt{\mu^2+2r\sigma^2}}{\sigma^2},\qquad -\beta_3=\frac{-\mu-\sqrt{\mu^2+2r\sigma^2}}{\sigma^2}.
+\]
+
+若 \(a_1=0\) 且 \(D=(l,h)\)，Sepp（2004）命题 5.2 给出 \(x\in(l,h)\) 的解
+
+\[
+V(x)=\bar B_1 e^{\beta_1(x-h)}+\bar B_2 e^{\beta_2(x-h)}+\bar B_3 e^{-\beta_3(x-l)}+\bar B_4 e^{-\beta_4(x-l)}+\frac{a_2}{r}.
+\tag{11}
+\]
+
+\(a_2/r\) 是息票为 \(a_2\) 的永续债价值。四个系数由 (10) 决定。若现金流永远不停，(6) 给出
+
+\[
+\mathbb E^{\mathbb Q}\Bigl[\int_t^\infty e^{-r(s-t)}(a_1\delta_s+a_2)\,ds\Big|\mathcal F_t\Bigr]=a_1\frac{x}{r}+a_1\frac{\mu+\lambda\xi}{r^2}+\frac{a_2}{r}.
+\]
+
+这里用到未补偿跳跃的期望漂移 \(\mu+\lambda\xi\)。于是 \(a_1\neq 0\)、\(x\in(l,h)\) 时，正文猜测
+
+\[
+\begin{align*}
+V(x)&=\bar A_1 e^{\beta_1(x-h)}+\bar A_2 e^{\beta_2(x-h)}+\bar A_3 e^{-\beta_3(x-l)}+\bar A_4 e^{-\beta_4(x-l)}\\
+&\quad+\frac{a_1 x+a_2}{r}+a_1\frac{\mu+\lambda\xi}{r^2}.
+\end{align*}
+\tag{12}
+\]
+
+系数仍由 (10) 决定。验证句印成把 (11) 代回 (9)，并说由 (11) 定义的函数是解。勘注：Remark 3.2 写 “the two expressions (11) and (11)”；脚注也把猜测解的编号印成 (11)。从上下文看，第二个编号应是 (12)。(12) 相对 (11) 多出来的是带漂移的永续现金流现值，不是另一个边界指数。
+
+Remark 3.2 的结论只是：(11) 与 (12) 足以支撑下一小节的公司证券价格。它没有单独的经济命题。
+
+### 第 3.2 节：EGS 的股权、债务与担保成本
+
+不论 EGS 还是 OGS，债权人都不必有保护性条款。系统时间齐次，所以股权人在首出时违约：
+
+\[
+\tau_D=\inf\{s\ge t:\delta_s\notin D\},\qquad D=(\delta_B,+\infty),
+\]
+
+\(\delta_B\) 是待定的违约阈值。股权人求解最大股权价值
+
+\[
+E(\delta_t)\equiv\sup_{\delta_B}\mathbb E^{\mathbb Q}\Bigl[\int_t^{\tau_D}e^{-r(s-t)}(1-\tau_f)(\delta_s-b)\,ds\Big|\mathcal F_t\Bigr].
+\]
+
+对象是未把担保成本划走之前的全部股权。\(x\in D\) 时 \(E\) 满足与 (9) 相同的算子，非齐次项改成 \((1-\tau_f)(x-b)\)，式号 (13)。勘注：(9) 的跳跃核是 \(h(z)\)，(13) 以及后面的债务方程 (25) 把核印成 \(f(z)\)。密度只定义过一次，就是 \(h\)。边界是
+
+\[
+E(x)=0,\quad x\notin D,\qquad E_x(\delta_B)=0.
+\tag{14, 15}
+\]
+
+(14) 是价值匹配，(15) 是平滑粘贴（smooth-pasting），因为 \(\delta_B\) 是自由边界。
+
+定义域向上无界。四个指数里，\(\beta_1\) 与 \(\beta_2\) 为正，\(x\to\infty\) 时会指数爆炸，而现金流现值只线性增长，所以这两项系数必须为零。正文说解的形式来自 (11)，写出的却是两条负指数加上 (12) 那种特殊解：
+
+\[
+E(x)=P_1 e^{-\beta_3(x-\delta_B)}+P_2 e^{-\beta_4(x-\delta_B)}+\frac{(1-\tau_f)x}{r}-\frac{(1-\tau_f)b}{r}+\frac{(1-\tau_f)(\mu+\lambda\xi)}{r^2}.
+\tag{16}
+\]
+
+\(P_1,P_2\) 由 (13)、(14) 与 (16) 的线性方程组决定。排印后的两条方程，一条是 \(x=\delta_B\) 处 \(E=0\)，另一条带有 \(\eta_2/(\eta_2-\beta_3)\) 与 \(\eta_2/(\eta_2-\beta_4)\)。后一条是向下跳跃的指数密度对积分方程施加的条件：上侧没有有限边界，向上跳跃的 \(\eta_1\) 不出现。把解代回 (16)，正文给出 (17)。(17) 第一项明确乘了 \((1-\tau_f)\)，第二项与特殊解 \(x/r-b/r+(\mu+\lambda\xi)/r^2\) 在换行后没有再印 \((1-\tau_f)\)。勘注：与 (16) 一致的写法应是每一项现金流都乘 \((1-\tau_f)\)。(17) 的系数结构是
+
+\[
+\begin{align*}
+E(x)&=(1-\tau_f)\frac{\eta_2-\beta_3}{r\eta_2(\beta_3-\beta_4)}\Bigl(1-b\beta_4+\beta_4\delta_B-\frac{\beta_4}{\eta_2}+\frac{(\mu+\lambda\xi)\beta_4}{r}\Bigr)e^{-\beta_3(x-\delta_B)}\\
+&+(1-\tau_f)\frac{\eta_2-\beta_4}{r\eta_2(\beta_4-\beta_3)}\Bigl(1-b\beta_3+\beta_3\delta_B-\frac{\beta_3}{\eta_2}+\frac{(\mu+\lambda\xi)\beta_3}{r}\Bigr)e^{-\beta_4(x-\delta_B)}\\
+&+(1-\tau_f)\Bigl(\frac{x}{r}-\frac{b}{r}+\frac{\mu+\lambda\xi}{r^2}\Bigr).
+\end{align*}
+\]
+
+第二项的 \((1-\tau_f)\) 是按 (16) 补上的，不是 (17) 换行之后的字面。由 (15) 与 (17)，最优违约阈值是
+
+\[
+\delta_B=b-\frac{\mu+\lambda\xi}{r}-\frac{1}{\beta_3}-\frac{1}{\beta_4}+\frac{1}{\eta_2}.
+\tag{18}
+\]
+
+(18) 不显含 \(\tau_f\)、\(\alpha\) 或担保比例。税因子从股权价值里整体提出后，不改变最优停时；破产损失不进入股权的零价值边界。\(\sigma\)、\(\rho\)、\(\lambda\) 与 \((\eta_1,\eta_2,p)\) 通过 \(\mu\) 和四个根进入。(18) 是 EGS 下、也是 OGS 行权之后的违约规则。OGS 行权之前的阈值 \(\bar\delta_B\) 不同，正文把它推迟到股权价值写完之后。
+
+债务在给定息票下完全由违约阈值决定，所以有两个债务函数。\(D(\delta_B,\delta_t)\) 用于 EGS，以及 OGS 已经行权的情形。\(D(\bar\delta_B,\delta_K,\delta_B,\delta_t)\) 用于 OGS 尚未行权、当前阈值是 \(\bar\delta_B\)、行权边界是 \(\delta_K\) 的情形。
+
+EGS 债务是
+
+\[
+D(\delta_B,\delta_t)=\mathbb E^{\mathbb Q}\Bigl[\int_t^{\tau_D}e^{-r(s-t)}(1-\tau_i)b\,ds+e^{-r(\tau_D-t)}g(\delta_{\tau_D})\Big|\mathcal F_t\Bigr].
+\tag{24}
+\]
+
+\(x>\delta_B\) 时满足息票为 \((1-\tau_i)b\) 的方程 (25)。违约区的边界是
+
+\[
+D(\delta_B,x)=(1-\tau_f)(1-\alpha)\frac{\mu+\lambda\xi+rx}{r^2},\qquad x\le\delta_B.
+\tag{26}
+\]
+
+\(\alpha\) 是破产损失率（bankruptcy loss rate），正文解释为出售实物资产的损失、资产贱卖损失、法律费用等。(26) 等于 \((1-\tau_f)(1-\alpha)\) 乘上未杠杆现金流的永续价值 \(x/r+(\mu+\lambda\xi)/r^2\)，也就是税后、扣除破产损失之后的残值，不是 \(\delta\) 本身的一个比例。定义域仍向上无界，所以解只有两条负指数：
+
+\[
+D(\delta_B,\delta_t)=\tilde A e^{-\beta_3(\delta_t-\delta_B)}+\tilde B e^{-\beta_4(\delta_t-\delta_B)}+\frac{(1-\tau_i)b}{r}.
+\tag{27}
+\]
+
+\(\tilde A,\tilde B\) 由价值匹配和带 \(\eta_2\) 的跳跃条件组成的线性方程组决定。勘注：正文写 “From (24), (24), (26) and (27)”，(24) 重复。随后给出的 \(D(\delta_B,\delta_t)\) 闭式是把这个解代回去的结果，结构与 (27) 相同：两项指数的系数分别含 \((1-\tau_f)(1-\alpha)\) 与 \((1-\tau_i)b\)，常数项仍是 \((1-\tau_i)b/r\)。
+
+签约时点取 \(t=0\)，EGS 要求 \(\delta_0>\delta_B\)。担保人对银行的或有补偿支付记为 \(V^e(\delta_0)\)，并按个人所得税率 \(\tau_i\) 计税。充分保护贷款人的恒等式是
+
+\[
+D(\delta_B,\delta_0)+(1-\tau_i)V^e(\delta_0)=(1-\tau_i)\frac{b}{r}.
+\]
+
+由 (27)，
+
+\[
+V^e(\delta_0)=-\frac{\tilde A e^{-\beta_3(\delta_0-\delta_B)}+\tilde B e^{-\beta_4(\delta_0-\delta_B)}}{1-\tau_i}.
+\tag{32}
+\]
+
+指数项在通常参数下为负，所以 \(V^e>0\)：它填的是残值支持的债务与无风险统一公债之间的缺口。公平合同要求担保人付出的价值等于得到的价值，
+
+\[
+V^e(\delta_0)=\phi^e E(\delta_0).
+\tag{33}
+\]
+
+因此
+
+\[
+\phi^e=-\frac{\tilde A e^{-\beta_3(\delta_0-\delta_B)}+\tilde B e^{-\beta_4(\delta_0-\delta_B)}}{(1-\tau_i)E(\delta_0)},
+\]
+
+\(E(\delta_0)\) 用 (17)。进入 EGS 的企业自己留下的股权是
+
+\[
+E^e(\delta_t,\phi^e)=(1-\phi^e)E(\delta_t).
+\]
+
+\(\phi^e\) 在签约时确定，之后不再重谈。因为 \((1-\phi^e)\) 是正的常数，它不改变 (18) 的最优阈值。
+
+勘注：第 2 节写违约时担保人获得残值，并代企业向银行偿付全部未偿本息。第 3.2 节却把残值写成债务边界 (26)，再加一笔补偿 \(V^e\)，使债务与税后补偿之和等于无风险统一公债。后文公平定价用的是这条恒等式。若残值经济上归担保人、银行只收取全额代偿，则 \(D\) 应理解为担保人取得的残值索取权，银行持有的头寸才是 \(D+(1-\tau_i)V^e\)。正文没有把这两层现金流再拆开。
+
+### 第 3.2 节续：OGS 的行权边界、行权前债务与纳什条件
+
+OGS 在期权尚未行权时，违约阈值记为 \(\bar\delta_B\)，与 (18) 的 \(\delta_B\) 不是同一个数。永久美式看涨的持有人是担保人。时间齐次意味着存在常数行权边界 \(\delta_K\)：现金流一碰到 \(\delta_K\) 就立即行权。给定尚未决定的 \(\bar\delta_B\)，在 \(t\ge 0\)、\(\delta_t\in\bar D=(\bar\delta_B,\delta_K)\) 上，
+
+\[
+V^{AC}(\delta_t)=\max_{\delta_K} F(\bar\delta_B,\delta_K,\delta_t)\equiv\mathbb E^{\mathbb Q}\bigl[e^{-r(\tau_{\bar D}-t)}g(\delta_{\tau_{\bar D}})\big|\mathcal F_t\bigr],
+\]
+
+\(\tau_{\bar D}\) 是离开 \((\bar\delta_B,\delta_K)\) 的首时。终端支付用的是行权之后的全部股权 \(E(x)\)，即 (17)：
+
+\[
+g(x)=\begin{cases}[E(x)-K]^+, & x\ge\delta_K,\\ 0, & x\le\bar\delta_B.\end{cases}
+\]
+
+\(F\) 在区间内部满足无现金流的方程 (19)，边界是 (20)，与上面的 \(g\) 相同。区间两端都有限，四个根都在。\(x\in\bar D\) 时
+
+\[
+F(\bar\delta_B,\delta_K,x)=B_1 e^{\beta_1(x-\delta_K)}+B_2 e^{\beta_2(x-\delta_K)}+B_3 e^{-\beta_3(x-\bar\delta_B)}+B_4 e^{-\beta_4(x-\bar\delta_B)}.
+\tag{21}
+\]
+
+\(B_1,\ldots,B_4\) 的线性方程组同时用到两端的价值匹配，以及 \(\eta_1\) 与 \(\eta_2\) 两侧的跳跃条件。向上跳跃只在上端 \(\delta_K\) 的条件里以 \(\eta_1\) 出现，向下跳跃在下端以 \(\eta_2\) 出现。方程组还把 \(E(\delta_K)-K\) 和 \(E\) 在 \(\delta_K\) 处的斜率系数 \(P_1,P_2\) 带进来。最优行权边界由平滑粘贴
+
+\[
+\frac{\partial F(\bar\delta_B,\delta_K,x)}{\partial x}\Big|_{x=\delta_K}=\frac{\partial E(x)}{\partial x}\Big|_{x=\delta_K}
+\tag{22}
+\]
+
+决定。因此在 \(\delta_t\in(\bar\delta_B,\delta_K)\) 上，担保人持有的、以全部股权为标的的永久美式看涨价值是把 (21) 里的 \(x\) 换成 \(\delta_t\)，即 (23)。\(\delta_K\) 由 (21) 与 (22) 联立得到，不是单独一个显式根。
+
+尚未行权时的债务 (28) 在 \(\bar D=(\bar\delta_B,\delta_K)\) 上累计税后息票 \((1-\tau_i)b\)。离开区间时的支付是：\(x\le\bar\delta_B\) 时仍按 (26) 的残值，\(x\ge\delta_K\) 时改成已经行权之后的债务 \(D(\delta_B,x)\)。因为一行事权，资本结构回到 EGS 那种带阈值 \(\delta_B\) 的债务。解的形式是四条指数加上 \((1-\tau_i)b/r\)，即 (31)。四个系数由两端价值匹配和两侧跳跃条件决定。正文给出方程组，但没有再化成 (17) 那样的标量闭式。
+
+OGS 的补偿价值 \(V^o(\delta_0)\) 用同一条充分保护恒等式，只是把债务换成尚未行权的 \(D(\bar\delta_B,\delta_K,\delta_B,\delta_0)\)。由 (31)，
+
+\[
+V^o(\delta_0)=-\frac{C_1 e^{\beta_1(\delta_0-\delta_K)}+C_2 e^{\beta_2(\delta_0-\delta_K)}+C_3 e^{-\beta_3(\delta_0-\bar\delta_B)}+C_4 e^{-\beta_4(\delta_0-\bar\delta_B)}}{1-\tau_i}.
+\tag{34}
+\]
+
+公平条件是
+
+\[
+V^o(\delta_0)=\phi^o V^{AC}(\delta_0),
+\tag{35}
+\]
+
+所以 \(\phi^o\) 等于 (34) 的分子除去 \(-(1-\tau_i)V^{AC}(\delta_0)\)。这里的 \(V^{AC}\) 是以全部股权为标的、行权价为 \(K\) 的看涨；(35) 表示担保人只持有其中比例 \(\phi^o\)。这与第 2 节 “买入股权比例 \(\phi^o\)、每股行权价 \(K\)、总股数为 1” 在线性支付下是同一合同：行权时担保人支付 \(\phi^o K\)，取得股权的 \(\phi^o\)。
+
+行权之后、尚未破产时，企业留下的股权直接把 (17) 乘以 \((1-\phi^o)\)：
+
+\[
+E^o(\delta_t,\phi^o)=(1-\phi^o)E(\delta_t),
+\]
+
+违约阈值仍是 (18)。担保成本在签约日锁定，行权不改变它。
+
+行权之前、\(\delta_t\in(\bar\delta_B,\delta_K)\) 时，企业最大化自己的索取权 \(\bar E^o(\delta_t,\phi^o)\)。积分里的流量仍是 \((1-\tau_f)(\delta_s-b)\)。离开区间时
+
+\[
+g(x)=\begin{cases}0, & x\le\bar\delta_B,\\ E^o(x,\phi^o)+\phi^o K, & x\ge\delta_K.\end{cases}
+\]
+
+上侧不是零，也不是全部股权。行权使企业失去比例 \(\phi^o\) 的股权，同时收到行权价 \(\phi^o K\)，所以边界是 \((1-\phi^o)E(x)+\phi^o K\)。正文把这一项写成 \(E^o(x,\phi^o)+\phi^o K\)，与上面的定义一致。
+
+于是 \(\bar E^o\) 在 \((\bar\delta_B,\delta_K)\) 上满足 (36)，价值匹配与平滑粘贴是
+
+\[
+\begin{cases}
+\bar E^o(x,\phi^o)=E^o(x,\phi^o)+\phi^o K, & x\ge\delta_K,\\
+\bar E^o(x,\phi^o)=0, & x\le\bar\delta_B,\\
+\bar E^o_x(\bar\delta_B,\phi^o)=0.
+\end{cases}
+\tag{37}
+\]
+
+脚注 4 说明：\(\delta_K\) 由期权持有人事先决定，所以股权人在 \(\delta_K\) 上不加平滑粘贴，只加价值匹配。显式解 (38) 是四条指数，加上 \((1-\tau_f)x/r-(1-\tau_f)b/r+(1-\tau_f)(\mu+\lambda\xi)/r^2\)。四个系数满足正文给出的线性方程组；该方程组把 \(\phi^o\)、\(K\)、\(\delta_B\)、\(\delta_K\) 与 \(\bar\delta_B\) 都卷进去。违约阈值 \(\bar\delta_B\) 是
+
+\[
+\beta_1 A_1 e^{\beta_1(\bar\delta_B-\delta_K)}+\beta_2 A_2 e^{\beta_2(\bar\delta_B-\delta_K)}-\beta_3 A_3-\beta_4 A_4+\frac{1-\tau_f}{r}=0.
+\tag{39}
+\]
+
+(39) 就是把 (38) 对 \(x\) 求导后在 \(\bar\delta_B\) 用 (37) 的平滑粘贴。它不是 \(\bar\delta_B\) 的显式根，因为 \(A_i\) 本身依赖 \(\bar\delta_B\)、\(\delta_K\) 和 \(\phi^o\)。
+
+Remark 3.3 的对象是方程组 (18)、(22) 与 (39)。假设是：企业选择违约阈值 \(\delta_B\) 与 \(\bar\delta_B\)，担保人选择行权边界 \(\delta_K\)，每一方在给定对方边界时优化自己的停时。结论是：这三个方程的联立解给出的策略组合，就是企业与担保人博弈的纳什均衡（Nash equilibrium）。正文没有另写收益函数的偏离不等式，也没有证明存在性或唯一性。\(\phi^o\) 与 \(\phi^e\) 由公平条件 (33)、(35) 在 \(t=0\) 定死，不是停时博弈里的另一项策略；但 \(\phi^o\) 依赖 \(V^o\) 与 \(V^{AC}\)，后两者又依赖三个边界。所以数值上要解的是公平条件与这三条一阶条件的不动点。Remark 3.3 只点出 (18)、(22)、(39)。
+
+行权后的 \(\delta_B\) 可以先由 (18) 单独算出，它不依赖 \(\delta_K\) 与 \(\bar\delta_B\)。真正耦合的是 \(\bar\delta_B\)、\(\delta_K\) 与 \(\phi^o\)。这是正文说 OGS 比 EGS 更难的具体位置：EGS 的阈值是标量 (18)，担保成本是 (33) 的比值；OGS 在有限区间上保留四个特征根，还要同时满足期权持有人的平滑粘贴和企业在下端的平滑粘贴。
+
+## 估计与经验
+
+本文没有估计表，也没有企业或合同样本。第 4 节是在一组作者给定的年化基准参数上做比较静态，报告违约阈值、行权边界、担保成本和借款人持有的股权价值。除特别声明外，基准是：\(r=0.05\)，\(\mu_\delta=0.2\)，\(\sigma=0.9\)，\(\delta_0=10\)，\(\rho=0.2\)，\(\eta=0.4\)，\(b=8\)，\(K=35\)，\(\alpha=0.5\)，\(\lambda=0.5\)，\(p=0.4\)，\(q=0.6\)，两个指数分布的均值 \(1/\eta_1=1/3\)、\(1/\eta_2=1/4\)。税按正文所称的中国税制：\(\tau_i=0.05\)，\(\tau_c=0.25\)，\(\tau_d=0.2\)，因而 \(\tau_f=0.4\)。基准跳跃均值 \(\xi=p/\eta_1-q/\eta_2=0.4/3-0.6/4=-0.0167\)，正文在表 3 的讨论里写成 \(-0.017\)。
+
+三个表里理应重合的基准点并不印成同一组数。\(\sigma=0.9\)（表 1 最后一列）、\(\rho=0.2\)（表 2 最后一列）与 \(\lambda=0.5\)（表 3 第二列）都对应基准。\(E^e(\delta_0,\phi^e)=48.6310\) 与 \(\phi^e=0.0949\) 三处一致。OGS 与 \(\delta_B\) 不一致：表 1 为 \(\delta_B=3.5992\)、\(\bar\delta_B=5.9750\)、\(\delta_K=12.7575\)、\(\phi^o=0.5104\)、\(\bar E^o=39.0529\)；表 3 的 \(\lambda=0.5\) 只有 \(\delta_B\) 改成 \(3.6027\)，其余与表 1 相同；表 2 的 \(\rho=0.2\) 为 \(\delta_B=3.5992\)、\(\bar\delta_B=5.9705\)、\(\delta_K=12.7557\)、\(\phi^o=0.5093\)、\(\bar E^o=39.0872\)。下文每个方向都只引用该表自己印出的数字，不把三列合成一个基准解。
+
+表 1 只变动扩散波动率 \(\sigma\in\{0.3,0.5,0.7,0.9\}\)，其余用基准。\(\delta_B\) 从 \(4.2526\) 降到 \(3.5992\)，\(\bar\delta_B\) 从 \(6.5875\) 降到 \(5.9750\)，\(\delta_K\) 从 \(11.3150\) 升到 \(12.7575\)。\(\phi^e\) 从 \(1.2072\times 10^{-5}\) 升到 \(0.0949\)，\(\phi^o\) 从 \(0.0022\) 升到 \(0.5104\)。借款人股权 \(E^e\) 从 \(64.2393\) 降到 \(48.6310\)，\(\bar E^o\) 从 \(64.1548\) 降到 \(39.0529\)。正文的读法是：经营风险越高，违约越晚，这与阈值下降一致；但借款人留下的股权价值随 \(\sigma\) 下降，而不是上升。原因是补偿支付 \(V^e\) 或 \(V^o\) 上升，担保成本上升，留给企业的股权比例下降。表中每一行都有 \(\bar\delta_B>\delta_B\)，所以在同样的当前现金流下，OGS 的行权前违约阈值更高，违约更早。这是摘要里 “OGS leads to an earlier default than EGS” 的数值内容，不是单独的命题。由表 1 两行相减，\(E^e-\bar E^o\) 在 \(\sigma=0.3\) 时为 \(64.2393-64.1548=0.0845\)，在 \(\sigma=0.9\) 时为 \(48.6310-39.0529=9.5781\)。正文说波动越大，EGS 相对 OGS 对企业家越有利，差额随 \(\sigma\) 变大；并说 \(\bar\delta_B-\delta_B\) 也随 \(\sigma\) 变大。后一个差在表 1 两端是 \(6.5875-4.2526=2.3349\) 与 \(5.9750-3.5992=2.3758\)。表中 \(\delta_0=10\) 始终落在 \((\bar\delta_B,\delta_K)\) 内，与签约时期权尚未行权的假设相符。
+
+表 2 只变动相关系数 \(\rho\in\{-0.4,-0.2,0,0.2\}\)。\(\delta_B\) 从 \(0.1632\) 升到 \(3.5992\)，\(\bar\delta_B\) 从 \(2.4969\) 升到 \(5.9705\)，\(\delta_K\) 从 \(12.0359\) 升到 \(12.7557\)。\(\phi^e\) 从 \(1.9195\times 10^{-4}\) 升到 \(0.0949\)，\(\phi^o\) 从 \(0.0017\) 升到 \(0.5093\)。\(E^e\) 从 \(104.5423\) 降到 \(48.6310\)，\(\bar E^o\) 从 \(104.4218\) 降到 \(39.0872\)。机制写在正文里：\(\rho\) 越大，风险调整漂移 \(\mu=\mu_\delta-\rho\sigma\eta\) 越小，股权价值越低，违约越早。由表中两行相减，\(E^e-\bar E^o\) 从 \(\rho=-0.4\) 的 \(0.1205\) 增到 \(\rho=0.2\) 的 \(9.5438\)。正文据此说，在另外两方保持不变时，EGS 对企业家更好，相关程度越高差额越大。
+
+表 3 与表 4 只变动跳跃强度 \(\lambda\in\{0.01,0.5,1,1.5,2\}\)，分成跳跃均值为负和为正两种。表 3 沿用基准，\(\xi=-0.017\)。\(\delta_B\) 从 \(3.5993\) 升到 \(3.6077\)，\(\bar\delta_B\) 从 \(5.9650\) 升到 \(5.9950\)，\(\delta_K\) 从 \(12.6275\) 升到 \(13.1350\)。\(\phi^e\) 从 \(0.0680\) 升到 \(0.2039\)，\(\phi^o\) 从 \(0.4001\) 升到 \(0.9116\)。\(E^e\) 从 \(51.6022\) 降到 \(39.1383\)，\(\bar E^o\) 从 \(43.2846\) 降到 \(26.4281\)。正文把股权价值下降归因于担保成本上升，并说 EGS 相对 OGS 的优势随 \(\lambda\) 缓慢增加。由表中两行相减，这个差从 \(\lambda=0.01\) 的 \(8.3176\) 增到 \(\lambda=2\) 的 \(12.7102\)。\(\lambda=0.5\) 一列的 \(E^e=48.6310\)、\(\bar E^o=39.0529\) 与表 1 的 \(\sigma=0.9\) 相同，但 \(\delta_B=3.6027\) 与表 1 的 \(3.5992\) 不同。
+
+表 4 把跳跃参数改成 \(\eta_1=8\)、\(\eta_2=13\)，其余仍是基准。正文计算 \(\xi=p/\eta_1-q/\eta_2=0.004\)。方向与表 3 大体相反：\(\delta_B\) 从 \(3.5985\) 降到 \(3.4314\)，\(\bar\delta_B\) 从 \(6.3375\) 降到 \(6.1675\)，\(\delta_K\) 只从 \(12.5950\) 升到 \(12.6094\)。\(\phi^e\) 从 \(0.0675\) 降到 \(0.0615\)，\(\phi^o\) 从 \(0.4789\) 降到 \(0.4169\)。\(E^e\) 从 \(51.6720\) 升到 \(53.6951\)，\(\bar E^o\) 从 \(40.6813\) 升到 \(43.5894\)。正文只说 “大致相反”，没有再解释 \(\delta_K\) 几乎不动。四张表里 \(\phi^o\) 都大于同格的 \(\phi^e\)，\(\bar E^o\) 都小于 \(E^e\)，\(\bar\delta_B\) 都大于 \(\delta_B\)。第 5 节把最后一条比较收成：与假设借款人厌恶特质风险的 Yang and Zhang（2015）相反，本文中就借款人而言 EGS 优于 OGS，优势随现金流风险急剧扩大。表 1 的差额从约 \(0.08\) 扩到约 \(9.58\)，对应的是扩散波动；表 3 的跳跃强度只使差额从约 \(8.32\) 扩到约 \(12.71\)，正文自己用的词是缓慢增加。
+
+## 文献谱系
+
+文献按它进入本文的位置分成五组。
+
+第一组是这两种互换自己的前作。Yang and Zhang（2013）只做 EGS，现金流是连续扩散，并讨论最优资本结构；本文保留 EGS 的公平划股思想，改成跳跃，并明确不做资本结构优化。Wang, Yang and Zhang（2015）讨论带特质风险的 EGS 创业融资；引言把它算进 “只研究 EGS、且为纯扩散” 的三篇，本文不沿用该文的特质风险厌恶。Yang and Zhang（2015）在参考文献里的题目是两种新的股权违约互换与特质风险；引言后半与第 5 节把它当作唯一已有的 OGS 研究，并用它做结论对照：那篇借款人厌恶特质风险，本文的均衡定价下借款人更偏好 EGS。三篇里的 Zhang 不全是本文的 Chunhong Zhang，见导览。
+
+第二组提供双指数过程的可解性。Kou（2002）提供尖峰厚尾与波动率微笑这两条建模理由，以及连续部分加双指数跳跃的过程；本文的 (1) 是把这个过程写在 EBIT 上，不是写在股价上。Kou and Wang（2003）提供 \(G(\beta)=r\) 的四个根及其排序，本文直接引用，没有重证首达时分布。Kou and Wang（2004）只在引言里作为同一模型下的期权定价文献出现，后文没有调用它的公式。Sepp（2004）命题 5.2 是 (11) 的来源，从而是有限区间上四个指数解的来源。Suzuki and Sawaki（2009）说明双指数跳跃下的最优停时可解；引言的作者名印错，见第 1 节勘注。Dao（2003）与 Leland（1994）说明跳跃结构模型里公司债和股权已经有人做；本文没有保护性条款，也没有用 Leland 的税盾—破产权衡去选 \(b\)。
+
+第三组提供税与 EBIT 资本结构的写法。Goldstein, Ju and Leland（2001）是 \(\tau_i\)、\(\tau_d\)、\(\tau_c\) 与 EBIT 为状态变量的来源。有效税率关系 \(1-\tau_f=(1-\tau_c)(1-\tau_d)\) 是本文自己写出的定义。Merton（1976）被放在均衡贴现因子的谱系里，同时也是跳跃期权定价的起点；本文的跳跃分布不是 Merton 的对数正态跳跃。
+
+第四组固定不完全市场里的那一个测度。Duffie（2001）第 6F 节把贴现因子连到等价鞅测度，动态资产定价则给出 (7)。参考文献把书名印成 “Dymaic asset pricing theory”。Ingersoll（2006）与 Goetzmann, Ingersoll and Ross（2003）是代表性行为人边际效用定价的直接先例，后一篇的合同对象是对冲基金高水位线，不是担保互换。Rogers（2013）被用来从最优消费的边际效用写 \(\pi_t\)。Protter（1990）第三章定理 20 是从 \(d\psi=-\eta\psi\,dZ^1\) 改写 (6) 的依据。这组文献共同把风险价格钉在市场夏普比率 \(\eta\) 上，所以附录 A 才能说测度与 \(U\) 无关。
+
+第五组只有 Fidrmuc, Ciaian and Pokrivcak（2013）。它是本刊第 14 卷第 1 期关于信贷约束、异质企业与贷款违约的文章。引言把它和 Kou（2002）并列为采用双指数跳跃的动机。后文没有使用该文的样本、估计或命题。SHTIGC 只作为合同的制度来源，不是数据来源。
+
+## 明确不覆盖
+
+第 5 节自己列出的缺口有四条。担保贷款被简化成统一公债；作者认为贷款人或担保人在实践中会要求短期限，以便反复观察企业并在经营变差时停止融资。本文没有最优资本结构，因而 \(b\) 是给定的，不是企业选出来的。没有资产替代，也没有债务悬置。这四条都留给以后的研究。
+
+除此之外，正文还没有做而读者容易误加的内容，也应划在外面。没有证明纳什均衡存在或唯一，Remark 3.3 只把 (18)、(22)、(39) 的联立解叫作纳什均衡。没有估计跳跃强度、夏普比率或破产损失，第 4 节的数字是基准参数上的计算。特质跳跃在 \(\mathbb Q\) 下不被定价，借款人自己也不对特质风险厌恶；这正是第 5 节与 Yang and Zhang（2015）不同的地方，不是该文的推广估计。代表性行为人不交易中小企业证券，所以 (5) 不是一个把 EGS 或 OGS 也出清的一般均衡。银行的 “给定利率” 没有写成另一条定价方程，合同状态变量是息票 \(b\)。没有随机波动、没有状态依赖的跳跃强度，也没有把 \(\lambda=0\) 的公式数值对照到 Yang and Zhang（2013）。表 1–3 在名义基准点上的 \(\delta_B\)、\(\bar\delta_B\)、\(\delta_K\)、\(\phi^o\) 与 \(\bar E^o\) 不完全相同，正文没有解释。
+
+## 阅读路径
+
+先读第 2 节的三方协议，分清 \(\phi^e\) 是签约时划出的股权比例，\(\phi^o\) 是永久美式看涨所覆盖的股权比例。再读第 3.1 节到 (6) 为止：只有 \(\rho\sigma\) 进入风险调整，跳跃分布在 \(\mathbb Q\) 下不变。附录 A 只有一页，说明这个测度为什么与效用无关，可以紧接着读。
+
+EGS 只需要 (16)–(18)、(27)、(32) 与 (33)。OGS 先看 (21)–(23) 与 (35)，再看行权前后两个股权价值，最后看 Remark 3.3 如何把 (18)、(22)、(39) 叫作纳什均衡。(11) 与 (12) 是这些解的模板，不必先读 Sepp（2004）。
+
+第 4 节以表 1 为主：它同时给出违约更早、担保成本上升、借款人股权下降，以及 EGS 与 OGS 的差额随 \(\sigma\) 扩大。表 2 看 \(\rho\) 通过 \(\mu=\mu_\delta-\rho\sigma\eta\) 提前违约。表 3 与表 4 只用来区分跳跃均值为负和为正时 \(\lambda\) 的符号。读表时不要把三张表的基准列当成同一次求解。
+
+## 术语对照
+
+| 中文 | English | 备注 |
+|---|---|---|
+| 股权换担保互换 | equity-for-guarantee swap (EGS) | 签约时把股权比例 \(\phi^e\) 划给担保人 |
+| 期权换担保互换 | option-for-guarantee swap (OGS) | 划给担保人的是比例 \(\phi^o\) 上的永久美式看涨 |
+| 担保成本 | guarantee cost | 正文用它指 \(\phi^e\) 或 \(\phi^o\)，不是一笔货币费用 |
+| 中小企业 | small- and medium-sized enterprises (SMEs) | |
+| 息税前收益 | earnings before interest and tax (EBIT) | 状态变量是其现金流 \(\delta\) |
+| 跳跃扩散 | jump-diffusion | |
+| 双指数分布 | double exponential distribution | 向上参数 \(\eta_1\)，向下参数 \(\eta_2\) |
+| 统一公债 | consol | 正文印 console bond |
+| 随机贴现因子 | stochastic discount factor | |
+| 等价鞅测度 | equivalent martingale measure | 正文的 \(\mathbb Q\)，密度为 (5) |
+| 代表性行为人 | representative agent | 只投资无风险资产与市场组合 |
+| 相对风险厌恶不变 | constant-relative-risk-aversion (CRRA) | |
+| 绝对风险厌恶不变 | constant-absolute-risk-aversion (CARA) | 正文写 exponent utility |
+| 市场夏普比率 | Sharpe ratio | \(\eta=(\mu_m-r)/\sigma_m\) |
+| 系统性波动 | systematic volatility | 正文指 \(\rho\sigma\) |
+| 尖峰厚尾 | leptokurtic feature | 引自 Kou（2002）的动机，本文不作估计 |
+| 波动率微笑 | volatility smile | 同上 |
+| 永久美式看涨期权 | perpetual American call option | OGS 中担保人持有 |
+| 平滑粘贴 | smooth-pasting | (15)、(22) 与 (39) |
+| 价值匹配 | value-matching | (14)、(20) 与 (37) |
+| 破产损失率 | bankruptcy loss rate | \(\alpha\)，进入残值 (26) |
+| 有效税率 | effective tax rate | \(\tau_f\)，由 \(1-\tau_f=(1-\tau_c)(1-\tau_d)\) 定义 |
+| 纳什均衡 | Nash equilibrium | Remark 3.3，无存在性证明 |
+| 比较静态 | comparative statics | 第 4 节，不是估计 |
+
+## 来源定位
+
+PDF 为 `papers/yang-2015-the-pricing-of-two-newly-invented-swaps-in-a.pdf`。现金流与市场组合是 (1)(2)，财富与效用是 (3)(4)，测度与风险中性现金流是 (5)(6)，一般定价与积分–微分方程是 (7)–(12)。股权方程与 EGS 阈值是 (13)–(18)，美式看涨与行权条件是 (19)–(23)，两套债务是 (24)–(31)，两种担保成本是 (32)–(35)，OGS 行权前股权与下端阈值是 (36)–(39)。Remark 3.1 在第 3.1 节说明价格不依赖效用，Remark 3.2 指向 (11)(12)，Remark 3.3 把 (18)、(22)、(39) 的联立解称为纳什均衡。附录 A 证明 \(\mathbb Q\) 不依赖 \(U\)，附录 B 证明 (9)(10)。基准参数在第 4 节正文，数值在表 1–4。第 5 节写明统一公债、最优资本结构、资产替代与债务悬置不在本文之内。

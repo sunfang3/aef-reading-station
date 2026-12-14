@@ -1,0 +1,523 @@
+---
+title: "异质信念下的均衡存在与零贝塔定价"
+subtitle: "Sun、Yang, Annals of Economics and Finance (2003)"
+description: "没有无风险资产、允许卖空、信念与风险厌恶都可以因人而异的均值—方差经济里，用不动点给出竞争均衡的充分条件，并把 Black 的零贝塔公式写成带内生权重的定价式。资产多于两种时，Allingham 的条件不再保证均衡存在。"
+date: 2003-05-01
+categories: [AEF2003, 资产定价, 均衡存在]
+paper-id: sun-2003-existence-of-equilibrium-and-zero-beta-pricing
+lang: zh-CN
+---
+
+## 导览
+
+| 项目 | 内容 |
+|---|---|
+| 作者 | Ning Sun，秋田县立大学系统科学与技术学部（Faculty of System Science and Technology, Akita Prefectural University, Honjo City, Akita 015-0055, Japan）；Zaifu Yang，耶鲁大学考尔斯经济学研究基金会（Cowles Foundation for Research in Economics, Yale University, New Haven, CT 06520-8281, USA）。脚注另给 Yang 的横滨国立大学经营学部（Faculty of Business Administration, Yokohama National University, Yokohama 240-8501, Japan）。姓名与单位只以 PDF 首页为准 |
+| 出处 | *Annals of Economics and Finance*，第 4 卷，期刊页 51–71。页码印在 PDF 刊头（`4, 51–71 (2003)`）；刊头未印期号。书目记为 2003 年 5 月，元数据未单列页码 |
+| DOI | 官方记录未见 DOI。原文 URL：<http://aeconf.com/Articles/May2003/aef040104.pdf>。首页印有 `1529-7373/2003`，是刊号片段，不是 DOI |
+| 日期 | 2003 年 5 月（YAML 记该月 1 日；日未知） |
+| 页数 | 21（`pdfinfo`） |
+| 分类号 | JEL C61，C62，C68，D52，D84，G11，G12 |
+
+两期均值—方差资本资产定价模型（capital asset pricing model, CAPM）里，投资者对资产收益的概率信念和风险态度都可以不同，资产全部有风险，允许卖空（short-selling），效用不单调因而可以餍足（satiation）。第 2 节在假设 1 下用布劳威尔不动点证明至少有一个竞争均衡（定理 1），并给出非负价格以及同质信念下可收回 Allingham 的条件。第 3 节把均衡价格写成市场期望收益与市场禀赋的线性组合（引理 1），由此得到异质信念的零贝塔（zero-beta）公式（定理 3）；同质信念时它退回 Black 的公式（推论 3）。第 4 节处理常风险厌恶：两人以上、资产多于两种时，Allingham 的条件可以成立而均衡不存在（例 4.1）。第 5 节只写下动态扩展的定义和三条假设，没有存在性定理。导言把基本条件称作 Assumption 2.2、存在性称作 Theorem 2.3；正文实际编号是假设 1 与定理 1。下文按正文编号。
+
+## 问题与模型
+
+第 2 节。经济有 \(m\) 名投资者 \(I_m\) 和 \(n\) 种资产 \(I_n\)，两期。投资者 \(i\) 的效用 \(u_i:\mathbb{R}^n\to\mathbb{R}\)，初始禀赋 \(w^i\in\mathbb{R}^n\)。市场禀赋 \(\omega=\sum_{i=1}^m w^i\neq 0\)。不要求 \(w^i\ge 0\)。效用写成均值和「方差」的函数
+
+\[
+u_i(x)=u_i(\rho,\sigma)=u_i\bigl(x^\top s^i,\;\tfrac12 x^\top T_i x\bigr).
+\]
+
+\(s^i\in\mathbb{R}^n\) 是感知均值向量（perceived mean vector），\(T_i\in\mathbb{R}^{n\times n}\) 是感知协方差矩阵（perceived covariance matrix）。各人的 \(s^i\)、\(T_i\) 可以不同。\(T_i\) 对称正定。\(u_i\) 作为 \(x\) 的函数严格凹、\(C^1\)，并且
+
+\[
+\frac{\partial u_i}{\partial\rho}>0,\qquad \frac{\partial u_i}{\partial\sigma}<0.
+\]
+
+第二自变量取二次型的一半，是为了后面梯度里不再带因子 2：若 \(\sigma=\frac12 x^\top T_i x\)，则 \(\partial\sigma/\partial x=T_i x\)。风险厌恶比（risk aversion ratio）定义为
+
+\[
+r_i(x)=-\frac{\partial u_i(\rho,\sigma)/\partial\sigma}{\partial u_i(\rho,\sigma)/\partial\rho}.
+\]
+
+\(r_i\) 连续且取正值，所以每个人都风险厌恶。经济记为 \(\mathcal{E}=\bigl((T_i,w^i,s^i,r_i),\,i\in I_m\bigr)\)。
+
+效用对资产持有并不单调，所以可以餍足：再多持有资产带来的期望收益，不足以抵消方差上升。作者指出每人有唯一的餍足组合（satiation portfolio）\(\bar x^i\)，即 \(u_i\) 的无约束全局最大点只在这一点达到（存在性引用 Allingham，1991）。记 \(\bar r^i=r_i(\bar x^i)\)。一阶条件给出
+
+\[
+\bar x^i=\frac{T_i^{-1}s^i}{\bar r^i}.
+\]
+
+不要求 \(s^i\ge 0\)，因此有的资产在某人看来期望收益可以为负。给定价格 \(p\in\mathbb{R}^n\)，预算内的需求 \(x^i(p)\) 唯一。上优集 \(D_i=\{x^i\in\mathbb{R}^n\mid u_i(x^i)\ge u_i(w^i)\}\) 非空、凸、紧。\(V^i=\{r_i(x)\mid x\in D_i\}\) 是紧区间，\(V=\prod_i V^i\) 非空、凸、紧。
+
+对 \(\beta=(\beta^1,\ldots,\beta^m)\in V\)，定义广义初始禀赋（generalized initial endowment）和广义市场禀赋（generalized market endowment）
+
+\[
+v^i(\beta^i)=\frac{T_i^{-1}s^i}{\beta^i}-w^i,\qquad
+v(\beta)=\sum_{i\in I_m}v^i(\beta^i).
+\]
+
+特别地 \(\bar v^i=v^i(\bar r^i)=\bar x^i-w^i\)，\(\bar v=v(\bar r)\)。\(\beta^i\) 是上优集上可能出现的风险厌恶比，不是外生常数；\(T_i^{-1}s^i/\beta^i\) 是「若风险厌恶比恰好等于 \(\beta^i\)，无约束最优点会落在哪里」。
+
+**定义 2.1.** \(p^*\in\mathbb{R}^n\setminus\{0\}\) 是均衡价格，若存在 \(x^{1*},\ldots,x^{m*}\) 使每人在 \(p^{*\top}x^i\le p^{*\top}w^i\) 下最大化 \(u_i\)，并且 \(\sum_i x^{i*}=\sum_i w^i\)。这些 \(x^{i*}\) 称为均衡配置。
+
+选择集向下无界、含有餍足组合、并且投资者对收益有分歧，所以均衡可以不存在。作者把这一点指向 Hart（1974）、Nielsen（1990b）和 Allingham（1991）。价格以后会放在单位球面 \(P=\{p\in\mathbb{R}^n\mid\sum_{j=1}^n p_j^2=1\}\) 上，而不是单纯形上：预算对正的价格倍数齐次，但 \(p\) 与 \(-p\) 并不给出同一需求。餍足组合买得起当且仅当 \(p^\top\bar v^i\ge 0\)；换成 \(-p\) 后这句不等式反向，不可负担餍足的人变成可负担，反过来也一样。因此符号是价格的一部分，不能只在射线上规范化。
+
+对 \(\alpha\in S^m\)（\(m-1\) 维单位单纯形，即 \(\alpha\ge 0\)、\(\sum_i\alpha_i=1\)），市场风险度量矩阵（market risk-measure matrix）为
+
+\[
+T(\alpha)=\Bigl(\sum_{i\in I_m}\alpha_i T_i^{-1}\Bigr)^{-1}.
+\]
+
+每个 \(T_i\) 对称正定，故 \(T(\alpha)\) 也对称正定。\(\alpha\) 是各人精度矩阵 \(T_i^{-1}\) 的权重，还不是均衡对象。
+
+**假设 1.** 对每个 \(\alpha\in S^m\)、每个 \(i\in I_m\)、每个 \(\beta\in V\)，
+
+\[
+v(\beta)\neq 0,\qquad v^i(\beta^i)^\top T(\alpha)\,v(\beta)\ge 0.
+\]
+
+字面意思是：上优集上一切风险厌恶比的组合，都使广义市场禀赋不为零；并且在由 \(T(\alpha)\) 定义的内积下，每人的广义禀赋与市场广义禀赋的夹角不超过直角。这个关系与 \(v^i\)、\(v\) 的长度无关。作者的读法是：（i）至少有一名投资者未餍足；（ii）信念可以完全不同，只要差异不是太大。更强、也更方便的条件是把不等号改成严格大于。作者说假设 1 在常风险厌恶下事实上必要且充分，因而很难再放松，并指向第 4 节。第 4 节真正写下来的必要性与唯一性只在同质信念的定理 5，且归之于 Nielsen；异质常风险厌恶的定理 4 只给充分性。
+
+Lintner（1969）、Gonedes（1976）、Williams（1977）、Rabinovitch 与 Owen（1978）讨论过这一模型较简单形式的均衡性质，但都把均衡存在当作已经给定。均值—方差分析本身的辩护放在 Chamberlain（1983）、Owen 与 Rabinovitch（1983）和 Berk（1997）：总收益若属于包含正态分布在内的一大类分布，均值—方差与期望效用最大化相容。这些结果不进入后文证明。
+
+## 识别或主要命题
+
+### 定理 1：假设 1 下的均衡
+
+**定理 1.** 在假设 1 下，\(\mathcal{E}\) 有均衡价格。
+
+证明的对象是单位球面 \(P\) 上的一个价格，使每人的餍足组合都不比禀赋更便宜到买不起的反方向，并且超额需求为零。给定 \(p\in P\)：若 \(p^\top\bar v^i<0\)，餍足组合买不起，需求就是 \(\bar x^i\)；若 \(p^\top\bar v^i\ge 0\)，库恩—塔克条件给出
+
+\[
+x^i(p)=\frac{T_i^{-1}\bigl(s^i-\gamma_i(p)\,p\bigr)}{r_i\bigl(x^i(p)\bigr)},\qquad
+\gamma_i(p)=\frac{p^\top\bigl(T_i^{-1}s^i-r_i(x^i(p))w^i\bigr)}{p^\top T_i^{-1}p}\ge 0.
+\]
+
+记 \(r_i(p)=r_i(x^i(p))\)，\(r(p)=(r_1(p),\ldots,r_m(p))\in V\)。边界上 \(p^\top\bar v^i\le 0\) 时 \(r_i(p)=\bar r^i\)。于是只要找到 \(p^*\in P\)，使 \(p^{*\top}\bar v^i\ge 0\) 对所有 \(i\) 成立，并且
+
+\[
+\sum_{i=1}^m\Biggl(
+\frac{T_i^{-1}s^i}{r_i(p^*)}-w^i
+-\frac{p^{*\top}\bigl(T_i^{-1}s^i-r_i(p^*)w^i\bigr)}{r_i(p^*)\,p^{*\top}T_i^{-1}p^*}
+\,T_i^{-1}p^*\Biggr)=0,
+\]
+
+\(p^*\) 就是原经济的均衡价格。
+
+直接在异质的 \(T_i\) 上找这个 \(p^*\) 不方便。作者对每个 \((\alpha,\beta)\in S^m\times V\) 造一个辅助经济
+
+\[
+\mathcal{E}(\alpha,\beta)=\bigl((T(\alpha),\,-v^i(\beta^i),\,0,\,1),\,i\in I_m\bigr).
+\]
+
+辅助经济里大家共用一个协方差 \(T(\alpha)\)，感知均值是 0，风险厌恶比是常数 1，禀赋是 \(-v^i(\beta^i)\)。取 \(k(\alpha,\beta)>0\) 使
+
+\[
+p=k(\alpha,\beta)\,T(\alpha)\,v(\beta)\in P. \tag{1}
+\]
+
+在这个 \(p\) 下，投资者最小化 \(\frac12 x^\top T(\alpha)x\)，约束 \(p^\top x\le p^\top(-v^i(\beta^i))\)。假设 1 使拉格朗日乘子
+
+\[
+\gamma_i=\frac{p^\top v^i(\beta^i)}{p^\top T(\alpha)^{-1}p}\ge 0,
+\]
+
+需求为 \(x^i(\alpha,\beta)=-\dfrac{p^\top v^i(\beta^i)}{p^\top T(\alpha)^{-1}p}\,T(\alpha)^{-1}p\)。超额需求（需求减去辅助禀赋 \(-v^i\)，加总后就是加上 \(v\)）
+
+\[
+z(\alpha,\beta)=v(\beta)-\frac{p^\top v(\beta)}{p^\top T(\alpha)^{-1}p}\,T(\alpha)^{-1}p.
+\]
+
+把 (1) 代进去得到 \(T(\alpha)^{-1}p=k\,v(\beta)\)，因而 \(z(\alpha,\beta)=0\)，而且 \(p\) 是 \(P\) 上的唯一解。\(p(\alpha,\beta)\) 对 \((\alpha,\beta)\) 连续。假设 1 还给出 \(p(\alpha,\beta)^\top v^i(\beta^i)\ge 0\)，并且这些内积之和等于 \(k(\alpha,\beta)\,v(\beta)^\top T(\alpha)v(\beta)>0\)，所以至少有一个严格为正。
+
+然后把权重和风险厌恶比接回原经济。连续映射 \((\varphi,\psi):S^m\times V\to S^m\times V\) 定义为 \(\psi(\alpha,\beta)=r\bigl(p(\alpha,\beta)\bigr)\)，以及
+
+\[
+\varphi_i(\alpha,\beta)
+=\frac{p^\top v^i(\beta^i)\big/\bigl(p^\top T_i^{-1}p\bigr)}
+{\sum_{h\in I_m}p^\top v^h(\beta^h)\big/\bigl(p^\top T_h^{-1}p\bigr)},
+\]
+
+其中 \(p=p(\alpha,\beta)\)。分母为正，因为 \(\sum_i p^\top v^i>0\)，而每个 \(p^\top T_i^{-1}p>0\)。\(S^m\times V\) 凸紧，布劳威尔不动点给出 \((\alpha^*,\beta^*)=(\varphi(\alpha^*,\beta^*),\psi(\alpha^*,\beta^*))\)。令 \(p^*=p(\alpha^*,\beta^*)\)，则 \(\beta^*=r(p^*)\)。
+
+\(p^{*\top}\bar v^i\ge 0\) 的理由是：若 \(r_i(p^*)\neq\bar r^i\)，需求公式的定义域已经要求 \(p^{*\top}\bar v^i>0\)；若相等，则 \(v^i(r_i(p^*))=\bar v^i\)，而辅助价格满足 \(p^{*\top}v^i(\beta^{i*})\ge 0\)。最后把 \(z(\alpha^*,\beta^*)=0\) 按 \(\varphi\) 的权重拆开。记 \(c_i=p^{*\top}v^i(r_i(p^*))/(p^{*\top}T_i^{-1}p^*)\)，\(\varphi_i=c_i/\sum_h c_h\)。于是
+
+\[
+\sum_i c_i\,T_i^{-1}p^*
+=\Bigl(\sum_h c_h\Bigr)T(\varphi)^{-1}p^*,
+\]
+
+而 \(\bigl(\sum_h c_h\bigr)\,p^{*\top}T(\varphi)^{-1}p^*=\sum_h p^{*\top}v^h=p^{*\top}v\)，所以公共协方差下的那一项超额需求，正好等于各人用自己的 \(T_i^{-1}\) 写出的超额需求。后者就是原经济在 \(p^*\) 处的市场出清式。因此 \(p^*\) 是 \(\mathcal{E}\) 的均衡价格。
+
+这一构造的非机械步骤是：先用公共的 \(T(\alpha)\) 把出清价格显式写成 \(T(\alpha)v(\beta)\) 的方向，再用 \(\varphi\) 把精度矩阵的权重调成与 \(p^\top v^i/(p^\top T_i^{-1}p)\) 成比例，使公共协方差的出清与异质一阶条件重合；\(\psi\) 则把辅助经济里的常数风险厌恶比换回原效用在该价格下的 \(r_i(p)\)。假设 1 同时保证辅助乘子非负、广义市场禀赋不为零，以及 \(\varphi\) 的分母为正。
+
+作者由此说：信念不同仍可以出清，市场崩溃不是常态。并指出 \(p^*\) 可以用不动点算法计算（Yang，1999a），故 \(\mathcal{E}\) 至少有一个可计算的均衡。正文没有给出算法、迭代或数值解，只有这个可计算性的断言。
+
+### 非负价格与同质信念
+
+**推论 1.** 若对所有 \(i\)、所有 \(\beta\in V\) 有 \(v^i(\beta^i)\gg 0\)，并且对所有 \(\alpha\in S^m\)、\(\beta\in V\) 有 \(T(\alpha)v(\beta)\gg 0\)，则存在均衡价格 \(p^*\in\mathbb{R}_+^n\setminus\{0\}\)。
+
+这是定理 1 的直接特殊化：式 (1) 的价格已经落在正卦限。
+
+**推论 2.** 若对所有 \(i\) 和所有 \(\beta\in V\) 有 \(\beta^i w^i\ll T_i^{-1}s^i\)，且每个 \(T_i^{-1}\) 的非对角元非正，则存在均衡价格 \(p^*\in\mathbb{R}_+^n\setminus\{0\}\)。
+
+勘注：定理陈述把经济写成 \(i\in I_n\)，后文证明仍对 \(i\in I_m\) 求和。资产指标集是 \(I_n\)，投资者是 \(I_m\)，这里应是 \(I_m\)。
+
+证明用霍金斯—西蒙定理（Hawkins–Simon theorem）。\(T_i\) 正定推出 \(T_i^{-1}\) 正定且对角元为正；再加上非对角元非正，就满足 Hawkins 与 Simon（1949）的条件，因此对任何 \(c\in\mathbb{R}_+^n\)，\(T_i^{-1}x=c\) 有唯一非负解。\(B=T(\alpha)^{-1}=\sum_i\alpha_i T_i^{-1}\) 继承同一符号结构，故 \(T(\alpha)c\) 对 \(c\in\mathbb{R}_+^n\) 非负。条件 \(\beta^i w^i\ll T_i^{-1}s^i\) 就是 \(v^i(\beta^i)\gg 0\)，从而 \(v(\beta)\gg 0\)，\(T(\alpha)v(\beta)\) 非负，式 (1) 给出非负价格。
+
+同质信念是 \(s^i=s\)、\(T_i=T\) 对所有 \(i\)。此时 \(T(\alpha)=T\)。
+
+**定理 2.** 设 \(\mathcal{E}=\bigl((T,w^i,s,r_i),\,i\in I_m\bigr)\)，并且对每个 \(i\) 和每个 \(\beta\in V\) 有 \(\beta^i w^i\ll T^{-1}s\) 以及 \(\beta^i T w^i\ll s\)。则存在均衡价格 \(p^*\in\mathbb{R}_+^n\setminus\{0\}\)。
+
+这是 Allingham（1991）定理 1 的修正版。证明先验证假设 1 的严格形式：由两串严格不等式，
+
+\[
+\Bigl(\frac{T^{-1}s}{\beta^i}-w^i\Bigr)^\top
+\sum_{h\in I_m}\Bigl(\frac{s}{\beta^h}-T w^h\Bigr)>0,
+\]
+
+而 \(T(\alpha)=T\) 把市场风险度量内积正好变成这个式子。定理 1 给出均衡。非负性来自式 (1)：
+
+\[
+p(\alpha)=k(\beta)\sum_{h\in I_m}\Bigl(\frac{s}{\beta^h}-T w^h\Bigr)>0.
+\]
+
+脚注说明 Allingham 原来的条件 \((\sup_x r^t(x))\,w^t\ll T^{-1}s\) 未必推出上优集上每一个 \(r^t(x)\) 都满足 \(r^t(x)w^t\ll T^{-1}s\)，他的证明里乘子 \(\lambda_t\) 可能为负。若另外有 \(T^{-1}s\ge 0\)，则他的条件足够，并且与定理 2 的条件一致。
+
+第 2 节末尾用一句话把 Konno 与 Shirakawa（1995）放在旁边：同质信念、存在无风险资产时，他们用 Farkas 引理得到非负均衡价格；无风险资产排除了餍足，模型因此更容易。
+
+### 引理 1 与定理 3：零贝塔公式
+
+第 3 节。对 \(\alpha,\gamma\in S^m\)，市场期望收益向量（market expected return vector）为
+
+\[
+s(\alpha,\gamma)=\sum_{i=1}^m \gamma_i\,T(\alpha)\,T_i^{-1}s^i.
+\]
+
+**引理 1.** 设假设 1 成立。则对任一均衡价格 \(p\)，存在 \(\alpha,\gamma\in S^m\) 以及 \(\delta>0\)、\(\eta>0\)，使
+
+\[
+p=\delta\bigl[s(\alpha,\gamma)-\eta\,T(\alpha)\,\omega\bigr].
+\]
+
+证明从均衡的库恩—塔克条件出发，不重复定理 1 的不动点。记 \(c_i=\partial u_i/\partial\rho>0\)，\(d_i=\partial u_i/\partial\sigma<0\)，则 \(\nabla u_i(x^i)=c_i s^i+d_i T_i x^i\)。均衡时
+
+\[
+\lambda_i p=\nabla u_i(x^i)=c_i s^i+d_i T_i x^i, \tag{2}
+\]
+
+\(\lambda_i\ge 0\)。至少一人未餍足，故某个 \(\lambda_i>0\) 且相应梯度非零。解出
+
+\[
+x^i=-\frac{c_i}{d_i}T_i^{-1}s^i+\frac{\lambda_i}{d_i}T_i^{-1}p.
+\]
+
+因为 \(d_i<0\)，\(-c_i/d_i>0\)。对 \(i\) 求和并利用 \(\sum_i x^i=\omega\)，令
+
+\[
+\beta=-\sum_{i=1}^m\frac{\lambda_i}{d_i}>0,\qquad
+\alpha_i=-\frac{\lambda_i}{\beta d_i}\ge 0,
+\]
+
+则 \(\alpha\in S^m\)，并且
+
+\[
+p=\frac1\beta\Biggl[-\sum_{i=1}^m\frac{c_i}{d_i}T(\alpha)T_i^{-1}s^i-T(\alpha)\omega\Biggr].
+\]
+
+再令 \(\eta_1=-\sum_i c_i/d_i>0\)，\(\gamma_i=(-c_i/d_i)/\eta_1\)，则 \(\gamma\in S^m\)。取 \(\eta=1/\eta_1\)、\(\delta=\eta_1/\beta=1/(\eta\beta)\)，就得到引理的表达式。\(\alpha\) 由乘子相对 \(-d_i\) 加权，\(\gamma\) 由均值边际效用相对 \(-d_i\) 加权。二者都是均衡配置上的对象，不是原始禀赋或信念的已知函数。
+
+摘要说均衡价格可以写成感知均值、协方差和初始禀赋的闭式。引理 1 和式 (1) 都还含内生权重：\(\alpha,\gamma,\delta,\eta\)，或者不动点处的 \(\alpha^*\) 与 \(r(p^*)\)。在风险厌恶比不是常数时，\(v(\beta)\) 的 \(\beta\) 还要落在均衡需求上。闭式是相对这些权重而言的，不是绕过不动点的原始参数公式。
+
+记市场禀赋的「均值」和「方差」为 \(E_M=\omega^\top s(\alpha,\gamma)\)、\(\sigma_M^2=\omega^\top T(\alpha)\omega\)。零协方差组合（zero-covariance portfolio）\(z\) 满足 \(p^\top z=p^\top\omega\) 且 \(z^\top T(\alpha)\omega=0\)。这里的零是相对 \(T(\alpha)\) 与 \(\omega\) 的协方差，不是相对某个共同的 \(T\)。
+
+**定理 3.** 设 \(p\) 是均衡价格。若组合 \(x\) 满足 \(p^\top x=p^\top\omega\)，则
+
+\[
+x^\top s(\alpha,\gamma)
+=z^\top s(\alpha,\gamma)
++\frac{x^\top T(\alpha)\omega}{\sigma_M^2}
+\bigl[E_M-z^\top s(\alpha,\gamma)\bigr].
+\]
+
+证明只使用引理 1。任何与 \(\omega\) 等值的 \(y\) 都满足
+
+\[
+y^\top s(\alpha,\gamma)-\eta\, y^\top T(\alpha)\omega
+=E_M-\eta\sigma_M^2,
+\]
+
+因为两边乘 \(\delta\) 都等于 \(p^\top\omega\)。零协方差使 \(z^\top s(\alpha,\gamma)=E_M-\eta\sigma_M^2\)，代回 \(x\) 的同一恒等式并消去 \(\eta\)，就得到定理 3。斜率是 \(x\) 与市场禀赋在 \(T(\alpha)\) 下的协方差，除以市场禀赋的二次型。被定价的不是资产的货币收益率，而是与 \(\omega\) 花同样多钱的组合，在加权信念 \(s(\alpha,\gamma)\) 下的期望收益。
+
+**推论 3.** 若所有投资者有相同的 \(s\) 和 \(T\)，则 \(T(\alpha)=T\)、\(s(\alpha,\gamma)=s\)。对 \(p^\top x=p^\top\omega\) 的组合，
+
+\[
+x^\top s=z^\top s+\frac{x^\top T\omega}{\sigma_M^2}(E_M-z^\top s),
+\]
+
+其中 \(E_M=\omega^\top s\)，\(\sigma_M^2=\omega^\top T\omega\)，\(z\) 满足 \(p^\top z=p^\top\omega\) 且 \(z^\top T\omega=0\)。
+
+这就是 Black（1972）的零贝塔公式；Nielsen（1990b）也给出过同质情形。作者把定理 3 称为在先、也更基本，因为推论 3 是把 \(T_i\) 和 \(s^i\) 设成共同值之后的直接特例。
+
+### 常风险厌恶：定理 4–6 与例 4.1
+
+第 4 节把 \(r_i\) 取成正常数。此时 \(V\) 退化为单点，假设 1 只需在这个点上对一切 \(\alpha\) 检验。
+
+**定理 4.** 设每个 \(r_i>0\) 为常数。若对所有 \(i\) 和所有 \(\alpha\in S^m\)，
+
+\[
+\sum_{h\in I_m}\Bigl(\frac{T_h^{-1}s^h}{r_h}-w^h\Bigr)\neq 0
+\]
+
+并且
+
+\[
+\Bigl(\frac{T_i^{-1}s^i}{r_i}-w^i\Bigr)^\top
+T(\alpha)
+\sum_{h\in I_m}\Bigl(\frac{T_h^{-1}s^h}{r_h}-w^h\Bigr)\ge 0,
+\]
+
+则存在均衡价格 \(p^*\in P\)。这是定理 1 在常风险厌恶下的重写，细节指向 Yang（1999b）。
+
+**定理 5.** 设信念同质，\(T_i=T\)、\(s^i=s\)，\(r_i>0\) 为常数。若对所有 \(i\)，
+
+\[
+\sum_{h\in I_m}\Bigl(\frac{T^{-1}s}{r_h}-w^h\Bigr)\neq 0
+\]
+
+并且
+
+\[
+\Bigl(\frac{T^{-1}s}{r_i}-w^i\Bigr)^\top
+\sum_{h\in I_m}\Bigl(\frac{s}{r_h}-T w^h\Bigr)\ge 0,
+\]
+
+则存在均衡价格 \(p^*\in P\)。
+
+这是 Nielsen（1990b）命题 3。Nielsen 还证明该条件必要，并且均衡唯一。正文没有重证必要性和唯一性。同质时常风险厌恶的市场风险度量内积会约成第二个不加 \(T(\alpha)\) 的式子，因为 \(T(T^{-1}s/r_h-w^h)=s/r_h-Tw^h\)。
+
+**定理 6.** 设只有两种资产，\(r_i=1\)，并且 \(w^i\ll T_i^{-1}s^i\)、\(T_i w^i\ll s^i\) 对每个 \(i\) 成立。则存在均衡价格 \(p^*\in\mathbb{R}_+^2\setminus\{0\}\)。
+
+这里 Allingham 型的分量不等式在异质信念下仍然够用，但只保证到 \(n=2\)。证明走单纯形上的超额需求，不走定理 1。对 \(p\in\mathbb{R}_+^n\setminus\{0\}\)，
+
+\[
+x^i(p)=T_i^{-1}\bigl(s^i-\beta_i(p)p\bigr),\qquad
+\beta_i(p)=\frac{p^\top(T_i^{-1}s^i-w^i)}{p^\top T_i^{-1}p}>0.
+\]
+
+严格不等式 \(T_i^{-1}s^i\gg w^i\) 使任何非零非负价格都与 \(T_i^{-1}s^i-w^i\) 有正内积，所以乘子在整个单纯形上为正，没有人落进「需求等于餍足组合」的另一支。超额需求 \(z(p)=\sum_i(x^i(p)-w^i)\) 定义在 \(S^2\) 上，满足瓦尔拉斯法则（Walras' law）\(p^\top z(p)=0\)。边界条件强于通常的 \(p_j=0\Rightarrow z_j\ge 0\)：作者证明 \(p_j=0\) 时每个投资者的 \(x^i_j(p)-w^i_j\ge 0\)。
+
+把单个投资者的协方差写成 \(\begin{pmatrix}a&b\\ b&d\end{pmatrix}\)。勘注：矩阵里 (2,2) 元印成 \(d\)，紧接着的条件却写成 \(a>0\)、\(c>0\)、\(ac-b^2>0\)，逆矩阵和边界超额需求也都用 \(c\)。后文公式与 \(c\) 一致，\(d\) 应读作 \(c\)。于是
+
+\[
+T^{-1}=\frac{1}{ac-b^2}\begin{pmatrix}c&-b\\-b&a\end{pmatrix}.
+\]
+
+\(p=(0,1)^\top\) 时，\(z_1(p)=(s_1-aw_1-bw_2)/a\)；\(p=(1,0)^\top\) 时，\(z_2(p)=(s_2-bw_1-cw_2)/c\)。定理的 \(Tw\ll s\) 给出这两个分量非负。单纯形上满足瓦尔拉斯法则、且在坐标轴上相应超额需求非负的连续超额需求有零点。正文把这个存在性当成已知，没有再引一条不动点定理。
+
+资产多于两种时，同一条件不够。例 4.1 对每个正整数 \(k\) 定义五人、三种资产的经济 \(\mathcal{E}(k)\)。\(r^i=1\)，\(s^i=(0,0,0)^\top\)。禀赋
+
+\begin{align*}
+w^1(k)=w^2(k)&=(-10,-100,-100)^\top,\\
+w^3(k)&=\bigl(-\tfrac1k,-\tfrac1{k^2},-\tfrac1{k^2}\bigr)^\top,\\
+w^4(k)&=\bigl(-\tfrac1{k^2},-\tfrac1k,-\tfrac1{k^2}\bigr)^\top,\\
+w^5(k)&=\bigl(-\tfrac1{k^2},-\tfrac1{k^2},-\tfrac1k\bigr)^\top,
+\end{align*}
+
+协方差
+
+\[
+T_1=\begin{pmatrix}8&-1&2\\-1&1&0\\2&0&4\end{pmatrix},\quad
+T_2=\begin{pmatrix}8&2&-1\\2&4&0\\-1&0&1\end{pmatrix},\quad
+T_3=T_4=T_5=I.
+\]
+
+\(s^i=0\) 且禀赋为负，所以 \(w^i\ll T_i^{-1}s^i=0\)。\(T_i w^i\ll 0\) 也可以直接核对：例如 \(T_1 w^1=(-180,-90,-420)^\top\ll 0\)，后三人的 \(T_i=I\) 使 \(T_i w^i=w^i\ll 0\)。因此每个 \(\mathcal{E}(k)\) 都满足 Allingham 的条件。下面说明仍有某个 \(k\) 没有均衡。单位球面记为 \(B^3\)。
+
+第一步只看投资者 1 和 2，其余数据与 \(\mathcal{E}(k)\) 相同。这个两人经济满足定理 4，故有均衡；作者进一步证明均衡价格方向唯一。逆矩阵为
+
+\[
+T_1^{-1}=\frac1{24}\begin{pmatrix}4&4&-2\\4&28&-2\\-2&-2&7\end{pmatrix},\quad
+T_2^{-1}=\frac1{24}\begin{pmatrix}4&-2&4\\-2&7&-2\\4&-2&28\end{pmatrix}.
+\]
+
+与原文相乘得到单位矩阵，逆矩阵无误。对 \(\alpha\in[0,1]\) 令 \(T(\alpha)=\bigl(\alpha T_1^{-1}+(1-\alpha)T_2^{-1}\bigr)^{-1}\)，并考虑两人共用 \(T(\alpha)\) 的经济。其均衡价格必须满足 \(T(\alpha)^{-1}p(\alpha)=-r(w^1+w^2)\)，\(r>0\)。解出的一个（未规范化）代表是
+
+\begin{align*}
+p_1(\alpha)&=231\alpha^2-231\alpha+48,\\
+p_2(\alpha)&=-66\alpha^2-22\alpha+112,\\
+p_3(\alpha)&=-66\alpha^2+154\alpha+24.
+\end{align*}
+
+它与 \(T(\alpha)(20,200,200)^\top\) 平行，因此给出同一价格方向。正文还断言 \(p(\alpha)^\top w^1=p(\alpha)^\top w^2<0\) 对所有 \(\alpha\in[0,1]\) 成立；由于 \(w^1=w^2\)，两个内积相等，负号是方向已经落在预算使两人都不取餍足组合的那一侧。
+
+\(p\) 是原两人经济的均衡价格，当且仅当存在 \(\alpha\in[0,1]\) 使 \(p=p(\alpha)\)，并且
+
+\[
+\alpha
+=\frac{p^\top w^1\big/(p^\top T_1^{-1}p)}
+{p^\top w^1\big/(p^\top T_1^{-1}p)+p^\top w^2\big/(p^\top T_2^{-1}p)}.
+\]
+
+这等价于 \(p(\alpha)^\top\bigl(\alpha T_1^{-1}+(1-\alpha)T_2^{-1}\bigr)p(\alpha)=0\)。代入多项式后得到
+
+\[
+\frac{11(2\alpha-1)}{3}
+\bigl[3\times 33^2\alpha^2(1-\alpha)^2-21\times 88\,\alpha(1-\alpha)+2^{10}\bigr]=0,
+\]
+
+\(\alpha\in[0,1]\)。括号是 \(f(x)=33\times 99\,x^2-21\times 88\,x+2^{10}\) 在 \(x=\alpha(1-\alpha)\) 处的值。\(f\) 的唯一极小点是 \(28/99\)。勘注：正文写该极小值约为 762.73；按同一二次式计算，\(f(28/99)=762.\overline{6}\)。无论哪一个数，括号在 \([0,1]\) 上都远大于零，所以唯一解是 \(\alpha=1/2\)。对应的价格方向是 \((-9.75,\,84.5,\,84.5)=3.25\,(-3,\,26,\,26)\)。规范化到 \(B^3\) 得到唯一均衡价格
+
+\[
+p^*=\frac{1}{\sqrt{1361}}(-3,\,26,\,26)^\top.
+\]
+
+\(3^2+26^2+26^2=1361\)，第一分量为负。
+
+第二步用反证。若每个 \(k\) 的 \(\mathcal{E}(k)\) 都有均衡价格，可把它们都取在 \(B^3\) 上，于是有收敛子列，不妨设 \(p(k)\to\bar p\)。均衡处 \(p(k)^\top w^i(k)\le 0\)，写成
+
+\begin{align*}
+p_1(k)/k+p_2(k)/k^2+p_3(k)/k^2&\ge 0,\\
+p_1(k)/k^2+p_2(k)/k+p_3(k)/k^2&\ge 0,\\
+p_1(k)/k^2+p_2(k)/k^2+p_3(k)/k&\ge 0.
+\end{align*}
+
+\(p(k)\) 在单位球面上，每个坐标的绝对值不超过 1，故 \(p(k)\ge -2(1/k,1/k,1/k)^\top\)，极限 \(\bar p\ge 0\)。
+
+另一方面，\(s^i=0\)、\(r_i=1\) 时出清式是
+
+\[
+\sum_{i=1}^5
+\frac{p(k)^\top w^i(k)}{p(k)^\top T_i^{-1}p(k)}\,T_i^{-1}p(k)
+=\sum_{i=1}^5 w^i(k). \tag{3}
+\]
+
+勘注：正文把右端印成
+
+\[
+-\Bigl(20+\frac{1+2k}{k^2},\;
+200+\frac{1+2k}{k^2},\;
+200+\frac{1+2k}{k}\Bigr)^\top.
+\]
+
+按上面的五个禀赋，后三人的扰动在每个坐标上都是 \(1/k+2/k^2=(k+2)/k^2\)，右端应为
+
+\[
+-\Bigl(20+\frac{k+2}{k^2},\;
+200+\frac{k+2}{k^2},\;
+200+\frac{k+2}{k^2}\Bigr)^\top.
+\]
+
+印出的第三分量若照字面取极限会多出 \(-2\)，与下一步的 \(w^1+w^2=-(20,200,200)^\top\) 不符。正确的扰动随 \(k\to\infty\) 仍趋于零，反证的极限不受影响。
+
+\(p^\top T_i^{-1}p\) 在 \(B^3\) 上有正下界，所以 \(i=3,4,5\) 的系数 \(p(k)^\top w^i(k)/(p(k)^\top T_i^{-1}p(k))\) 趋于 0。对式 (3) 取极限，
+
+\[
+\frac{\bar p^\top w^1}{\bar p^\top T_1^{-1}\bar p}\,T_1^{-1}\bar p
++\frac{\bar p^\top w^2}{\bar p^\top T_2^{-1}\bar p}\,T_2^{-1}\bar p
+=w^1+w^2.
+\]
+
+因此 \(\bar p\) 是两人经济的均衡价格，必须等于 \(p^*\)，其第一分量为负，与 \(\bar p\ge 0\) 矛盾。所以存在某个 \(k\)，使 \(\mathcal{E}(k)\) 没有均衡。
+
+论证到这里为止是「不是每一个 \(k\) 都有均衡」，并没有指出是哪些 \(k\)。紧接着的另一句话是：若 \(k\ge 100\)，取 \(\alpha^1=\alpha^2=1/2\)、\(\alpha^3=\alpha^4=\alpha^5=0\)，则投资者 3 的定理 4 内积为负，\(\mathcal{E}(k)\) 不满足定理 4 的充分条件。充分条件失败本身不等于均衡不存在；不存在性仍然只由上面的极限反证承担。这个例子要说明的是异质协方差可以让市场失败：后三个投资者的禀赋随 \(k\) 缩向零，但他们的 \(T_i^{-1}=I\) 与前两人的 \(T_1^{-1}\)、\(T_2^{-1}\) 并不相同，Allingham 的逐人不等式控制不住聚合之后的夹角。
+
+### 第 5 节：动态扩展没有存在性定理
+
+时间离散，\(N=\{0,1,2,\ldots\}\)。\(n\) 种长期有风险资产，\(m\) 名长期投资者，每人有外生的禀赋流。交易在每个日期进行。投资者随时间获得信息，更新 \(s^i(t)\) 和 \(T_i(t)\)；二者都是日期和投资者的函数，\(T_i(t)\) 对所有 \(i,t\) 对称正定。更新规则没有写出来，收敛是假设而不是由交易推导的。
+
+日期 \(t\) 上，效用 \(u_t^i\)，外生禀赋 \(w^i(t)\)，加上从 \(t-1\) 转来的组合 \(x^i(t-1)\)。市场禀赋 \(\omega(t)=\sum_i\bigl(w^i(t)+x^i(t-1)\bigr)\)，\(x^i(-1)=0\)，并假设 \(\omega(t)\neq 0\)。当期效用仍是 \(u_t^i\bigl(x^\top s^i(t),\,\frac12 x^\top T_i(t)x\bigr)\)，严格凹、\(C^1\)，对均值递增、对半二次型递减。当期风险厌恶比 \(r_t^i(x)\) 的定义与第 2 节相同，连续且为正。当期唯一餍足组合是 \(\bar x^i(t)=T_i(t)^{-1}s^i(t)/\bar r_t^i\)。上优集改为相对 \(w^i(t)+x^i(t-1)\)，由此得到 \(V(t)\) 以及当期的广义禀赋 \(v_t^i(\beta^i)\)、\(v_t(\beta)\)。终身效用可加，
+
+\[
+\sum_{t=0}^\infty \rho_i^t u_t^i\bigl(x(t)\bigr),\qquad 0<\rho_i<1.
+\]
+
+**定义 5.1.** 价格族 \(\{p^*(t)\}_{t\in N}\)、\(p^*(t)\neq 0\)，是动态均衡价格，若存在配置 \(x^{i*}(t)\) 使每人最大化上述终身效用，约束是逐期预算
+
+\[
+p^*(t)^\top x^i(t)\le p^*(t)^\top\bigl(w^i(t)+x^{i*}(t-1)\bigr),
+\]
+
+\(x^{i*}(-1)=0\)，并且每个日期市场出清：\(\sum_i x^{i*}(t)=\sum_i\bigl(w^i(t)+x^{i*}(t-1)\bigr)\)。
+
+**假设 2.** 存在 \(s^*\in\mathbb{R}^n\) 和对称正定的 \(T^*\)，使每个 \(i\) 都有 \(s^i(t)\to s^*\)、\(T_i(t)\to T^*\)。信念可以长期不同，但若交流和学习足够久，会收敛到同一个信念。
+
+**假设 3.** 对每个 \(\alpha\in S^m\)、每个日期 \(t\)、每个 \(i\) 和每个 \(\beta\in V(t)\)，\(v_t(\beta)\neq 0\) 且 \(v_t^i(\beta^i)^\top T(t,\alpha)\,v_t(\beta)\ge 0\)。其中 \(T(t,\alpha)=\bigl(\sum_i\alpha_i T_i(t)^{-1}\bigr)^{-1}\) 是日期 \(t\) 的市场风险度量矩阵。这就是把假设 1 按日期重写。
+
+**假设 4.** 每人的终身效用有上界。作者说它接近交叠世代模型里的技术条件，引用 Blanchard 与 Fisher（1989）。勘注：该书作者通常拼作 Fischer。
+
+第 5 节到此为止。作者明确写：动态模型比两期模型困难得多，超出本文范围，留给后续论文。定义 5.1 和假设 2–4 都不是定理。
+
+## 估计与经验
+
+本文没有样本、估计量或回归表，也没有把定理 1 的不动点算成一张价格表。唯一的数值对象是例 4.1，矩阵、禀赋和两人子经济的价格都已在上一节按原文写出。需要单独记住的数量只有这些：\(T_1^{-1}\) 与 \(T_2^{-1}\) 的公分母是 24；未规范化的 \(p(\alpha)\) 是那三个二次多项式；\(\alpha=1/2\) 是权重方程在 \([0,1]\) 上的唯一解；两人经济在 \(B^3\) 上的唯一均衡价格是 \((1/\sqrt{1361})\,(-3,26,26)^\top\)，第一分量为负；五人经济的反证只得出某个 \(k\) 没有均衡，而 \(k\ge 100\) 时定理 4 的那一个 \(\alpha\) 使投资者 3 的内积为负，正文没有给出该内积的数值。\(f(28/99)\) 正文写约 762.73，按所给二次式应为 \(762.\overline{6}\)。
+
+Yang（1999a）被用来支持「均衡可计算」，正文没有算法输出。
+
+## 文献谱系
+
+经典均值—方差 CAPM 这一支是动机，不是证明工具。Sharpe（1964）、Lintner（1965）和 Mossin（1966）在存在无风险资产、信念相同的模型里得到定价关系。导言引用 Sharpe（1964，pp. 433–434）自己的保留：共同的纯利率，以及投资者对期望值、标准差和相关系数看法一致，都是很强而且不真实的假设。Black（1972）去掉无风险资产，得到后来经验研究里使用的零贝塔或双因子 CAPM。推论 3 就是把他的公式从本文的定理 3 里收回来；定价对象仍是与市场禀赋等值的组合，零协方差是相对共同的 \(T\) 与 \(\omega\)。
+
+异质信念下的定价性质，在本文之前已经有一批文章，但它们都先假定均衡存在。Lintner（1969）讨论竞争性证券市场里分歧判断与偏好如何聚合。Gonedes（1976）在两参数世界里处理一类异质期望。Williams（1977）直接写异质信念下的资产价格。Rabinovitch 与 Owen（1978）把非同质期望和信息放进 CAPM。第 2 节点名这四篇，只是说明较简单形式的均衡性质已被讨论；本文要补的是存在性，以及不先假定均衡时的零贝塔公式。
+
+存在性这一支从 Hart（1974）的证券模型开始。Nielsen（1989，1990a，1990b）、Allingham（1991）、Konno 与 Shirakawa（1995）给的是古典 CAPM 的均衡定理。其中与本文正面比较的是三条。Nielsen（1990a）允许感知协方差不同，但要求感知均值相同；作者把这当作此前异质信念存在性的仅有进展，本文则把均值也放开。Nielsen（1990b）命题 3 被重写成定理 5，必要性和唯一性仍归 Nielsen，正文不另证。Allingham（1991）定理 1 被定理 2 修正后收回：原条件用风险厌恶比的上确界控制禀赋，未必控制上优集上的每一个比值，乘子可能为负；若 \(T^{-1}s\ge 0\) 则两边一致。定理 6 说明常风险厌恶、两种资产时，他的条件在异质信念下仍充分；例 4.1 说明三种资产、五名投资者时不再充分。Konno 与 Shirakawa（1995）依赖无风险资产和无餍足，用 Farkas 引理得到非负价格，不覆盖本文的球面均衡。
+
+参考文献里 Nielsen（1989）的标题印成 “short-shelling”，应是 short-selling。Allingham（1991）的出处印成 *Econometrica* 第 4 卷、1169–1174 页；卷号与 1991 年不符，页码区间仍是通常引用的那一段。这两处不影响正文论证。
+
+均值—方差与期望效用的等价性是另一支，用来回答「为什么可以只写 \((\rho,\sigma)\)」。Chamberlain（1983）刻画使均值—方差效用成立的分布。Owen 与 Rabinovitch（1983）用椭圆分布类讨论组合选择。Berk（1997）给出期望效用与均值—方差分析等价的一组必要条件。三篇都不进入定理 1 或定理 3 的证明。
+
+不完全市场的一般存在性被明确排除在可用工具之外。Duffie 与 Shafer（1985）、Werner（1985）、Duffie（1987）的结果，作者说一般不适用于这个 CAPM：这里的选择集向下无界，效用不单调，而且分歧的是均值和协方差，不是未定权益的交易结构。
+
+技术性引用有三处。Hawkins 与 Simon（1949）只用于推论 2 的非负价格。Yang（1999a）是不动点算法的书，用来支持定理 1 的价格可计算，正文没有计算。Yang（1999b）是组合理论里均衡分析的讲义式笔记，定理 4 的常风险厌恶细节指向它。Blanchard 与 Fisher（1989）只给假设 4 一个交叠世代式的上界类比，不参加两期证明。
+
+## 明确不覆盖
+
+本文不处理有无风险资产的 Sharpe–Lintner–Mossin 定价，也不证明两基金或共同基金分离。定理 3 的权重 \(\alpha,\gamma\) 和标量 \(\delta,\eta\) 由均衡边际效用和乘子决定，正文没有把它们解成 \(s^i,T_i,w^i\) 的显式函数，也没有讨论如何用收益率数据估计这些权重。
+
+假设 1 在变风险厌恶比时只是充分条件。必要性只在同质、常风险厌恶的定理 5 里被引用，而且证明不在本文。异质、常风险厌恶的定理 4 同样只写充分性。例 4.1 只证明存在某个 \(k\) 使五人经济没有均衡，没有给出最小的这种 \(k\)，也没有证明所有 \(k\ge 100\) 都没有均衡。
+
+价格可以有负分量。推论 1、推论 2、定理 2 和定理 6 的非负性都要额外条件，不是定理 1 的结论。效用不是期望效用的原始形式；与期望效用的关系全部外置到 Chamberlain、Owen 与 Rabinovitch、Berk，分布假设没有写进 \(\mathcal{E}\)。
+
+动态部分没有均衡存在性、没有稳定性、也没有从价格路径反推信念更新的学习规则。\(s^i(t)\) 与 \(T_i(t)\) 的收敛是假设 2，不是定理。终身效用的逐期预算把上一期的最优组合当作下一期的禀赋，但作者没有证明这种序贯问题可以分成一列独立的两期经济。
+
+模型里没有消费、生产、税收或货币。资产的「收益」就是组合与 \(s^i,T_i\) 组成的均值和半二次型，没有单独的 payoff 矩阵。卖空没有保证金或数量限制。
+
+## 阅读路径
+
+先读第 1 节对 Sharpe 那段引文的使用，确认本文放宽的是「信念相同」和「存在无风险资产」，而不是再推导一次贝塔。然后读第 2 节到假设 1 为止，把 \(v^i(\beta^i)\)、\(T(\alpha)\) 和球面规范化（\(p\) 与 \(-p\) 不等价）放在一起。定理 1 的证明要看辅助经济 \(\mathcal{E}(\alpha,\beta)\)、式 (1) 和映射 \((\varphi,\psi)\)；不必逐步重算超额需求，但要看到 \(\varphi\) 为什么能把公共的 \(T(\alpha)^{-1}\) 拆回各个 \(T_i^{-1}\)。
+
+非负价格只需读推论 1、推论 2 和定理 2，并看脚注里 Allingham 条件可能使乘子为负的那一句。零贝塔公式从引理 1 的式 (2) 读到定理 3 即可；推论 3 是同质特例，不是另一套推导。
+
+第 4 节若只关心 Nielsen，读定理 5 和它下面那句「条件也必要、均衡唯一」。若关心 Allingham 条件的边界，定理 6 是 \(n=2\) 的正面结果，例 4.1 是 \(n=3\) 的反例；反例要分清「某个 \(k\) 无均衡」和「\(k\ge 100\) 不满足定理 4」。第 5 节只保留定义 5.1 和假设 2–4 的表述，不要把它们写成存在性定理。
+
+## 术语对照
+
+| 中文 | English |
+|---|---|
+| 资本资产定价模型 | capital asset pricing model (CAPM) |
+| 均值—方差 | mean-variance |
+| 异质信念 | heterogeneous beliefs |
+| 同质信念 | homogeneous belief |
+| 感知均值向量 | perceived mean vector |
+| 感知协方差矩阵 | perceived covariance matrix |
+| 风险厌恶比 | risk aversion ratio |
+| 餍足 | satiation |
+| 餍足组合 | satiation portfolio |
+| 广义初始禀赋 | generalized initial endowment |
+| 广义市场禀赋 | generalized market endowment |
+| 市场风险度量矩阵 | market risk-measure matrix |
+| 市场期望收益向量 | market expected return vector |
+| 零贝塔定价公式 | zero-beta pricing formula |
+| 零协方差组合 | zero-covariance portfolio |
+| 卖空 | short-selling |
+| 单位单纯形 | unit simplex |
+| 常风险厌恶 | constant risk aversion |
+| 霍金斯—西蒙定理 | Hawkins–Simon theorem |
+| 瓦尔拉斯法则 | Walras' law |
+| 动态均衡 | dynamic equilibrium |
+
+## 来源定位
+
+笔记依据 `papers/sun-2003-existence-of-equilibrium-and-zero-beta-pricing.pdf`（21 页，刊头页码 51–71）。定义 2.1、假设 1、定理 1 在第 2 节，式 (1) 是辅助经济的价格 \(p=k(\alpha,\beta)T(\alpha)v(\beta)\)。推论 1 与推论 2 在期刊页 59，定理 2 及 Allingham 脚注在期刊页 60。引理 1、式 (2)、定理 3、推论 3 在第 3 节。定理 4 与定理 5 在期刊页 63，定理 6 在期刊页 64；该页矩阵的 (2,2) 元与随后的 \(c\) 不一致。例 4.1 从期刊页 65 到 68，式 (3) 在期刊页 67，两人经济的唯一价格为 \((1/\sqrt{1361})(-3,26,26)^\top\)。定义 5.1 与假设 2–4 在第 5 节，没有对应的存在性定理。导言中的 Assumption 2.2、Theorem 2.3 与正文编号不一致。

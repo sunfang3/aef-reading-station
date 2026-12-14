@@ -1,0 +1,701 @@
+---
+title: "离散不完全市场中的鞅测度效用最大化"
+subtitle: "Li, Xia, and Yan, Annals of Economics and Finance (2001)"
+description: "离散时间不完全市场里，Karatzas 型终端财富一旦可被自融资策略复制，该策略就最优，对应的等价鞅测度同时最小化相对熵或 Hellinger–Kakutani 距离。单股票且收益跨期独立时，比例头寸或绝对敞口由一期方程解出。"
+date: 2001-11-01
+categories: [AEF2001, 效用最大化, 不完全市场]
+paper-id: li-2001-martingale-measure-method-for-expected-utility
+lang: zh-CN
+---
+
+## 导览
+
+| 项目 | 内容 |
+|---|---|
+| 作者 | Ping Li，中国科学院数学与系统科学研究院系统科学研究所，北京 100080；Jianming Xia，同院应用数学研究所；Jia-an Yan，同院应用数学研究所。姓名与单位只以 PDF 首页英文为准。严加安（Yan）的工作受国家自然科学基金 79790130 资助 |
+| 出处 | *Annals of Economics and Finance*，第 2 卷，期刊页 445–465。页码印在 PDF 页眉（`2, 445–465 (2001)`）；书目元数据未单列页码。期次未印在页眉上，书目与 URL 路径 `aef020209` 为 2001 年 11 月、第 2 期 |
+| DOI | 官方记录未见 DOI。原文 URL：<http://aeconf.com/Articles/Nov2001/aef020209.pdf>。首页印有 `1529-7373/2001`，是 ISSN 片段，不是 DOI |
+| 日期 | 2001 年 11 月（YAML 记该月 1 日；日未知） |
+| 页数 | 21（`pdfinfo`） |
+| 分类号 | JEL G11，G13 |
+
+不完全市场（incomplete market）里等价鞅测度（equivalent martingale measure）不唯一，终端财富的期望效用最大化（expected utility maximization）不能再写成「先在唯一鞅测度下造出或有要求权、再复制」。本文沿 Xia、Yan（2000a, 2000b）的鞅测度方法，把离散时间问题收成：对每一等价鞅测度按 Karatzas、Lehoczky、Shreve、Xu（1991）造一个候选终端财富；其中若有一个能被自融资（self-financing）策略复制，该策略就最优，而这个测度在相对熵（relative entropy）或 Hellinger–Kakutani 距离（Hellinger-Kakutani distance）下也最优。对数与负幂效用最小化的是历史测度相对鞅测度的熵或距离；指数效用与另一类负幂对偶把两个自变量对调。第 4 节在一只股票、收益跨期独立、利率为正常数的模型里把策略和测度都写成一期方程的解。第 3 节的一般准则基本是连续时间前作的离散转写，附录只证明特殊模型。
+
+## 问题与模型
+
+### 一般离散时间市场
+
+第 2 节把时间指标取为 \(\{0,1,\ldots,N\}\)。概率空间 \((\Omega,\mathcal{F},P)\) 上有递增的完备滤过 \((\mathcal{F}_n)_{0\le n\le N}\)，\(\mathcal{F}_N=\mathcal{F}\)，并令 \(\mathcal{F}_{-1}=\mathcal{F}_0=\{\varnothing,\Omega\}\)。\(P\) 是历史概率测度（historical probability measure）。
+
+经济中有一种无风险资产（债券）和 \(d\) 种风险资产（股票）。债券价格 \(S_n^0\) 严格正且可料（predictable）。第 \(i\) 种股票在 \(n\) 时的价格 \(S_n^i\) 严格正且 \(\mathcal{F}_n\)-可测。记 \(S_n=(S_n^1,\ldots,S_n^d)\)，贴现因子（discount factor）\(\beta_n=(S_n^0)^{-1}\)，贴现价格 \(\widetilde S_n=(\beta_n S_n^1,\ldots,\beta_n S_n^d)\)。
+
+交易策略是可料的 \(\mathbb{R}^{d+1}\) 值序列 \(\psi=(\psi_n)_{0\le n\le N}\)，\(\psi_n=(\varphi_n^0,\varphi_n)\)，\(\varphi_n=(\varphi_n^1,\ldots,\varphi_n^d)\)。\(\varphi_n^0\) 与 \(\varphi_n^i\) 分别是 \(n\) 时持有的债券单位数和股票 \(i\) 的股数。财富与贴现财富为
+
+\[
+V_n(\psi)=\varphi_n^0 S_n^0+\varphi_n\cdot S_n,
+\qquad
+\widetilde V_n(\psi)=\beta_n V_n(\psi)=\varphi_n^0+\varphi_n\cdot\widetilde S_n.
+\]
+
+自融资的定义是：在 \(n-1\) 报价出来之后，投资者把持仓从 \(\psi_{n-1}\) 调到 \(\psi_n\)，不注入也不抽走资金，
+
+\[
+\varphi_{n-1}^0 S_{n-1}^0+\varphi_{n-1}\cdot S_{n-1}
+=\varphi_n^0 S_{n-1}^0+\varphi_n\cdot S_{n-1},
+\qquad 1\le n\le N.
+\]
+
+它等价于贴现财富只由股票的贴现价格增量累积，
+
+\[
+\widetilde V_n(\psi)=V_0(\psi)+\sum_{k=1}^n \varphi_k\cdot\Delta\widetilde S_k,
+\qquad 1\le n\le N, \tag{1}
+\]
+
+也即 \(\Delta\widetilde V_n(\psi)=\varphi_n\cdot\Delta\widetilde S_n\)。因此，任意可料的股票持仓 \(\varphi\) 和任意初值常数 \(z\)，都有唯一的可料债券持仓 \((\varphi_n^0)\) 使 \((\varphi_n^0,\varphi_n)\) 自融资且 \(V_0=z\)。后文优化只选择股票持仓，债券用来配平。
+
+概率 \(Q\) 是等价鞅测度，若 \(Q\sim P\) 且各贴现价格 \((\widetilde S_n^i)\) 为 \(Q\)-鞅。全体等价鞅测度记为 \(\mathcal{P}\)。由 (1)，任一自融资策略的贴现财富对每个 \(Q\in\mathcal{P}\) 都是局部鞅（local martingale）。市场无套利（no arbitrage）当且仅当 \(\mathcal{P}\) 非空；正文直接假定 \(\mathcal{P}\neq\varnothing\)，从而排除套利。市场完备当且仅当 \(\mathcal{P}\) 是单点集，否则为不完全市场。这一段只引用「无套利等价于存在等价鞅测度、完备等价于该测度唯一」，不证明。
+
+### 效用与候选终端财富
+
+第 3.1 节声明设定与记号与 Xia、Yan（2000a, 2000b）相同，这里只录主要结论。效用 \(U:(D_U,\infty)\to\mathbb{R}\)，\(-\infty\le D_U<\infty\)，严格递增、严格凹、连续且连续可微，并满足
+
+\[
+U'(D_U)\mathrel{\widehat{=}}\lim_{x\downarrow D_U}U'(x)=\infty,
+\qquad
+U'(\infty)\mathrel{\widehat{=}}\lim_{x\to\infty}U'(x)=0.
+\]
+
+\(U'\) 的反函数 \(I:(0,\infty)\to(D_U,\infty)\) 连续、严格递减。凹性给出支撑线不等式
+
+\[
+U(I(y))\ge U(x)+y\bigl(I(y)-x\bigr),
+\qquad x>D_U,\ y>0. \tag{2}
+\]
+
+\(\Psi_s^z\) 是初值资本 \(z>0\) 的自融资策略全体。对 \(\psi\in\Psi_s^z\) 与 \(Q\in\mathcal{P}\)，\((\widetilde V_n(\psi))\) 是 \(Q\)-局部鞅。
+
+若 \(D_U>-\infty\)，可行类再限制为终端财富落在效用定义域内：
+
+\[
+\Psi_s^z(D_U)=\{\psi\in\Psi_s^z:V_N(\psi)>D_U\}.
+\]
+
+问题是在 \(\Psi_s^z(D_U)\) 上最大化终端财富的期望效用。正文把目标写成 \(E[U(V_T(\psi))]\)。
+
+勘注：时标是 \(0,\ldots,N\)，这里的 \(T\) 没有另行定义，应按 \(N\) 理解。
+
+达到最大的策略称为最优。正文说，最优策略的财富过程是唯一的（策略本身未必唯一），证明从略。
+
+对 \(Q\in\mathcal{P}\)，令 \(Z_n^Q=E[dQ/dP\mid\mathcal{F}_n]\)，这是严格正鞅。再令
+
+\[
+\mathcal{P}_n=\bigl\{Q\in\mathcal{P}:
+\bigl|E[\beta_n Z_n^Q I(y\beta_n Z_n^Q)]\bigr|<\infty,\ \forall y\in(0,\infty)\bigr\},
+\]
+
+并始终假定每个 \(\mathcal{P}_n\) 非空。沿 Karatzas、Lehoczky、Shreve、Xu（1991），定义
+
+\[
+\mathcal{X}_n^Q(y)=E\bigl[\beta_n Z_n^Q I(y\beta_n Z_n^Q)\bigr],\qquad 0<y<\infty.
+\]
+
+它把 \((0,\infty)\) 连续、严格递减地映到 \((D_U E^Q[\beta_n],\infty)\)，反函数记为 \(\mathcal{Y}_n^Q\)。候选终端财富（在第 \(n\) 步的版本）是
+
+\[
+\xi_n^Q(x)=I\bigl(\mathcal{Y}_n^Q(x)\,\beta_n Z_n^Q\bigr), \tag{3}
+\]
+
+其中 \(Q\in\mathcal{P}_n\)，\(x\in(D_U E^Q[\beta_n],\infty)\)。正文接着断言：对 \(\psi\in\Psi_s^z(D_U)\) 与 \(Q\in\mathcal{P}\)，\((\beta_n V_n(\psi))\) 是 \(Q\)-鞅（此处从局部鞅升为鞅，未写可积性）。把 (2) 用在 \(x=V_N(\psi)\)、\(y=\mathcal{Y}_N^Q(z)\beta_N Z_N^Q\) 上，再用这条鞅性质把线性项的期望消掉，就得到上界
+
+\[
+E\bigl[U(\xi_N^Q(z))\bigr]\ge E\bigl[U(V_N(\psi))\bigr],
+\qquad Q\in\mathcal{P}_N,\ \psi\in\Psi_s^z(D_U). \tag{4}
+\]
+
+因此，若存在 \(Q^\ast\in\mathcal{P}_N\) 和 \(\widehat\psi\in\Psi_s^z(D_U)\) 使 \(\xi_N^{Q^\ast}\) 在初值资本处等于 \(V_N(\widehat\psi)\)，则 \(\widehat\psi\) 最优。密度 \(Z_N^Q\) 由 \(\xi_N^Q\) 唯一决定，故这样的 \(Q^\ast\) 唯一。同一个 \(Q^\ast\) 还在下述意义下在 \(\mathcal{P}_N\) 中「最优」：它给出候选财富里最紧的效用上界，
+
+\[
+\text{(A)}\qquad
+E\bigl[U(\xi_N^{Q^\ast}(x))\bigr]
+\le
+E\bigl[U(\xi_N^Q(x))\bigr],
+\qquad\forall Q\in\mathcal{P}_N.
+\]
+
+勘注：可复制性那一句把自变量印成 \(x\)，策略类的初值却是 \(z\)；(4) 与第 4 节的验证用的都是与初值资本相同的那个自变量。下文陈述命题时把这个自变量写成 \(z\)。(A) 的方向是「最小的上界」，不是「把 \(E[U(\xi^Q)]\) 对 \(Q\) 求最大」。
+
+若 \(D_U=-\infty\)，改为平方可积子类。令
+
+\[
+\mathcal{P}'=\bigl\{Q\in\mathcal{P}:dQ/dP\in L^2(\Omega,\mathcal{F}_N,P)\bigr\},
+\]
+
+\[
+\widehat\Psi_s^z=\bigl\{\psi\in\Psi_s^z:\beta_n V_n(\psi)\in L^2(\Omega,\mathcal{F}_n,P),\ 0\le n\le N\bigr\},
+\]
+
+并假定 \(\mathcal{P}'\neq\varnothing\)。此时对 \(\psi\in\widehat\Psi_s^z\)、\(Q\in\mathcal{P}'\)，\((\beta_n V_n(\psi))\) 是 \(Q\)-鞅。用 \(\mathcal{P}_n'\) 代替 \(\mathcal{P}_n\)，用 \(\widehat\Psi_s^z\) 代替 \(\Psi_s^z(D_U)\)。若 \(Q^\ast\in\mathcal{P}_N'\) 且 \(\widehat\psi\in\widehat\Psi_s^z\) 满足 \(\xi_N^{Q^\ast}(z)=V_N(\widehat\psi)\)，则 \(\widehat\psi\) 在 \(\widehat\Psi_s^z\) 上最优，\(Q^\ast\) 在 \(\mathcal{P}_N'\) 上按 (A) 的意义最优。
+
+从第 3.2 节起，假定 \((S_n^0)\) 从而 \((\beta_n)\) 是确定性的。后文两类效用都用到这一点：贴现因子可以进出期望。
+
+### 一只股票、独立收益的特殊模型
+
+第 4.1 节把市场收到两种资产，并明确称为离散时间不完全市场。债券与股票满足：
+
+1. \(S_0^0=1\)，\(S_0\) 为正常数；
+2. \(S_n^0=S_{n-1}^0(1+r_n)\)，\(r_n\) 为正常数，\(n=1,\ldots,N\)；
+3. \(S_n=S_{n-1}(1+R_n)\)，\(R_n\) 为 \(\mathcal{F}_n\)-可测、与 \(\mathcal{F}_{n-1}\) 独立，且 \(R_n>-1\) 几乎必然。
+
+滤过取为收益本身生成的：\(\mathcal{F}_n=\sigma(R_1,\ldots,R_n)\)，\(\mathcal{F}_0=\{\varnothing,\Omega\}\)，\(\mathcal{F}_{-1}=\mathcal{F}_0\)。于是 \((R_n)\) 相互独立。对每个 \(n\) 存在常数 \(d_n,u_n\)，使得 \(d_n<r_n<u_n\)，\(P(d_n\le R_n\le u_n)=1\)，并且对任意 \(\varepsilon>0\)，
+
+\[
+P(R_n\ge d_n-\varepsilon)>0,
+\qquad
+P(R_n\le u_n-\varepsilon)>0.
+\]
+
+正文由此断定 \(R_n\) 的支撑是 \([d_n,u_n]\)，经济含义指向 Li、Yan（1999）。
+
+勘注：在 \(P(d_n\le R_n\le u_n)=1\) 已经写下之后，\(P(R_n\ge d_n-\varepsilon)>0\) 自动成立；\(P(R_n\le u_n-\varepsilon)>0\) 只说明质量没有全体落在 \((u_n-\varepsilon,u_n]\) 之外，推不出 \(u_n\) 是本质上确界，也推不出支撑充满整个区间。后文使用的有效部分是 \(d_n<r_n<u_n\) 以及财富保持为正的开区间；「支撑等于 \([d_n,u_n]\)」比所印的两条概率不等式强。若上端点不是本质上确界，第 4.3 节里 \(a\to-\infty\) 时 \(h_n(a)\to+\infty\) 也不再自动成立。
+
+由 2)、3) 得到封闭形式
+
+\[
+S_n^0=\prod_{k=1}^n(1+r_k),
+\qquad
+S_n=S_0\prod_{k=1}^n(1+R_k). \tag{8}
+\]
+
+贴现价格的增量只含超额收益：
+
+\[
+\Delta\widetilde S_n=\widetilde S_{n-1}\frac{R_n-r_n}{1+r_n}.
+\]
+
+自融资策略 \(\psi=\{\varphi^0,\varphi\}\) 的持仓比例定义为
+
+\[
+\pi_n^0=\frac{\varphi_n^0 S_{n-1}^0}{V_{n-1}},
+\qquad
+\pi_n=\frac{\varphi_n S_{n-1}}{V_{n-1}}.
+\]
+
+自融资使 \(\pi_n^0=1-\pi_n\)。\((\pi_n^0,\pi_n)\) 称为 \(n\) 时的投资组合（portfolio）。贴现财富的增量是 \(\Delta\widetilde V_n=\pi_n\widetilde V_{n-1}(R_n-r_n)/(1+r_n)\)，因而
+
+\[
+V_n=V_{n-1}\bigl[1+r_n+\pi_n(R_n-r_n)\bigr].
+\]
+
+当
+
+\[
+\pi_n\in\left(-\frac{1+r_n}{u_n-r_n},\ \frac{1+r_n}{r_n-d_n}\right)
+\]
+
+时，方括号对支撑上的每一个 \(R_n\) 都严格为正，财富路径严格为正。初值 \(z\)、比例过程 \(\pi\) 对应的财富记为 \(V_n^{z,\pi}\)，满足 \(\widetilde V_0^{z,\pi}=z\) 以及上面的增量方程，故
+
+\[
+V_n^{z,\pi}=z\prod_{k=1}^n\bigl[1+r_k+\pi_k(R_k-r_k)\bigr].
+\]
+
+贴现股价也可以写成超额收益的乘积，
+
+\[
+\widetilde S_n=S_0\prod_{k=1}^n\left(1+\frac{R_k-r_k}{1+r_k}\right). \tag{9}
+\]
+
+为刻画全体等价鞅测度，先写局部鞅的表示。设 \((M_n)\) 是局部鞅且 \(M_0=0\)。因为 \(M_n\) 关于 \(\sigma(R_1,\ldots,R_n)\) 可测，Doob 表示给出 \(n\) 元 Borel 函数 \(g_n\)，使
+
+\[
+M_n=g_n\left(\frac{R_1-r_1}{1+r_1},\ldots,\frac{R_n-r_n}{1+r_n}\right). \tag{10}
+\]
+
+由 \(E(\Delta M_n\mid\mathcal{F}_{n-1})=0\) 得
+
+\[
+M_n=\sum_{k=1}^n\left(
+g_k\left(\frac{R_1-r_1}{1+r_1},\ldots,\frac{R_k-r_k}{1+r_k}\right)
+-E\left[g_k(\cdots)\mid\mathcal{F}_{k-1}\right]
+\right). \tag{11}
+\]
+
+若 \(Q\sim P\)，密度过程（density process）\(Z_n=E[dQ/dP\mid\mathcal{F}_n]\) 是严格正鞅。令 \(M_n=\sum_{k=1}^n\Delta Z_k/Z_{k-1}\)，则 \(Z_n=\prod_{k=1}^n(1+\Delta M_k)\)。把 (10) 代入，与 \(g=(g_n)\) 相伴的密度是
+
+\begin{align}
+Z_g(n)
+&=\prod_{k=1}^n\Biggl(
+1+g_k\left(\frac{R_1-r_1}{1+r_1},\ldots,\frac{R_k-r_k}{1+r_k}\right) \nonumber\\
+&\qquad
+-E\left[g_k(\cdots)\mid\mathcal{F}_{k-1}\right]
+\Biggr). \tag{12}
+\end{align}
+
+\(Q\) 为等价鞅测度时，\(E^Q[R_n\mid\mathcal{F}_{n-1}]=r_n\)，也即 \(E[Z_g(n)(R_n-r_n)\mid\mathcal{F}_{n-1}]=0\)。用 (12) 把这一条件写成
+
+\begin{align}
+&E\Biggl[(R_n-r_n)\Biggl(
+1+g_n\left(\frac{R_1-r_1}{1+r_1},\ldots,\frac{R_n-r_n}{1+r_n}\right) \nonumber\\
+&\qquad
+-E\bigl[g_n(\cdots)\mid\mathcal{F}_{n-1}\bigr]
+\Biggr)\Biggm|\mathcal{F}_{n-1}\Biggr]=0. \tag{13}
+\end{align}
+
+记 \(\mathcal{G}\) 为所有这样的 \(g=(g_n)_{1\le n\le N}\)：每个 \(g_n\) 是 \(n\) 元 Borel 函数，且 \((Z_g(n))\) 是严格正鞅。\(g\) 对应的概率记为 \(Q_g\)，即 \(Z_g(n)=E[dQ_g/dP\mid\mathcal{F}_n]\)。候选财富 \(\xi_n^{Q_g}\) 简写为 \(\xi_n^g\)。
+
+这一模型的不完全性来自：每个日期只有一只股票，鞅条件 (13) 只约束 \(g_n\) 的一个条件矩，而 \(R_n\) 的支撑是一个区间，不是两点。\(g_n\) 仍有很大的选择余地，\(\mathcal{P}\) 一般不是单点。
+
+## 识别或主要命题
+
+本节没有统计识别。选择准则是：在自融资预算下最大化 \(E[U(V_N)]\)，并用「候选终端财富可复制」作为最优性的充分条件。一般效用只有这条充分条件；HARA 与对偶族再把最优测度翻译成熵或 Hellinger–Kakutani 距离的最小值。特殊模型里，最小值由一期代数方程的根实现。
+
+### 一般效用：可复制即最优
+
+对象是第 3.1 节的 \(U\)、初值 \(z>0\)，以及 \(\Psi_s^z(D_U)\)（当 \(D_U>-\infty\)）或 \(\widehat\Psi_s^z\)（当 \(D_U=-\infty\)）。假设是 \(U\) 的单调、严格凹与 Inada 条件，\(\mathcal{P}\neq\varnothing\)，并且相应的 \(\mathcal{P}_n\) 或 \(\mathcal{P}'\) 非空；\(D_U=-\infty\) 时还要求密度与贴现财富平方可积。
+
+结论分两层，都写在第 3.1 节，没有另编定理号。
+
+第一层是上界 (4)：任何一个等价鞅测度造出的 \(\xi_N^Q(z)\)，其期望效用都不低于可行策略的期望效用。理由是 (2) 的支撑线加上贴现财富在该测度下的鞅性质，线性项期望相消。因此最优值不会超过 \(\inf_{Q}E[U(\xi_N^Q(z))]\)。
+
+第二层是充分条件：若某个 \(Q^\ast\) 的 \(\xi_N^{Q^\ast}(z)\) 恰好等于某个可行自融资策略的终端财富，则该策略最优，\(Q^\ast\) 唯一，并且 \(Q^\ast\) 使 \(E[U(\xi_N^Q(z))]\) 在允许的鞅测度类上达到最小，即 (A)。\(D_U=-\infty\) 时把 \(\mathcal{P}_N\)、\(\Psi_s^z(D_U)\) 换成 \(\mathcal{P}_N'\)、\(\widehat\Psi_s^z\)，语句相同。
+
+正文没有证明这样的 \(Q^\ast\) 一定存在，也没有证明上界一定能被某个策略取到。第 4 节的工作就是在特殊模型里把这个 \(Q^\ast\) 和策略一并造出来。
+
+### HARA：距离与相对熵
+
+第 3.2 节考虑双曲绝对风险厌恶（hyperbolic absolute risk aversion, HARA）效用
+
+\[
+U_\gamma(x)=
+\begin{cases}
+\dfrac{1}{\gamma}(x^\gamma-1), & \gamma<0,\\[4pt]
+\log x, & \gamma=0.
+\end{cases}
+\]
+
+此时 \(D_U=0\)，\(I(x)=x^{1/(\gamma-1)}\)。因为 \(\delta\mathrel{\widehat{=}}\gamma/(\gamma-1)\in[0,1)\)，且 \(\gamma<0\) 时 \(E[Z^\delta]\le 1\)，正文断言 \(\mathcal{P}_n=\mathcal{P}\)。\(\gamma<0\) 时 \(1/\delta+1/\gamma=1\)。(3) 化成
+
+\[
+\xi_n^Q(x)=\frac{x\,(Z_n^Q)^{1/(\gamma-1)}}{\beta_n\,E[(Z_n^Q)^\delta]}. \tag{5}
+\]
+
+预算核验在 \(Q\) 下进行：\(E[Z_n^Q\cdot\beta_n\xi_n^Q(x)]=x\)，用的是 \(E[Z\cdot Z^{1/(\gamma-1)}]=E[Z^\delta]\)，不是 \(P\) 下的同次矩。
+
+把 (5) 代进 (A)，\(\gamma<0\) 与 \(\gamma=0\) 分别等价于
+
+\begin{align*}
+\text{(B)}\quad
+&E\bigl[(Z_N^{Q^\ast})^\delta\bigr]\ge E\bigl[(Z_N^Q)^\delta\bigr],
+&&\forall Q\in\mathcal{P},\\
+\text{(C)}\quad
+&E[\log Z_N^{Q^\ast}]\ge E[\log Z_N^Q],
+&&\forall Q\in\mathcal{P}.
+\end{align*}
+
+方向来自期望效用对矩的单调性。\(\gamma<0\) 时 \(1/\gamma<0\)，\(E[U_\gamma(\xi)]\) 随 \(E[Z^\delta]\) 增大而减小，所以上界最紧的测度把 \(E[Z^\delta]\) 最大化。对数情形 \(E[\log\xi]=\log(x/\beta_N)-E[\log Z]\)，上界最紧等价于把 \(E[\log Z]\) 最大化。
+
+定义 3.1 把这两件事写成距离。设 \(Q\ll P\)，\(\delta\in(0,1)\)。Hellinger 积分（Hellinger integral）与 \(\delta\) 阶 Hellinger–Kakutani 距离为
+
+\[
+H_\delta(Q,P)=E\left[\left(\frac{dQ}{dP}\right)^\delta\right]=E[(Z_N^Q)^\delta],
+\qquad
+d_\delta(Q,P)=2\bigl(1-H_\delta(Q,P)\bigr).
+\]
+
+正文称它们是「\(P\) 相对于 \(Q\)」的 \(\delta\) 阶积分与距离。相对熵定义为
+
+\[
+I_Q(P)=E_Q\left[\frac{dP}{dQ}\log\frac{dP}{dQ}\right]
+=-E_P\left[\log\frac{dQ}{dP}\right]=-E[\log Z_N^Q].
+\]
+
+两者一般都不对称：\(d_\delta(Q,P)\neq d_\delta(P,Q)\)，\(I_Q(P)\neq I_P(Q)\)。对称关系只到共轭阶：\(\delta\in(0,1)\) 时 \(d_\delta(Q,P)=d_{1-\delta}(P,Q)\)。
+
+第 3.2 节的结论（仍无单独定理号，由 3.1 的充分条件推出）：若 \(Q^\ast\in\mathcal{P}\) 与 \(\widehat\psi\in\Psi_s^z(D_U)\) 满足 \(\xi_N^{Q^\ast}(z)=V_N(\widehat\psi)\)，则 \(\widehat\psi\) 对 \(U_\gamma\)（\(\gamma\le 0\)）最优，并且
+
+- \(\gamma<0\) 时，\(d_\delta(Q^\ast,P)=\min_{Q\in\mathcal{P}}d_\delta(Q,P)\)，其中 \(1/\delta+1/\gamma=1\)，也即 \(\delta=\gamma/(\gamma-1)\)。这是在 \(\mathcal{P}\) 上最小化「历史测度相对于鞅测度」的距离，等价于 (B) 的最大 Hellinger 积分。
+- \(\gamma=0\) 时，\(I_{Q^\ast}(P)=\min_{Q\in\mathcal{P}}I_Q(P)\)。这是最小化历史测度相对于鞅测度的相对熵，等价于 (C)。它不是 \(I_P(Q)=E[Z\log Z]\) 的最小化；后者留到对偶效用。
+
+\(\delta=0\) 对应对数，定义 3.1 的 Hellinger 距离从 \(\delta\in(0,1)\) 才开始写，对数情形不再套 \(d_0\)。
+
+### 对偶效用
+
+第 3.3 节考虑
+
+\[
+W_\gamma(x)=
+\begin{cases}
+-(1-\gamma x)^{1/\gamma}, & \gamma<0,\\[4pt]
+-e^{-x}, & \gamma=0.
+\end{cases}
+\]
+
+因为 \(U_\gamma(-W_\gamma(x))=-x\)（\(\gamma\le 0\)），正文称 \(W_\gamma\) 是 \(U_\gamma\) 的对偶效用（dual utility function）。有效域与反函数为
+
+\[
+D_U=
+\begin{cases}
+1/\gamma, & \gamma<0,\\
+-\infty, & \gamma=0,
+\end{cases}
+\qquad
+I(x)=
+\begin{cases}
+\dfrac{1}{\gamma}\bigl(1-x^{\gamma/(1-\gamma)}\bigr), & \gamma<0,\\[6pt]
+-\log x, & \gamma=0.
+\end{cases}
+\]
+
+\(\gamma<0\) 时 \(\mathcal{P}_n=\mathcal{P}\)。\(\gamma=0\) 时，这一小节把 \(\mathcal{P}_N\) 改写成 \(\{Q\in\mathcal{P}:|I_P(Q)|<\infty\}\)。仍记 \(\delta=\gamma/(\gamma-1)\in[0,1)\)。为避免与 (3) 混淆，\(\gamma<0\) 时候选财富改记 \(\zeta_n^Q\)，\(\gamma=0\) 时改记 \(\eta_n^Q\)：
+
+\begin{align}
+\zeta_n^Q(x)
+&=\frac1\gamma\left(
+1-\frac{\beta_n-\gamma x}{\beta_n}
+\cdot
+\frac{(Z_n^Q)^{\gamma/(1-\gamma)}}{E[(Z_n^Q)^{1/(1-\gamma)}]}
+\right), \tag{6}\\[4pt]
+\eta_n^Q(x)
+&=\frac{x}{\beta_n}+E[Z_n^Q\log Z_n^Q]-\log Z_n^Q. \tag{7}
+\end{align}
+
+(6) 由 \(I(y)=(1/\gamma)(1-y^{\gamma/(1-\gamma)})\) 代入 (3) 并解出 \(\mathcal{Y}_n^Q(x)\) 得到；(7) 是 \(I(y)=-\log y\) 的同一计算。指数效用的候选财富等于「债券滚到的 \(x/\beta_n\)」加上熵项 \(E[Z\log Z]\)，再减去 \(\log Z\)。
+
+(A) 对 \(W_\gamma\) 等价于
+
+\begin{align*}
+\text{(D)}\quad
+&E\bigl[(Z_N^{Q^\ast})^{1/(1-\gamma)}\bigr]
+\ge
+E\bigl[(Z_N^Q)^{1/(1-\gamma)}\bigr],
+&&\gamma<0,\ \forall Q\in\mathcal{P},\\
+\text{(E)}\quad
+&E[Z_N^{Q^\ast}\log Z_N^{Q^\ast}]
+\le
+E[Z_N^Q\log Z_N^Q],
+&&\gamma=0,\ \forall Q\in\mathcal{P}_N.
+\end{align*}
+
+第 3.3 节的结论：若 \(Q_1^\ast\in\mathcal{P}\) 与 \(\widehat\psi_1\in\Psi_s^z(D_U)\) 满足 \(\zeta_N^{Q_1^\ast}(z)=V_N(\widehat\psi_1)\)，则 \(\widehat\psi_1\) 对 \(W_\gamma\)（\(\gamma<0\)）最优，并且
+
+\[
+d_\delta(P,Q_1^\ast)=\min_{Q\in\mathcal{P}}d_\delta(P,Q),
+\qquad \frac1\delta+\frac1\gamma=1.
+\]
+
+注意自变量顺序与第 3.2 节相反：这里最小化的是 \(d_\delta(P,Q)\)，即「鞅测度相对于历史测度」的距离。由定义 3.1 的共轭关系，\(d_\delta(P,Q)=d_{1-\delta}(Q,P)\)，所以它等于在阶 \(1-\delta\) 上最小化第 3.2 节的那种距离。这是后文把对偶问题还原到另一个 HARA 参数的原因。
+
+若 \(Q_2^\ast\in\mathcal{P}'\) 的相对熵 \(I_P(Q_2^\ast)\) 有限，且 \(\widehat\psi_2\in\widehat\Psi_s^z\) 满足候选财富等于 \(V_N(\widehat\psi_2)\)，则 \(\widehat\psi_2\) 对 \(W_0=-e^{-x}\) 最优，并且 \(I_P(Q_2^\ast)\) 是 \(Q\mapsto I_P(Q)\) 在 \(\mathcal{P}_N'\) 上的最小值。这里的熵是鞅测度相对于历史测度的熵 \(E[Z\log Z]\)，与对数效用的 \(I_Q(P)\) 方向相反，对应 (E)。
+
+勘注：该句把可复制的对象印成 \(\xi_N^{Q_2^\ast}(z)\)。按本小节的记号，指数效用的候选财富是 \(\eta_N\)，不是 \(\xi_N\)。同页先说最小值取在 \(\mathcal{P}_N'\) 上，随即的公式又写成 \(\min_{Q\in\mathcal{P}}\)。\(I_P(Q)\) 可以是 \(+\infty\)；只有把无穷熵的测度排除之后，两个量词才给出同一个最小值。
+
+### 等价鞅测度的函数表示
+
+定理 4.1。在第 4.1 节的两资产模型中，概率 \(Q\) 是等价鞅测度，当且仅当 \(Q=Q_g\) 对某个满足 (13) 的 \(g\in\mathcal{G}\) 成立。
+
+假设是第 4.1 节的价格、独立收益和 \(Z_g\) 为严格正鞅。对象是与 \(P\) 等价的概率，不是效用。结论是：等价鞅测度与「使贴现股价为鞅」的密度因子 \(g\) 一一对应，约束就是每个日期的条件超额收益在 \(Q_g\) 下为零。(13) 只是 \(E^Q[R_n\mid\mathcal{F}_{n-1}]=r_n\) 在表示 (12) 下的写法。证明是第 4.1 节的推导本身：任意等价密度都能写成 (12)，鞅性质推出 (13)；反过来，(13) 推出贴现股价的增量在 \(Q_g\) 下条件期望为零，而股价为正、时间有限，故 \((\widetilde S_n)\) 是 \(Q_g\)-鞅。定理不给出 \(\mathcal{G}\) 的参数维数，只给表示。
+
+### 负幂与对数：一期方程和最优比例
+
+引理 4.1。设 \(F_n\) 是 \(R_n\) 的分布函数，\(\int|x|F_n(dx)<\infty\)，\(\gamma\le 0\)。定义
+
+\[
+f_n(a)=\int\frac{x-r_n}{\bigl(1+r_n+a(x-r_n)\bigr)^{1-\gamma}}\,F_n(dx), \tag{14}
+\]
+
+积分对
+
+\[
+a\in\left(-\frac{1+r_n}{u_n-r_n},\ \frac{1+r_n}{r_n-d_n}\right)
+\]
+
+有定义。若 \(E[R_n]=r_n\)，则 \(f_n(a)=0\) 的唯一解是 \(\pi_n^\ast=0\)。否则，该方程在上述开区间内有唯一解 \(\pi_n^\ast\)，当且仅当
+
+\[
+\lim_{a\downarrow -(1+r_n)/(u_n-r_n)}f_n(a)>0,
+\qquad
+\lim_{a\uparrow (1+r_n)/(r_n-d_n)}f_n(a)<0. \tag{15}
+\]
+
+对象是一期收益 \(R_n\) 的分布，不是整条策略。证明在附录。开区间内 \(1+r_n+a(x-r_n)>0\)，故被积函数有定义。对固定的 \(x\in[d_n,u_n]\)，\(a\) 增加时 \((x-r_n)(1+r_n+a(x-r_n))^{\gamma-1}\) 严格下降：两端的差在附录里直接写成负的，等价地，对 \(a\) 求导得到 \((x-r_n)^2(\gamma-1)(1+r_n+a(x-r_n))^{\gamma-2}\)，而 \(\gamma-1<0\)。因此 \(f_n\) 在开区间上严格递减，再用单调收敛得到连续性。严格递减的连续函数有唯一零点，当且仅当左端极限为正、右端极限为负。\(E[R_n]=r_n\) 时 \(f_n(0)=0\)，零点就是 0，不必再查 (15)。
+
+下文假定 (15) 成立（\(E[R_n]=r_n\) 的情形 \(\pi_n^\ast=0\) 已经在区间内），\(\pi^\ast=(\pi_n^\ast)\) 是这些唯一根，\(V_n^{z,\pi^\ast}=z\prod_{k=1}^n[1+r_k+\pi_k^\ast(R_k-r_k)]\)。
+
+定理 4.2。设
+
+\[
+g_n^\ast(x_1,\ldots,x_n)
+=\frac{(1+\pi_n^\ast x_n)^{\gamma-1}}{E[(1+\pi_n^\ast x_n)^{\gamma-1}]},
+\qquad 1\le n\le N.
+\]
+
+则 \(g^\ast\in\mathcal{G}\)，\(Q_{g^\ast}\in\mathcal{P}\)，并且对 \(U_\gamma\)（\(\gamma\le 0\)）有 \(\xi_N^{g^\ast}(z)=V_N^{z,\pi^\ast}\)。
+
+假设是引理 4.1 的可积性与 (15)（或 \(E[R_n]=r_n\)）。对象是整条比例策略 \(\pi^\ast\) 和由它定义的测度 \(Q_{g^\ast}\)。结论有三步，附录逐一验证。
+
+第一步，密度是独立因子的乘积。因为 \(R_n\) 与 \(\mathcal{F}_{n-1}\) 独立，\(g_n^\ast\) 又只依赖当期的标准化超额收益 \(x_n=(R_n-r_n)/(1+r_n)\)，条件期望退化为无条件期望。分母把这个期望归一成 1，于是 (12) 里的因子就是 \(g_n^\ast\) 本身：
+
+\[
+Z_{g^\ast}(n)
+=\prod_{k=1}^n
+\frac{\bigl(1+r_k+\pi_k^\ast(R_k-r_k)\bigr)^{\gamma-1}}
+{E\bigl[(1+r_k+\pi_k^\ast(R_k-r_k))^{\gamma-1}\bigr]}.
+\]
+
+\(\pi_k^\ast\) 落在引理 4.1 的开区间内，所以每一项 \(1+r_k+\pi_k^\ast(R_k-r_k)>0\)，\(Z_{g^\ast}\) 严格正；每一因子的条件期望为 1，故 \(Z_{g^\ast}\) 是鞅，\(g^\ast\in\mathcal{G}\)。
+
+第二步，\(f_n(\pi_n^\ast)=0\) 就是
+
+\[
+E\bigl[(R_n-r_n)\bigl(1+r_n+\pi_n^\ast(R_n-r_n)\bigr)^{\gamma-1}\bigr]=0,
+\]
+
+即 (13) 对 \(g^\ast\) 成立。定理 4.1 给出 \(Q_{g^\ast}\in\mathcal{P}\)。从而 \((\widetilde V_n^{z,\pi^\ast})\) 是 \(Q_{g^\ast}\)-鞅，\(E[Z_{g^\ast}(n)\beta_n V_n^{z,\pi^\ast}]=z\)。
+
+第三步，把乘积形式代进 (5)。\(\delta=\gamma/(\gamma-1)\) 使 \(Z^\delta\) 的期望与 \(Z^{1/(\gamma-1)}\) 的分子逐期相消，剩下的恰好是财富乘积：
+
+\[
+\xi_n^{g^\ast}(z)=V_n^{z,\pi^\ast},
+\qquad n=1,\ldots,N,
+\]
+
+特别地 \(\xi_N^{g^\ast}(z)=V_N^{z,\pi^\ast}\)。
+
+由定理 4.2 与第 3.2 节：比例 \(\pi^\ast\) 对应的自融资策略对 \(U_\gamma\)（\(\gamma\le 0\)）最优，\(Q_{g^\ast}\) 就是相伴的最优鞅测度。\(\gamma<0\) 时它在 \(\mathcal{P}\) 上最小化 \(d_\delta(Q,P)\)，\(1/\delta+1/\gamma=1\)；\(\gamma=0\) 时它在 \(\mathcal{P}\) 上最小化 \(I_Q(P)\)。
+
+比例 \(\pi_n^\ast\) 只依赖 \(R_n\) 的分布、\(r_n\) 和 \(\gamma\)，不依赖初值 \(z\)、已实现财富和其他日期的分布。这是幂效用、对数效用在独立收益下的短视性：每期用同一个财富比例，终端财富是各期总收益的乘积。\(E[R_n]=r_n\) 时 \(\pi_n^\ast=0\)，该期不持有股票。\(\gamma=0\) 时一期条件是
+
+\[
+\int\frac{x-r_n}{1+r_n+a(x-r_n)}\,F_n(dx)=0,
+\]
+
+即对数效用下超额收益以边际财富为权重的期望为零。
+
+### 对偶族的显式策略
+
+第 4.3 节对 \(W_{\gamma'}\)（\(\gamma'\le 0\)）构造最优策略。先设 \(\gamma'<0\)，于是 \(D_U=1/\gamma'\)。令 \(\delta'=\gamma'/(\gamma'-1)\)。
+
+勘注：该行印成 \(1/\delta'+1/\gamma'=0\)。共轭关系应是 \(1/\delta'+1/\gamma'=1\)。下一行对变换后的参数正确印出 \(1/\delta+1/\gamma=1\)，并且 \(\delta=1-\delta'\) 只有在后者下才成立。下文按 \(1/\delta'+1/\gamma'=1\) 阅读。
+
+令 \(\gamma=1/\gamma'\)。则 \(\gamma<0\)，\(1/\delta+1/\gamma=1\) 时 \(\delta=\gamma/(\gamma-1)=1-\delta'\)。选取这个 \(\gamma\)，是为了使 \(U_\gamma\) 的密度幂 \(1/(\gamma-1)\) 等于 \(W_{\gamma'}\) 在 (6) 里的幂 \(\gamma'/(1-\gamma')\)。再由 \(d_{\delta'}(P,Q)=d_\delta(Q,P)\)，最小化对偶距离 \(d_{\delta'}(P,Q)\) 与最小化 \(U_\gamma\) 的距离 \(d_\delta(Q,P)\) 是同一件事。因此对偶问题直接调用定理 4.2 在参数 \(\gamma=1/\gamma'\) 下已经造好的 \(g^\ast\) 和 \(V^{z,\pi^\ast}\)，不必重新解一期方程。
+
+在定理 4.2 的条件下，
+
+\[
+\frac{(Z_{g^\ast}(n))^{\gamma'/(1-\gamma')}}{E[(Z_{g^\ast}(n))^{1/(1-\gamma')}]}
+=\frac{\beta_n V_n^{z,\pi^\ast}}{z},
+\]
+
+代进 (6) 得到
+
+\[
+\zeta_n^{g^\ast}(z)
+=\frac1{\gamma'}+\left(1-\frac{\beta_n}{\gamma' z}\right)V_n^{z,\pi^\ast}.
+\]
+
+策略的构造如下。设 \(\psi=(\varphi^0,\varphi)\) 是比例 \(\pi^\ast\) 对应的自融资策略，令
+
+\begin{align*}
+\widehat\varphi_n^0
+&=\left(1-\frac{\beta_N}{\gamma' z}\right)\varphi_n^0+\frac{\beta_N}{\gamma'},\\
+\widehat\varphi_n
+&=\left(1-\frac{\beta_N}{\gamma' z}\right)\varphi_n.
+\end{align*}
+
+也即：把 \(\psi\) 的股数乘以常数 \(1-\beta_N/(\gamma' z)\)，再在债券上加 \(\beta_N/\gamma'\) 单位。常数倍的自融资策略仍自融资；债券持仓加常数不改变贴现财富的增量。贴现财富为
+
+\[
+\widetilde V_n(\widehat\psi)
+=\frac{\beta_N}{\gamma'}
++\beta_n\left(1-\frac{\beta_N}{\gamma' z}\right)V_n^{z,\pi^\ast}.
+\]
+
+终端财富
+
+\[
+V_N(\widehat\psi)
+=\frac1{\gamma'}+\left(1-\frac{\beta_N}{\gamma' z}\right)V_N^{z,\pi^\ast}
+=\zeta_N^{g^\ast}(z).
+\]
+
+因为 \(\gamma'<0\)，系数 \(1-\beta_N/(\gamma' z)>1\)，又 \(V_N^{z,\pi^\ast}>0\)，所以 \(V_N(\widehat\psi)>1/\gamma'=D_U\)，\(\widehat\psi\in\Psi_s^z(D_U)\)。第 3.3 节的充分条件给出：\(\widehat\psi\) 对 \(W_{\gamma'}(x)=-(1-\gamma' x)^{1/\gamma'}\) 最优，且 \(Q_{g^\ast}\) 在 \(\mathcal{P}\) 上最小化 \(d_{\delta'}(P,Q)\)。
+
+这里的最优测度与参数 \(\gamma=1/\gamma'\) 的 HARA 问题是同一个 \(Q_{g^\ast}\)，最优财富却不是 \(V^{z,\pi^\ast}\) 本身，而是它的仿射变换：一笔确定性的债券头寸，加上按常数缩放后的幂效用财富。缩放系数依赖终期贴现因子 \(\beta_N\) 和初值 \(z\)，不再是与财富成比例的短视头寸。
+
+指数效用 \(W_0(x)=-e^{-x}\) 不能再靠缩放幂效用策略得到，因为 \(D_U=-\infty\)，候选财富是 (7) 而不是幂次。一期方程也换成指数矩。
+
+引理 4.2。设 \(\int|x|F_n(dx)<\infty\)，
+
+\[
+h_n(a)=\int(x-r_n)\exp\left(-a\frac{x-r_n}{1+r_n}\right)F_n(dx),
+\qquad 1\le n\le N. \tag{16}
+\]
+
+则存在 \(b_n\in[-\infty,0]\)，使 \(a\le b_n\) 时 \(h_n(a)=+\infty\)，\(a>b_n\) 时 \(h_n(a)\) 有限。并且 \(h_n(a)=0\) 在 \((b_n,\infty)\) 内有唯一解 \(\widehat\pi_n\)，当且仅当 \(\lim_{a\downarrow b_n}h_n(a)>0\)。
+
+证明在附录。\(|(x-r)/(1+r)|\le 1\) 的部分在任何有限 \(a\) 下可积。尾部 \(|(x-r)/(1+r)|>1\) 决定某个 \(b_n\le 0\)：\(a\) 足够负时指数权重打在右尾上，积分可以变成 \(+\infty\)。在 \((b_n,\infty)\) 上，\(a\) 增加使被积函数变小，\(h_n\) 严格递减且连续。\(a\to+\infty\) 时，\(\{x\ge r_n\}\) 上的积分趋于 0，\(\{x<r_n\}\) 上 \((x-r_n)\) 为负而指数趋于 \(+\infty\)，故 \(h_n(a)\to-\infty\)。严格递减、连续、右端趋于 \(-\infty\) 的函数有唯一零点，当且仅当左端极限为正。
+
+在第 4.1 节的模型里 \(R_n\) 几乎必然落在有界区间 \([d_n,u_n]\)，(16) 对一切实数 \(a\) 有限，因此 \(b_n=-\infty\)。此时条件变成 \(\lim_{a\to-\infty}h_n(a)>0\)。右尾若能达到某个严格大于 \(r_n\) 的点并且该点有正概率，这个极限是 \(+\infty\)。这正是勘注里说的：所印的支撑不等式没有保证上端点被取到，所以引理 4.2 的极限条件在第 4.1 节的字面假设下并不自动成立。下文与正文一样，假定该极限为正。
+
+于是 \(h_n(\widehat\pi_n)=0\) 有唯一解 \(\widehat\pi_n\in(b_n,\infty)\)。对每个固定的 \(n\)，定义股数
+
+\[
+\varphi_k^n=\frac{\beta_n\widehat\pi_k}{\beta_{k-1}S_{k-1}},
+\qquad k=1,\ldots,n,
+\]
+
+\(\psi^n\) 是以这些股数配平、初值为 \(z\) 的自融资策略。其贴现财富为
+
+\[
+\widetilde V_n(\psi^n)
+=z+\beta_n\sum_{k=1}^n\widehat\pi_k\frac{R_k-r_k}{1+r_k},
+\]
+
+未贴现财富为
+
+\[
+V_n(\psi^n)
+=\frac{z}{\beta_n}+\sum_{k=1}^n\widehat\pi_k\frac{R_k-r_k}{1+r_k}.
+\]
+
+\(\widehat\pi_k\) 不是财富比例。它是绝对敞口：日期 \(k\) 的股票盈亏若之后一直留在债券里滚到日期 \(n\)，终期现金增量恰好是 \(\widehat\pi_k(R_k-r_k)/(1+r_k)\)。股数公式里的 \(\beta_n/\beta_{k-1}\) 负责把这一现金增量从 \(k\) 折到 \(n\)；初值 \(z\) 则全部由债券滚成 \(z/\beta_n=zS_n^0\)。所以 \(\psi^n\) 依赖终点 \(n\)。效用问题只用 \(n=N\) 的那一条。
+
+定理 4.3。设
+
+\[
+\widehat g_n(x_1,\ldots,x_n)
+=\frac{\exp(-\widehat\pi_n x_n)}{E[\exp(-\widehat\pi_n x_n)]},
+\qquad 1\le n\le N.
+\]
+
+则 \(\widehat g\in\mathcal{G}\)，\(Q_{\widehat g}\in\mathcal{P}'\)，\(\psi^N\in\widehat\Psi_s^z\)，并且对 \(W_0(x)=-e^{-x}\) 有 \(\eta_N^{\widehat g}(z)=V_N(\psi^N)\)。
+
+假设是引理 4.2 的极限条件，从而每个 \(\widehat\pi_n\) 存在。对象是绝对敞口 \((\widehat\pi_n)\)、策略 \(\psi^N\) 和测度 \(Q_{\widehat g}\)。附录的证明与定理 4.2 平行，计算换成对数。
+
+独立性使
+
+\[
+Z_{\widehat g}(n)
+=\prod_{k=1}^n
+\frac{\exp\bigl(-\widehat\pi_k(R_k-r_k)/(1+r_k)\bigr)}
+{E\bigl[\exp\bigl(-\widehat\pi_k(R_k-r_k)/(1+r_k)\bigr)\bigr]}.
+\]
+
+因子严格正、条件期望为 1，故 \(\widehat g\in\mathcal{G}\)。\(R_k\) 有界且 \(\widehat\pi_k\) 有限时 \(Z_{\widehat g}(N)\) 平方可积，所以 \(Q_{\widehat g}\in\mathcal{P}'\)。\(h_n(\widehat\pi_n)=0\) 即
+
+\[
+E\left[(R_n-r_n)\exp\left(-\widehat\pi_n\frac{R_n-r_n}{1+r_n}\right)\right]=0,
+\]
+
+(13) 成立，定理 4.1 给出 \(Q_{\widehat g}\) 是等价鞅测度。于是 \(E[Z_{\widehat g}(n)\beta_n V_n(\psi^n)]=z\)。把 \(V_n=z/\beta_n+\sum\widehat\pi_k(R_k-r_k)/(1+r_k)\) 代进去，交叉项消失：
+
+\[
+E\left[Z_{\widehat g}(n)\sum_{k=1}^n\widehat\pi_k\frac{R_k-r_k}{1+r_k}\right]=0.
+\]
+
+再展开 \(E[Z\log Z]\)。\(\log Z\) 等于 \(\sum\bigl(-\widehat\pi_k(R_k-r_k)/(1+r_k)-\log E[\exp(\cdots)]\bigr)\)，于是
+
+\[
+E[Z_{\widehat g}(n)\log Z_{\widehat g}(n)]
++\log\prod_{k=1}^n E\left[\exp\left(-\widehat\pi_k\frac{R_k-r_k}{1+r_k}\right)\right]
+=0.
+\]
+
+代回 (7)，熵项与 \(-\log Z\) 里的对数正态化常数相消，只留下债券滚存和绝对盈亏：
+
+\[
+\eta_n^{\widehat g}(z)=V_n(\psi^n),
+\qquad n=1,\ldots,N.
+\]
+
+特别地 \(\eta_N^{\widehat g}(z)=V_N(\psi^N)\)，且 \(\psi^N\in\widehat\Psi_s^z\)。
+
+由定理 4.3 与第 3.3 节：\(\psi^N\) 对 \(-e^{-x}\) 最优，\(Q_{\widehat g}\) 在 \(\mathcal{P}_N'\) 上最小化 \(I_P(Q)\)。\(\widehat\pi_n\) 只依赖 \(R_n\) 的分布和 \(r_n\)，不依赖 \(z\) 与其他日期；这是指数效用绝对风险容忍度为常数时的短视性。和 HARA 不同，进财富方程的是绝对盈亏，不是财富比例。
+
+### 结论一节没有新命题
+
+第 5 节重述引言的分工，没有新的定理。完备市场用 Karatzas、Lehoczky、Shreve（1987）与 Karatzas、Lehoczky、Shreve、Xu（1991）的复制方法；扩散型不完全市场在股票个数小于布朗运动维数时，可以用虚拟股票把市场完备化，并让这些虚拟股票在最优组合里的头寸为零。一般无穷维模型上虚拟完备化不再适用。连续时间的替代是 Xia、Yan（2000a, 2000b）的鞅测度方法，几何 Lévy 模型有显式结果。本文是该方法的离散时间版本：候选随机变量沿 Karatzas、Lehoczky、Shreve、Xu（1991）构造；可复制则策略最优，测度在相应的熵或 Hellinger–Kakutani 距离下最优。对数对应最小相对熵，\(\frac1\gamma(x^\gamma-1)\)（\(\gamma<0\)）对应阶为 \(\gamma/(\gamma-1)\) 的最小 Hellinger–Kakutani 距离；\(-e^{-x}\) 与 \(-(1-\gamma x)^{1/\gamma}\)（\(\gamma<0\)）对应对偶形式，即把距离或熵的两个测度自变量对调。作者把特殊模型里两类效用的显式策略和显式测度称为本文的主要特点。
+
+## 估计与经验
+
+本文没有估计量、数据或数值表，也没有选定 \(F_n\) 后把 \(\pi_n^\ast\) 或 \(\widehat\pi_n\) 算成数字的算例。引理 4.1 与引理 4.2 的根停留在「\(f_n(a)=0\)」「\(h_n(a)=0\)」这一层。最优财富只以乘积 \(V_n^{z,\pi^\ast}\) 或和式 \(V_n(\psi^n)\) 写出。因此没有可以核对的样本期、样本量或表中数量。
+
+## 文献谱系
+
+正文实际点名的前作不多。其余条目在参考文献里，证明没有调用。下面按它们在本文论证中的位置来写，不把未引用的文献说成引理的来源。
+
+复制与虚拟完备化是问题的对照，不是本文的构造。Karatzas、Lehoczky、Shreve（1987）在完备市场、有限时域上用复制解决「小投资者」的最优投资与消费；引言用它说明完备时效用最大化已经清楚，本文没有消费，只留下终端效用和「可复制则最优」这一句。Karatzas、Lehoczky、Shreve、Xu（1991）有两处角色：一是扩散不完全市场（\(m\) 只股票、\(d\) 维布朗运动，\(m<d\)）的虚拟完备化（fictitious completion），第 1 节与第 5 节都说这一方法到无穷维模型就停止适用；二是候选财富 \(I(y\beta Z)\) 的构造，第 3.1 节明确说 \(\xi_n^Q\) 沿他们的想法定义，(4) 与 (A) 是这一构造加上凹性支撑线。Karatzas（1989）只出现在参考文献（该条刊名信息在书目里是完整的，作者姓的排印见下），正文没有单独使用。
+
+鞅测度方法的直接前作是作者自己的连续时间预印本。Xia、Yan（2000a）提出用鞅测度解不完全市场的期望效用最大化，并称该方法把计价单位组合（numeraire portfolio）与 Esscher 变换（Esscher transform）统一进或有要求权定价；Xia、Yan（2000b）讨论经由 Esscher 变换造出的鞅测度与效用最大化的关系。本文第 1 节写明：离散时间做的是同一问题，一般准则从那里转录，显式结果则换到第 4 节的独立收益模型，而不是几何 Lévy 过程。这两篇在本文写作时都还是预印本。
+
+计价单位与 Esscher 这一支被 Xia、Yan 点到，但本文正文没有按姓名引用，只在书目中出现。Long（1990）提出计价单位组合。Bajeux、Portait（1995b）用计价单位组合给不完全市场中的或有要求权定价；书目把姓印成 Bajieux，年份写成 1995b，没有 1995a。Gerber、Shiu（1994）是 Esscher 变换定价的精算文献。Chan（1999）处理 Lévy 驱动股票上的或有要求权定价，对应 Xia、Yan 在连续时间几何 Lévy 模型中的那一部分，不进入本文的离散证明。Bühlmann、Delbaen、Embrechts、Shiryaev 的预印本讨论离散金融市场中的 Esscher 变换；书目标题排印残缺，正文未引。它们的角色是第 1 节那句「统一计价单位方法与 Esscher 变换」背后的文献，不是定理 4.1–4.3 的步骤。
+
+离散时间上被正文拿来对照的是 Schäl 与 Li、Yan。Schäl（2000a）也讨论鞅测度与组合优化的关系，但效用是 \(0\le\gamma<1\) 的 \(U_\gamma\)，与本文的 \(\gamma\le 0\) 接在对数的两侧、并不重叠；本文不采用其证明，只说明效用范围不同。Schäl（2000b）讨论套利与效用最大化，效用定义在正半轴上；本文从 \(\mathcal{P}\neq\varnothing\) 出发，不从效用反推无套利，该文同样只作对照。Li、Yan（1999）是离散时间增长最优组合的预印本，第 4.1 节用它解释 \(d_n<r_n<u_n\) 这一类条件的经济含义；对数效用在本文中的最优比例，与增长最优的一期条件是同一方程，但正文没有把定理 4.2 的 \(\gamma=0\) 情形称为增长最优组合。
+
+书目中还有一批正文未引的技术或教材来源，不能写成证明依赖。He、Li、Xia（1999）是有限离散时间市场的综述，与第 2 节的模型语言接近，正文没有引用。Elliott、Madan（1998）讨论离散时间等价鞅测度的一种选取，本文的选取准则是效用可复制性，不是该文的构造。Davis（1997）是不完全市场中的期权定价，属于效用定价的邻近文献，未进入论证。Musiela、Rutkowski（1997）是鞅方法教材，书目把第二作者印成 Rutkowsky。Yan（1998）有两份讲义，一份是期权定价的鞅方法，一份是测度论；Yan、Zhang、Zhang（2000）是本刊上跳跃扩散或 Lévy 驱动市场的增长最优组合，与对数效用、相对熵的连续时间同伴结果相邻，本文的证明没有调用它。
+
+书目排印另有几处：Karatzas（1989）那一条以 “Kar1” 起行；Bühlmann 等的标题从 “essch transforms” 中间印起；Yan（1998）讲义标题中的 martingale 印成 “maritngale”。这些不影响正文公式。
+
+## 明确不覆盖
+
+本文不处理中间消费，目标只是终端财富。也没有卖空限制、借贷限制或交易费用。财富可以越过零，只要还落在 \(U\) 的定义域里：HARA 要求财富为正，\(W_{\gamma'}\)（\(\gamma'<0\)）要求财富高于 \(1/\gamma'\)，指数效用在平方可积类里允许财富任意负。
+
+\(\gamma\in(0,1)\) 的幂效用不在 \(U_\gamma\) 的定义里。这一段恰好是 Schäl（2000a）覆盖而本文不覆盖的指数范围。相对风险厌恶系数正文没有写。
+
+第 3 节不是存在性定理。最优策略的充分条件是「某个鞅测度的候选财富可复制」。一般滤过、\(d\) 只股票时，正文既不证明这样的测度存在，也不给出 \(\varphi\) 的方程。\(D_U>-\infty\) 时从局部鞅升到鞅的可积性被写成 “easy to show”，没有列出条件。
+
+显式解只属于第 4 节的特殊模型：一种债券、一只股票、利率为确定的正常数、收益相互独立且有界、滤过由收益生成。多股票、收益有时间相依、利率随机、支撑无界，都不在定理 4.2 与定理 4.3 内。收益若不是跨期独立，\(g_n^\ast\) 不能只依赖当期超额收益，乘积密度的消元也不再成立。
+
+本文不给不可复制或有要求权的定价公式。最优测度被说成在熵或距离意义下「最优」，但没有证明它就是 Xia、Yan 意义下的定价测度在离散时间的全部性质，也没有比较最小鞅测度、方差最优测度与 \(Q_{g^\ast}\)、\(Q_{\widehat g}\) 是否重合。
+
+无套利只作为 \(\mathcal{P}\neq\varnothing\) 的假设。特殊模型里 \(d_n<r_n<u_n\) 是一期无套利的常见原始条件，但正文没有从它证明 \(\mathcal{P}\) 非空；非空性来自定理 4.2 或定理 4.3 的构造，而构造又依赖 (15) 或引理 4.2 的极限条件。这些极限失败时，本文没有替代的最优策略。
+
+没有均衡、没有生产、没有多个投资者。连续时间的证明全部留在 Xia、Yan（2000a, 2000b），几何 Lévy 模型的显式解也不在本文重做。
+
+## 阅读路径
+
+先读第 2 节到自融资等价式 (1) 和「无套利当且仅当 \(\mathcal{P}\) 非空」。第 3.1 节只需抓住 (3)、(4) 和充分条件：候选财富 \(\xi_N^Q(z)\) 若可复制，则策略最优且该 \(Q\) 使上界最紧。Inada 条件与反函数 \(I\) 是这一段的全部分析工具。
+
+第 3.2 节与第 3.3 节可以对照着读。(B)、(C) 是负幂和对数；(D)、(E) 是对偶负幂和指数。相对熵的两个方向 \(I_Q(P)\) 与 \(I_P(Q)\)，以及 \(d_\delta(Q,P)\) 与 \(d_\delta(P,Q)\)，是后文「对偶形式」一词的全部含义。定义 3.1 的关系 \(d_\delta(Q,P)=d_{1-\delta}(P,Q)\) 要留到第 4.3 节解释为什么 \(\gamma=1/\gamma'\)。
+
+第 4 节可以不经过一般 \(\mathcal{X}_n^Q\) 的反函数细节，直接从定理 4.1 的约束 (13) 进入。定理 4.2 是 HARA 的主要结果，引理 4.1 只负责 \(\pi_n^\ast\) 唯一。第 4.3 节前半没有新的一期方程，最优测度仍是定理 4.2 的 \(Q_{g^\ast}\)，新的只是股数的仿射变换。指数效用才需要引理 4.2 与定理 4.3；\(\widehat\pi_n\) 是绝对敞口，不要和 \(\pi_n^\ast\) 一样读成比例。
+
+附录按引理 4.1、定理 4.2、引理 4.2、定理 4.3 的顺序自足。定理 4.2 的证明是乘积密度的代数消元；定理 4.3 的长计算是在验证 \(E[Z\log Z]=-\log\prod E[\exp(\cdot)]\)，从而 (7) 等于财富和式。第 5 节可以不读。
+
+预备知识是离散时间条件期望、有限时域上的正鞅，以及严格凹函数的支撑线。不必预先掌握 Esscher 变换或计价单位组合；它们只出现在第 1 节对 Xia、Yan 的转述里。
+
+## 术语对照
+
+| 中文 | English | 备注 |
+|---|---|---|
+| 等价鞅测度 | equivalent martingale measure | 全体记为 \(\mathcal{P}\)；贴现价格为鞅且与 \(P\) 等价 |
+| 不完全市场 | incomplete market | \(\mathcal{P}\) 不是单点集 |
+| 自融资 | self-financing | 调仓不带来资金进出；等价于 (1) |
+| 或有要求权 | contingent claim | 引言中的复制对象；本文不另给定价公式 |
+| 复制方法 | replication method | Karatzas 等在完备市场上的路线 |
+| 虚拟完备化 | fictitious completion | Karatzas、Lehoczky、Shreve、Xu（1991）加入虚拟股票 |
+| 计价单位组合 | numeraire portfolio | 仅作为 Xia、Yan（2000a）所统一的对象出现 |
+| Esscher 变换 | Esscher transform | 同上；本文未构造 Esscher 参数 |
+| 历史概率测度 | historical probability measure | 正文的 \(P\) |
+| 贴现因子 | discount factor | \(\beta_n=(S_n^0)^{-1}\) |
+| 双曲绝对风险厌恶 | hyperbolic absolute risk aversion, HARA | 正文只含 \(\gamma\le 0\) 的 \(U_\gamma\) |
+| 相对熵 | relative entropy | \(I_Q(P)=-E[\log(dQ/dP)]\)；与 \(I_P(Q)\) 不同 |
+| Hellinger 积分 | Hellinger integral | \(H_\delta(Q,P)=E[(dQ/dP)^\delta]\) |
+| Hellinger–Kakutani 距离 | Hellinger-Kakutani distance | \(d_\delta(Q,P)=2(1-H_\delta(Q,P))\) |
+| 对偶效用 | dual utility function | \(W_\gamma\)，满足 \(U_\gamma(-W_\gamma(x))=-x\) |
+| 密度过程 | density process | \(Z_n=E[dQ/dP\mid\mathcal{F}_n]\)，特殊模型中写为 \(Z_g(n)\) |
+| 投资组合 | portfolio | 特殊模型里的财富比例 \((\pi_n^0,\pi_n)\)；指数情形的 \(\widehat\pi_n\) 不是比例 |
+| 候选终端财富 | — | 正文的 \(\xi_n^Q\)、\(\zeta_n^Q\)、\(\eta_n^Q\)；由 \(I(\mathcal{Y}\beta Z)\) 定义 |
+| 绝对敞口 | — | 本文用语：定理 4.3 中进入财富和式的 \(\widehat\pi_n\)，以区别于比例 \(\pi_n^\ast\) |
+
+## 来源定位
+
+本地 PDF：`papers/li-2001-martingale-measure-method-for-expected-utility.pdf`（21 页）。期刊页比 PDF 页码少 444：期刊页 445 是 PDF 第 1 页。
+
+模型：自融资与 (1) 在期刊页 447–448；等价鞅测度与完备性在页 448。效用假设、(2) 与 \(\Psi_s^z(D_U)\) 在页 448–449；(3)、(4) 与陈述 (A) 在页 449–450。\(D_U=-\infty\) 的 \(L^2\) 类在页 450。HARA、(5)、(B)、(C) 与定义 3.1 在页 450–451。对偶效用、(6)、(7)、(D)、(E) 在页 451–452。
+
+特殊模型：(8)、(9) 与比例 \(\pi_n\) 在页 453；Doob 表示 (10)、(11) 与密度 (12) 在页 454；(13) 与定理 4.1 在页 455。引理 4.1 的 (14)、(15) 在页 455；定理 4.2 在页 456。对偶策略的仿射变换在页 456–457；引理 4.2 的 (16) 在页 457；定理 4.3 在页 458。第 5 节在页 458–459。
+
+附录：引理 4.1 在页 459；定理 4.2 的乘积密度在页 460–461；引理 4.2 在页 461–462；定理 4.3 的熵恒等式在页 462–463。参考文献在页 463–465。
+
+支撑条件的原文在期刊页 452 末至 453 首，两条概率不等式如正文所印。\(1/\delta'+1/\gamma'=0\) 印在页 456。指数情形把 \(\eta\) 印成 \(\xi\) 的那一句在页 452。目标函数里的 \(V_T\) 在页 449。

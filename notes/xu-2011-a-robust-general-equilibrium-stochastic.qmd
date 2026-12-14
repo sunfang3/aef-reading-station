@@ -1,0 +1,360 @@
+---
+title: "稳健随机波动模型的股权溢价"
+subtitle: "Xu 等, Annals of Economics and Finance (2011)"
+description: "在 Heston 型纯交换经济里，一名 Duffie–Epstein 递归偏好的代表性行为人用 Maenhout 式惩罚怀疑红利增长和波动率漂移。命题 2.3 与 2.4 把含息股权溢价写成市场风险、随机波动风险和不确定性厌恶三项；β 的显式项会抬高溢价、压低无风险利率，但 B_0、B_1 本身依赖 β，命题没有对这两个根求导。"
+date: 2011-11-01
+categories: [AEF2011, 股权溢价, 稳健控制]
+paper-id: xu-2011-a-robust-general-equilibrium-stochastic
+lang: zh-CN
+---
+
+## 导览
+
+| 项目 | 内容 |
+|---|---|
+| 作者 | Weidong Xu（星号；School of Management, Zhejiang University, Hangzhou 310058, China；`weid.xu@gmail.com`）。Hongyi Li（Business Administration Faculty, The Chinese University of Hong Kong, Shatin, N.T., Hong Kong；`hongyi@baf.msmail.cuhk.edu.hk`）。Chongfeng Wu（Financial Engineering Research Center, Shanghai Jiaotong University, Shanghai 200052, China；`cfwu@sjtu.edu.cn`）。Jiaotong 印成一个词。星号只在 Weidong Xu 后面，脚注是三人的资助说明，不是通讯作者标记。单位与电邮以首页为准 |
+| 与本站其他笔记 | 本篇不并入其他 Xu、Li、Wu 笔记。Weidong Xu 不是 `xu-2003-the-timing-of-marriage-in-china` 的 Lixin Colin Xu，不是 `xu-2018-a-theoretic-approach-to-china-s-housing-market` 的 Man Xu，也不是 `xu-2021-earnings-working-capital-and-dividend-payout` 的 Duo Xu。Chongfeng Wu 不是 `wu-2024-does-the-tone-of-management-discussion-and` 的 Qingyuan Wu，不是 `wu-2026-the-role-of-forecast-tone-in-earnings-conference` 的 Yiyang Wu；`wu-2003-uniqueness-and-stability-of-equilibria-in-a` 的作者是 Aiyagari 与 McGrattan，文件名里的 wu 不是本文作者。Hongyi Li 的学院与电邮域名和 `li-2002-inflation-growth-and-income-distribution-a-cross`、`li-2004-savings-and-income-distribution`、`maddala-2001-a-comparative-study-of-different-shrinkage` 中的 Hongyi Li 同属香港中文大学工商管理学院一系，那三篇是储蓄、分配与收缩估计，本文是资产定价，笔记不合并 |
+| 出处 | *Annals of Economics and Finance*，第 12 卷第 2 期，期刊页 217–231。首页刊头印 `ANNALS OF ECONOMICS AND FINANCE 12-2, 217–231 (2011)`。刊头的 `12-2` 与官方第 12 卷第 2 期一致，没有卷期冲突。运行页眉是 *A ROBUST GENERAL EQUILIBRIUM MODEL*，作者行是 *WEIDONG XU, HONGYI LI, AND CHONGFENG WU* |
+| 书目题名 | 印出的英文标题是 *A Robust General Equilibrium Stochastic Volatility Model with Recursive Preference Investors*。目录字符串与这句一致。paper-id 在 `stochastic` 处截断，仍是 `xu-2011-a-robust-general-equilibrium-stochastic`，不改文件名 |
+| DOI | 官方记录未见 DOI。页 217 下方的 `1529-7373/2011` 是刊号片段，不是 DOI。原文 URL：<http://aeconf.com/Articles/Nov2011/aef120202.pdf> |
+| 日期 | 2011 年 11 月（YAML 记该月 1 日；日未知。URL 路径为 `Nov2011`。PDF 元数据的 CreationDate 是 2011-08-29，是排版日期，不是发行日） |
+| 页数 | 15（`pdfinfo`；与期刊页 217–231 一致） |
+| 分类号 | 关键词：General equilibrium; Robust control; Stochastic volatility model; Equity premium。JEL：C61、D51、D81 |
+| 资助 | 国家自然科学基金 71101125 与 70831004，浙江大学杰出青年学者（Distinguished Young Scholar of Zhejiang University），以及浙江省钱江人才计划（QianJiang Talent Plan of Zhejiang Province） |
+
+全文有四条编号命题：命题 2.1、2.2、2.3、2.4。正文第 2.3 节把前两条叫做 Propositions 1 and 2，第 2.4 节把后两条叫做 Propositions 3 and 4，证明段又写 Proposition 3 与 Proposition 4。式 (1)–(52)。没有图，没有表。摘要有两句要核对的内容：均衡股权溢价（equity premium）由市场风险溢价、随机波动风险溢价和不确定性厌恶溢价组成；稳健性会提高均衡股权溢价，并压低均衡无风险利率。第 2.4 节把这三块放进式 (45) 和式 (49)，把利率放进式 (48) 和式 (52)。三块分解是该节散文对这两条溢价公式的读法，公式本身没有把三项分成三个编号。β 在溢价里以显式正号出现、在利率的预防性储蓄项里以 \(-(γ+β)\) 出现，所以在按住 \(B_0\)、\(B_1\) 和 \(h_t\) 时，摘要的方向与公式一致。\(B_0\)、\(B_1\) 由含 β 的二次方程定义，命题没有对这两个根求全导数。下面几处会改变公式能不能按字面使用，后文在相应节展开。
+
+1. 式 (3) 的价格漂移减的是 \(S_t/D_t\)，式 (4) 的股息收益率是 \(D_t/S_t\)。后文含息收益用的是式 (4) 的 \(\mu_S\)。
+2. 式 (16) 把波动率漂移的扭曲写成 \(g_t\)，式 (19) 和式 (22) 把同一扭曲放在 \(h_t\) 上。波动率只由 \(B\) 驱动，与式 (19) 一致的是 \(h_t\)。
+3. 式 (37)、式 (40) 把消费–财富比里的 \(\delta\) 印成 \(\beta\)。式 (38)、式 (41)、式 (42)、式 (50)、式 (52) 用 \(\delta\)。
+4. 式 (35) 的极限分母印成 \(W_t^{1-r}\)。式 (47) 的括号对不齐。式 (50) 里 \(A_1\) 的系数印成未定义的 \(k_1\)。
+5. \(\psi\neq 1\) 时，证明把依赖 \(v_t\) 的消费–财富比当成常数，直接写 \(\sigma_S=\sigma_D\)。
+
+## 问题与模型
+
+### 第 1 节：把对数效用的稳健随机波动均衡扩到递归偏好
+
+第 1 节的问题是：行为人怀疑产出增长率的概率模型时，股权溢价里多出来的那一块是什么。Ellsberg（1961）用来把不确定性厌恶（uncertainty aversion）和标准风险厌恶分开。模型不确定性，或对模型误设的担心，被说成已经同时出现在多重先验和稳健控制（robust control）两条线上。点名的工作是 Epstein and Wang（1994），Epstein and Chen（2002），Anderson、Hansen and Sargent（2003），Uppal and Wang（2003），Maenhout（2004），Liu、Pan and Wang（2005），Miao（2004, 2009），Garlappi、Uppal and Wang（2007），Liu（2010）。勘注：参考文献里 2002 年那篇的作者顺序是 Chen and Epstein，不是 Epstein and Chen。Wang and Zou（2011）与 Zou、Gong and Zeng（2011）只作为通胀厌恶下货币增长率的同刊文章被提到，不进入资产价格。
+
+本文采用的是 Anderson、Hansen and Sargent（2003）的稳健控制，不是多重先验。没有随机波动时，Maenhout（2004）在扩散纯交换经济里讨论模型不确定性对股权溢价的含义；Liu、Pan and Wang（2005）把不确定性放在稀有事件的跳跃上。直接前驱是 Xu、Wu and Li（2010）：同一套随机波动一般均衡，但为了写出解析解，代表性行为人用对数效用。本文的理由是相对风险厌恶 \(\gamma\) 通常不等于 1，所以把那篇文章扩到随机微分效用（stochastic differential utility），并且行为人仍然担心模型不确定性。第 1 节预先给出的结论有两句。均衡股权溢价分成市场风险溢价、随机波动风险溢价和不确定性厌恶溢价。均衡无风险利率依赖时间偏好、跨期替代与增长，以及针对消费不确定性的预防性储蓄（precautionary savings）；稳健性通过预防性储蓄渠道压低无风险利率。引言把不确定性说成针对增长率。后文的惩罚同时扭曲红利布朗运动和波动率漂移，范围比这一句宽。
+
+路线图在第 1 节末。第 2.1 节是递归偏好下的标准控制，第 2.2 节是相对参考模型的备择模型，第 2.3 节是同时厌恶风险和不确定性的消费与组合，第 2.4 节是均衡，第 3 节是结论。
+
+### 第 2.1 节：Heston 红利、两资产和 Duffie–Epstein 聚合子
+
+经济是连续时间纯交换经济（pure-exchange economy）。代表性行为人对消费流有效用（Lucas，1978）。他被赋予一份产生红利流 \(D_t\) 的技术的股份。这是 Lucas 树，不是可以选择投入的生产控制。可交易资产有两种：瞬时利率为 \(r_t\) 的无风险资产，以及支付 \(D_t\) 的股票。概率空间是 \((\Omega,\mathcal{F},P)\)，滤过 \((\mathcal{F}_t)_{t\ge 0}\) 是完备的标准滤过。\(D_t\) 关于该滤过是马尔可夫过程，状态空间 \(D\subset\mathbb{R}\)。式 (1)、式 (2) 是
+
+\[
+\begin{aligned}
+dD_t &= \mu_D D_t\,dt + \sqrt{v_t}\,D_t\bigl(\rho\,dB_t+\sqrt{1-\rho^2}\,dZ_t\bigr),\\
+dv_t &= \kappa(\theta-v_t)\,dt + \sigma_v\sqrt{v_t}\,dB_t.
+\end{aligned}
+\]
+
+\(B\) 与 \(Z\) 是相互独立的标准布朗运动。这是 Heston（1993）的随机波动（stochastic volatility）禀赋：平均增长率 \(\mu_D\ge 0\) 为常数，局部方差是 \(v_t\)。\(v\) 是平方根均值回复过程，长期均值 \(\theta\)，调整速度 \(\kappa\)，扩散系数 \(\sigma_v\)。\(\kappa,\theta,\sigma_v\) 非负，并且 \(2\kappa\theta\ge\sigma_v^2\)。后一个不等式使 \(v\) 在通常条件下不触及零；正文没有再使用它。
+
+股票价格 \(S_t\) 是红利要求权，被猜成伊藤过程。印出的式 (3) 是
+
+\[
+dS_t = S_t\Bigl(\mu_S-\frac{S_t}{D_t}\Bigr)dt + \sigma_S S_t\bigl(\rho\,dB_t+\sqrt{1-\rho^2}\,dZ_t\bigr).
+\]
+
+\(\mu_S\) 和 \(\sigma_S\) 留到一般均衡再定。勘注：括号里减去的是价格–红利比 \(S_t/D_t\)。标准树模型的价格漂移是 \(\mu_S S_t-D_t\)，减去的应是股息 \(D_t\)，也就是收益率里的 \(D_t/S_t\)。式 (4) 把含息收益写成
+
+\[
+\frac{dS_t}{S_t}+\frac{D_t}{S_t}\,dt = \mu_S\,dt + \sigma_S\bigl(\rho\,dB_t+\sqrt{1-\rho^2}\,dZ_t\bigr).
+\]
+
+后文的股权溢价都是 \(\mu_S-r\)，用的是式 (4) 而不是式 (3) 的分数。在 \(\psi=1\) 的均衡里 \(S\) 与 \(D\) 成固定比例，式 (3) 的分数即使印反，也不进入命题 2.3 的最后一行；它仍然和式 (4) 不是同一个随机微分方程。
+
+财富 \(W_t\) 的份额 \(\pi_t\) 投在股票上。式 (5) 是参考测度下的财富：
+
+\[
+dW_t = \bigl[W_t\bigl(r+\pi_t(\mu_S-r)\bigr)\bigr]dt - C_t\,dt + \pi_t\sigma_S W_t\bigl(\rho\,dB_t+\sqrt{1-\rho^2}\,dZ_t\bigr).
+\]
+
+\(\{\pi_t,C_t\}\) 对两个布朗运动生成的 \(\sigma\)-代数是非预期且适应的。式 (5) 里的利率写成 \(r\)，不再带时间下标。
+
+偏好是连续时间的 Epstein and Zin（1989）递归偏好（recursive preference）。按 Duffie and Epstein（1992a）的用语，效用由式 (6) 给出，\(J_t=\int_t^\infty f(C_s,J_s)\,ds\)。归一化聚合子是式 (7)：
+
+\[
+f(C,J)=\frac{\delta}{1-\frac{1}{\psi}}\,(1-\gamma)J\left\{\left(\frac{C}{[(1-\gamma)J]^{1/(1-\gamma)}}\right)^{1-1/\psi}-1\right\}.
+\]
+
+\(\delta\) 是时间偏好率，\(\gamma\) 是相对风险厌恶，\(\psi\) 是跨期替代弹性（intertemporal elasticity of substitution, IES）。\(\gamma=1/\psi\) 时，式 (7) 退回可加幂效用。\(\gamma=\psi=1\) 时是对数效用。\(\psi=1\) 时聚合子改成式 (8)，依据是 Campbell 等（2004）：
+
+\[
+f(C,J)=\delta(1-\gamma)J\left[\log C-\frac{1}{1-\gamma}\log((1-\gamma)J)\right].
+\]
+
+正文说 \(\psi=1\) 重要，是因为它让均衡无风险利率和股权溢价有精确解。给定测度 \(P\)，效用写成式 (9)，即式 (6) 外面再加条件期望 \(E_t\)。
+
+没有模型不确定性时，汉密尔顿–雅可比–贝尔曼方程（Hamilton-Jacobi-Bellman equation, HJB）是式 (10)：对 \(\{C_t,\pi_t\}\) 求 \(f(C_t,J_t)+\mathcal{A}J(W_t,v_t)\) 的上确界。生成元 \(\mathcal{A}J\) 是式 (11)，含财富漂移、\(v\) 的均值回复、\(\pi^2\sigma_S^2 W^2 J_{WW}/2\)、\(\sigma_v^2 v J_{vv}/2\)，以及相关项 \(\rho\pi\sigma_S W\sigma_v\sqrt{v}\,J_{Wv}\)。下标是偏导：\(J_W\)、\(J_{WW}\) 对财富，\(J_v\)、\(J_{vv}\) 对 \(v\)，\(J_{Wv}\) 是混合二阶导。
+
+### 第 2.2 节：只扭曲漂移的备择测度
+
+代表性行为人不完全相信式 (1)、式 (2) 的参考模型（reference model）。不确定性厌恶取 Knight（1921）和 Ellsberg（1961）的含义。备择模型是测度 \(P(\xi)\)，\(\xi_T=dP(\xi)/dP\) 是相对 \(P\) 的拉东–尼科迪姆导数（Radon-Nikodym derivative）。式 (12) 用 Girsanov 核 \((h,g)\) 写出
+
+\[
+\xi_t=\exp\left\{\int_0^t(-h_s\,dB_s-g_s\,dZ_s)-\frac12\int_0^t(h_s^2+g_s^2)\,ds\right\},
+\]
+
+\(\xi_0=1\)，\(\xi\) 是 \(P\)-鞅。可测性条件印成 \(\int_0^\infty h_s^2<\infty\) 几乎必然，并且下一行仍是 \(\int_0^\infty h_s^2<\infty\)。第二行应约束 \(g\)，印出的符号仍是 \(h\)。式 (13)、式 (14) 是 \(dB_t^\xi=h_t\,dt+dB_t\)，\(dZ_t^\xi=g_t\,dt+dZ_t\)。
+
+备择模型是式 (15)、式 (16)。含息收益的漂移加上 \(\rho\sigma_S h_t+\sqrt{1-\rho^2}\,\sigma_S g_t\)，扩散不变。波动率印成
+
+\[
+dv_t=\bigl[\kappa(\theta-v_t)+\sigma_v\sqrt{v_t}\,g_t\bigr]dt+\sigma_v\sqrt{v_t}\,dB_t.
+\]
+
+扩散设定里，备择模型只改漂移，所以模型不确定性被收成状态变量漂移的不确定性。状态变量是红利和 \(v\)，不只是引言里的增长率。勘注：\(v\) 的扩散是 \(dB\)，Girsanov 应把 \(v\) 的漂移扭曲放在 \(h\) 上。式 (16) 印的是 \(g_t\)。同页的 HJB 式 (19) 写的是 \(\sigma_v\sqrt{v_t}\,h_t J_v\)，与 \(dB\) 一致，与式 (16) 不一致。后文一阶条件沿用式 (19)。
+
+参考测度下的财富式 (5) 在备择漂移下变成式 (17)：财富漂移多出 \(W_t\pi_t\sigma_S(\rho h_t+\sqrt{1-\rho^2}\,g_t)\)。稳健偏好把式 (9) 改成式 (18)，即对 \(P(\xi)\) 求 \(\min E_t^\xi\int_t^\infty f\,ds\)。行为人在统计上接近参考模型的误设里，选一个使决策仍稳健的扭曲。HJB 是式 (19)：
+
+\[
+\begin{aligned}
+0=\sup_{\{C,\pi\}}\inf_{\{h,g\}}\Big\{
+&f+\mathcal{A}J+\bigl(W\pi\sigma_S\rho h+W\pi\sigma_S\sqrt{1-\rho^2}\,g\bigr)J_W\\
+&+\sigma_v\sqrt{v}\,h\,J_v+\frac{1}{2\beta}(h^2+g^2)\Big\}.
+\end{aligned}
+\]
+
+\(\mathcal{A}J\) 仍是式 (11) 的形式，编号为式 (20)。\(\beta\) 度量所要求的稳健程度。正文的比较静态是：\(\beta=0\) 时，任何偏离参考模型的 \(P(\xi)\) 都被重罚，行为人完全相信参考模型，式 (18) 退回式 (9)；\(\beta\) 越大，对模型不确定性的厌恶越强。惩罚项是 \(1/(2\beta)\)，所以更大的 \(\beta\) 对应更轻的惩罚、更愿意考虑坏模型。\(\beta=0\) 不能直接代入式 (19)，只能作为 \(\beta\to 0\) 的极限来读。这一约定沿用 Maenhout（2004）和 Liu、Pan and Wang（2005）。
+
+相对式 (10)，式 (19) 有两处修改。扩散冲击和随机波动都在由 \((h_t,g_t)\) 索引的备择模型上估值，用来防备增长率漂移和波动率漂移的不确定性。另外一项 \(\frac{1}{2\beta}(h_t^2+g_t^2)\) 按备择模型离参考模型的距离加以惩罚。
+
+### 第 2.3 节：先对扭曲求下确界，再把 \(\beta\) 换成状态依赖的 \(\hat\beta\)
+
+内层问题是式 (21)。对 \(h_t,g_t\) 的一阶条件是式 (22)。按列向量读，并且与式 (19) 里 \(h\) 才进入 \(J_v\) 相一致：
+
+\[
+\begin{pmatrix}h_t\\ g_t\end{pmatrix}
+=-\beta
+\begin{pmatrix}
+W_t\pi_t\sigma_S\rho J_W+\sigma_v\sqrt{v_t}\,J_v\\
+W_t\pi_t\sigma_S\sqrt{1-\rho^2}\,J_W
+\end{pmatrix}.
+\]
+
+代回式 (19) 得到式 (23)。下确界贡献的是 \(-\frac{\beta}{2}\) 乘上二次型 \(W^2\pi^2\sigma_S^2 J_W^2+2W\pi\sigma_S\rho\sigma_v\sqrt{v}\,J_W J_v+\sigma_v^2 v J_v^2\)。这一步与把式 (22) 代进式 (19) 后配平平方的结果一致。
+
+消费的一阶条件分两种 IES。\(\psi\neq 1\) 时是式 (24)，
+
+\[
+C_t=J_W^{-\psi}\bigl[(1-\gamma)J\bigr]^{(1-\gamma\psi)/(1-\gamma)}\delta^\psi.
+\]
+
+\(\psi=1\) 时是式 (25)，\(C_t=(J/J_W)(1-\gamma)\delta\)。组合是式 (26)：
+
+\[
+\begin{aligned}
+\pi_t
+&=\frac{1}{1-\beta J_W^2/J_{WW}}\frac{-J_W}{W_t J_{WW}}\frac{\mu_S-r}{\sigma_S^2}\\
+&\quad+\frac{1}{1-\beta J_W^2/J_{WW}}\frac{1}{J_{WW}}\frac{\rho\sigma_v\sqrt{v_t}}{W_t\sigma_S}(\beta J_W J_v-J_{Wv}).
+\end{aligned}
+\]
+
+第一项是 Merton（1971）短视需求（myopic demand）的变形。调整系数是式 (27)，即 \(1/(1-\beta J_W^2/J_{WW})\)。正文的结论是：稳健性相当于提高有效风险厌恶，并把风险资产需求曲线往下推。在 \(J_{WW}<0\) 时，这个分母大于 1，短视权重的绝对值小于不加惩罚的 Merton 权重，与这句话同向。第二项是波动率对冲需求（volatility hedging demand），依赖股票瞬时收益与 \(v\) 的相关系数 \(\rho\)。\(\rho\neq 0\) 时，行为人用股票头寸对冲 \(v\) 的移动。
+
+对数效用的闭式解已经在 Xu、Wu and Li（2010）。为了对随机微分效用写出显式解，本文按 Maenhout（2004）把常数 \(\beta\) 换成依价值函数缩放的式 (28)：
+
+\[
+\hat\beta(W,v)=\frac{\beta}{(1-\gamma)J(W,v)}.
+\]
+
+代入之后的 HJB 是式 (29)。\(\psi=1\) 和 \(\psi\neq 1\) 使用不同的聚合子，得到不同的偏微分方程。正文说最优消费和组合分别由命题 1 和命题 2 给出，编号标题是命题 2.1 和命题 2.2。
+
+## 识别或主要命题
+
+四条命题都不是估计量的识别结果。命题 2.1、2.2 是给定 \(\mu_S\)、\(r\)、\(\sigma_S\) 的局部均衡消费与组合。命题 2.3、2.4 加上市场出清，才把 \(\mu_S-r\) 和 \(r\) 写成原始参数和 \(v_t\) 的函数。出清条件在第 2.4 节，不在命题 2.1、2.2 的假设里。
+
+**命题 2.1（\(\psi=1\)，\(\gamma\neq 1\)；式 (29)–(33)）。** 假设 IES 等于 1 且相对风险厌恶不等于 1，稳健参数已换成式 (28)。对象是 HJB 式 (29) 的解，以及相应的消费和组合。结论是式 (30)：
+
+\[
+J(W_t,v_t)=I(v_t)^{1-\gamma}\frac{W_t^{1-\gamma}}{1-\gamma},\qquad I(v_t)=\exp\{A_0+B_0 v_t\}.
+\]
+
+\(A_0\)、\(B_0\) 依赖投资机会和偏好的原始参数，并满足未展开成系数比较的式 (31)。式 (31) 仍含 \(\mu_S-r\) 和 \(\sigma_S\)，所以它还不是均衡里的二次方程。最优消费是式 (32)，\(C_t=\delta W_t\)，与 \(v_t\) 无关。最优组合是式 (33)：
+
+\[
+\pi_t=\frac{\mu_S-r}{(\gamma+\beta)\sigma_S^2}+\frac{1-\gamma-\beta}{\gamma+\beta}\frac{\rho\sigma_v\sqrt{v_t}}{\sigma_S}B_0.
+\]
+
+有效风险厌恶从式 (26) 的调整系数收成 \(\gamma+\beta\)。第二项仍是对 \(v\) 的对冲，系数里同时有 \(\gamma\) 和 \(\beta\)。
+
+同一命题的后半：\(\psi=1\) 且 \(\gamma=1\) 时，解是式 (34)，\(J=\log W_t+\hat A_0+\hat B_0 v_t\)。\(\hat A_0\)、\(\hat B_0\) 满足把式 (31) 里的 \(\gamma\) 换成 1 之后的方程。消费仍是式 (32)，组合是式 (33) 在 \(\gamma=1\) 的特例。证明只是把式 (25)、式 (26)、式 (30) 代入式 (29)。对数情形另写极限式 (35)：\(\hat\beta\) 在 \(\gamma\to 1\) 时收成常数 \(\beta\)。印出的分母是 \(W_t^{1-r}\exp\{(1-\gamma)(A_0+B_0 v_t)\}\)。勘注：由式 (28) 和式 (30)，\((1-\gamma)J=W^{1-\gamma}\exp\{(1-\gamma)(A_0+B_0 v)\}\)，指数应是 \(1-\gamma\)。印成 \(1-r\) 之后，\(W_t^{1-r}\) 不随 \(\gamma\to 1\) 收到 1，极限也不是正文所写的 \(\beta\)，除非另行令 \(W_t=1\)。\(r\) 在本文是利率，不是风险厌恶。
+
+**命题 2.2（\(\psi\neq 1\)；式 (36)–(39)）。** 假设 IES 不等于 1。正文先说明式 (29) 没有精确解析解，再用 Campbell 等（2004）的对数线性近似（log-linear approximation）。对象仍是消费、组合和价值函数。结论是式 (36)：
+
+\[
+J(W_t,v_t)=H(v_t)^{-(1-\gamma)/(1-\psi)}\frac{W_t^{1-\gamma}}{1-\gamma},\qquad H(v_t)=\exp\{A_1+B_1 v_t\}.
+\]
+
+\(A_1\)、\(B_1\) 满足式 (37)。式 (37) 是一条很长的未定系数方程，里面的消费–财富比印成 \(h_0+h_1(\psi\log\beta-h_t)-\beta\)。近似定义本身在证明里的式 (42) 用的是 \(\delta\)：\(h_1=\exp\{E[c_t-w_t]\}\)，\(h_0=h_1(1-\log h_1)\)，\(h_t=\log H(v_t)=\log(\exp\{A_1+B_1 v_t\})\)，\(c=\log C\)，\(w=\log W\)。无条件期望 \(E\) 没有写明是参考测度还是最坏测度。
+
+最优消费是式 (38)，\(C_t=\exp\{-A_1-B_1 v_t\}W_t\delta^\psi\)。最优组合是式 (39)：
+
+\[
+\pi_t=\frac{\mu_S-r}{(\gamma+\beta)\sigma_S^2}-\frac{1-\gamma-\beta}{(1-\psi)(\gamma+\beta)}\frac{\rho\sigma_v\sqrt{v_t}}{\sigma_S}B_1.
+\]
+
+与式 (33) 相比，对冲项多了 \(1-\psi\)，并且是减号。这是印出的公式，证明说它来自把式 (36) 代进式 (24) 和式 (26)。
+
+证明还给出代入后的常微分方程 (40)。式 (40) 第一项印成 \(H(v_t)^{-1}\beta^\psi-\beta\)，而式 (41) 写 \(C_t/W_t=H(v_t)^{-1}\delta^\psi\)，式 (42) 把后者近似成 \(h_0+h_1(\psi\log\delta-h_t)\)。勘注：式 (37) 和式 (40) 的 \(\beta\) 与式 (38)、式 (41)、式 (42) 的 \(\delta\) 不是同一个参数。命题 2.2 陈述的消费用 \(\delta\)。式 (40) 被说成除非 \(\psi=1\) 否则没有精确解；精确解的情形已经放在命题 2.1，不从式 (40) 再解一遍。把式 (42) 和式 (39) 代回式 (40)，得到式 (37)。因此命题 2.2 的 \(A_1\)、\(B_1\) 是近似方程的系数，不是式 (29) 的精确解。
+
+**第 2.4 节的出清，然后是命题 2.3 与命题 2.4。** 稳健均衡里，代表性行为人把全部财富投入股票，\(\pi_t=1\)，并且在每个 \(t\le T\) 消费总禀赋，\(C_t=D_t\)。上界 \(T\) 在第 2.1 节的无穷限积分里没有定义。无风险资产的净供给为零，所以 \(S_t=W_t\)，利率是支撑 \(\pi_t=1\) 的影子利率。脚注 1 只复述 Maenhout（2004）在没有随机波动时、以及 Liu、Pan and Wang（2005）在跳跃禀赋时，已经对稳健的 Duffie–Epstein–Zin 行为人写出过利率和溢价。脚注把 Duffie 印成 Duffile。
+
+**命题 2.3（\(\psi=1\)；式 (45)–(48)）。** 假设 IES 等于 1，并且市场出清。对象是含息股权溢价 \(\mu_S-r\) 和无风险利率 \(r\)。溢价是式 (45)：
+
+\[
+\mu_S-r=\bigl[\gamma+\beta+(\gamma+\beta-1)\rho\sigma_v B_0\bigr]\sigma_{CS},
+\]
+
+其中 \(\sigma_{CS}=\mathrm{cov}(dC/C,\,dS/S)\)，\(B_0\) 解式 (46)、式 (47)。式 (46) 是
+
+\[
+\delta\log\delta+\mu_D-\delta A_0+B_0\kappa\theta=0.
+\]
+
+式 (47) 被说成 \(B_0\) 的另一条方程。印出的括号是
+
+\[
+\frac12\sigma_v^2(1-\gamma-\beta)B_0^2-(\delta+\kappa-\rho\sigma_v+\rho\sigma_v\gamma)+\beta\rho\sigma_v)\,B_0-\frac12\gamma-\frac12\beta=0.
+\]
+
+左括号在 \(\delta\) 之前打开，右括号在 \(\beta\rho\sigma_v\) 之后才关上，中间的加号落在括号外。它不是一条可以逐项读取的已闭合二次方程。能与「\(B_0\) 由代数方程解出」这句话相配的分组，是把 \(\delta+\kappa-\rho\sigma_v+\gamma\rho\sigma_v+\beta\rho\sigma_v\) 整个当作 \(B_0\) 的线性系数；这是读法，不是印面已经给出的括号。式 (46)、式 (47) 都不含 \(v_t\)，所以 \(A_0\)、\(B_0\) 是常数。正文没有讨论二次方程的两个根里取哪一个。
+
+利率是式 (48)：
+
+\[
+r=\mu_D+\delta+\rho\sigma_v v_t B_0-(\gamma+\beta)(v_t+\rho\sigma_v v_t B_0).
+\]
+
+\(r\) 随 \(v_t\) 变，虽然符号不再写成 \(r_t\)。
+
+这条命题的证明没有印出，只说与命题 2.4 类似。\(\psi=1\) 时可以用已印出的式子把式 (45)、式 (48) 对上出清，不必靠那句「类似」。由式 (32) 和 \(C_t=D_t\)、\(S_t=W_t\)，得到 \(S_t=D_t/\delta\)。价格–红利比是常数，式 (4) 给出 \(\mu_S=\mu_D+\delta\)，\(\sigma_S=\sqrt{v_t}\)。\(C\) 与 \(S\) 成比例，\(dC/C=dS/S\)，瞬时协方差对 \(dt\) 的系数是 \(v_t\)。式 (45) 把 \(\sigma_{CS}\) 写成 \(\mathrm{cov}(dC/C,dS/S)\)。含息溢价是漂移，协方差若还带一个 \(dt\)，两边量纲不一致。读式 (45) 时，\(\sigma_{CS}\) 必须是这个协方差率；在本命题的出清下它等于 \(v_t\)。把 \(\pi_t=1\)、\(\sigma_S^2=v_t\) 代入式 (33)：
+
+\[
+\mu_S-r=(\gamma+\beta)v_t+(\gamma+\beta-1)\rho\sigma_v v_t B_0,
+\]
+
+再把 \(v_t\) 记成 \(\sigma_{CS}\)，就是式 (45)。由 \(\mu_S=\mu_D+\delta\) 解 \(r\)，得到式 (48)。因此在 \(\psi=1\)、价格–红利比恒定、并且 \(\sigma_{CS}\) 理解成协方差率时，式 (45) 和式 (48) 与式 (33) 的出清一致。它们并不修补式 (47) 的括号。
+
+**命题 2.4（\(\psi\neq 1\)；式 (49)–(52)）。** 假设 IES 不等于 1，并且使用命题 2.2 的近似。对象仍是含息溢价和利率。溢价是式 (49)：
+
+\[
+\mu_S-r=\left[\gamma+\beta+\frac{1-\gamma-\beta}{1-\psi}\rho\sigma_v B_1\right]\sigma_{CS}.
+\]
+
+\(B_1\) 解式 (50)、式 (51)。式 (50) 是
+
+\[
+\frac{\psi}{\psi-1}\bigl(h_0+h_1\psi\log\delta-\delta\bigr)+\mu_D-\frac{\psi}{\psi-1}k_1 A_1-\frac{1}{1-\psi}\kappa\theta B_1=0.
+\]
+
+\(k_1\) 在式 (2) 和后文都没有定义。均值回复速度是 \(\kappa\)。式 (51) 是
+
+\[
+\begin{aligned}
+&\frac{\sigma_v^2}{2(1-\psi)^2}(1-\gamma-\beta)B_1^2\\
+&\quad+\frac{1}{1-\psi}\left(\kappa+\psi h_1-\frac{1-\gamma}{1-\psi}\rho\sigma_v+\frac{\beta}{1-\psi}\rho\sigma_v\right)B_1\\
+&\quad+\frac12(1-\gamma-\beta)=0.
+\end{aligned}
+\]
+
+常数项 \(\frac12(1-\gamma-\beta)\) 没有再乘 \(\sigma_v^2\) 或 \(v\)。两个 \(\rho\sigma_v\) 项印成一减一加，不能收成单一的 \((1-\gamma-\beta)\rho\sigma_v\)。利率是式 (52)：
+
+\[
+r=\mu_D+h_0+h_1(\psi\log\delta-h_t)-(\gamma+\beta)v_t\left(1+\frac{1-\gamma-\beta}{(1-\psi)(\gamma+\beta)}\rho\sigma_v B_1\right).
+\]
+
+\(h_t=A_1+B_1 v_t\)，所以 \(r\) 除了显式的 \(v_t\) 以外还通过 \(h_t\) 依赖 \(v_t\)。
+
+证明只写了命题 2.4。产品市场给出 \(C_t=D_t=[h_0+h_1(\psi\log\delta-h_t)]W_t\)，后一等号来自式 (41)、式 (42)，也就是用近似代替了真实的 \(H^{-1}\delta^\psi\)。股票市场给出 \(S_t=W_t\)，因而 \(S_t=(1/a)D_t\)，\(a=h_0+h_1(\psi\log\delta-h_t)\)。正文接着写：由此立刻有 \(\mu_S=\mu_D+a\) 和 \(\sigma_S=\sigma_D\)。勘注：\(a\) 通过 \(h_t\) 依赖 \(v_t\)。\(S=D/a(v)\) 的扩散不等于 \(D\) 的扩散，伊藤展开里还有 \(da\) 以及 \(dD\) 与 \(da\) 的交叉项。\(\mu_S=\mu_D+a\) 和 \(\sigma_S=\sigma_D\) 只在 \(a\) 为常数时成立。\(\psi=1\) 时 \(a=\delta\) 是常数，命题 2.3 没有这一步；命题 2.4 有。把这对结果和 \(\pi_t=1\) 代进式 (37)，按 \(v_t\) 的系数和常数项收集，得到式 (50)、式 (51)。再用式 (39)、式 (50)、式 (51) 得到式 (49)、式 (52)。式 (49) 继承了 \(\sigma_S=\sigma_D\) 这一步，所以它是近似出清下的溢价，不是与命题 2.3 同一精度的恒等式。
+
+**三块溢价是否就是式 (45) 和式 (49)。** 第 2.4 节在公式之后说：由于消费增长和股票收益按构造完全相关，均衡股权溢价仍是 Breeden（1979）的消费资本资产定价（consumption CAPM, CCAPM）结果，这一点与 Maenhout（2004）相同。随机波动模型里的超额风险溢价有三项：市场风险溢价、随机波动风险溢价、模型不确定性风险溢价。摘要的第三项叫不确定性厌恶溢价（uncertainty aversion premium），这里叫模型不确定性风险溢价（model uncertainty risk premium）。「第二项」指这一句里的第二项，即随机波动风险溢价，不是括号里的第二个加数。
+
+按加数把式 (45) 拆开，才对得上这三个名字：
+
+\[
+\mu_S-r=\gamma\,\sigma_{CS}+\beta\,\sigma_{CS}+(\gamma+\beta-1)\rho\sigma_v B_0\,\sigma_{CS}.
+\]
+
+\(\gamma\sigma_{CS}\) 是市场风险溢价。\(\beta\sigma_{CS}\) 是不确定性厌恶溢价：它在 \(\beta=0\) 时消失，并且不乘 \(\rho\) 或 \(B_0\)。\((\gamma+\beta-1)\rho\sigma_v B_0\sigma_{CS}\) 是随机波动风险溢价：没有 \(\sigma_v\) 或 \(B_0=0\) 时消失。式 (49) 的拆法相同，只是第三块的系数从 \((\gamma+\beta-1)B_0\) 换成 \((1-\gamma-\beta)B_1/(1-\psi)\)。第三节把同一结论写成「不确定性厌恶对均衡股权溢价有贡献」，没有新的分解。
+
+随机波动这一块「通常为正」的理由，是 Black（1976）的波动率与收益负相关，加上 \(\gamma>1\)。式 (45) 在 \(\rho<0\) 且 \(\gamma+\beta>1\) 时，还需要 \(B_0<0\) 才为正。式 (49) 还依赖 \(1-\psi\) 和 \(B_1\) 的符号。两条命题都没有给出 \(B_0\) 或 \(B_1\) 的符号，也没有排除二次方程的另一个根。所以「通常为正」是带 Black 事实的口头判断，不是式 (45) 或式 (49) 已经证出的不等式。
+
+**稳健性提高溢价、压低利率，式 (49) 和式 (52) 各自证明到哪一步。** 正文说式 (49) 表明 \(\beta\) 越高，均衡股权溢价越高，因此风险价格高于只算市场风险和随机波动风险时的水平。按住 \(B_1\)，括号对 \(\beta\) 的偏导数是 \(1-\rho\sigma_v B_1/(1-\psi)\)，不是 1。\(\beta\) 还进入式 (51)，\(B_1=B_1(\beta)\)。式 (49) 单独不给出 \(d(\mu_S-r)/d\beta\) 的符号。能从公式直接读出的，只是不确定性厌恶溢价 \(\beta\sigma_{CS}\) 这一项随 \(\beta\) 上升，以及正文把 \(\beta>0\) 理解成比 \(\beta=0\) 多出来的一块。式 (45) 的情形相同：按住 \(B_0\)，括号对 \(\beta\) 的偏导数是 \(1+\rho\sigma_v B_0\)。
+
+利率方面，正文说它依赖时间偏好、跨期替代与增长，以及针对消费不确定性的预防性储蓄；随机波动进入的是消费不确定性这一侧。式 (52) 里，\(\mu_D\) 是增长，\(h_0+h_1(\psi\log\delta-h_t)\) 含时间偏好和 IES，\(-(\gamma+\beta)v_t\) 乘上括号是预防性储蓄。式 (48) 在 \(\psi=1\) 时把跨期替代收成常数 \(\delta\)，预防性项是 \(-(\gamma+\beta)(v_t+\rho\sigma_v v_t B_0)\)。正文说式 (52) 表明稳健性经由预防性储蓄压低利率。按住括号和 \(B_1\)，\(-(\gamma+\beta)v_t\) 确实随 \(\beta\) 下降。全导数还要经过 \(h_t(\beta)\) 和 \(B_1(\beta)\)。命题没有算这些导数。没有随机波动时，正文说利率和溢价的直觉与 Maenhout（2004）的递归偏好扩散模型一致；段末把 Maenhout 印成 Maenhut。
+
+第 3 节没有新的公式。它重申不确定性厌恶进入股权溢价，并且稳健性可以提高股权溢价、同时降低无风险利率。用词是 can，比第 2.4 节的 shows 弱一档。两处都没有数值例。
+
+## 估计与经验
+
+本文没有估计表，没有校准，也没有数值算例。\(\beta\)、\(\gamma\)、\(\psi\)、\(\kappa\)、\(\theta\)、\(\sigma_v\)、\(\rho\)、\(\mu_D\)、\(\delta\) 都停留在符号上。式 (45)、式 (49) 的「通常为正」用了 Black（1976）的负相关这一句已有事实，没有在本文的样本或参数格点上计算 \(B_0\) 或 \(B_1\)。不能从本文写出一个股权溢价的百分点，也不能写出无风险利率被 \(\beta\) 压低多少。
+
+## 文献谱系
+
+不确定性厌恶与风险厌恶的区分。Knight（1921）和 Ellsberg（1961）只提供第 2.2 节的行为含义：备择测度不是再加一层曲率那么简单。它们不进入 HJB。
+
+稳健控制这一支是式 (12)–式 (19) 的来源。Anderson、Hansen and Sargent（2003）给出用拉东–尼科迪姆导数和熵惩罚描述邻近模型的框架；本文的 \(1/(2\beta)(h^2+g^2)\) 是这一支的惩罚。Maenhout（2004）是没有随机波动时的直接对照：纯交换、稳健行为人、Duffie–Epstein–Zin 偏好、状态依赖的稳健参数，以及股权溢价的 CCAPM 形式。式 (28) 点名来自该文。Liu、Pan and Wang（2005）把同一类稳健递归偏好用到跳跃型稀有事件，脚注 1 用来说明利率和溢价的分解在跳跃经济里已有，本文改的是 Heston 扩散。Uppal and Wang（2003）、Garlappi、Uppal and Wang（2007）放在引言的误设与多重先验组合里，不进入本文的一阶条件。Epstein and Wang（1994）以及 Chen and Epstein（2002）是多重先验资产定价的对照；本文明确走稳健控制，不走多重先验。Liu（2010）是时变投资机会下的稳健消费与组合，引言点名，推导不引用其定理。
+
+随机波动一般均衡的前驱。Xu、Wu and Li（2010）是同一三位作者在 *Finance Research Letters* 的对数效用版本。本文的命题 2.1 后半在 \(\gamma=\psi=1\) 时回到对数价值函数，但没有把该文的溢价公式再印一遍。参考文献把该文页码印成 224–431。Heston（1993）只提供式 (1)、式 (2) 的平方根波动率。Lucas（1978）提供纯交换和红利要求权。
+
+递归偏好的解析工具。Epstein and Zin（1989）是离散时间递归偏好的出处。Duffie and Epstein（1992a）提供归一化聚合子和随机微分效用这两个名字，式 (7)、式 (8) 用它们。Duffie and Epstein（1992b）提供无稳健性时的 HJB，即式 (10) 和后来的式 (19) 所对照的基准。Campbell 等（2004）做两件事：\(\psi=1\) 时的聚合子式 (8)，以及 \(\psi\neq 1\) 时式 (42)–式 (44) 的对数线性近似。Merton（1971）只作为式 (26) 第一项的短视需求基准。
+
+溢价的解释用语。Breeden（1979）被用来把完全相关下的 \(\mu_S-r\) 叫做 CCAPM。Black（1976）只提供「波动率与收益负相关，因而随机波动溢价通常为正」这一句，没有进入随机微分方程。
+
+同刊文章，不参与推导。Miao（2004, 2009）在引言的不确定性文献列举里，两篇都发表于本刊；正文没有使用其投资组合公式。Wang and Zou（2011）、Zou、Gong and Zeng（2011）是同期或同卷的通胀厌恶文章，与股权溢价的三项分解无关。Pan（2002）出现在参考文献，讨论期权里的跳跃风险溢价；正文没有引用。
+
+## 明确不覆盖
+
+本文不估计 \(\beta\)、\(\gamma\) 或 \(\psi\)，也不把式 (45)、式 (49) 对到某一市场的溢价序列上。它不比较稳健控制与 Chen–Epstein 多重先验在同一棵 Heston 树上的价格。它不处理跳跃；稀有事件只作为 Liu、Pan and Wang（2005）的对照出现。生产是 Lucas 树的红利，没有资本积累、劳动或货币政策。Wang and Zou（2011）的通胀厌恶不在状态方程里。
+
+命题 2.4 不提供 \(\psi\neq 1\) 的精确均衡。式 (50) 的 \(k_1\) 未定义，式 (47) 的括号未闭合，这两条方程不能直接当作可计算的多项式。\(B_0\)、\(B_1\) 的根的选择、符号，以及 \(\beta\) 的全导数，都不在命题的结论里。式 (16) 与式 (19) 对波动率扭曲用了不同的核，正文没有说明备择模型到底改 \(B\) 还是改 \(Z\)。无穷限问题与出清条件里的 \(t\le T\) 也没有收束。
+
+代表性行为人、净供给为零的债券、以及消费与财富完全相关，都是假设。本文不讨论异质信念、不完备市场，也不讨论行为人可交易方差互换时对冲项会怎样改变。
+
+## 阅读路径
+
+先读摘要的两句，再看式 (45) 和式 (49) 的括号，不要先读式 (31) 和式 (37)。三块溢价是 \(\gamma\sigma_{CS}\)、\(\beta\sigma_{CS}\) 和含 \(\rho\sigma_v B\) 的那一项。式 (48)、式 (52) 里随 \(\beta\) 变号的预防性项是 \(-(\gamma+\beta)\) 乘上含 \(v_t\) 的括号。
+
+\(\psi=1\) 的精确链条是式 (32)、式 (33)、出清 \(S=D/\delta\)、然后式 (45) 和式 (48)。这一链条不经过式 (3) 的分数，也不经过式 (16)。式 (47) 只说明 \(B_0\) 被定成常数，括号以式 (33) 的出清为准，不以印出的括号为准。
+
+\(\psi\neq 1\) 先看式 (38)、式 (39) 和式 (42) 的 \(\delta\)，不要用式 (37)、式 (40) 里的 \(\beta\) 替换 \(\delta\)。再看证明里 \(a=a(v_t)\) 与 \(\sigma_S=\sigma_D\) 的冲突。式 (49)、式 (52) 是这条近似的终点。式 (50) 的 \(k_1\) 没有定义，不能拿去数值解。
+
+式 (28) 是从式 (26) 收到 \(\gamma+\beta\) 的那一步。式 (35) 的指数按 \(1-\gamma\) 理解，不按印出的 \(1-r\)。第 3 节不增加命题。
+
+## 术语对照
+
+| 中文 | English | 备注 |
+|---|---|---|
+| 股权溢价 | equity premium | 含息超额收益 \(\mu_S-r\)；式 (45)、式 (49) |
+| 市场风险溢价 | market risk premium | \(\gamma\sigma_{CS}\)；第 2.4 节散文，不是单独编号的式 |
+| 随机波动风险溢价 | stochastic volatility risk premium | 含 \(\rho\sigma_v B_0\) 或 \(B_1\) 的那一项 |
+| 不确定性厌恶溢价 | uncertainty aversion premium | 摘要用语；第 2.4 节又叫 model uncertainty risk premium，即 \(\beta\sigma_{CS}\) |
+| 稳健控制 | robust control | 式 (18)–式 (19)；不是多重先验 |
+| 不确定性厌恶 | uncertainty aversion | 与相对风险厌恶 \(\gamma\) 分开；强度参数是 \(\beta\) |
+| 随机微分效用 | stochastic differential utility | Duffie and Epstein（1992a）；式 (6)–式 (8) |
+| 递归偏好 | recursive preference | Epstein and Zin（1989）的连续时间形式 |
+| 跨期替代弹性 | intertemporal elasticity of substitution, IES | \(\psi\)；\(\psi=1\) 与 \(\psi\neq 1\) 分属命题 2.1 与 2.2 |
+| 参考模型 | reference model | 式 (1)、式 (2) 的测度 \(P\) |
+| 拉东–尼科迪姆导数 | Radon-Nikodym derivative | \(\xi=dP(\xi)/dP\)；式 (12) |
+| 状态依赖的稳健参数 | state-dependent robustness parameter | \(\hat\beta=\beta/((1-\gamma)J)\)；式 (28) |
+| 短视需求 | myopic demand | 式 (26) 第一项；对照 Merton（1971） |
+| 波动率对冲需求 | volatility hedging demand | 式 (26) 第二项；依赖 \(\rho\) |
+| 对数线性近似 | log-linear approximation | Campbell 等（2004）；式 (42)–式 (44) |
+| 消费–财富比 | consumption-wealth ratio | \(C_t/W_t\)；\(\psi=1\) 时为常数 \(\delta\) |
+| 预防性储蓄 | precautionary savings | 式 (48)、式 (52) 中含 \(-(\gamma+\beta)v_t\) 的项 |
+| 消费资本资产定价 | consumption CAPM, CCAPM | Breeden（1979）；第 2.4 节对式 (49) 的称呼 |
+| 含息收益 | cum-dividend return | 式 (4)；溢价命题标题里的 total (cum-dividend) equity premium |
+| 局部方差 | local variance | \(v_t\)；Heston 平方根过程 |
+
+术语表里已有的固定译名，本文没有用到。上表留在本篇，不改术语表。
+
+## 来源定位
+
+本地 PDF：`papers/xu-2011-a-robust-general-equilibrium-stochastic.pdf`。刊头、标题、星号、三位作者与资助脚注、摘要、关键词和 JEL 在期刊页 217。第 1 节在页 218–219。式 (1)–式 (3) 在页 219。式 (4)–式 (9) 在页 220。式 (10)–式 (14) 在页 221。式 (15)–式 (20) 在页 222。式 (21)–式 (25) 与 \(\beta\) 的比较静态在页 223。式 (26)–式 (30) 在页 224。式 (31)–式 (35) 与命题 2.1 的证明在页 225。命题 2.2、式 (36)–式 (39) 在页 226。式 (40)–式 (44) 与第 2.4 节开头在页 227。命题 2.3、命题 2.4，即式 (45)–式 (52)，在页 228。证明与三块溢价的散文、第 3 节在页 229。参考文献在页 230–231。
+
+式号以 PDF 印出的 (1)–(52) 为准。命题号以标题 Proposition 2.1–2.4 为准；正文里的 Proposition 1–4 是同一四条。

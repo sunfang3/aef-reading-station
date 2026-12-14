@@ -1,0 +1,610 @@
+---
+title: "参数相依支撑的修正似然"
+subtitle: "Luo, Annals of Economics and Finance (2024)"
+description: "支撑随参数移动时极大似然非正则。尺度、平移或幂变换把样本映回真实支撑，得到无约束且根号 N 渐近正态的修正似然；文中用于搜寻、拍卖、前沿生产函数，以及密歇根交通采购里加性与乘性异质性的 Vuong 检验。"
+date: 2024-11-01
+categories: [AEF2024, 边界模型, 结构估计]
+paper-id: luo-2024-a-modified-likelihood-approach-for-models-with
+lang: zh-CN
+---
+
+## 导览
+
+| 项目 | 内容 |
+|---|---|
+| 作者 | Yao Luo（University of Toronto；脚注电邮 yao.luo@utoronto.ca） |
+| 出处 | *Annals of Economics and Finance*，第 25 卷第 2 期，期刊页码 675–703。首页运行标题为 “25-2, 675–703 (2024)”，与书目卷期一致 |
+| DOI | 官方记录未见 DOI。正文链接 <http://aeconf.com/Articles/Nov2024/aef250210.pdf>。首页版权行印 1529-7373/2024，这是期刊编号，不是 DOI |
+| 日期 | 2024-11-01（书目发行月为 2024 年 11 月，日未知，取该月 1 日） |
+| 页数 | 29（`pdfinfo`） |
+
+本文处理结构模型里的「边界模型（boundary model）」：内生决策使观测变量的支撑随参数移动，通常的「极大似然估计（maximum likelihood estimator, MLE）」失去正则渐近。作者不走约束极大似然，也不把某一个与边界单调的参数用超相合估计轮廓掉，而是对原密度作依赖于参数的变换，造出与真实支撑相同、且在真值处与原密度重合的「诱导似然（induced likelihood）」。诱导似然的无约束极大化称为「修正似然估计量（modified likelihood estimator）」。全文只有一条编号定理（第 2 节 Theorem 1）和一条尾部假设（第 3.3 节 Assumption 1）；根号 $N$ 渐近正态是在搜寻、幂分布拍卖和前沿生产函数里分别写出的，不是一条一般定理。第 4 节用蒙特卡罗核对收敛速度，第 5 节把方法接到密歇根交通厅 2017 年上半年采购的中标价上，对可观测拍卖异质性的加性与乘性可分做 Vuong 非嵌套检验。关键词为 Boundary model、Job search、Auction、Frontier production function、Sutton’s bound test、Vuong test。JEL 为 C13、C12、C57、L11、J64。
+
+## 问题与模型
+
+### 支撑随参数移动
+
+第 1 节的出发点是：代理人决策内生化以后，观测的支撑常常依赖参数，即使潜在类型的支撑并不依赖参数。拍卖里投标的支撑随价值分布的参数移动，是 Donald and Paarsch（1993）已经指出的非正则情形。同类边界还出现在搜寻模型的保留工资、前沿生产函数的最大产出，以及非线性定价里价格与质量的范围。作者把这些模型统称为边界模型，并声明贡献在于计算上的方便：变换之后可以用普通的无约束极大似然，从而方差、假设检验、设定检验和模型选择都留在极大似然的现成框架里。
+
+设 $\{x_1,\ldots,x_N\}$ 来自密度 $g(x;\theta_0)$，$\theta_0\in\Theta\subset\mathbb{R}^K$。对数似然 $L(\theta)=\sum_{i=1}^N\log g(x_i;\theta)$。通常的动机是期望对数似然在真值最大。上界例子里，$x$ 的支撑是 $[0,k(\theta)]$。任意的 $\theta$ 可能使 $k(\theta)<\max_i x_i$，于是某些观测处 $g(x_i;\theta)=0$，对数似然无定义。一个办法是约束极大似然
+
+$$
+\hat\vartheta=\arg\max_{\theta:\,k(\theta)\ge\max_i x_i}\frac1N\sum_{i=1}^N\log g(x_i;\theta),
+$$
+
+实现和极限分布都不方便。
+
+### 诱导密度的两条要求
+
+第 2 节先不考虑协变量。$x$ 的未知支撑为 $[k_L(\theta),k_R(\theta)]$，分布函数与密度为 $G(\cdot;\theta)$、$g(\cdot;\theta)$，真支撑为 $[k_L(\theta_0),k_R(\theta_0)]$。第 2 节开头假定：原对数似然能识别 $\theta_0$。这一条没有编号。
+
+取总体统计量 $\mu$，作变换 $y=T(x;\mu,\theta)$，使诱导密度 $\tilde g(\cdot;\theta)$ 满足
+
+1. $\tilde g(\cdot;\theta_0)=g(\cdot;\theta_0)$；
+2. 对一切 $\theta\in\Theta$，$y$ 的支撑都是真支撑 $[k_L(\theta_0),k_R(\theta_0)]$。
+
+上界例子取 $\mu=k_R(\theta_0)$、$T(x;\mu,\theta)=x\cdot k_R(\theta_0)/k_R(\theta)$。脚注 3 给出至少存在的线性变换，把候选支撑 $[k_L(\theta),k_R(\theta)]$ 映到真支撑：$\mu=(k_L(\theta_0),k_R(\theta_0))'$，
+
+$$
+y=\frac{k_L(\theta_0)k_R(\theta)-k_R(\theta_0)k_L(\theta)}{k_R(\theta)-k_L(\theta)}+\frac{k_R(\theta_0)-k_L(\theta_0)}{k_R(\theta)-k_L(\theta)}\,x.
+$$
+
+在这两条之下，第 2 节用詹森不等式论证期望诱导对数似然在 $\theta_0$ 最大（见下一节 Theorem 1）。可行估计要把未知的 $k(\theta_0)$ 换成样本边界。上界问题的修正似然是
+
+$$
+\hat\theta=\arg\max_\theta\frac1N\sum_{i=1}^N\left[\log k(\theta)+\log g\left(\frac{x_i}{\max_i x_i}k(\theta);\theta\right)\right].
+$$
+
+括号第一项是支撑变化带来的雅可比；第二项先把每个观测按 $\max_i x_i$ 与候选上界之比缩进 $g(\cdot;\theta)$ 的支撑，因此取对数的对象不会因为支撑不覆盖数据而变成零。作者强调，这里的变换依赖 $\theta$，所以不同于参数无关变换下似然的不变性，也不同于边际似然、条件似然和部分似然。
+
+### 三种变换
+
+第 2.1 节按所使用的总体统计量（极小、极大）和 $T$ 的形式区分三种变换。尺度、平移、幂三种变换识别到的参数并不相同；Theorem 1 只保证真值是期望诱导对数似然的最大点，不保证全参数向量都被识别。
+
+「尺度变换（scaling transformation）」定义 $y=x\cdot c(\theta)$ 且 $c(\theta_0)=1$。例子是帕累托密度
+
+$$
+g(x;\theta)=\frac{\theta_2\theta_1^{\theta_2}}{x^{\theta_2+1}},\qquad\theta_1,\theta_2>0,\; x\ge\theta_1,
+$$
+
+左边界 $k_L(\theta)=\theta_1$。取 $y=x\cdot k_L(\theta_0)/\theta_1$，则
+
+$$
+\tilde g(y;\theta)=\frac{\theta_1}{k_L(\theta_0)}\,g\left(\frac{\theta_1}{k_L(\theta_0)}y;\theta\right).
+$$
+
+代入帕累托密度后，对参数有关的部分化成 $\theta_2\,k_L(\theta_0)^{\theta_2}/y^{\theta_2+1}$。正文把期望对数似然写成 $\log\theta_2-(\theta_2+1)(\log y-\log k_L(\theta_0))$。勘注：按上面的密度，对数里还有与 $(\theta_1,\theta_2)$ 都无关、或只与真边界有关的 $-\log k_L(\theta_0)$；它不改变关于 $\theta_2$ 的极大化，但印刷式并不是完整的 $\log\tilde g$。可行估计用 $\min_i x_i$ 代替 $k_L(\theta_0)$，
+
+$$
+\hat\theta_2=\frac{1}{\frac1N\sum_{i=1}^N\log x_i-\log\min_i x_i}.
+$$
+
+尺度变换把 $\theta_1$ 留成位置参数，诱导似然只识别形状 $\theta_2$。
+
+「平移变换（shifting transformation）」定义 $y=x+c(\theta)$ 且 $c(\theta_0)=0$。仍用帕累托，$y=x+(k_L(\theta_0)-\theta_1)$，雅可比为 1，
+
+$$
+\tilde g(y;\theta)=g(y+\theta_1-k_L(\theta_0)),
+$$
+
+期望对数似然为 $\log\theta_2+\theta_2\log\theta_1-(\theta_2+1)E[\log(x-k_L(\theta_0)+\theta_1)]$。可行准则是
+
+$$
+\hat\theta=\arg\max_\theta\left\{\log\theta_2+\theta_2\log\theta_1-\frac{\theta_2+1}N\sum_{i=1}^N\log(x_i-\min_i x_i+\theta_1)\right\}.
+$$
+
+平移后 $\theta_1$ 与 $\theta_2$ 都留在准则里，作者称之为两者都成为形状参数。
+
+「幂变换（power transformation）」定义 $y=x^{c(\theta)}$ 且 $c(\theta_0)=1$。演示例子是 $x$ 在 $[0,\theta]$ 上均匀，$g(x;\theta)=1/\theta$。尺度变换 $y=x\cdot k_R(\theta_0)/\theta$ 的密度变成 $1/k_R(\theta_0)$，对 $\theta$ 完全平坦：唯一的参数就是尺度，缩回真支撑后信息被消掉。勘注：正文把这一事实印成 $E[\log(\tilde g/g)]=1$。由 $\tilde g=1/k_R(\theta_0)$ 且真密度也是 $1/\theta_0$，密度比恒为 1，对数比的期望是 0 不是 1；等号右端的 1 应理解为密度比本身。脚注 4 说明此例只作演示，更直接的估计量是 $2\sum_i x_i/N$，已经是根号 $N$ 相合且渐近正态的。
+
+幂变换分两步。先把每个观测加 1，改估 $[1,1+\theta]$ 上的均匀分布。再令 $y=x^{\log k_R(\theta_0)/\log(1+\theta)}$（两个对数都为正）。分布函数与密度为
+
+$$
+G(y;\theta)=\frac{\exp\big(\log y\cdot\log(1+\theta)/\log k_R(\theta_0)\big)-1}{\theta},
+$$
+
+$$
+\tilde g(y;\theta)=\frac{\exp\big(\log y\cdot\log(1+\theta)/\log k_R(\theta_0)\big)\cdot\log(1+\theta)}{\theta\cdot\log k_R(\theta_0)\cdot y}.
+$$
+
+期望对数似然（略去只依赖真边界的常数）为
+
+$$
+-\log\theta+\log\log(1+\theta)+\frac{E[\log y]\log(1+\theta)}{\log k_R(\theta_0)}-E[\log y].
+$$
+
+用 $\max_i x_i$ 代替 $k_R(\theta_0)$ 后的准则是
+
+$$
+\hat\theta=\arg\max_\theta\left\{-\log\theta+\log\log(1+\theta)+\frac1N\sum_{i=1}^N\log x_i\cdot\left(\frac{\log(1+\theta)}{\log\max_i x_i}-1\right)\right\}.
+$$
+
+位置参数被换成新分布的形状参数。
+
+### 与轮廓似然的差别
+
+第 2.2 节对比 Christensen and Kiefer（1991）与 Donald and Paarsch（1993）的「轮廓似然（profile likelihood）」或伪极大似然。以一级价格拍卖为例：投标下界等于估值下界，故下界有超相合估计。若 $k_L=k_L(\theta_1,\theta_2)$ 对 $\theta_1$ 单调，Donald and Paarsch 的伪极大似然对余下参数求解
+
+$$
+\max_{\theta_2}\sum_{i=1}^N\log g\big(b_i;\theta_1(\theta_2,\hat k_L),\theta_2\big),
+$$
+
+其中 $\theta_1(\theta_2,\hat k_L)$ 是 $k_L=k_L(\theta_1,\theta_2)$ 对 $\theta_1$ 的反函数，$\hat k_L=\min_i b_i$。单参数模型（例如幂分布估值）没有可轮廓掉的那个特殊参数，此法不适用；而且他们要求外生变量离散，才能用边界的超相合估计去集中一个参数。
+
+修正似然不要求存在与边界单调的特殊参数。它改的是投标而不是参数：把投标缩进候选支撑 $[0,k(\theta)]$，并在对数似然里加上支撑变化的那一项。下界随参数移动时，用 $y=x\cdot k(\theta_0)/k(\theta)$，$x\in[k(\theta),+\infty)$。
+
+脚注 5 指出，帕累托估值的拍卖里，修正似然与 Donald and Paarsch（1993，第 4.2 节，第 132 页）的伪极大似然重合。印刷的边界函数是 $k(\theta)=\theta_1\theta_2 I/(\theta_2 I-1)$，诱导对数似然为
+
+$$
+\log\tilde g(y;\theta)=\log k(\theta)+\big[\log(\theta_2(I+1))+\theta_2(I+1)\log k(\theta)\big]-\big[\theta_2(I+1)+1\big]\log\big(k(\theta)y/\bar b\big),
+$$
+
+经验准则的解是
+
+$$
+\hat\theta_2=\frac{1}{(I+1)\big(\frac1N\sum_{i=1}^N\log b_i-\log\bar b\big)}.
+$$
+
+这里 $\bar b$ 是用来代替真实边界的投标边界统计量。这一重合是特例，不是一般等价。
+
+## 识别或主要命题
+
+### Theorem 1：期望诱导对数似然在真值最大
+
+对象是满足第 2 节两条支撑条件的诱导密度 $\tilde g(\cdot;\theta)$。假设是：原对数似然识别 $\theta_0$（节首的未编号假定），并且 $\tilde g(\cdot;\theta_0)=g(\cdot;\theta_0)$、$y$ 的支撑不随 $\theta$ 改变。结论（第 2 节 Theorem 1，期刊页 680）是
+
+$$
+E[\log\tilde g(x;\theta)]\le E[\log\tilde g(x;\theta_0)].
+$$
+
+论证是把对数密度比放进詹森不等式。因为 $\tilde g(\cdot;\theta)$ 在真支撑上是密度，
+
+$$
+E\left[\log\frac{\tilde g(x;\theta)}{g(x;\theta_0)}\right]
+<\log E\left[\frac{\tilde g(x;\theta)}{g(x;\theta_0)}\right]
+=\log\int_{k_L(\theta_0)}^{k_R(\theta_0)}\tilde g(x;\theta)\,dx=0,
+$$
+
+真值处密度比恒为 1，不等式变成等式。所以期望对数诱导似然在 $\theta_0$ 最大。定理本身不声称变换后仍识别整个 $\theta$；作者紧接着说，后文有例子只识别子向量。定理也没有给出一般的信息矩阵、收敛速度或与贝叶斯估计的效率差。第 1 节只是承认：相对 Hirano and Porter（2003）意义下有效的贝叶斯估计，修正似然可能不是有效的，但它避开了经典 MLE 因支撑依赖参数而带来的实施困难。
+
+下面三节应用都是在这条定理的动机下写出具体准则，并另行声称根号 $N$ 渐近正态。这些渐近命题没有引理或命题编号，按出现的小节记录。
+
+### 第 3.1 节：搜寻模型里诱导似然识别什么
+
+模型是离散时间、工人无限期生存、贴现率 $\beta$ 的简化搜寻。每期失业者从密度 $f(\cdot;\theta)$ 抽一个工资要约；接受则永久就业。决策有门限：存在保留工资 $\xi$，当且仅当要约不低于 $\xi$ 才接受。要约分布 $F(\cdot;\theta)$ 不随时间变。观测到失业持续 $t_i$ 期后接受工资 $w_i$ 的概率写成
+
+$$
+F(\xi;\theta)^{t_i}\cdot[1-F(\xi;\theta)]\cdot\frac{f(w_i;\theta)}{1-F(\xi;\theta)}\cdot 1(w_i\ge\xi),
+$$
+
+因而联合密度是 $g(w,t;\theta,\xi)=F(\xi;\theta)^{t_i}f(w_i;\theta)1(w_i\ge\xi)$，支撑 $[\xi,+\infty)$。勘注：$\beta$ 在模型叙述里出现，但似然和后面的估计量都不用它；保留工资当作自由参数，不从贝尔曼方程解出。这是 Flinn and Heckman（1982）那类持续期—接受工资似然的简化，不是均衡保留工资的估计。
+
+Christensen and Kiefer（1991）的轮廓似然要求边界对某个特殊参数单调。修正似然改为平移 $y=w+(\underline w-\xi)$，其中 $\underline w$ 是已接受工资的最小者。密度 $\tilde g(y,t;\theta,\xi)=F(\xi;\theta)^{t_i}f(y-\underline w+\xi;\theta)$。可行准则把 $\underline w$ 换成 $\hat w=\min_i w_i$：
+
+$$
+\hat\theta=\arg\max_{(\theta,\xi)}\frac1N\sum_{i=1}^N\big[t_i\log F(\xi;\theta)+\log f(w_i-\hat w+\xi;\theta)\big].
+$$
+
+尺度变换 $y=x\cdot\underline w/\xi$ 的支撑是 $[\underline w,+\infty)$，密度为 $(\xi/\underline w)\,F(\xi;\theta)^{t}f((\xi/\underline w)y;\theta)$。可行准则是
+
+$$
+\hat\theta=\arg\max_{(\theta,\xi)}\frac1N\sum_{i=1}^N\big[t_i\log F(\xi;\theta)+\log f(w_i\cdot\xi/\hat w;\theta)+\log\xi\big].
+$$
+
+对数雅可比里与参数有关的部分是 $\log\xi$；$\log\hat w$ 在样本极小值不随 $\theta$ 移动时可以略去。
+
+工资要约取正态 $N(\mu,\sigma^2)$ 时，平移诱导密度为
+
+$$
+\tilde g(y;\theta)=\Phi\left(\frac{\xi-\mu}{\sigma}\right)^{t}\cdot\phi\left(\frac{(y-\underline w+\xi)-\mu}{\sigma}\right)/\sigma.
+$$
+
+$\xi$ 与 $\mu$ 不能分开，只能识别差 $\xi-\mu$。把边界换成 $\hat\xi=\min_i w_i$ 之后，作者转而估计 $(\mu,\sigma)$：
+
+$$
+\hat\theta=\arg\max_{(\mu,\sigma)}\frac1N\sum_{i=1}^N\left[t_i\log\Phi\left(\frac{\hat\xi-\mu}{\sigma}\right)+\log\phi\left(\frac{w_i-\mu}{\sigma}\right)-\log\sigma\right].
+$$
+
+代入 $\hat\xi$ 后变换退回原观测，准则就是截断点固定在样本极小工资上的正态似然。尺度变换的诱导密度只分开识别 $\xi/\sigma$ 与 $\mu/\sigma$；正文说经过代数后，$(\mu,\sigma)$ 的可行估计与平移下的估计相同，但没有把代数写出来。
+
+第 3.1 节末的渐近声称没有编号：在上述正态、平移（或与之重合的尺度）估计下，
+
+$$
+\sqrt N(\hat\theta-\theta)\overset{A}{\sim} N(0,\Sigma),
+$$
+
+$\Sigma$ 是渐近方差，正文没有给出封闭形式，也没有写出使信息矩阵非奇异的条件。这一结论的对象是 $(\mu,\sigma)$，不是 $(\mu,\sigma,\xi)$ 三者；$\xi$ 由样本极小值估计，后文模拟里它比根号 $N$ 更快。
+
+### 第 3.2 节：幂分布一级价格拍卖
+
+独立私人价值、无保留价、$I$ 个对称风险中性投标人，价值独立同分布，分布 $F(\cdot;\theta)$ 绝对连续，密度 $f(\cdot;\theta)$。$\theta$ 可以是有限维或无限维；后面的显式结果都是有限维幂分布。价值为 $v$ 的投标人求解 $\max_b(v-b)F(s^{-1}(b;\theta);\theta)^{I-1}$。均衡投标
+
+$$
+b=s(v;\theta)=v-\frac{1}{F(v;\theta)^{I-1}}\int_0^v F(x;\theta)^{I-1}\,dx
+$$
+
+对 $v$ 递增。
+
+已知支撑 $[0,1]$、$F(v)=v^\theta$ 时，
+
+$$
+k(\theta)=1-\frac{1}{\theta(I-1)+1}=\frac{\theta(I-1)}{\theta(I-1)+1},\qquad b(v)=k(\theta)\,v.
+$$
+
+价值支撑仍是 $[0,1]$，投标支撑却是 $[0,k(\theta)]$。投标分布 $G(b;\theta)=(b/k(\theta))^\theta$，密度 $g(b;\theta)=\theta(b/k(\theta))^{\theta-1}/k(\theta)$。令 $\bar b=k(\theta_0)$ 表示真实上界，变换 $y=x\bar b/k(\theta)$ 的密度是 $\tilde g(y;\theta)=\theta(y/\bar b)^{\theta-1}/\bar b$，$y\in[0,\bar b]$。因为 $E[\log b]=\log\bar b-1/\theta_0$，
+
+$$
+E[\log\tilde g(b;\theta)]=\log\theta-\log\bar b-(\theta-1)/\theta_0,
+$$
+
+一阶条件 $1/\theta-1/\theta_0=0$，最大值在 $\theta=\theta_0$。经验准则
+
+$$
+\max_\theta\log\theta+(\theta-1)\left(\frac1N\sum_{i=1}^N\log b_i-\log\max_i b_i\right)
+$$
+
+的解是
+
+$$
+\hat\theta=\frac{1}{\log(\max_i b_i)-\frac1N\sum_{i=1}^N\log b_i}.
+$$
+
+脚注 6：直接用 $E[\log b]=\log\bar b-1/\theta_0$ 得到同一个 $\hat\theta$。
+
+Fisher 信息按期望对数似然的导数计算：一阶导 $1/\theta-1/\theta_0$，二阶导 $-1/\theta^2$，故 $I(\theta)=1/\theta^2$，渐近方差 $\theta_0^2$。第 3.2 节的渐近结论是：该修正 MLE 根号 $N$ 相合且
+
+$$
+\sqrt N(\hat\theta-\theta_0)\overset{A}{\sim} N(0,\theta_0^2).
+$$
+
+作者另说，$\hat\theta$ 的渐近分布不依赖上界估计 $\max_i b_i$ 的渐近分布，因为后者超相合。理由可以落在他们自己的密度上：上端点处 $g(k(\theta);\theta)=\theta/k(\theta)>0$，正密度端点处的样本极大值以 $N$ 速率而不是根号 $N$ 速率靠近边界，所以 $\sqrt N(\log\max_i b_i-\log k(\theta_0))\to_p 0$，根号 $N$ 展开里可以把上界当成已知。正文没有把这个速率写出来，只说 “it is easy to see”。
+
+未知支撑 $F(v)=(v/m)^\theta$、$v\in[0,m]$ 时，投标策略仍是 $b(v)=k(\theta)v$，投标支撑为 $[0,mk(\theta)]$，
+
+$$
+G(b;\theta)=\left(\frac{b}{mk(\theta)}\right)^\theta,\qquad g(b;\theta)=\theta\left(\frac{b}{mk(\theta)}\right)^{\theta-1}\frac{1}{mk(\theta)}.
+$$
+
+脚注 7 用 Krasnokutskaya（2011）的乘法可分性说明：把 $[0,1]$ 上的价值乘以 $m$ 之后，同样的尺度会传到投标；再按 $mk(\theta)$ 做尺度变换，诱导密度与 $m$ 已知时相同，期望对数似然不含 $m$，仍在 $\theta=\theta_0$ 最大。因此 $\theta$ 的估计量与支撑已知时相同。尺度用
+
+$$
+\hat m=\frac{\max_i b_i}{k(\hat\theta)}=\frac{\max_i b_i}{1-1/(\hat\theta(I-1)+1)}
+$$
+
+去匹配观测到的最大投标和估计出来的 $k(\hat\theta)$。因为 $\max_i b_i$ 超相合且 $\hat m$ 是 $\hat\theta$ 的光滑函数，第 3.2 节给出
+
+$$
+\sqrt N(\hat m-m_0)\overset{A}{\sim} N\left(0,\left(\frac{m_0}{\theta_0(I-1)+1}\right)^2\right).
+$$
+
+这一方差与 $\theta$ 的方差 $\theta_0^2$ 以及 $k(\theta)=\theta(I-1)/(\theta(I-1)+1)$ 的导数是一致的：在真边界上对 $\theta$ 微分，$\mathrm dm/\mathrm d\theta=-m_0/[\theta(\theta(I-1)+1)]$，再乘以 $\theta_0^2$ 就得到上式。$m$ 的根号 $N$ 正态来自 $\hat\theta$，不来自极大值本身。
+
+### 第 3.3 节：确定性前沿，Assumption 1 与三步估计
+
+模型沿用 Schmidt（1976）。对数柯布–道格拉斯「确定性前沿（deterministic frontier）」
+
+$$
+x_i=\beta_0+z_i'\beta_1-\varepsilon_i,
+$$
+
+$x_i$ 是工厂 $i$ 产出的对数，$z_i=(z_{i1},\ldots,z_{iK})'$ 是投入的对数。拟合值 $x(z_i)=\beta_0+z_i'\beta_1$ 被解释成最大产出，故干扰 $\varepsilon_i>0$。$\beta_1$ 各分量之和 $\sum_{t=1}^K\beta_{1t}$ 是规模报酬。
+
+Assumption 1（第 3.3 节，期刊页 689；对象是干扰密度 $f$）：$f(\varepsilon)\sim\alpha\gamma\varepsilon^{\alpha-1}$（$\varepsilon\downarrow 0$，$\alpha>0$，$\gamma>0$）。作者称此为「帕累托型尾部衰减（Paretian tail decay）」，覆盖三参数威布尔、三参数伽马、三参数贝塔和三参数对数伽马；指数分布与半正态也满足。引用 Greene（1980）：$\alpha>2$ 时通常 MLE 相合、渐近有效且渐近正态；该结论依赖密度及其导数在边界上都是零。$0<\alpha\le 2$ 时这些性质不再成立。本文要补的是后一区域：修正似然给出三步估计，声称根号 $N$ 相合且渐近正态。脚注 9 只是举例说明 $\alpha$ 可以由理论给出——Hill and Shneyerov（2013）在有约束力的保留价下，私人价值对应 $\alpha=1/2$，共同价值对应 $\alpha=1$——不是本文的定理。脚注 8 说同一做法可用于带协变量的拍卖和 Sutton 边界检验，正文没有做这两项。
+
+指数干扰 $f(\varepsilon)=\gamma\exp(-\gamma\varepsilon)$，$\varepsilon>0$，均值 $1/\gamma$。它是 $\alpha=1$ 的特例：$\varepsilon\downarrow 0$ 时密度趋向正常数 $\gamma$。给定投入，产出的条件密度是
+
+$$
+g(x\mid z;(\beta,\gamma))=\gamma\exp\big(-\gamma(\beta_0+z'\beta_1-x)\big).
+$$
+
+第一步沿 Smith（1994），把 $\sum_i z_i$ 标准化为零向量，再用 $x_i<\beta_0+z_i'\beta_1$ 作「线性规划估计量（linear programming estimator）」，即 Aigner and Chu（1968）。勘注：正文印成 “Aigner and Cuh (1968)”。印刷的程序是
+
+$$
+\tilde\beta=\arg\max_{\beta:\,x_i<\beta_0+z_i'\beta_1}\beta_0.
+$$
+
+按模型，约束是 $\beta_0$ 的下界 $\beta_0\ge x_i-z_i'\beta_1$，这个集合没有上界，$\arg\max\beta_0$ 无有限解。Aigner–Chu / Schmidt 的线性规划是在残差非负的约束下把前沿压到数据上，对给定斜率应取 $\beta_0=\max_i(x_i-z_i'\beta_1)$，也就是最小化而不是最大化 $\beta_0$。表 3 和表 5 又给出了有限的线性规划数字，因此实现出来的应当是贴住数据的那个边界估计；印刷的 $\arg\max$ 与模型约束方向不一致。
+
+在 Assumption 1 且各观测独立、共同密度在 0 附近像 $\alpha\gamma\varepsilon^{\alpha-1}$ 时，Smith（1994）给出线性规划估计的速率 $O(N^{1/\alpha})$。指数情形 $\alpha=1$，第一步是 $O(N)$，超相合，但极限分布复杂。它的用途是提供最大产出的初步估计 $\hat x(z)=\tilde\beta_0+z'\tilde\beta_1$。
+
+第二步对 $\gamma$ 作平移 $y_1=x-(\beta_0+z'\beta_1)+x(z)$。诱导对数似然化成 $\log\gamma-\gamma[x(z)-y_1]$，可行估计为
+
+$$
+\hat\gamma=\frac{1}{\frac1N\sum_{i=1}^N(\tilde\beta_0+z_i'\tilde\beta_1-x_i)},
+$$
+
+即线性规划残差均值的倒数，与 Schmidt（1976）在前沿已知时的 MLE 相同。正文声称
+
+$$
+\sqrt N(\hat\gamma-\gamma)\overset{A}{\sim} N(0,1/\gamma^2).
+$$
+
+勘注：$\varepsilon$ 的均值是 $1/\gamma$、方差是 $1/\gamma^2$，而 $\hat\gamma=1/\bar\varepsilon$。δ 方法给出的渐近方差是 $\gamma^2$，不是 $1/\gamma^2$。信息矩阵也是如此：$\log\gamma-\gamma\varepsilon$ 对 $\gamma$ 的二阶导是 $-1/\gamma^2$，信息为 $1/\gamma^2$，渐近方差应为 $\gamma^2$。表 3 把真值取成 $\gamma=1$，两式在数值上相同，模拟区分不了这个印刷。下文引用表 3 时只报告模拟标准差，不把 $1/\gamma^2$ 当成已核对的一般方差。
+
+第三步对 $\beta$ 作尺度变换 $y_2=x\cdot x(z)/(\beta_0+z'\beta_1)$。密度是原密度在 $y_2\cdot(\beta_0+z'\beta_1)/x(z)$ 处的值再乘 $(\beta_0+z'\beta_1)/x(z)$。可行准则（$\gamma$ 已换成 $\hat\gamma$）为
+
+$$
+\hat\beta=\arg\max_\beta\frac1N\sum_{i=1}^N\left[\log\big(\hat\gamma(\beta_0+z_i'\beta_1)\big)-\hat\gamma\left(1-\frac{x_i}{\hat x(z_i)}\right)(\beta_0+z_i'\beta_1)\right].
+$$
+
+对数里的 $\log(\beta_0+z_i'\beta_1)$ 来自雅可比；减项是把观测按 $\hat x(z_i)$ 与候选前沿之比缩进候选支撑之后的指数均值项。作者说明：诱导密度 $\tilde g_2$ 只能识别 $(\gamma\beta_0,\gamma\beta_1)$，所以 $\gamma$ 必须用第二步的 $\hat\gamma$ 换掉。
+
+因为第一步是 $O(N)$，它不进入后两步的根号 $N$ 分布，问题就类似 Murphy and Topel（2002）的两步极大似然。第 3.3 节写出
+
+$$
+\sqrt N(\hat\beta-\beta)\overset{A}{\sim} N(0,\Sigma),
+$$
+
+$$
+\Sigma=R_2^{-1}+R_2^{-1}\big[R_3'R_1^{-1}R_3-R_4'R_1^{-1}R_3-R_3'R_1^{-1}R_4\big]R_2^{-1},
+$$
+
+其中
+
+$$
+R_1=-E\frac{\partial^2\log\tilde g_1}{\partial\gamma\partial\gamma'},\quad
+R_2=-E\frac{\partial^2\log\tilde g_2}{\partial\beta\partial\beta'},\quad
+R_3=-E\frac{\partial^2\log\tilde g_2}{\partial\gamma\partial\beta'},\quad
+R_4=E\left[\frac{\partial\log\tilde g_1}{\partial\gamma}\frac{\partial\log\tilde g_2}{\partial\beta'}\right].
+$$
+
+矩阵没有在具体分布下算成数字。$\Sigma$ 的对象是斜率与截距 $\beta$，不是 $\gamma$。
+
+半正态密度在 $\varepsilon\ge 0$ 时为
+
+$$
+f(\varepsilon)=\frac{2}{\sigma\sqrt{2\pi}}\exp\left(-\frac{\varepsilon^2}{2\sigma^2}\right),
+$$
+
+否则为 0。勘注：印刷把分母的 $\sigma$ 与 $2\pi$ 放进同一个根号；但第二步估计量 $\hat\sigma^2=N^{-1}\sum(\hat x(z_i)-x_i)^2$ 正是 $|N(0,\sigma^2)|$ 的极大似然，且正文用 $\varepsilon\downarrow 0$ 时密度趋向正常数推出 $\alpha=1$，与这个标准化一致。条件密度把 $\varepsilon$ 换成 $\beta_0+z'\beta_1-x$。第一步仍用同一个线性规划，$\alpha=1$，速率 $O(N)$。第二步平移得到
+
+$$
+\hat\sigma=\sqrt{\frac1N\sum_{i=1}^N\big(\hat x(z_i)-x_i\big)^2}.
+$$
+
+第三步尺度变换的准则是
+
+$$
+\hat\beta=\arg\max_\beta\frac1N\sum_{i=1}^N\left[\log(\beta_0+z_i'\beta_1)-\frac{1}{2\hat\sigma^2}\left((\beta_0+z_i'\beta_1)\left(1-\frac{x_i}{\hat x(z_i)}\right)\right)^2\right].
+$$
+
+同样，只能通过 $\tilde g_2$ 识别 $(\sigma\beta_0,\sigma\beta_1)$，所以 $\sigma$ 换成 $\hat\sigma$。正文说 $\hat\sigma$ 与 $\hat\beta$ 的渐近分布可以照指数情形推导，没有再写 $R_1$ 至 $R_4$。
+
+## 估计与经验
+
+本文没有把修正似然做成一条带证明的一般极限定理之后再估计未知总体。第 4 节是设计已知的蒙特卡罗，第 5 节是密歇根采购的参数拍卖，附录 A.1 是带协变量的采购模拟，并与间接推断比较。下文的数都来自对应的表或正文句子；前沿模拟和附录都没有写重复次数。
+
+### 第 4.1 节与表 1：正态搜寻
+
+真值 $(\mu,\sigma)=(1,1)$，保留工资 $\xi=0.5$，样本量 $N\in\{100,400,1600\}$，每种设计重复 1000 次。估计量是第 3.1 节的平移修正似然，另报 $\hat\xi=\min_i w_i$。勘注：正文称 $\hat\xi$ 为 “maximum estimator”，公式和表头都是样本极小值。表 1 的均值和标准差为：
+
+|  | $N=100$ 均值 | 标准差 | $N=400$ 均值 | 标准差 | $N=1600$ 均值 | 标准差 |
+|---|---:|---:|---:|---:|---:|---:|
+| $\hat\mu$ | 1.0089 | 0.0900 | 1.0050 | 0.0457 | 1.0007 | 0.0220 |
+| $\hat\sigma$ | 0.9907 | 0.0759 | 0.9956 | 0.0378 | 0.9988 | 0.0191 |
+| $\hat\xi$ | 0.5185 | 0.0186 | 0.5048 | 0.0051 | 0.5013 | 0.0012 |
+
+样本量乘四，$\hat\mu$ 与 $\hat\sigma$ 的标准差大约减半（例如 $\hat\mu$：$0.0900\to 0.0457\to 0.0220$），与第 3.1 节所声称的正则根号 $N$ 一致。$\hat\xi$ 的标准差从 0.0186 到 0.0051 再到 0.0012，下降比减半更快，正文以此作为超相合的有限样本证据。$\Sigma$ 仍未计算，表 1 不能用来核对某个封闭方差公式。
+
+### 第 4.2 节与表 2：支撑已知的幂分布拍卖
+
+$F(v)=v^\theta$，$v\in[0,1]$，$I=3$，$\theta\in\{0.5,1,2\}$，$N\in\{100,400,1600\}$，每种设计重复 10,000 次。估计量是第 3.2 节的尺度修正似然。表 2：
+
+|  |  | $\theta=0.5$ | $\theta=1$ | $\theta=2$ |
+|---|---|---:|---:|---:|
+| $N=100$ | 均值 | 0.5103 | 1.0190 | 2.0377 |
+|  | 标准差 | 0.051 | 0.1034 | 0.2059 |
+| $N=400$ | 均值 | 0.5024 | 1.0038 | 2.0107 |
+|  | 标准差 | 0.0255 | 0.0501 | 0.1008 |
+| $N=1600$ | 均值 | 0.5006 | 1.0008 | 2.0022 |
+|  | 标准差 | 0.0125 | 0.0254 | 0.0499 |
+
+第 3.2 节的渐近标准差是 $\theta_0/\sqrt N$。$N=1600$ 时三个参数的理论值分别是 $0.0125$、$0.025$、$0.05$，表中标准差是 $0.0125$、$0.0254$、$0.0499$。$N=100$ 时理论值 $0.05$、$0.1$、$0.2$，表中为 $0.051$、$0.1034$、$0.2059$。样本量乘四，标准差大约减半。这张表只覆盖支撑已知的 $\theta$，没有模拟 $\hat m$。
+
+### 第 4.3 节与表 3：指数前沿
+
+两个投入，资本与劳动的对数独立，各为 $[0,2]$ 上的均匀分布。真值 $\theta=(1,0.5,0.5)'$，$\gamma=1$，规模报酬不变。重复次数正文没有给。表 3：
+
+|  | $N=100$ 均值 | 标准差 | $N=400$ 均值 | 标准差 | $N=1600$ 均值 | 标准差 |
+|---|---:|---:|---:|---:|---:|---:|
+| $\theta_0$ | 1.0266 | 0.4143 | 1.0041 | 0.1983 | 0.9996 | 0.1009 |
+| $\theta_1$ | 0.4884 | 0.3286 | 0.5011 | 0.1605 | 0.4965 | 0.0802 |
+| $\theta_2$ | 0.4940 | 0.3194 | 0.4975 | 0.1600 | 0.5047 | 0.0814 |
+| $\gamma$ | 1.0368 | 0.1042 | 1.0105 | 0.0509 | 1.0025 | 0.0245 |
+
+样本量乘四，四个参数的标准差大约减半。$\gamma=1$ 时 $1/\sqrt N$ 在三个样本量上是 $0.1$、$0.05$、$0.025$，与 $\gamma$ 的模拟标准差 $0.1042$、$0.0509$、$0.0245$ 接近。由于真值恰好使 $\gamma^2=1/\gamma^2$，这不能为上一节那个方差印刷作判别。截距和两个斜率的标准差远大于 $\gamma$，与第三步还要估计整条前沿一致；正文没有把它们和 $\Sigma$ 的某个数值比较。
+
+### 第 5.1–5.2 节：只观测中标价时怎样放进协变量
+
+第 2 节的一般构造没有协变量。经验上拍卖有工程师估价、项目类型、工期等，会移动私人信息的分布。Guerre, Perrigne and Vuong（2000）的协变量核平滑在维数高时不实用。Haile, Hong and Shum（2003）的同质化假定私人信息是加性可分或乘性可分，而且这种结构被均衡投标保持；Krasnokutskaya（2011）、Bajari, Houghton and Tadelis（2014）、An（2017）、Liu and Luo（2017）都用过。结构选哪一种过去多半靠判断。本文把这个选择做成 Vuong（1989）非嵌套检验。脚注 12 提到 Li（2009）的基于模拟的选择，比较留作以后的工作。脚注 11 提到 Gimenes and Guerre（2022）的分位数回归更灵活且不受维数诅咒，但不是本文的估计量。
+
+数据是密歇根交通厅（Michigan Department of Transportation, MDOT）2017 年上半年公路建设与养护采购。每场拍卖观测工程师估价、投标人数和中标价；去掉只有一个投标人的拍卖。表 4 是 382 场拍卖：
+
+| 变量 | 观测数 | 均值 | 标准差 | 最小 | 最大 |
+|---|---:|---:|---:|---:|---:|
+| 投标人数 | 382 | 4.47 | 2.52 | 2 | 17 |
+| 中标价 | 382 | $1.34\times 10^6$ | $3.55\times 10^6$ | $3.81\times 10^4$ | $5.99\times 10^7$ |
+| 工程师估价 | 382 | $1.48\times 10^6$ | $3.69\times 10^6$ | $3.94\times 10^4$ | $6.13\times 10^7$ |
+
+工程师估价大约从 4 万到 6 千万，所以协变量不能省。正文还做了中标价对数对工程师估价对数和投标人数的 OLS：拟合的 $R^2$ 为 98%；工程师估价上升 1%，中标价上升 0.99%；竞争显著压低中标价。竞争项的系数没有印出，这里不补。
+
+两个竞争模型都把成本放在指数族里，这是 Donald and Paarsch（1993）和 Li（2010）估计参数拍卖时的常用设定。只观测中标价。
+
+乘性可分：若 $x$ 是速率 $\gamma$ 的指数，$kx$ 的速率是 $\gamma/k$。于是
+
+$$
+f(c\mid z;\beta)=\gamma(z;\beta)\exp(-\gamma(z;\beta)c),\qquad\gamma(z;\beta)=\exp(\beta_0+z'\beta_1)>0,
+$$
+
+$c>0$。均衡中标策略 $b(c)=c+1/(\gamma(z;\beta)(I-1))$。中标价的密度是
+
+$$
+g_m(b;\beta)=\gamma(z;\beta)\,I\cdot\exp\left(-\gamma(z;\beta)\,I\,b+\frac{I}{I-1}\right),\qquad b>\frac{1}{\gamma(z;\beta)(I-1)}.
+$$
+
+支撑等价于 $\log b+\log(I-1)>-\log\gamma(z;\beta)=-\beta_0-z'\beta_1$。第一步印刷为
+
+$$
+\tilde\beta=\arg\max_{\beta:\,\log b_i+\log I_i\ge -\beta_0-z_i'\beta_1}\beta_0.
+$$
+
+勘注有两处。其一，同一小节刚刚写出的支撑用的是 $\log(I-1)$，线性规划约束印成 $\log I_i$。其二，这条不等式是 $\beta_0$ 的下界，最大化 $\beta_0$ 无有限解；若第一步的本意是把预测下界推到刚好不被中标价违反的位置，程序应当是在该约束下最小化 $\beta_0$。表 5 的 LP1 列是有限数，实现与印刷程序不是同一句话。作者让读者去看 Smith（1994）的性质，没有在本文重证。
+
+第二步平移 $y=x-1/(\gamma(z;\beta)(I-1))+\underline b(z)$，诱导对数似然 $\log(\gamma I)-\gamma I(y-\underline b(z))$。可行准则去掉不含参数的 $\log I$：
+
+$$
+\hat\beta_m=\arg\max_\beta\frac1N\sum_{i=1}^N\left[(\beta_0+z_i'\beta_1)-I_i\exp(\beta_0+z_i'\beta_1)\,(b_i-\hat b_i)\right].
+$$
+
+下界估计印刷为 $\hat b_i=1/[\exp(\tilde\beta_0+z_i'\tilde\beta_0)\,(I_i-1)]$。勘注：指数里两项都是 $\tilde\beta_0$，第二项应为斜率 $\tilde\beta_1$；否则 $\gamma(z;\beta)=\exp(\beta_0+z'\beta_1)$ 的定义用不上。脚注 15 的逐步极大化倒是把斜率留在外面的：给定 $\beta_1$，
+
+$$
+\beta_0=\log N-\log\sum_{i=1}^N I_i\exp(z_i'\beta_1)\,(b_i-\hat b_i).
+$$
+
+对准则对 $\beta_0$ 求导可以得到这一式，它不依赖那个印错的下标。脚注 14 是没有拍卖异质性时的闭式：$\hat\gamma=(1/I)/(\frac1N\sum_i b_i-\min_i b_i)$。这与 $E[b-\text{下界}]=1/(\gamma I)$ 一致。
+
+加性可分：基准干扰仍是 $f(\varepsilon)=\gamma\exp(-\gamma\varepsilon)$，成本 $c=\beta_0+z'\beta_1+\varepsilon$。正文说这一结构也被均衡投标保持。中标价密度印刷为
+
+$$
+g_a(b;(\beta,\gamma))=\gamma I\exp\left(-\gamma I\big[b-(\beta_0+z'\beta_1)\big]+\frac{I}{I-1}\right),
+$$
+
+支撑是
+
+$$
+b>\beta_0+z'\beta_1+\frac{1}{\gamma(I-1)}.
+$$
+
+未知参数 $\theta=(\beta,\gamma)'$。第一步
+
+$$
+(\tilde\beta,\tilde\gamma)=\arg\max\beta_0,\qquad\text{约束 }b_i\ge\beta_0+\beta_1\cdot z_i+\frac{1}{\gamma(I_i-1)}.
+$$
+
+与乘性模型同样的问题：在这一约束下最大化 $\beta_0$ 不是贴住下界的程序。第二步平移 $y=x-k(\beta,\gamma)+\underline b(z)$，$k(\beta,\gamma)=\beta_0+z'\beta_1+1/(\gamma(I-1))$，诱导对数似然 $\log(\gamma I)-\gamma I(b-\underline b(z))$ 只含 $\gamma$。因此
+
+$$
+\hat\gamma_a=\frac{1}{\frac1N\sum_{i=1}^N I_i(b_i-\hat b_i)},\qquad\hat b_i=\tilde\beta_0+z_i'\tilde\beta_1+\frac{1}{\tilde\gamma(I_i-1)}.
+$$
+
+加性模型的修正似然不重新估计 $\beta$，$\beta$ 停留在线性规划值上。
+
+脚注 16 改用尺度变换 $y=x\,\underline b(z)/k(\beta,\gamma)$。这时诱导似然识别的是协变量系数 $\beta=(\beta_0,\beta_1)'$，而不是 $\gamma$；准则里的 $\gamma$ 换成线性规划的 $\tilde\gamma$。表 5 的 ML 列用的是平移，不是这条尺度准则。所以同一套数据上，平移与尺度识别的子向量不同，这和 Theorem 1 后面的警告一致。
+
+### 第 5.3 节与表 5：结构估计和 Vuong 统计量
+
+标准误只对修正似然报告，线性规划的标准误正文认为难以得到。计算公式是 $\widehat{\mathrm{se}}=\sqrt{\mathrm{diag}(\mathrm{Hessian}^{-1})}$，海森是无约束诱导似然目标的二阶导。乘性模型取 $z=\log(\text{工程师估价})$。成本均值是 $1/\gamma(z)$，其对数等于 $-\beta_0-\beta_1 z$。因此工程师估价对数上升 1 个单位时，期望成本对数的变化是 $-\beta_1$，不是 $\beta_1$ 本身。正文说 $\theta_1$ 表示工程师估价变动 1% 时期望成本变动的百分比，并说估计结果约为 1%。表 5：
+
+|  | LP1 | ML1 | LP2 | ML2 |
+|---|---:|---:|---:|---:|
+| $\beta_0$ | 1.7648 | −1.0068（0.7183） | −99,284 |  |
+| $\beta_1$ | −1.0934 | −1.0088（0.0528），标注 $p<0.01$ | 0.5816 |  |
+| $\gamma$ |  |  | $1.11\times 10^{-5}$ | $4.40\times 10^{-7}$（$2.25\times 10^{-8}$），标注 $p<0.01$ |
+
+ML1 的 $-\hat\beta_1=1.0088$，标准误 0.0528，对应正文那句“大约 1%”。它和前面 OLS 里中标价对工程师估价的 0.99% 是同一批 382 场拍卖上的两个不同对象：一个是中标价，一个是乘性模型下的期望成本。LP1 与 ML1 的截距差得很大（1.7648 对 −1.0068），斜率比较接近（−1.0934 对 −1.0088）。正文没有解释这组差距。
+
+加性模型为了好解释，把 $z$ 取成工程师估价的水平而不是对数。LP2 的截距是 −99,284，斜率 0.5816，$\gamma$ 为 $1.11\times 10^{-5}$；ML2 只更新 $\gamma$，点估计 $4.40\times 10^{-7}$，标准误 $2.25\times 10^{-8}$。两个 $\gamma$ 相差约 25 倍。正文同样没有讨论第一步和第二步为何离开这么远。两个模型分布族相同、函数形式不同，作者据此说它们严格非嵌套。
+
+Vuong 统计量用的参数点不对称：$\theta_m=\hat\beta_m$ 是乘性模型的修正似然点，$\theta_a=(\tilde\beta_a,\hat\gamma_a)'$ 是加性模型的线性规划 $\beta$ 加上修正似然 $\gamma$。似然比合计
+
+$$
+\widehat{\mathrm{LR}}_N=\sum_{i=1}^N\log\frac{g_m(b_i\mid z_i;\theta_m)}{g_a(b_i\mid z_i;\theta_a)}=-27.43.
+$$
+
+方差估计
+
+$$
+\hat\omega_N^2=\frac1N\sum_{i=1}^N\left[\log\frac{g_m}{g_a}\right]^2-\left[\frac1N\sum_{i=1}^N\log\frac{g_m}{g_a}\right]^2=1.69,
+$$
+
+不为零，所以不落入方差为零的嵌套情形。严格非嵌套下的统计量
+
+$$
+\hat T_N=N^{-1/2}\cdot\widehat{\mathrm{LR}}_N/\hat\omega_N=-1.07.
+$$
+
+$N=382$ 来自表 4。正文报告标准正态的分布函数 $\Phi(\hat T_N)=14\%$，并由此说两个模型对数据解释得一样好。这里的 14% 是 $\hat T_N=-1.07$ 左侧的分布函数值，不是双侧 $p$ 值；$\widehat{\mathrm{LR}}_N$ 为负，表示在他们所评价的那两个参数点上，加性模型的对数似然合计更高。正文没有另给临界值。
+
+### 附录 A.1 与表 6：修正似然和间接推断
+
+附录沿 Li（2010）的数据生成过程，只观测中标价。投标人数固定为 $I=6$。第 $\ell$ 场的协变量 $z_\ell$ 独立，服从 $[0,2]$ 上的均匀分布，成本密度 $\gamma(z_\ell;\theta)\exp(-\gamma(z_\ell;\theta)c)$，$\gamma=\exp(\beta_0+\beta_1 z_\ell)$，真值 $\theta_0=(1,0.5)'$。这是第 5.2 节乘性模型在无真实采购噪声下的版本。重复次数没有写。样本量在正文里记为 $L$，表头记为 $N$，三者是同一个模拟样本量。
+
+三个估计量：线性规划、修正 MLE、以 OLS 为辅助模型的「间接推断（indirect inference）」。间接推断跟随 Li（2010）：第一阶段把中标价对常数和 $z_\ell$ 做 OLS；模拟次数为 1。辅助参数个数等于结构参数个数，所以估计量是一个非线性方程组的解。投标用分位数函数模拟，
+
+$$
+b(\alpha\mid z_\ell;\theta)=\frac{I/(I-1)-\log(1-\alpha)}{I\exp(\beta_0+\beta_1 z_\ell)}.
+$$
+
+这与指数成本、最低价中标、只观测获胜投标时的分位数一致：下界 $1/(\gamma(I-1))$ 加上速率为 $\gamma I$ 的最低成本的分位数。每一组样本只抽一次标准均匀随机数，参数变动时重复使用，使模拟投标对参数光滑。脚注 18 说间接推断的渐近分布复杂，但本例每次复制很快，可以用自助法；附录没有报告自助标准误。
+
+表 6：
+
+|  | $N=100$ 均值 | 标准差 | $N=400$ 均值 | 标准差 | $N=1600$ 均值 | 标准差 |
+|---|---:|---:|---:|---:|---:|---:|
+| $\tilde\beta_0$，线性规划 | 0.9839 | 0.0311 | 0.9966 | 0.0077 | 0.999 | 0.002 |
+| $\tilde\beta_1$，线性规划 | 0.5006 | 0.029 | 0.4997 | 0.0072 | 0.5001 | 0.0018 |
+| $\hat\beta_0$，修正 MLE | 1.0261 | 0.211 | 1.0044 | 0.1046 | 1.0007 | 0.0505 |
+| $\hat\beta_1$，修正 MLE | 0.4978 | 0.1796 | 0.5025 | 0.0893 | 0.5016 | 0.0457 |
+| $\hat\beta_0$，间接推断 | 0.9961 | 0.1308 | 1.0033 | 0.0651 | 0.9987 | 0.0324 |
+| $\hat\beta_1$，间接推断 | 0.5053 | 0.1197 | 0.4978 | 0.0560 | 0.5011 | 0.0288 |
+
+三个估计量在这个设计里都算得动，修正似然的计算优势不明显。间接推断的标准差大约是修正 MLE 的六成（例如 $N=100$ 时截距 0.1308 对 0.211，斜率 0.1197 对 0.1796），正文概括为大约低 40%。样本量乘四时，修正 MLE 和间接推断的标准差大约减半；线性规划的标准差大约变成四分之一（0.0311 到 0.0077 再到 0.002；0.029 到 0.0072 再到 0.0018），与 $O(N)$ 而不是 $O(\sqrt N)$ 的速率相符。线性规划的有限样本标准差远小于另外两个根号 $N$ 估计量，偏差也小，但它不是正文用来做普通标准误和 Vuong 检验的那个目标函数。
+
+第 6 节把结论收成三句：诱导似然在任意参数值上都与数据生成过程有相同支撑，期望似然在真值最大，因而修正估计具有正则渐近；三个例子是搜寻、拍卖和确定性前沿；MDOT 上的 Vuong 检验看不出加性与乘性哪一个更好。结论里 “date generating process” 是数据生成过程的笔误。结论没有收回第 3.3 节方差公式或第 5.2 节线性规划印刷上的问题。
+
+## 文献谱系
+
+非正则拍卖似然。Donald and Paarsch（1993）是正文用来定义问题的文献：拍卖 MLE 非正则，他们的伪极大似然用边界的超相合估计轮廓掉一个参数，并要求外生变量离散。脚注 5 说明帕累托特例里该伪极大似然与本文修正似然重合；第 2.2 节则用单参数幂分布说明轮廓法覆盖不到的情形。Paarsch（1992）只作为拍卖结构分析的早期参数文献出现。Hirano and Porter（2003）的角色是否定方向的效率基准：参数依赖支撑时 MLE 一般无效，常规损失下局部渐近极小极大意义的有效估计是贝叶斯估计。Chernozhukov and Hong（2004）处理条件密度有跳跃的结构模型，给出似然型估计的收敛速率和分布；本文引用他们作为一般理论，但不采用其最优贝叶斯程序。Laffont and Vuong（1993）的模拟非线性最小二乘和模拟矩、Li（2010）的对称一级价格拍卖间接推断、Li and Zhang（2015）的非对称情形，代表“可以给出根号 $N$ 渐近正态”的模拟路线。附录把 Li（2010）具体化成辅助 OLS、一次模拟，并用表 6 和修正似然比标准差。Aryal, Gabrielli and Vuong（2021）用局部多项式先估私人价值再做矩估计，是另一条半参数路线，正文只在引言里并列。Guerre, Perrigne and Vuong（2000）的角色有两处：一是基于投标人一阶条件的非参数基准，本文的参数修正似然被说成是对现有参数方法的补充；二是在第 5 节作为协变量核平滑的对照，用来引出同质化。Athey and Haile（2007）是拍卖非参数方法的综述入口，没有被本文的证明使用。
+
+搜寻边界。Flinn and Heckman（1982）用“预测保留工资等于观测到的最低工资”的约束极大似然，本文把它当作约束优化难做的例子。Christensen and Kiefer（1991）的精确似然是轮廓法：边界对一个特殊参数单调，先用超相合边界估计集中该参数。第 3.1 节的平移和尺度准则是用来避开这一个单调性要求的。
+
+前沿与非正则回归。Aigner and Chu（1968）提供第一步的线性规划；Schmidt（1976）说明在一定参数假定下该线性规划就是 MLE，但因正则条件失败，统计性质当时不清楚。指数第二步的 $\hat\gamma$ 被作者说成与 Schmidt 的公式相同。Greene（1980）覆盖 $\alpha>2$、密度及其导数在边界为零因而问题恢复正则的区域；本文明确把 $0<\alpha\le 2$ 留给自己的三步法。Smith（1985）是 Assumption 1 那种边界附近幂状密度的非正则极大似然；Smith（1994）给出线性规划 $O(N^{1/\alpha})$ 的速率，本文在 $\alpha=1$ 时把它用来论证第一步不影响后两步的根号 $N$ 分布。Amsler, Leonard and Schmidt（2013）是确定性参数前沿的估计与推断综述，不承担证明。Murphy and Topel（2002）只提供 $\hat\beta$ 的两步方差模板。
+
+拍卖异质性、模型选择和被点名但未做的检验。Haile, Hong and Shum（2003）提供加性与乘性可分，这是第 5 节两个竞争模型的结构来源。Krasnokutskaya（2011）在脚注 7 里支持价值的乘法尺度会传到投标，在第 5 节里又是同质化文献的一员。Vuong（1989）是非嵌套似然比的分布依据；表 5 下面的 $\widehat{\mathrm{LR}}_N$、$\hat\omega_N^2$ 和 $\hat T_N$ 按严格非嵌套的公式计算。Li（2009）是另一种基于模拟的结构模型选择，本文只说留待比较。Li and Zheng（2009）、Luo and Takahashi（2022）、Gentry, Komarova and Schiraldi（2023）、Kroft, Luo, Mogstad and Setzler（2023）出现在数据脚注里，说明州交通厅采购数据在文献中的位置，不提供估计量。Bajari, Houghton and Tadelis（2014）、An（2017）、Liu and Luo（2017）是使用同质化的例子。Gimenes and Guerre（2022）是更灵活的分位数回归替代，未被实现。Sutton（1991）与 Bronnenberg, Dhar and Dubé（2011）只在关键词、脚注 2 和脚注 8 里作为边界检验的潜在应用，全文没有做 Sutton 边界检验。
+
+## 明确不覆盖
+
+一般理论停在 Theorem 1 的期望最大化。没有一组条件保证任意边界模型里修正似然都是根号 $N$ 渐近正态，也没有估计一般的效率损失。Hirano and Porter（2003）与 Chernozhukov and Hong（2004）意义上可能更有效的贝叶斯程序只被承认为对照，没有实现。
+
+Theorem 1 不保证全参数可识别。帕累托尺度变换丢掉 $\theta_1$；正态搜寻的诱导似然只识别 $\xi-\mu$ 或 $(\xi/\sigma,\mu/\sigma)$；前沿的尺度步骤只识别 $\gamma$ 或 $\sigma$ 与 $\beta$ 的乘积；加性采购的平移步骤只识别 $\gamma$。这些子向量之外的参数靠样本边界或上一步估计补回去，补回去之后的信息矩阵何时满秩，正文没有统一条件。搜寻模型的 $\Sigma$、半正态的两步方差都没有算出来。
+
+第 2 节没有协变量。协变量只在第 5 节和附录里通过“线性规划定边界 + 平移”进入，而且印刷的线性规划与支撑不等式的方向、以及 $I$ 与 $I-1$、$\beta_0$ 与 $\beta_1$ 的下标并不一致。本文没有证明连续协变量下修正似然的极限分布；附录只在一个指数设计里比较标准差。
+
+拍卖理论节假定对称、风险中性、独立私人价值、保留价为零。约束性保留价只在脚注 9 作为 $\alpha$ 的理论例子出现。经验应用只使用中标价，不用全部投标，也不处理进入、非对称或共同价值。非线性定价的价格—质量范围、Sutton 边界检验都只被点名。
+
+Vuong 检验是说明，不是对 Li（2009）的正式比较。加性模型在检验里使用线性规划的 $\beta$ 和修正似然的 $\gamma$，乘性模型使用修正似然的 $\beta$；这不是两个模型各自完全极大化同一类准则之后的对称比较。$\Phi(\hat T_N)=14\%$ 也没有配上检验水平和双侧概率。
+
+蒙特卡罗没有覆盖：未知价值上界时的 $\hat m$、半正态前沿、平移帕累托与幂变换均匀的有限样本，以及 $\gamma\neq 1$ 时指数前沿的渐近方差。表 3 和表 6 的重复次数没有报告。MDOT 应用没有项目类型和工期，尽管引言把它们算作可能的协变量；样本只是 2017 年上半年、去掉单投标人之后的 382 场。
+
+## 阅读路径
+
+先读第 1 节的约束似然和第 2 节 Theorem 1，确认变换只保证期望诱导对数似然在真值最大。接着用第 2.1 节的三个解析例子看识别子向量：帕累托尺度只留 $\theta_2$，平移留 $(\theta_1,\theta_2)$，均匀分布的尺度变换失败、幂变换把上界变成形状。第 2.2 节和脚注 5 用来分清本文与 Donald and Paarsch 轮廓法的差别和帕累托特例中的重合。
+
+应用按使用目的选。要看封闭渐近方差，读第 3.2 节已知支撑的幂分布拍卖，$\sqrt N(\hat\theta-\theta_0)$ 的方差是 $\theta_0^2$，再用表 2 的 10,000 次重复核对。要看三步法和 Murphy–Topel 模板，读第 3.3 节 Assumption 1 与指数情形，同时留意 $\hat\gamma$ 渐近方差印刷成 $1/\gamma^2$ 以及线性规划写成 $\arg\max\beta_0$。表 1 与表 3 只说明标准差大约按根号 $N$ 下降。半正态是同一三步法的第二个公式，没有新的极限定理。
+
+经验部分从第 5.2 节两种可分结构的密度读起，再看表 4 的 382 场拍卖和表 5。读 Vuong 统计量时要带上 $\theta_m$ 与 $\theta_a$ 的不同来源，以及 $\widehat{\mathrm{LR}}_N=-27.43$、$\hat\omega_N^2=1.69$、$\hat T_N=-1.07$。附录表 6 用来理解：在 Li（2010）的指数设计里，间接推断标准差更小，线性规划则快于根号 $N$；不要把表 6 的精度直接当成 MDOT 估计的精度。
+
+## 术语对照
+
+| 中文 | English |
+|---|---|
+| 边界模型 | boundary model |
+| 参数相依支撑 | parameter-dependent support |
+| 诱导似然 | induced likelihood |
+| 修正似然估计量 | modified likelihood estimator |
+| 尺度变换 | scaling transformation |
+| 平移变换 | shifting transformation |
+| 幂变换 | power transformation |
+| 轮廓似然 | profile likelihood |
+| 伪极大似然 | pseudo-maximum likelihood |
+| 超相合 | superconsistent |
+| 线性规划估计量 | linear programming estimator |
+| 帕累托型尾部衰减 | Paretian tail decay |
+| 确定性前沿 | deterministic frontier |
+| 间接推断 | indirect inference |
+| 非嵌套检验 | non-nested test |
+
+## 来源定位
+
+笔记依据 `papers/luo-2024-a-modified-likelihood-approach-for-models-with.pdf`，29 页。Theorem 1 在第 2 节、期刊页 680；三条变换在第 2.1 节，与 Donald and Paarsch 伪极大似然的比较及脚注 5 的帕累托重合式在期刊页 682–683。搜寻密度与正态准则在第 3.1 节（期刊页 684–685）。拍卖均衡投标、$\hat\theta$ 与 $\sqrt N(\hat\theta-\theta_0)\sim N(0,\theta_0^2)$、以及 $\hat m$ 的极限方差在第 3.2 节（期刊页 686–688）。Assumption 1、三步前沿估计和 Murphy–Topel 型 $\Sigma$ 在第 3.3 节（期刊页 688–692）。表 1–3 在第 4 节（期刊页 693–694）。表 4–5 与 $\widehat{\mathrm{LR}}_N=-27.43$、$\hat\omega_N^2=1.69$、$\hat T_N=-1.07$ 在第 5 节（期刊页 695–699）。表 6 在附录 A.1（期刊页 700–701）。

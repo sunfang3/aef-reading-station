@@ -1,0 +1,186 @@
+---
+title: "均值回复与消费平滑：评论"
+subtitle: "Zhou, Gong, Wang, Annals of Economics and Finance (2008)"
+description: "沿 Black（1990）的幂效用和价值函数猜测重算个人消费—组合问题。在系数不随状态变化时，直接效用与间接效用的风险厌恶必须相等，从而退回 Merton（1971）；评论没有建立均值回复，也没有估计股权溢价。"
+date: 2008-11-01
+categories: [AEF2008, 消费与组合, 连续时间]
+paper-id: zhou-2008-mean-reversion-and-consumption-smoothing-a
+lang: zh-CN
+---
+
+## 导览
+
+| 项目 | 内容 |
+|---|---|
+| 作者 | Fang Zhou，武汉大学经济与管理学院（School of Economics and Management, Wuhan University, 430072, China）。Liutang Gong，北京大学光华管理学院（Guanghua School of Management, Peking University, Beijing, 100871, China）。Yaping Wang，同一学院，首页电邮 ypwang@gsm.pku.edu.cn。姓名、单位与电邮均以 PDF 首页英文为准。站内其他笔记把 Liutang Gong 写作龚六堂；Zhou 与 Wang 的中文名首页未印 |
+| 出处 | *Annals of Economics and Finance*，第 9 卷第 2 期，期刊页 397–399。首页刊头印 `9-2, 397–399 (2008)`，与官方卷期一致，不是另一卷号。偶数页眉为三位作者姓名，第 399 页页眉为题名的前半句，略去副题 *A Comment* |
+| DOI | 官方记录未见 DOI。原文 URL：<http://aeconf.com/Articles/Nov2008/aef090210.pdf>。首页 `1529-7373/2008` 是刊号片段，不是 DOI |
+| 日期 | 2008 年 11 月（YAML 记该月 1 日；日未知。URL 路径为 `Nov2008`） |
+| 页数 | 3（`pdfinfo`）。期刊页 397–399 与 3 页一致 |
+| 分类号 | 关键词 Mean reversion; Portfolio selection。JEL 只印 O41。星号脚注：Project 70725006，由国家杰出青年科学基金资助；脚注未把项目记到某一位作者名下 |
+
+PDF 首页标题为 *Mean Reversion and Consumption Smoothing: A Comment*，与指定篇名一致。被评论的是 Black（1990，《Review of Financial Studies》第 3 卷，页 107–114）。本站 `notes/` 下没有该文的笔记。本文不是 [龚六堂、Smith 与邹恒甫（2007）的双曲贴现资产定价](gong-2007-asset-prices-and-hyperbolic-discounting.qmd)，也不是 Zhang 与 Kang（2007）用韩国住户面板讨论的消费平滑。全文不分节，没有编号定理、引理或命题。开篇认为 Black 的结论不正确：按其过程做下去，直接效用与间接效用的风险厌恶必须相等，于是退回 Merton（1971）。无估计表，无数值。
+
+## 问题与模型
+
+评论没有重述 Black 的均值回复动态。开篇只用文字说明 Black（1990）允许财富波动和市场风险溢价随财富与时间变化，以便在常规模型里解释消费平滑（consumption smoothing）和股权溢价（equity risk premium）。作者把 Black 的关键装置写成：让直接效用函数（direct utility function）和间接效用函数（indirect utility function）的风险厌恶（risk aversion）取不同数值，并据此解释「消费平滑之谜（consumption smoothing puzzle）」和「股权溢价之谜（equity premium puzzle）」。下文的公式却把利率、风险溢价和波动系数都写成常数，见 (2)。
+
+瞬时直接效用印为
+
+\[
+u(c,W)=\frac{c^{1-\delta}}{1-\delta},
+\tag{1}
+\]
+
+其中 \(\delta>0\) 是直接效用的风险厌恶。式 (1) 的右边不出现 \(W\)。目标函数里的当期效用又写成 \(u(c)\)，不带财富变元。
+
+投资者财富为 \(W\)，选择风险资产头寸 \(x\) 和消费 \(c\)，最大化贴现效用
+
+\[
+\max E_0\int_0^{\infty} u(c)\,e^{-\rho t}\,dt,
+\]
+
+约束为
+
+\[
+dW=(rW+ax-c)\,dt+sx\,dz,
+\tag{2}
+\]
+
+初始财富 \(W(0)\) 给定。\(z\) 是布朗运动（Brownian motion）；评论又假设 \(dz\) 在时间上独立、正态分布，且 \(E(dz)=0\)、\(\mathrm{Var}(dz)=dt\)。\(r\) 是利率（interest rate），\(a\) 是资产的风险溢价（risk premium），\(s\) 被称作财富波动率（wealth volatility）。勘注：扩散项是 \(sx\,dz\)，不是 \(sW\,dz\)。在脚注 2 的 \(x=W\) 之外，\(s\) 是单位风险头寸的波动系数，不是财富本身的波动率。
+
+价值函数（value function）定义为
+
+\[
+V(W(t),t)=\max_{c,x} E_t\int_t^{\infty} u(c_s,W_s)\,e^{-\rho s}\,ds,
+\tag{3}
+\]
+
+仍受 (2) 约束。贴现因子是从日历时间 0 起算的 \(e^{-\rho s}\)，不是从 \(t\) 起算的 \(e^{-\rho(s-t)}\)。与此相应的递归方程（recursive equation）是
+
+\[
+\max_{c,x}\left\{u(c)e^{-\rho t}+V_t+V_W(rW+ax-c)+\frac12 s^2 x^2 V_{WW}\right\}=0.
+\tag{4}
+\]
+
+一阶条件印为
+
+\[
+u_c(c,W)=V_W,
+\tag{5}
+\]
+
+\[
+aV_W+s^2 x V_{WW}=0,
+\tag{6}
+\]
+
+并把去掉 \(\max\) 之后的同一表达式称为贝尔曼方程（Bellman equation）。(4) 对 \(c\) 求导应得 \(u_c e^{-\rho t}=V_W\)，不是印刷的 (5)。这个差别在下一节和勘注里用消费规则核对。
+
+脚注 1 说 Black 把递归方程误写成
+
+\[
+\max_{c,x}\left\{u(c)-\rho V+V_t+V_W(rW+ax-c)+\frac12 s^2 x^2 V_{WW}\right\}=0.
+\]
+
+那是把当期效用不乘 \(e^{-\rho t}\)、再单独减去 \(\rho V\) 的写法，对应从当期起贴现的当前值函数，而不是 (3) 这种从时点 0 贴现的价值函数。
+
+为求显式解，评论沿用 Black 的猜测
+
+\[
+V(W,t)=\frac{b e^{-\rho t} W^{1-\gamma}}{1-\gamma},
+\tag{7}
+\]
+
+其中 \(b\) 是待定常数，\(\gamma\) 是间接效用的相对风险厌恶（relative risk aversion）。式 (1) 与 (7) 在 \(\delta=1\) 或 \(\gamma=1\) 时分母为零；对数情形本文没有另写。
+
+## 识别或主要命题
+
+全文没有定理编号。核心结论在期刊页 399，即把 (5)–(7) 代入贝尔曼方程之后的那一段；开篇（期刊页 397）先用同一句话预告。
+
+**直接效用与间接效用的风险厌恶必须相等（期刊页 399，无编号）。** 假设：(1) 与 (7) 的幂形式，\(\delta>0\) 且 \(\delta\neq 1\)、\(\gamma\neq 1\)；\(b\) 为有限非零常数；\(r\)、\(a\)、\(s\)、\(\rho\) 都不随财富或时间变化；(2) 是个人的预算，\(x\) 由 (6) 选择，不在这一步施加 \(x=W\)。对象：在上述猜测下，个人最优是否允许 \(\delta\neq\gamma\)。这正是开篇所说 Black 用来分开两个风险厌恶、从而解释两个谜题的装置。结论：必须 \(k=\gamma/\delta=1\)，即 \(\gamma=\delta\)；问题退回 Merton（1971），Black（1990）的结论不再成立。
+
+由 (6) 与 (7)，
+
+\[
+x=-\frac{a V_W}{s^2 V_{WW}}=\frac{a}{\gamma s^2}W.
+\]
+
+中间一步正文写成 \(a W^{-\gamma}/(\gamma s^2 W^{-\gamma-1})\)。\(V_W\) 与 \(V_{WW}\) 里的 \(b e^{-\rho t}\) 会约去；因为 \(V_{WW}\) 带负号，\(-\,V_W/V_{WW}\) 才等于正文那个正的幂次比。在 \(b\) 与 \(1-\gamma\) 同号、从而 \(V_W>0\) 时，\(V_{WW}<0\)，内点头寸 \(x\) 与 \(a\) 同号。本文没有讨论 \(b\) 的符号。
+
+消费规则正文写为
+
+\[
+c(W,t)=b^{-1/\delta}W^{\gamma/\delta}\equiv b^{-1/\delta}W^{k},\qquad k=\gamma/\delta.
+\]
+
+它来自 \(c^{-\delta}=b W^{-\gamma}\)，也就是 \(u_c e^{-\rho t}=V_W\)：\(V_W\) 中的 \(e^{-\rho t}\) 与 (4) 里效用上的折扣相消。若按印刷的 (5) 把 \(u_c\) 直接等于 \(V_W\)，则 \(c=(b e^{-\rho t})^{-1/\delta}W^{\gamma/\delta}\)，消费会单独依赖日历时间，与他们写出的 \(c(W,t)\) 不符。下文按他们实际使用的消费规则叙述。
+
+把该消费规则、上面的 \(x\) 和 (7) 代入贝尔曼方程，并除以 \(b e^{-\rho t} W^{1-\gamma}\)，得到正文的恒等式
+
+\[
+\left(\frac{1}{1-\delta}-1\right)b^{-1/\delta}W^{k-1}+\left(-\frac{\rho}{1-\gamma}+r+\frac12\frac{a^2}{\gamma s^2}\right)=0.
+\]
+
+除式这一步正文没有写出，但只有这样除过之后，第二组括号才既不含 \(b\)、也不含 \(W\)。合并时用到 \(b W^{-\gamma}=c^{-\delta}\)：效用项 \(c^{1-\delta}/(1-\delta)\) 与 \(-c V_W\) 合成 \(\bigl(1/(1-\delta)-1\bigr)c^{1-\delta}\)，再除以 \(b W^{1-\gamma}\)，财富幂次正好是 \(k-1\)，\(b\) 的幂次是 \(-1/\delta\)。风险溢价进入漂移的项与伊藤二阶项合并后，留下 \(\tfrac12 a^2/(\gamma s^2)\)，与印刷式一致。
+
+第二组括号在 \(r,a,s,\rho,\gamma\) 为常数时不随 \(W\) 变化。贝尔曼方程必须对一个区间上的财富都成立，因此 \(W^{k-1}\) 的系数必须把这项的财富依赖性消掉。该系数为
+
+\[
+\left(\frac{1}{1-\delta}-1\right)b^{-1/\delta}=\frac{\delta}{1-\delta}\,b^{-1/\delta}.
+\]
+
+在 \(\delta>0\)、\(\delta\neq 1\) 且 \(b\) 有限非零时，它不为零。于是只能 \(k-1=0\)，即 \(k=1\)、\(\gamma=\delta\)。正文把这一步压缩成「因为 \(b\) 是常数，必须有 \(k=1\)」。常数 \(b\) 排除的是用 \(b(W)\) 去吸收 \(W^{k-1}\)；系数本身不为零，才使得不能靠把该项丢掉来保留 \(k\neq 1\)。
+
+\(k=1\) 之后，上面的恒等式变成对 \(b\) 的代数限制，消费与财富成比例，风险头寸也与财富成比例。评论没有解出 \(b\)，只说此时退回 Merton（1971）的连续时间消费与组合规则，Black 的结论不再成立。
+
+**脚注 2（期刊页 399，无编号）。** 假设：个人问题是在 (2) 下选择 \(x\) 和 \(c\)，市场出清是另一层条件。对象：上面那条已经代入个人一阶条件的恒等式。结论：不能把均衡条件 \(x=W\) 代进这条恒等式来做个人优化。评论认为 Black 做了这个代入，所以即使 \(b\) 是常数，也没有强制两个风险厌恶相等。印刷句是 “did not impose \(r=\delta\)”。勘注：同页正文的结论是 \(\gamma=\delta\)，不是利率 \(r\) 等于 \(\delta\)；\(r=\delta\) 按字面读与这条脚注要辩护的步骤对不上。脚注拼写为 subsituted、equlibrium。脚注没有展示 Black 代入 \(x=W\) 之后的式子，因此也没有证明：一旦允许 \(a\) 或 \(s\) 随 \(W\) 变化，均值回复或股权溢价的定量结论是否会复活。
+
+脚注 1 的递归方程差异不是 \(\gamma=\delta\) 的来源。若令当前值函数 \(J=e^{\rho t}V\)，且 \(J\) 取 \(b W^{1-\gamma}/(1-\gamma)\)，则 (4) 与脚注 1 的式子只差一个正因子 \(e^{-\rho t}\)，二者同为零。评论自己的 (7) 正是 \(V=e^{-\rho t}J\)。在指数贴现下，把折扣放在效用上还是写成 \(-\rho J\)，并不单独迫使 \(\gamma=\delta\)。迫使相等的是幂形式、常数 \(b\) 和常数 \(r,a,s\) 下对财富的恒等。
+
+## 估计与经验
+
+本文无数值结果。没有估计表、样本、校准或模拟路径。(1)–(7) 里的 \(\delta\)、\(\gamma\)、\(\rho\)、\(r\)、\(a\)、\(s\) 和 \(b\) 都没有赋值。消费平滑与股权溢价只在开篇作为 Black 声称解释过的现象出现，没有数量。
+
+## 文献谱系
+
+参考文献只有两篇。
+
+**被评论的原文。** Black（1990）提供预算、两个风险厌恶可以不同这一装置，以及价值函数猜测 (7)。开篇把消费平滑之谜和股权溢价之谜都算作该文声称已经解释的对象。脚注 1 把该文的递归方程当作写错的当前值形式；脚注 2 把该文在个人问题里代入 \(x=W\) 当作未能强制 \(\gamma=\delta\) 的原因。评论没有逐条复述 Black 的命题，也没有引用 Mehra–Prescott 或其他谜题文献。
+
+**退回的基准。** Merton（1971）只在结论句里出现：\(\gamma=\delta\) 之后，问题回到他的连续时间最优消费与组合规则。期刊出处印为 *Journal of Economic Theory* 第 4 卷，页 373–413。本文不重推该文的一阶条件、横截条件或参数限制。
+
+## 明确不覆盖
+
+评论不推导均值回复的财富过程或风险溢价过程。开篇说 Black 让财富波动和风险溢价随财富与时间变化，但 (2) 及期刊页 399 的恒等式把 \(r\)、\(a\)、\(s\) 当作常数；在状态依赖的 \(a(W,t)\)、\(s(W,t)\) 下，归一化后的第二组项也会随 \(W\) 变化，单凭 \(b\) 为常数得不到 \(k=1\)。这个扩展本文没有做。
+
+不覆盖均衡价格。\(x=W\) 只在脚注 2 被禁止代入个人问题，没有市场出清后的利率、股价或股权溢价。
+
+不覆盖 \(\delta=1\) 或 \(\gamma=1\) 的对数效用，不给出 \(b\) 的显式解，也不给消费为正、价值有限所需的参数区域。没有横截条件。没有劳动收入、借款约束、多种风险资产或习惯形成。
+
+不讨论双曲贴现，也不讨论住户面板上的风险分担。JEL 印成 O41，正文没有增长模型。
+
+## 阅读路径
+
+三页按印刷顺序读即可。先看开篇把 Black 的装置收成「两个风险厌恶不相等」，再对 (1)–(4) 与 (7)。期刊页 399 的恒等式是唯一的实质步骤：确认它是代入后除以 \(b e^{-\rho t}W^{1-\gamma}\) 的结果，再看 \(W^{k-1}\) 的系数为何不为零。脚注 1 和脚注 2 要读，但脚注 1 不是 \(\gamma=\delta\) 的证明；脚注 2 里的 \(r=\delta\) 按正文理解为 \(\gamma=\delta\)。不必在本文里寻找均值回复公式或股权溢价的数字。
+
+## 术语对照
+
+| 中文 | English | 备注 |
+|---|---|---|
+| 均值回复 | mean reversion | 只出现在题名和关键词，正文没有过程 |
+| 消费平滑 | consumption smoothing | 开篇；之谜为 consumption smoothing puzzle |
+| 股权溢价 | equity premium | 开篇作 equity risk premium；之谜为 equity premium puzzle |
+| 投资组合选择 | portfolio selection | 关键词；正文的选择变量是头寸 \(x\) |
+| 直接效用函数 | direct utility function | 式 (1)；风险厌恶系数为 \(\delta\) |
+| 间接效用函数 | indirect utility function | 相对风险厌恶为 \(\gamma\) |
+| 价值函数 | value function | 式 (3)、(7) |
+| 贝尔曼方程 | Bellman equation | (4) 去掉最大化之后的那一式 |
+| 风险溢价 | risk premium | 预算里的 \(a\)，本文设为常数 |
+| 财富波动率 | wealth volatility | 正文对 \(s\) 的称呼；扩散项实为 \(sx\,dz\) |
+
+术语表里已有的九个固定译名，本文没有用到。
+
+## 来源定位
+
+笔记依据 `papers/zhou-2008-mean-reversion-and-consumption-smoothing-a.pdf`（3 页，`pdfinfo`），期刊页 397–399。直接效用为 (1)，预算为 (2)，价值函数定义为 (3)，递归方程为 (4)，一阶条件为 (5)、(6)，价值函数猜测为 (7)。消费规则、头寸和归一化后的贝尔曼恒等式在期刊页 399，没有另编号。脚注 1 在期刊页 398，脚注 2 在期刊页 399。Black（1990）与 Merton（1971）的出处在参考文献，各一条。

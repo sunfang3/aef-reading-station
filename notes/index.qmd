@@ -1,0 +1,14 @@
+---
+title: "笔记列表"
+lang: zh-CN
+page-layout: full
+listing:
+  contents: "*-*.qmd"
+  type: table
+  categories: numbered
+  page-size: 100
+  fields: [date, title, subtitle, categories]
+  sort: "date desc"
+---
+
+按发行日期列出已写的精读笔记。左侧分类可按年份标签和主题筛选。

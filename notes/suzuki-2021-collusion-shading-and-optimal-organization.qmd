@@ -1,0 +1,508 @@
+---
+title: "连续类型三层代理里的合谋、折损与组织设计"
+subtitle: "Suzuki, Annals of Economics and Finance (2021)"
+description: "把 Tirole 的三层合谋模型写成连续类型，用一阶方法与单调比较静态刻画合谋防范合约，并比较两层与三层组织。监督者与代理人的合谋不可观察、且代理人折损压力强而监督精度低时，委托人可能放弃合谋防范，改许均衡合谋。"
+date: 2021-11-01
+categories: [AEF2021, 契约理论, 组织设计, 合谋]
+paper-id: suzuki-2021-collusion-shading-and-optimal-organization
+lang: zh-CN
+---
+
+## 导览
+
+| 项目 | 内容 |
+|---|---|
+| 作者 | Yutaka Suzuki（Faculty of Economics, Hosei University, 4342 Aihara, Machida-City, Tokyo 194-0298, Japan；首页电邮 yutaka@hosei.ac.jp）。首页只印这一位作者。脚注说明研究得到日本学术振兴会科研费（C）20530162 与 23530383 资助 |
+| 出处 | *Annals of Economics and Finance*，第 22 卷第 2 期，2021 年 11 月，期刊页 317–365。刊头印 “ANNALS OF ECONOMICS AND FINANCE 22-2, 317–365 (2021)”，与卷 22、期 2 一致，不是把期号误印成卷号 |
+| DOI | 官方记录未见 DOI。首页未印 DOI。页脚 1529-7373/2021 是刊号而不是 DOI。原文：<http://aeconf.com/Articles/Nov2021/aef220203.pdf> |
+| 日期 | 2021-11-01（期次为 2021 年 11 月，日未知，取该月 1 日） |
+| 页数 | 49（`pdfinfo`；与期刊页 317–365 一致） |
+| 分类 | 首页印 JEL D82、D86。关键词：Collusion；Supervision；Mechanism Design；First Order (Mirrlees) Approach；Behavioral Economics；Shading |
+
+PDF 标题 *Collusion, Shading, and Optimal Organization Design in a Three-tier Agency Model with a Continuum of Types* 与书目题一致。对象是委托人、监督者、代理人的三层层级：代理人有连续生产率类型，监督者以概率 \(p\) 取得不可伪造的硬信息。正文先在侧合约不可行时把三层结构收成带监督信息的两层筛选，再用一阶方法（First-Order Approach）与单调比较静态（monotone comparative statics）刻画侧合约可行时的合谋防范合约，比较引入监督者的收益与成本 \(Z\)。第 4 节加入 Hart and Moore（2008）的折损（shading）：合约是应得的参照点，受委屈的一方按委屈程度的常数倍惩罚对方。合谋可被委托人观察到但不可验证时，委托人自己的折损威胁可以放松监督者的联盟约束；合谋完全不可观察时，只有代理人折损监督者，合谋防范变贵。监督精度低于临界值、折损强度高于另一临界值时，委托人改许均衡合谋。全文无估计、无校准数字，图 1 与图 2 是定性的边际收益—虚拟边际成本图。
+
+## 问题与模型
+
+第 1 节把既有三层合谋文献的困难说成约束太多：Tirole（1986, 1992）、Laffont and Tirole（1991, 1993）、Laffont and Martimort（1997）、Kofman and Lawarree（1993）都在两类型或大量激励相容（incentive compatibility, IC）与个人理性（individual rationality, IR）约束上做 Kuhn–Tucker。本文改成连续类型，用 Mirrlees（1971）的一阶条件替换成族 IC，用 Topkis（1978）与 Edlin and Shannon（1998）保证单调性后局部条件即全局条件。基本权衡从头到尾是：多一个监督者能压低信息租金（information rent），但要付引入成本 \(Z\)。后文再把折损解释成 Coase（1937）、Williamson（1975）所说事后讨价还价（ex-post haggling）的一个来源，与合谋寻租并列。层级例子写在脚注 1：经理—工头—工人，国防部—承包商—分包商，以及国会—机构—被规制企业。脚注 5 说明本文允许双边合谋合约、不允许大联盟重写总合约，因而外部性不能完全内部化，科斯定理不成立。
+
+第 2.1 节设三方都风险中性。委托人（principal, \(P\)）是利润的剩余索取者。代理人（agent, \(A\)）是唯一的生产单位，私人类型 \(\theta\in\Theta=[\underline{\theta},\overline{\theta}]\)，分布函数 \(F\)、严格正密度 \(f=F'\)。类型 \(\theta\) 生产产量 \(X\) 的努力成本 \(C(X,\theta)\) 满足 \(C>0\)、\(C_X>0\)、\(C_{XX}>0\)，并且边际成本 \(C_X\) 对 \(\theta\) 严格递减：类型越高，成本曲线越平缓。工资方案为 \(W(X)\) 时，代理人效用是 \(U(X,\theta)=W(X)-C(X,\theta)\)。单交叉性质（single crossing property, SCP）指 \(U_X\) 对 \(\theta\) 严格递增；在 \(W\) 可微时，它等价于 \(C_{X\theta}<0\)。Edlin and Shannon 把同一条件叫递增边际报酬，Amir（2005）称之为严格递增差分。代理人各类型的保留效用都规范化为 0。
+
+监督者（supervisor, \(S\)）是内部审计。委托人付成本 \(Z\) 才能使用他。对每个 \(\theta\)，监督者以概率 \(p\) 提供该类型的证明，以概率 \(1-p\) 什么也观察不到，信号记为 \(s=\phi\)。证明不能伪造，这是 Tirole（1986）意义下的硬信息（hard information）：监督者必须为每一份报告提供文件，伪造报告无法取得足够文件，所以委托人可以核验报告为真，代理人也不会被诬成更高或更低的类型。监督者的收益是工资 \(W_S\)，保留效用为 0。委托人观察到可验证的产量 \(X\) 与报告 \(r\)。
+
+第 2.2 节是时序。签约前只有代理人知道 \(\theta\)，其余两方共享先验 \(f\)。委托人拥有全部谈判力，向双方提出要么接受要么离开的合约 \(\mathcal{C}\)：代理人的 \(W(X,r)\) 与监督者的 \(W_S(X,r)\)。双方看见彼此的合约后，同时独立地接受或拒绝。接受之后，监督者收到关于生产率的信号，合谋可能发生。合谋博弈里为简单起见，代理人拥有全部谈判力，向监督者提出要么接受要么离开的侧支付；监督者只能接受或拒绝。监督者再向委托人提交公开报告，代理人选择努力，产量实现，各方按主合约与侧合约划转。
+
+第 2.3 节是完全信息基准。委托人观察 \(\theta\) 后解
+
+\[
+\max_{X,W_S,W} X-W(X)-W_S(X)
+\]
+
+受代理人 IR \(W-C(X,\theta)\ge 0\) 与监督者 IR \(W_S\ge 0\)。两条 IR 都束紧，问题收成 \(\max_X X-C(X,\theta)\)。解记为一阶最优（first best）产量 \(X^{FB}(\theta)\)。总剩余 \(TS=X-C\) 对 \(X\) 严格凹，因为 \(TS_{XX}=-C_{XX}<0\)，所以每个 \(\theta\) 的 \(X^{FB}(\theta)\) 存在且唯一。若 \(-C\) 满足 SCP，则 \(TS\) 也满足 SCP；再设 \(X^{FB}(\theta)\) 对每个 \(\theta\) 都是内点，Edlin and Shannon（1998）给出 \(X^{FB}(\theta)\) 对 \(\theta\) 严格递增。
+
+第 2.4 节先关掉侧合约，称为无合谋解（collusion-free, CF）。按 Tirole（1986）的命题 1，没有联盟时，最优合约等价于委托人自己拥有监督者的信息结构。监督者在一切状态下拿常数工资，效用等于保留值 0，因而没有隐瞒证据的激励；委托人用「最低成本」买到他的信息，监督者像一台机器。监督者以概率 \(p\) 看到 \(s=\theta\)，委托人实施 \(X^{FB}(\theta)\)；以概率 \(1-p\) 看到 \(s=\phi\)，只剩下代理人的诚实申报问题。
+
+直接显示合约（direct revelation contract）要求代理人报告 \(\hat\theta\)，交出 \(X(\hat\theta)\) 并领取 \(W(\hat\theta)\)。显示原理（revelation principle）说，任何 \(W:X\to\mathbb{R}\) 都可以换成一个直接显示合约，使各类型拿到与原合约相同的配置；正文指向 Fudenberg and Tirole（1991）与 Bolton and Dewatripont（2005）。无合谋规划是
+
+\begin{align*}
+\max_{X(\cdot),W(\cdot)}\;&
+p\int_{\underline{\theta}}^{\overline{\theta}}\bigl[X^{FB}(\theta)-C(X^{FB}(\theta),\theta)\bigr]f(\theta)\,d\theta\\
+&+(1-p)\int_{\underline{\theta}}^{\overline{\theta}}\bigl[X(\theta)-W_S(\theta,\phi)-W(\theta)\bigr]f(\theta)\,d\theta,
+\end{align*}
+
+约束为全体 \(IC_{\theta\hat\theta}\)、全体代理人 \(IR_\theta\)，以及 \(W_S(\theta,s)=0\)。与两类型模型一样，只有最低类型的参与约束束紧。
+
+**引理 1**（第 2.4.2 节）。对象是无合谋问题的解 \((X(\cdot),W(\cdot))\)。结论：所有 \(\theta>\underline{\theta}\) 的 \(IR_\theta\) 不束紧，只有 \(IR_{\underline{\theta}}\) 束紧。正文没有把证明单独放进附录，把它当作连续类型逆向选择的标准边界事实，供后面信息租金公式使用。
+
+把 IC 写成 \(\theta\in\arg\max_{\hat\theta}U(\hat\theta,\theta)\)，其中 \(U(\hat\theta,\theta)=W(\hat\theta)-C(X(\hat\theta),\theta)\)。内点类型的一阶条件是 \(\partial U/\partial\hat\theta\) 在 \(\hat\theta=\theta\) 处为 0。均衡效用
+
+\[
+U(\theta)\equiv U(\theta,\theta)=W(\theta)-C(X(\theta),\theta) \tag{1}
+\]
+
+对真实类型求导，公告的那一项由一阶条件消失，得到包络条件
+
+\[
+U'(\theta)=-\frac{\partial C(X(\theta),\theta)}{\partial\theta}. \tag{2}
+\]
+
+积分后，给定产量规则，各类型效用被钉死到一个常数：
+
+\[
+U(\theta)=U(\underline{\theta})-\int_{\underline{\theta}}^{\theta}\frac{\partial C(X(\tau),\tau)}{\partial\tau}\,d\tau. \tag{ICFOC}
+\]
+
+这只保证诚实公告是局部临界点，甚至可能是局部极小。Topkis（1978）与 Edlin and Shannon（1998）给出：任何激励相容合约中的产量对类型非减。分段可微的 IC 合约必须满足单调性（monotonicity）
+
+\[
+X(\cdot)\ \text{非减}. \tag{M}
+\]
+
+在 SCP 下，(ICFOC) 加 (M) 足以使诚实申报成为全局最大。
+
+**引理 2**（第 2.4.2 节；证明在附录 A.1）。对象是合约 \((X(\cdot),W(\cdot))\)，\(U\) 由 (1) 定义。结论：该合约激励相容，当且仅当 (ICFOC) 与 (M) 同时成立。必要性已在正文：局部一阶条件推出包络，可实施性要求产量非减。充分性是附录里的积分比较。对 \(\hat\theta>\theta\)，
+
+\[
+U(\hat\theta,\theta)-U(\theta)
+=\int_{\theta}^{\hat\theta}\Biggl(\frac{\partial C(X(\hat\theta),\tau)}{\partial\tau}-\frac{\partial C(X(\tau),\tau)}{\partial\tau}\Biggr)d\tau. \tag{A.2}
+\]
+
+SCP 即 \(C_{X\theta}<0\)，再由 (M) 有 \(X(\hat\theta)\ge X(\tau)\)，被积函数非正，故谎报不划算。\(\hat\theta<\theta\) 对称。脚注 9 把这一包络与拍卖里的包络方法对照，指向 Milgrom（2004）。
+
+于是工资可以拆成努力成本加信息租金：\(W(\theta)=C(X(\theta),\theta)+U(\theta)\)。无合谋解被说成第 3 节统一分析在 \(k=0\) 的特例，第 2 节不再单独求解。
+
+## 识别或主要命题
+
+本节没有统计识别。下面按章节列出引理、命题与推论：每条都写假设、对象和结论。产量比较来自虚拟剩余的单交叉，不是来自数据。
+
+### 合谋技术与合谋防范规划
+
+第 3.1 节恢复侧合约。监督者仍以概率 \(p\) 取得不可伪造的 \(\theta\)，以概率 \(1-p\) 只能报告 \(r=\phi\)。脚注 10：\(Z\) 包含与监督者通讯以及核验证据的成本。脚注 11：代理人知道监督者是否获知 \(\theta\)，与 Tirole（1986）相同。合谋技术是：代理人侧支付 \(t\)，监督者只到手 \(kt\)，\(k\in[0,1]\)。\(k\) 是合谋效率，\(1-k\) 是侧交易的损耗。\(k=0\) 是侧支付完全耗散，退回无合谋。侧合约假定可执行，依据 Tirole（1992）；第 4 节再用折损给执行一个行为基础。
+
+无信息时，委托人实施两层筛选 \(\{X(\hat\theta),W(\hat\theta)\}\)，类型 \(\theta\) 拿到租金 \(U(\theta)\)。有硬证据时，若监督者如实报告 \(r=\theta\)，委托人按初始承诺改实施一阶最优 \(\{X^{FB}(\theta),W^{FB}(\theta)\}\)，把租金 \(U(\theta)\) 抽走。代理人预见到这一点，最多愿意侧支付 \(t=U(\theta)\)，监督者到手至多 \(kU(\theta)\)。要阻止合谋，监督者的联盟激励相容必须是 \(W_S(\theta)\ge kU(\theta)\)，最优时束紧：\(W_S(\theta)=kU(\theta)\)。这是与无合谋制度的实质差别：有证据时委托人仍能拿到一阶最优剩余 \(X^{FB}-C(X^{FB},\theta)\)，但要付 \(kU(\theta)\)。
+
+把两条路径代入 \(X-W_S-W\)，类型 \(\theta\) 的期望总剩余减去期望信息租金是
+
+\[
+(1-p)\bigl[X(\theta)-C(X(\theta),\theta)\bigr]+p\bigl[X^{FB}(\theta)-C(X^{FB}(\theta),\theta)\bigr]-\bigl[(1-p)+pk\bigr]U(\theta).
+\]
+
+委托人最大化该式对 \(f\) 的积分再减 \(Z\)，约束是 (M)、(ICFOC) 与 \(U(\underline{\theta})\ge 0\)。一阶最优那一项不依赖待选的 \(X(\cdot)\)，规划可写成只含 \((1-p)[X-C]-[(1-p)+pk]U(\theta)\) 的积分，外加常数项 \(p\int[X^{FB}-C(X^{FB})]f-Z\)。
+
+**引理 3**（第 3.2 节；证明在附录 A.2）。对象是由 (ICFOC) 决定的信息租金。结论：期望租金可改写成
+
+\[
+\int_{\underline{\theta}}^{\overline{\theta}}U(\theta)f(\theta)\,d\theta
+=U(\underline{\theta})-\int_{\underline{\theta}}^{\overline{\theta}}\frac{\partial C(X(\theta),\theta)}{\partial\theta}\frac{1-F(\theta)}{f(\theta)}f(\theta)\,d\theta. \tag{3}
+\]
+
+证明是分部积分。包络给出 \([U F]'=Uf-C_\theta F\)，故 \(Uf=[UF]'+C_\theta F\)。从 \(\underline{\theta}\) 积到 \(\overline{\theta}\)，边界项是 \(U(\overline{\theta})\)，再用 (ICFOC) 把 \(U(\overline{\theta})\) 写成 \(U(\underline{\theta})-\int C_\theta\)，合并后得到 \((1-F)\)。风险率（hazard rate）记 \(h(\theta)=f(\theta)/[1-F(\theta)]\)，则租金项里的权重是 \(1/h(\theta)\)。
+
+最低类型 IR 束紧时 \(U(\underline{\theta})=0\)。代回目标、丢掉不含 \(X\) 的常数，合谋防范的松弛前规划是
+
+\[
+\max_{X(\cdot)}\int_{\underline{\theta}}^{\overline{\theta}}\Biggl\{(1-p)\bigl[X-C(X,\theta)\bigr]+\bigl[(1-p)+pk\bigr]\frac{\partial C}{\partial\theta}\frac{1-F}{f}\Biggr\}f(\theta)\,d\theta, \tag{4}
+\]
+
+约束仍为 \(X\) 非减。因为 \(C_\theta\) 在正文后面的符号判断里被当成负的（更高类型总成本更低，租金才为正），信息租金项是虚拟成本。两个例子 \(C=(X-\theta)^\alpha\) 与 \(C=(X/\theta)^\alpha\)（\(\alpha\ge 2\)）同时有 \(C_\theta<0\) 与 \(C_{X\theta}<0\)。第 2.1 节写明的只有边际成本递减。若只假设 \(C_{X\theta}<0\) 而 \(C_\theta>0\)，租金方向会反转；下文 \(\partial Z^\ast/\partial k\le 0\) 是按 \(C_\theta\le 0\) 标的。
+
+### 松弛规划、命题 1–3 与图 1
+
+忽略 (M)，对几乎每个 \(\theta\) 最大化虚拟剩余（virtual surplus）\(J(X,\theta)\)。最优产量 \(X^S(\theta)\) 定义为
+
+\begin{align}
+X^S(\theta)\in\arg\max_X\;&(1-p)\bigl[X-C(X,\theta)\bigr]\nonumber\\
+&+\bigl[(1-p)+pk\bigr]\frac{1-F(\theta)}{f(\theta)}\frac{\partial C}{\partial\theta}. \tag{5}
+\end{align}
+
+经济含义是：以概率 \(1-p\) 多生产一点能提高无信息状态下的总剩余，但会抬高两类租金——无信息时付给代理人的 \(U(\theta)\)，以及有证据时为买通监督者而付的 \(kU(\theta)\)，并且抬高所有更高类型的租金。最高类型 \(F(\overline{\theta})=1\)，租金权重消失，\(X^S(\overline{\theta})=X^{FB}(\overline{\theta})\)，即顶端效率（efficiency at the top）。其余类型把产量往下扭，以削减租金。
+
+方向用参数化目标看。令
+
+\[
+\Psi(X,\xi)=X-C(X,\theta)+\xi\frac{1-F(\theta)}{f(\theta)}\frac{\partial C}{\partial\theta}.
+\]
+
+\(\xi=0\) 是一阶最优；\(\xi=1\) 对应 \(p=0\) 或 \(k=0\)，即两层次优（second best）或无合谋；合谋防范三层对应
+
+\[
+\xi=1+\frac{pk}{1-p},
+\]
+
+这是虚拟成本项相对无信息状态剩余项的权重（脚注 16）。交叉导数
+
+\[
+\Psi_{X\xi}=\frac{1-F}{f}C_{X\theta}<0\qquad(\theta<\overline{\theta}),
+\]
+
+因为 SCP 是 \(U_{X\theta}=-C_{X\theta}>0\)。于是 \(\Psi\) 在 \((X,-\xi)\) 上单交叉。Edlin and Shannon（1998）给出 \(X^\ast(\xi\ge 1)\le X^\ast(\xi=1)\le X^\ast(\xi=0)\)。
+
+**命题 1**（第 3.2 节）。假设：连续类型、硬信息不可伪造、侧支付损耗为 \(k\)、SCP，并且先忽略单调约束、解松弛规划。对象：委托人—监督者—代理人合谋防范合约的产量。结论有两条。(1) 顶端效率：\(X^S(\overline{\theta})=X^{FB}(\overline{\theta})\)。(2) 对其余 \(\theta\in[\underline{\theta},\overline{\theta})\)，向下扭曲（downward distortion）比两层次优更重：
+
+\[
+X^S(\theta)\le X^{SB}(\theta)\le X^{FB}(\theta).
+\]
+
+前一个等号在 \(p=0\) 或 \(k=0\) 时成立；后一个等号在 \(\theta=\overline{\theta}\) 时成立。\(p=0\) 就是没有监督者的标准两层制度（TW）；\(k=0\) 且 \(p>0\) 是第 2.4 节的无合谋制度（CF）。
+
+脚注 15 另写：\(p=1\) 时委托人可以对每个 \(\theta\) 实施 \(X^{FB}(\theta)\)，并把松弛规划里的 \(X^S(\theta)\) 设为 0，从而使 \(U(\theta)=0\)。这里的 0 不是均衡路径上的产量。\(p=1\) 时报告 \(r=\phi\) 的概率为 0，\(X^S\) 只决定「假如监督者隐瞒证据，筛选合约会给多少租金」。把这条路径上的产量压到下界、租金压到 0，监督者的防合谋报酬 \(kU\) 也是 0，而有证据时仍走一阶最优。勘注：脚注把这句话写成 “the optimal solution is \(X^S(\theta)=0\)”，没有说明产量下界为何是 0。命题 1 之后还有一句 “implementation costs for any \(X<X^S(\theta)=X^{FB}(\theta)\)”，把只在顶端成立的等式和较低类型的严格扭曲写在一起，按上下文应读成：为了降低 \(\theta<\overline{\theta}\) 的实施成本，合谋防范制度给出的边际激励弱于次优。
+
+单调约束被放开之后要补回来。用风险率把 (5) 改写成
+
+\[
+\max_X J(X,\theta)=X-C(X,\theta)+\Biggl(1+\frac{pk}{1-p}\Biggr)\frac{1}{h(\theta)}\frac{\partial C}{\partial\theta}. \tag{5'}
+\]
+
+在 \(C\) 足够光滑时，\(X^S(\theta)\) 对 \(\theta\) 非减的一个充分条件是
+
+\[
+J_X=1-C_X+\Biggl(1+\frac{pk}{1-p}\Biggr)\frac{1}{h(\theta)}C_{X\theta} \tag{6}
+\]
+
+对 \(\theta\) 严格递增。\(-C\) 的 SCP 使 \(-C_X\) 对 \(\theta\) 递增；第一项不依赖 \(\theta\)。第三项是问题所在：\(1/h>0\) 而 \(C_{X\theta}<0\)，所以需要 \(C_{X\theta}\) 本身对 \(\theta\) 非减，边际信息租金 \(-C_{X\theta}\) 才随类型下降。
+
+**命题 2**（第 3.2 节）。假设：\(C\) 足够光滑，并采用 (5') 的虚拟剩余。对象：松弛解 \(X^S(\theta)\) 是否满足 (M)。充分条件是两条同时成立。(1) \(C_{X\theta}\) 对 \(\theta\) 非减。(2) 风险率 \(h(\theta)\) 非减，即单调风险率条件（monotone hazard rate condition）。条件 (1) 的例子是 \(C(X,\theta)=(X-\theta)^\alpha\) 与 \(C(X,\theta)=(X/\theta)^\alpha\)，\(\alpha\ge 2\)。条件 (2) 被均匀、正态、逻辑与指数分布满足，依据 Fudenberg and Tirole（1991）。脚注 17 说明：他们用全微分而不是单调比较静态，得到的也是单调风险率，并且只把它当作放松规划合法的充分条件。命题 2 同样只是充分条件，不是对一切分布的必要刻画。
+
+图 1（期刊页 332）把同一件事画成边际等式。边际收益 \(MB\) 恒为 1。虚拟边际成本是边际成本 \(C_X\)，加上边际虚拟信息租金
+
+\[
+-\Biggl(1+\frac{pk}{1-p}\Biggr)\frac{1}{h(\theta)}C_{X\theta}.
+\]
+
+因为 \(C_{X\theta}<0\)，这一项为正，并且因子 \(1+pk/(1-p)\ge 1\) 使它不低于次优制度，所以交点满足 \(X^S\le X^{SB}\le X^{FB}\)。图注写明：每个 \(\theta\) 以概率 \(1-p\) 生产 \(X^S\)、以概率 \(p\) 生产 \(X^{FB}\)。图是定性的，没有刻度。
+
+**命题 3**（第 3.2 节；图 1 与证明在期刊页 332 叠在一起，以下按该页证明句）。假设：命题 2 的充分条件成立，因而可以用 (6) 做比较静态。对象：\(X^S(\theta)\) 对监督精度 \(p\) 与合谋效率 \(k\) 的依赖。结论：\(X^S(\theta)\) 对 \(p\) 与对 \(k\) 都非增，也就是向下扭曲对两者都非减。证明：\(pk/(1-p)\) 对 \(p\) 的导数是 \(k/(1-p)^2\ge 0\)，再乘上 \((1/h)C_{X\theta}<0\)，故 \(J_X\) 对 \(p\) 非增。单调比较静态给出 \(X^S\) 对 \(p\) 非增。对 \(k\) 同样：\(p\in[0,1]\) 时 \(J_X\) 对 \(k\) 非增。监督越准、侧支付损耗越小，委托人越愿意把无信息状态下的产量压低，以便削减那个会被概率 \(p\) 放大的租金。
+
+### 两层与三层的收益比较
+
+第 3.3 节比较三层合谋防范（TH）与没有监督者的两层（TW）。TW 就是 \(p=0\) 的次优，产量记为 \(X^{TW}\)。\(Z=0\) 时 TH 的期望收益是
+
+\begin{align*}
+&(1-p)\int\bigl[X^S-C(X^S,\theta)\bigr]f\,d\theta
++p\int\bigl[X^{FB}-C(X^{FB},\theta)\bigr]f\,d\theta\\
+&+\bigl[(1-p)+pk\bigr]\int\frac{1}{h(\theta)}\frac{\partial C(X^S,\theta)}{\partial\theta}f\,d\theta,
+\end{align*}
+
+TW 的期望收益是
+
+\[
+\int\Biggl(X^{TW}-C(X^{TW},\theta)+\frac{1}{h(\theta)}\frac{\partial C(X^{TW},\theta)}{\partial\theta}\Biggr)f\,d\theta.
+\]
+
+**命题 4**（第 3.3 节；证明在附录 A.3）。假设：\(Z=0\)，两侧产量都是各自虚拟剩余的最优解，并沿用前面的 SCP 与租金变换。对象：委托人在 TH 与 TW 下的期望收益。结论：他弱偏好 TH。
+
+证明插进一个假想的归并制度（pooling, PL）。归并产量 \(X^P(\theta)\) 只随代理人类型变，不随报告 \(r\in\{\theta,\phi\}\) 变，但租金权重仍是 \((1-p)+pk\le 1\)：无证据时付全额租金给代理人，有证据时只把 \(kU(\theta)\) 付给监督者、不把 \(U(\theta)\) 付给代理人。附录用显示偏好。第一段：TH 在 \(\{X^S,X^{FB}\}\) 上最优，所以它的目标值不低于把 \(X^S\) 换成 \(X^P\) 之后的值；有证据时一阶最优剩余又不低于 \(X^P\) 的剩余。相加得到 TH 不低于 PL，见 (A.4)–(A.7)。直观上，TH 是更依状态而定的合约：\(s=\theta\) 时走 \(\{X^{FB},W^{FB}\}\)，\(s=\phi\) 时走向下扭曲的 \(\{X^S,W^S\}\)。PL 只调整价格规则、把数量规则锁死，对应 Weitzman（1974）「价格对数量」里只动价格的那一支。脚注 19 说明 PL 的正式分析在 Suzuki（2008），本文只拿它做比较的中间步。第二段：PL 的租金系数 \((1-p)+pk\le 1\)，虚拟成本轻于 TW，因而 \(X^{TW}(\theta)\le X^P(\theta)\le X^{FB}(\theta)\)。显示偏好再补上一项非负的 \(p(1-k)\int(1/h)C_\theta(X^{TW})f\)（\(C_\theta\le 0\) 时这一项为负号乘非正系数，正文把它写成使 PL 不低于 TW 的差额），得到 PL 不低于 TW，见 (A.8)。两段合起来即命题 4。
+
+定义 \(Z^\ast(p,k)\) 为 \(Z=0\) 时 TH 减去 TW 的收益差，即 (7)。正文借用 Weitzman（1974）的说法，把它叫三层结构的比较（相对）优势。
+
+**推论 1**（第 3.3 节）。假设：\(Z^\ast\) 由 (7) 定义，\(0\le p,k\le 1\)。对象：最优规制结构 \(R^\ast(p,k,Z)\)。规则是
+
+\[
+R^\ast=
+\begin{cases}
+\text{TH}, & Z\le Z^\ast(p,k),\\
+\text{TW}, & Z> Z^\ast(p,k).
+\end{cases}
+\]
+
+比较静态在包络下计算，不含 \(dX^S/dp\)。记 \(S(X,\theta)=X-C(X,\theta)\)，则
+
+\begin{align*}
+\frac{\partial Z^\ast}{\partial p}
+&=\int\Bigl\{\bigl[S(X^{FB},\theta)-S(X^S,\theta)\bigr]+(k-1)\frac{1}{h(\theta)}\frac{\partial C(X^S,\theta)}{\partial\theta}\Bigr\}f\,d\theta\ge 0,\\
+\frac{\partial Z^\ast}{\partial k}
+&=p\int\frac{1}{h(\theta)}\frac{\partial C(X^S,\theta)}{\partial\theta}f\,d\theta\le 0.
+\end{align*}
+
+前一式第一项非负，因为一阶最优剩余不低于扭曲产量的剩余；第二项里 \(k-1\le 0\) 而 \(C_\theta\le 0\)，乘积非负。后一式的被积函数非正。监督越准，三层结构越有价值；合谋越容易（\(k\) 越大），要付给监督者的期望租金越高，三层结构的优势越小。脚注 20 把较小的 \(k\) 读成监督者更诚实，侧支付更难到手。
+
+### 可观察但不可验证的合谋，加上折损
+
+第 4.1–4.2 节引入折损。Hart and Moore（2008）把合约当作应得权利（entitlement）的参照点（reference point）。当事人按对自己最有利的方式解释合约；对方在合约允许的范围内没有做到完全履约（consummate performance）时，他感到委屈（aggrievement），并按「常数 \(\times\) 委屈」压低对方的收益。脚注 21 把它联系到负互惠，指向 Falk and Fischbacher（2006）。脚注 22 引用 Fehr、Hart and Zehnder 的实验，认为结果与合约机会主义及其惩罚相符。勘注：脚注写 Fehr et al.（2011），参考文献条目是 2015 年的 *Journal of the European Economic Association*。导言还写 “behavioral elements à la Fahr and Schmidt (1999)”。参考文献是 Fehr and Schmidt（1999）的公平与竞争模型。正式添加进规划的不是不公平厌恶效用，而是下面的 \(\beta\) 与 \(\gamma\)。
+
+信息结构：委托人知道「概率 \(p\) 的那种状态发生了」，即监督者看到了某个信号，但不知道确切的 \(\theta\)，也不能验证监督者确实看到了信号。监督者不出示证明时，委托人知道某类型与监督者签了侧合约，可观察但不可验证。只有当他仍执行初始方案、并按代理人的报告 \(\hat\theta=\theta\) 强制 \(X(\theta)\) 时，他才回过头知道 \(\theta\) 以及自己被亏了多少，然后折损监督者。
+
+代理人认为自己应得初始合约里的 \(U(\theta)\)。监督者报告 \(r=\theta\) 并把租金抽走之后，代理人按 \(\beta U(\theta)\) 折损监督者。监督者说实话的净收益是 \(W_S(\theta)-\beta U(\theta)\)。委托人认为自己应得一阶最优剩余，实际只得到信息不对称下的 \(X-C-U\)。委屈是
+
+\[
+\bigl[X^{FB}-C(X^{FB},\theta)\bigr]-\bigl[X-C(X,\theta)-U(\theta)\bigr], \tag{8}
+\]
+
+折损为 \(\gamma\) 乘 (8)，即 (9)。监督者的行为约束是
+
+\begin{align}
+W_S(\theta)-\beta U(\theta)
+&\ge kU(\theta)-\gamma\Bigl\{\bigl[X^{FB}-C(X^{FB},\theta)\bigr]-\bigl[X-C-U\bigr]\Bigr\} \tag{10}\\
+\Longleftrightarrow\quad
+W_S(\theta)
+&\ge kU(\theta)+(\beta-\gamma)U(\theta)\nonumber\\
+&\qquad-\gamma\Bigl\{\bigl[X^{FB}-C(X^{FB},\theta)\bigr]-\bigl[X-C(X,\theta)\bigr]\Bigr\}. \tag{10'}
+\end{align}
+
+(10) 到 (10') 时，委托人折损里的 \(+\gamma U\) 与代理人折损 \(\beta U\) 合成系数 \(\beta-\gamma\)。最优时 (10') 束紧。代进委托人的目标，类型 \(\theta\) 的虚拟剩余在标准项之外多出行为项。用引理 3 换掉期望租金之后，松弛规划最大化修正虚拟剩余 \(J^B\)。对几乎每个 \(\theta\)，
+
+\begin{align}
+J^B(X,\theta)
+&=(1-p)\bigl(X-C\bigr)+\frac{(1-p)+pk}{h(\theta)}\frac{\partial C}{\partial\theta}\nonumber\\
+&\quad-p\Biggl(\gamma\bigl(X-C\bigr)-\frac{\beta-\gamma}{h(\theta)}\frac{\partial C}{\partial\theta}\Biggr). \tag{12}
+\end{align}
+
+第一行是无折损的虚拟剩余，第二行是行为渠道带来的虚拟损失。边际式是
+
+\begin{align}
+J^B_X
+&=(1-p)\bigl(1-C_X\bigr)+\frac{(1-p)+pk}{h}C_{X\theta}\nonumber\\
+&\quad-p\Biggl(\gamma\bigl(1-C_X\bigr)-\frac{\beta-\gamma}{h}C_{X\theta}\Biggr). \tag{13}
+\end{align}
+
+解记为 \(X^B(\theta)\)。脚注 23 说，委托人可以通过压低潜在租金来控制委屈，这一点像 Milgrom（1988）用组织设计对付影响活动；差别是影响活动发生在决策之前，折损发生在令人委屈的决策之后。
+
+**命题 5**（第 4.2 节；证明在附录 A.4）。假设：合谋可观察但不可验证，折损强度 \(\beta,\gamma\ge 0\)，\(X^S\) 是无折损合谋防范的内点解，且 \(X^S(\theta)\le X^{FB}(\theta)\) 因而在该点 \(1-C_X\ge 0\)。对象：有折损的最优产量 \(X^B(\theta)\)。结论：\(X^B(\theta)\le X^S(\theta)\)。
+
+附录在 \(X=X^S\) 处利用无折损的一阶条件
+
+\[
+\frac{1}{h}C_{X\theta}=-\frac{1-p}{(1-p)+pk}\bigl(1-C_X\bigr),
+\]
+
+把 (13) 收成
+
+\[
+J^B_X\Big|_{X^S}
+=-p\Biggl(\gamma+\frac{(\beta-\gamma)(1-p)}{(1-p)+pk}\Biggr)\bigl(1-C_X\bigr).
+\]
+
+括号等于 \([\gamma pk+\beta(1-p)]/[(1-p)+pk]\ge 0\)。因此 \(J^B_X\) 在 \(X^S\) 处非正，从 \(X^S\) 再把产量稍微降低会提高 \(J^B\)，故 \(X^B\le X^S\)。正文的直觉是一阶收益对二阶损失：产量边际下降会降低 \(U(\theta)\)；在 \(X\le X^{FB}\) 时也会降低 \(X-C\)，从而加大委屈、加强委托人的折损威胁。两处都离散地压低监督者工资 \(W_S\)。产量偏离最优点只有二阶剩余损失，所以带折损的最优产量落在 \(X^S\) 之下。
+
+**推论 2**（第 4.2 节；证明在附录 A.5）。假设同命题 5，并且 \(X^B\) 由 (13) 表征。对象：\(X^B\) 对两个折损强度的依赖。结论：\(X^B(\theta)\) 对代理人折损强度 \(\beta\) 与委托人折损强度 \(\gamma\) 都非增。对 \(\beta\)，交叉导数是
+
+\[
+J^B_{X\beta}=\frac{p}{h(\theta)}C_{X\theta}\le 0,
+\]
+
+单调比较静态直接给出产量非增。对 \(\gamma\)，交叉导数是
+
+\[
+J^B_{X\gamma}=-p\Biggl(1-C_X+\frac{1}{h}C_{X\theta}\Biggr).
+\]
+
+附录指出，无行为项的边际虚拟剩余 \(1-C_X+(1/h)C_{X\theta}\) 在某个参照产量上为 0；命题 5 已有 \(X^B\) 不高于该产量，因而在 \(X^B\) 处这一括号非负，\(J^B_{X\gamma}\le 0\)，产量对 \(\gamma\) 非增。直觉与命题 5 相同：\(\gamma\) 更大时，用更低的产量换取更低的 \(U\) 和更高的折损威胁，对工资的一阶节省盖过剩余的二阶损失。
+
+**命题 6**（第 4.2 节；6.1 的证明在 A.6，6.2 在 A.7）。假设：比较的是有折损的三层制度（B）与无折损的 TH，产量分别是各自的最优解，租金变换用引理 3。对象：委托人的均衡收益。结论是定性的，不是非此即彼的充分必要条件。
+
+1. 若委托人的折损不弱于代理人，\(\gamma\ge\beta\)，则引入折损之后，委托人的均衡收益「更可能」高于 TH。
+2. 若 \(\beta\ge\gamma\)，收益倾向于下降；\(p\) 与 \(\gamma\) 更小时尤其如此。
+
+A.6 把比较写成不等式 (A.11)。左边是委托人用折损威胁离散地放松联盟约束所省下的监督者报酬，主要是
+
+\[
+p\gamma\int\Bigl(S(X^{FB},\theta)-S(X^B,\theta)\Bigr)f\,d\theta
++p(\beta-\gamma)\int\frac{1}{h}\frac{\partial C(X^B,\theta)}{\partial\theta}f\,d\theta.
+\]
+
+右边是不再使用 \(X^S\) 而改用 \(X^B\) 之后，标准虚拟剩余上的显示偏好缺口，即 (A.12) 所表示的非负差额。\(\gamma\ge\beta\) 时，左边第二项里 \((\beta-\gamma)\le 0\) 乘 \(C_\theta\le 0\)，该项非负，放松约束的收益更大，(A.11) 更容易成立。这就是 6.1。A.7：\(\beta\ge\gamma\) 时该项非正，代理人净折损必须由委托人补进监督者工资；左边只剩含 \(p\gamma\) 的第一项。\(p\) 或 \(\gamma\) 小，这一项小，不等式更难成立。这就是 6.2。勘注：正文理由段与 A.7 都把 6.1 印成 “Proposition 7.1”。
+
+A.6 的附注给监督者 IR 加了一道必要限制。由 (14)，监督者在折损之后的均衡收益非负，要求委托人的折损不能太强：
+
+\[
+kU(\theta)-\gamma\Bigl\{\bigl[X^{FB}-C(X^{FB},\theta)\bigr]-\bigl[X-C-U\bigr]\Bigr\}\ge 0,\qquad\forall\theta. \tag{A.13}
+\]
+
+既要收益「更可能上升」（需要 \(\beta\le\gamma\)），又要 IR 成立，一个必要条件是
+
+\[
+\beta\le\gamma\le\min_{\theta}\frac{k\,U(\theta)}{\text{委屈 (8)}}, \tag{A.14}
+\]
+
+其中分母是一阶最优剩余减去信息不对称下的收益。脚注 24 把这个结构比作风险厌恶代理人的道德风险：委托人最终为了满足监督者的 IR 而承担折损成本，就像承担风险补偿。因此命题 6.1 不是「\(\gamma\) 越大越好」。
+
+### 不可观察的合谋：合谋防范还是均衡合谋
+
+第 4.3 节改信息结构。委托人事后完全看不到 \(s\in\{\theta,\phi\}\)，既不知道监督者有没有拿到证据，也不知道是哪个 \(\theta\)。他无法区分「自己被合谋伤害」和「监督者本来就没有信号」。于是他自己的折损消失，相当于 \(\gamma=0\)。联盟约束收成
+
+\[
+W_S(\theta)-\beta U(\theta)\ge kU(\theta)\quad\Longleftrightarrow\quad W_S(\theta)\ge(k+\beta)U(\theta). \tag{16}
+\]
+
+只有代理人折损，约束比无折损更紧。
+
+**命题 7**（第 4.3 节；证明就在该节，不在附录）。假设：合谋事后不可观察，因而 \(\gamma=0\)、\(\beta>0\)。对象：委托人的虚拟剩余，相对 \(\beta=\gamma=0\)。结论：带折损时均衡收益下降，折损对组织设计有害。虚拟剩余是
+
+\[
+J^B=(1-p)(X-C)+\frac{(1-p)+pk}{h}\frac{\partial C}{\partial\theta}+\frac{p\beta}{h}\frac{\partial C}{\partial\theta}. \tag{17}
+\]
+
+最后一项是类型 \(\theta\) 的折损所增加的信息租金。（在 \(C_\theta\le 0\) 时它非正。）它直接降低虚拟剩余。
+
+第 4.3.1 节让委托人在两个制度中选。合谋防范（collusion-proof, CP）用 (16) 买到监督者的诚实报告 \(r=\theta\)。均衡合谋（equilibrium collusion, EC）允许监督者在拿到证据后仍报告 \(r=\phi\)，委托人自己用筛选合约向代理人买真话，监督者不再被用来揭发类型。
+
+CP 下 \(W_S=(k+\beta)U(\theta)\)，即 (18)。类型 \(\theta\) 的虚拟剩余是
+
+\[
+(1-p)\bigl[X-C-U\bigr]+p\bigl[X^{FB}-C(X^{FB},\theta)-(k+\beta)U\bigr].
+\]
+
+用引理 3 且 \(U(\underline{\theta})=0\)，期望虚拟剩余为 (19)。逐类型最大化
+
+\begin{align}
+J^{B}_{CP}
+&=(1-p)(X-C)+\bigl[(1-p)+p(k+\beta)\bigr]\frac{1-F}{f}\frac{\partial C}{\partial\theta} \tag{20}\\
+&=(X-C)+\Biggl(1+\frac{pk}{1-p}\Biggr)\frac{1}{h}\frac{\partial C}{\partial\theta}
++\frac{p\beta}{1-p}\frac{1}{h}\frac{\partial C}{\partial\theta}. \tag{20'}
+\end{align}
+
+(20') 的最后一项是折损额外加进的信息租金。一阶条件 (21') 是
+
+\[
+1-C_X+\frac{1+\frac{pk}{1-p}}{h(\theta)}C_{X\theta}+\frac{p\beta}{1-p}\frac{1}{h(\theta)}C_{X\theta}=0.
+\]
+
+**命题 8**（第 4.3.1 节）。假设：合谋不可观察，\(\beta>0\)、\(\gamma=0\)，其余结构同无折损的合谋防范。对象：CP 产量 \(X^{B}_{CP}(\theta)\)。结论：\(X^{B}_{CP}(\theta)\le X^S(\theta)\)。勘注：证明指引写成 “see the proof of Proposition 6”，并注明这是 \(\beta>0\)、\(\gamma=0\) 的情形。产出排序 \(X^B\le X^S\) 是命题 5 与附录 A.4 的结论；命题 6 比较的是收益而不是产量。\(\gamma=0\) 时 (13) 的行为项只剩下代理人折损所加重的租金，虚拟边际成本上升，交点左移。
+
+EC 下，无论监督者有没有证据，委托人都面对 \(X-C-U\)。期望虚拟剩余就是标准次优，逐类型最大化 \(X-C+(1/h)C_\theta\)。一阶条件
+
+\[
+1-C_X+\frac{1}{h(\theta)}C_{X\theta}=0, \tag{22}
+\]
+
+所以 \(X_{EC}(\theta)=X^{SB}(\theta)\)。比较 (21') 与 (22)：CP 里虚拟边际成本的系数是 \(1+p(k+\beta)/(1-p)\ge 1\)，EC 的系数是 1。因此
+
+\[
+X^{B}_{CP}(\theta)\le X_{EC}(\theta)=X^{SB}(\theta).
+\]
+
+图 2（期刊页 346）在 \(\beta>0\)、\(\gamma=0\) 下把四条产量排在同一条边际收益为 1 的水平线上：CP 的虚拟边际成本最高，其次是无折损的三层，再次是均衡合谋（次优），最右是一阶最优。图注：CP 以概率 \(1-p\) 用 \(X^{B}_{CP}\)、以概率 \(p\) 用 \(X^{FB}\)；EC 对每个 \(\theta\) 都用 \(X_{EC}\)。图仍是定性的。
+
+第 4.3.2 节在 \(Z=0\) 下比较 CP 与 EC 的收益。CP 收益是 (23)：无信息状态用 \(X^{B}_{CP}\) 的剩余，有证据时用一阶最优剩余，租金权重是 \((1-p)+p(k+\beta)\)。EC 收益是 (24)，即次优虚拟剩余的积分，不含 \(p\) 与 \(\beta\)。
+
+**命题 9**（第 4.3.2 节；证明在附录 A.8）。假设：合谋不可观察，\(\gamma=0\)，\(Z=0\)，\(U(\underline{\theta})=0\)，产量是各制度虚拟剩余的最优解。对象：委托人在 CP 与 EC 之间的选择。三条结论是：
+
+1. 若折损强度 \(\beta\le 1-k\)，委托人弱偏好 CP。此时合谋防范原理仍然成立：只考虑能阻止合谋的机制没有损失。
+2. 若监督精度 \(p\ge p^\ast\)，则对一切 \(\beta\ge 0\) 都偏好 CP。这里
+
+\[
+p^\ast
+=\frac{\displaystyle\int\bigl[X_{EC}-C(X_{EC},\theta)-U(\theta)\bigr]f\,d\theta}
+{\displaystyle\int\bigl[X^{FB}-C(X^{FB},\theta)\bigr]f\,d\theta}, \tag{A.23}
+\]
+
+分子是次优（也就是 EC）期望剩余，分母是一阶最定期望剩余。特别地，\(\beta\to+\infty\) 时，CP 在一切监督者无信息的状态 \((\theta,\phi)\) 上停产（shut down）。
+
+3. 若 \(\beta>\beta^\ast\) 且 \(p<p^\ast\)，委托人偏好 EC。\(\beta^\ast\) 的存在性在附录里论证，没有闭式。
+
+A.8 分两步，仍用显示偏好，并再借一个归并产量 \(X^P\)。归并制度的租金权重是 \((1-p)+p(k+\beta)\)，产量不看报告。第一步：CP 在「无信息用 \(X^{B}_{CP}\)、有证据用 \(X^{FB}\)」上不低于「两种状态都用 \(X^P\)」，见 (A.15)–(A.17)。第二步比 PL 与 EC。租金系数谁小，产量扭曲谁轻：
+
+\begin{align}
+X_{EC}\le X^P &\quad\text{当}\quad(1-p)+p(k+\beta)\le 1\ \Longleftrightarrow\ \beta\le 1-k, \tag{A.18}\\
+X_{EC}\ge X^P &\quad\text{当}\quad\beta\ge 1-k. \tag{A.19}
+\end{align}
+
+\(\beta\le 1-k\) 时，PL 的虚拟成本不重于 EC，显示偏好给出 PL 的收益不低于 EC。与第一步串起来，CP 不低于 EC。这是第 1 点，而且只是充分条件。
+
+\(\beta\ge 1-k\) 时上述链条断掉。把 CP 的一阶条件 (A.20) 中含 \(\beta\) 的边际折损成本推向无穷：只要 \(C_{X\theta}<0\) 在产量内点上不消失，\(J_X\) 对一切内点产量都变成负的，最优产量被推到下界。正文把下界写成 0，于是 \(X^{B}_{CP}(\theta)\to 0\)，租金 \(U(\theta)\to 0\)，CP 的期望收益趋向
+
+\[
+p\int\bigl[X^{FB}-C(X^{FB},\theta)\bigr]f\,d\theta, \tag{A.21}
+\]
+
+也就是只在有证据时拿到一阶最优、无信息时什么也不做。EC 的收益 (A.22) 不依赖 \(\beta\) 与 \(p\)。因此 \(\beta\to\infty\) 时谁更好，取决于 \(p\) 乘一阶最定期望剩余是否盖过次优期望剩余，门槛就是 \(p^\ast\)。
+
+- 若 \(p<p^\ast\)，存在 \(\beta^\ast\ge 1-k\)，使得 \(\beta\ge\beta^\ast\) 时 EC 收益超过 CP。存在性来自两端：\(\beta=1-k\) 时第 1 点仍给 CP 弱优势，\(\beta\to\infty\) 时 EC 占优，中间必有交叉。正文没有把 \(\beta^\ast\) 解出来。
+- 若 \(p\ge p^\ast\)，即便 \(\beta\to\infty\)，停产之后的 CP 收益仍不低于 EC，所以 EC 始终不被选。\(p\to 1\) 是清楚的例子：证据几乎总是到来，无信息状态上的停产几乎不影响期望收益。
+
+\(p\) 变小则无信息状态的概率 \(1-p\) 变大，委托人不能再忽视 \(X^{B}_{CP}\to 0\)。维持合谋防范的成本，也就是他最终承担的折损成本，变得过大，于是他转到 EC，在两种状态下都实施 \(X_{EC}\)。脚注 25 把同一极限说成：\(\beta\to\infty\) 且 \(p\to 0\) 时，两方合约（均衡合谋）占优，因为相对「监督者带来证据的概率」，留住他太贵。
+
+第 4.3 节后半用交易费用经济学解释这笔账。讨价还价成本有两个来源，图示为「合谋（事前寻租）→ 监督者报告 → 折损（事后折损）」：
+
+- 报告之前的寻租或影响活动，伴随事前合谋；
+- 报告之后由委屈引起的事后折损。
+
+CP 用合谋防范方案消掉事前合谋，但代理人原期望拿到 \(U(\theta)\)，却因 \(r=\theta\) 失去它，于是按 \(\beta U(\theta)\) 事后折损监督者。EC 允许事前合谋，代理人真的拿到他认为应得的 \(U(\theta)\)，事后不再折损。于是 CP 是「事前无合谋成本、事后有折损成本」，EC 是「事前有合谋成本、事后无折损成本」。\(\beta\) 上升时，买诚实报告越来越贵，允许合谋、换掉事后委屈，可能更有效率。脚注 27 强调：这一权衡不同于组织设计问题里「总剩余对事后讨价还价成本」的权衡，后者写在 (12) 与 (16) 里。脚注 26 指出，没有行为因素时，均衡合谋也可以最优，Tirole（1992）讨论过直觉情形；正式文献还有 Itoh（1993）、Kofman and Lawarree（1996）与 Suzuki（1997）。勘注：参考文献没有 Suzuki（1997）这一条。
+
+第 5 节把结论收成三句。连续类型加一阶方法与单调比较静态，可以把三层合谋文献里的问题写得更短，并得到两层对三层的比较。折损与合谋放在一起之后，合谋防范对均衡合谋的选择反过来依赖行为参数，合谋防范原理不再总是成立。把事前寻租和事后折损都算进讨价还价成本，组织设计就是在总剩余与这些成本之间做反应。脚注 28 自己收住了「微观基础」这个词：折损是从 Hart and Moore（2008）外生放进来的，正文没有再写一个模型说明讨价还价成本如何产生；内生的只是面对这一权衡时的组织选择。作者认为，这比 Milgrom（1988）只处理事前影响活动多走了一步。
+
+## 估计与经验
+
+本文无估计表，也没有校准或数值模拟。没有样本、参数赋值或由公式算出的数。命题 2 只给出两类成本函数，用来核对 \(C_{X\theta}\) 对 \(\theta\) 非减，没有往下解出 \(X^S(\theta)\) 的闭式，也没有代进 \(F\) 计算 \(Z^\ast\) 或 \(p^\ast\)。\(p^\ast\) 与 \(\beta^\ast\) 停留在定义与存在性。图 1（页 332）与图 2（页 346）只画边际收益为 1 时虚拟边际成本右移如何把产量从 \(X^{FB}\) 拉到 \(X^{SB}\)、\(X^S\) 和 \(X^{B}_{CP}\)，坐标轴没有刻度。能从正文直接读出的比较是符号和排序：\(X^S\le X^{SB}\le X^{FB}\)，\(X^B\le X^S\)，\(X^{B}_{CP}\le X_{EC}=X^{SB}\)，以及 \(\partial Z^\ast/\partial p\ge 0\)、\(\partial Z^\ast/\partial k\le 0\)，全部在前面的命题与 (7) 的导数下，而不是在某张数据表里。
+
+## 文献谱系
+
+三层合谋是这条线的起点。Tirole（1986）给出层级里的合谋、硬信息，以及「没有联盟时最优合约等价于委托人拥有监督者信息」的命题 1；本文第 2.4 节直接用它把监督者的工资设成 0。Tirole（1992）提供可执行侧合约的约定，并在没有行为因素时说明均衡合谋有时最优；本文的新意是用折损强度把这一选择内生化为命题 9。Laffont and Tirole（1991）是规制俘获，脚注 1 的国会—机构—企业例子来自那里；Laffont and Tirole（1993）是采购与规制的激励理论。二者与 Laffont and Martimort（1997）的不对称信息合谋，被导言当成「IC 与 IR 太多、不便比较静态」的参照，本文用连续类型与松弛规划替换那套 Kuhn–Tucker，而不是重证他们的两类型结果。Kofman and Lawarree（1993）把两类型代理人、内部与外部审计放进合谋；Bolton and Dewatripont（2005）用教科书形式重述 Tirole（1986）与该文。本文没有内外两名审计，只留一名监督者。Kofman and Lawarree（1996）与 Itoh（1993）证明，即便没有折损，允许合谋也可能最优；它们在脚注 26 里给命题 9 提供无行为因素的先例。作者自己的 Suzuki（2008）是连续类型三层机制设计的前作，本文的归并制度 PL 指向那一篇，而不再推导。Suzuki（2007）讨论岗位设计与授权下的合谋，参考文献收入，但正文论证没有用它的命题。
+
+技术工具单独成一组。Mirrlees（1971）是一阶方法的来源；Fudenberg and Tirole（1991, pp. 257–268）被用来回顾这一方法，并用来对照单调风险率（脚注 17）。Topkis（1978）与 Edlin and Shannon（1998）提供单调比较静态；SCP 在正文里同时叫递增边际报酬与、经 Amir（2005），严格递增差分。Milgrom（2004）只在脚注 9 作为拍卖包络方法的类比出现。(3) 式本身是分部积分，不是拍卖的虚拟估值公式。参考文献列了 Myerson（1981），正文没有引用。
+
+行为与交易费用是第三条线。Hart and Moore（2008）提供参照点、委屈与折损，第 4 节的 \(\beta\)、\(\gamma\) 是它的常数折损率。Fehr and Schmidt（1999）只在导言被点名，模型里没有放进他们的不公平厌恶。Fehr、Hart and Zehnder 的实验被脚注 22 用来支持「参照点与惩罚」这一现象，年份印错，见上。Falk and Fischbacher（2006）给负互惠一个形式背景，没有进入规划。Coase（1937）与 Williamson（1975）提供事后讨价还价和「企业是什么」的解释框架；Williamson（1971）在参考文献中是纵向一体化与市场失灵，正文组织设计的叙述主要用 1975 年。Weitzman（1974）被借来命名 \(Z^\ast\) 的相对优势，并把 PL 说成只调价格、锁住数量。Milgrom（1988）是影响活动与组织设计，脚注 23 与结论用它标明事前影响和事后折损的差别。
+
+作者另两篇相关文章只作延伸，不在证明里。脚注 3：Suzuki（2018）把本文的三层结构套到超国家规制者—政府—污染企业。脚注 4：Suzuki（2019）被说成用折损缓解动态逆向选择中的棘轮效应与再谈判。勘注：参考文献里 2019 年条目的题目是中国中央与地方财政关系的契约分析。脚注的内容概述与这条题名对不上，正文没有说明是否同一篇。
+
+## 明确不覆盖
+
+全文是委托人为剩余索取者的理论规划，没有估计、识别、福利的社会规划者目标，也没有把代理人或监督者的租金加进一个另外的福利函数。三方风险中性；脚注 24 对风险厌恶只是类比，没有风险成本的公式。监督者不能伪造硬信息，没有软信息、没有多信号、没有 Kofman and Lawarree 那种内部审计对外部审计。侧合约由代理人开价，监督者没有还价能力；\(k\) 是外生损耗，不是内生的隐瞒技术。总合约不完备，大联盟不能重写，这一点是脚注 5 的前提，不是推导出来的。
+
+折损率 \(\beta\)、\(\gamma\) 外生。脚注 28 承认没有再写一个模型说明讨价还价成本从哪里来。命题 6 的收益比较还要监督者 IR 不被过强的 \(\gamma\) 破坏，见 (A.14)，所以「委托人折损越强越好」不在结论里。命题 9 的 \(\beta^\ast\) 只有存在性。停产被写成产量趋向 0；若成本是 \((X-\theta)^\alpha\) 且可行集是 \(X\ge\theta\)，下界不是 0。正文没有按例子重算这个角点。
+
+单调风险率与 \(C_{X\theta}\) 对 \(\theta\) 非减只是 (M) 的充分条件。分布不满足时，松弛解可能要熨平（ironing），本文没有做。\(p=1\) 时脚注 15 的 \(X^S=0\) 是为了把路径外租金打掉，不是第 3.2 节内点一阶条件的解。动态棘轮、再谈判、污染控制与中国财政关系都在脚注里指向其他论文，不在本篇求解。
+
+## 阅读路径
+
+先读第 1 节的权衡：监督者节省的租金对成本 \(Z\)。第 2.3–2.4 节只需抓住 \(X^{FB}\) 由 \(1=C_X\) 决定、引理 1–2 把连续类型 IC 收成 (ICFOC) 加产量非减。第 3.1–3.2 节是主干：联盟约束 \(W_S=kU\)，虚拟剩余 (5')，命题 1 的排序，再用命题 2 确认可以不熨平。图 1 与命题 3 一起看 \(p\) 和 \(k\) 如何把虚拟边际成本往上推。命题 4 与推论 1 不必先读附录；若要核对「TH 优于 TW」，再看 A.3 的两段显示偏好，中间那一步是归并制度。
+
+关心行为部分时，先读第 4.2 节的 (8)–(10')，分清谁在折损谁，再读命题 5 与推论 2。命题 6 的文字是倾向性判断，真正的比较是 (A.11)，并且要连同 (A.14) 的 IR 上界一起看。本文最想强调的选择在第 4.3 节：命题 7 说明不可观察时折损只有害，命题 8 与图 2 比较产量，命题 9 与 A.8 给出 \(\beta\le 1-k\)、\(p\) 对 \(p^\ast\) 以及 \(\beta\to\infty\) 停产这三层条件。第 5 节不增加新命题。附录 A.1 与 A.2 是引理 2、引理 3 的积分，值得看；A.4 与 A.5 是产量比较静态的符号。
+
+## 术语对照
+
+| 中文 | English | 备注 |
+|---|---|---|
+| 三层代理 | three-tier agency | 委托人—监督者—代理人 |
+| 两层制度（TW） | two-tier / no-supervisor regime | \(p=0\) 的标准次优 |
+| 三层合谋防范（TH） | three-tier collusion-proof regime | 无折损的第 3 节制度 |
+| 无合谋（CF） | collusion-free | \(k=0\)，侧支付完全耗散 |
+| 合谋防范（CP） | collusion-proof | 第 4.3 节在不可观察合谋下仍买诚实报告 |
+| 均衡合谋（EC） | equilibrium collusion | 允许监督者报告无信息 |
+| 归并产量规则（PL） | pooling output rule | 产量不随监督者报告变；不是聚集（bunching） |
+| 折损 | shading | Hart and Moore（2008）；按委屈的常数倍惩罚对方 |
+| 委屈 | aggrievement | (8) 式 |
+| 应得权利 | entitlement | 代理人把 \(U(\theta)\) 当作应得 |
+| 参照点 | reference point | 合约提供的应得基准 |
+| 完全履约 | consummate performance | 对照合约允许范围内的不完全履行 |
+| 硬信息 | hard information | 证明不可伪造，Tirole（1986） |
+| 信息租金 | information rent | \(U(\theta)\)，(1)–(2) |
+| 虚拟剩余 | virtual surplus | \(J\)、(5)、(12)、(17) |
+| 一阶方法 | first-order approach | Mirrlees（1971）；正文亦称 First Order (Mirrlees) Approach |
+| 单调比较静态 | monotone comparative statics | Topkis（1978）、Edlin and Shannon（1998） |
+| 单交叉性质 | single crossing property | \(U_{X\theta}>0\)，即 \(C_{X\theta}<0\) |
+| 风险率 | hazard rate | \(h=f/(1-F)\) |
+| 单调风险率条件 | monotone hazard rate condition | 命题 2 的条件 2 |
+| 顶端效率 | efficiency at the top | \(X^S(\overline{\theta})=X^{FB}(\overline{\theta})\) |
+| 向下扭曲 | downward distortion | \(X^S\le X^{SB}\le X^{FB}\) |
+| 联盟激励相容 | coalition incentive compatibility | \(W_S\ge kU\) 或 (10)、(16) |
+| 合谋效率 | efficiency of collusion | 侧支付到手比例 \(k\in[0,1]\) |
+| 监督精度 | accuracy of supervision | 取得硬证据的概率 \(p\) |
+| 事后讨价还价 | ex-post haggling | 本文拆成事前寻租与事后折损 |
+| 停产 | shut down | \(\beta\to\infty\) 时无信息状态产量趋于下界 |
+| 诚实申报 | truth-telling | 术语表已定；本文用于代理人报告类型与监督者报告信号 |
+| 直接显示合约 | direct revelation contract | 第 2.4.1 节 |
+| 松弛规划 | relaxed program | 忽略 (M) 之后的问题 |
+
+## 来源定位
+
+笔记依据 `papers/suzuki-2021-collusion-shading-and-optimal-organization.pdf`（49 页，期刊页 317–365）。模型与时序在第 2 节；一阶最优没有编号公式。代理人效用与包络是 (1)、(2) 与 (ICFOC)。引理 1–2 在第 2.4.2 节，引理 2 的积分在附录 A.1 的 (A.1)–(A.2)。合谋防范目标与租金变换是第 3 节的引理 3、(3)、(4)，证明在 A.2。产量规则是 (5)、(5')，边际式是 (6)。命题 1–3、图 1 在第 3.2 节（图在期刊页 332）。收益比较是命题 4、(7)、推论 1，证明在 A.3 的 (A.3)–(A.8)。折损约束是 (8)–(10')，修正虚拟剩余是 (11)–(13)，命题 5–6 与推论 2 的证明在 A.4–A.7，监督者 IR 是 (A.13)–(A.14)。不可观察合谋是 (16)–(17) 与命题 7。CP 与 EC 的虚拟剩余、一阶条件与收益是 (18)–(24)，图 2 在期刊页 346，命题 8–9 的证明在 A.8 的 (A.15)–(A.24)。第 5 节无新公式。

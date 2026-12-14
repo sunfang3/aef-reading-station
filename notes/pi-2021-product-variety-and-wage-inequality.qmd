@@ -1,0 +1,396 @@
+---
+title: "产品多样性与熟练—非熟练工资差距"
+subtitle: "Pi, Huang, Annals of Economics and Finance (2021)"
+description: "差别化产品不可贸易、非熟练品按世界价格可贸易的两部门一般均衡里，外生的产品种类增加会扩大熟练工资相对非熟练工资的差距。三种成本结构下差距都扩大；熟练工资本身可升可降，非熟练工资在前两种结构中下降，在第三种结构中取决于非熟练劳动配置在哪个部门。"
+date: 2021-05-01
+categories: [AEF2021, 工资不平等, 产品多样性]
+paper-id: pi-2021-product-variety-and-wage-inequality
+lang: zh-CN
+---
+
+## 导览
+
+| 项目 | 内容 |
+|---|---|
+| 作者 | Jiancai Pi（通讯作者，南京大学经济学院，Department of Economics, Nanjing University；pi2008@nju.edu.cn）、Xiangyu Huang（南京大学经济学院；huangxiangyu1994@126.com）。单位与邮箱以 PDF 首页脚注为准。脚注致谢合作主编 Yulei Luo 与一位匿名审稿人 |
+| 出处 | *Annals of Economics and Finance*，第 22 卷第 1 期，页 135–151（2021）。刊头印 “22-1, 135–151 (2021)”，与卷 22、期 1 一致，不是把期号误印成卷号 |
+| DOI | 官方记录未见 DOI。页脚印有 `1529-7373/2021`，这是期刊标识加年份，不是 DOI。全文网址 [http://aeconf.com/Articles/May2021/aef220106.pdf](http://aeconf.com/Articles/May2021/aef220106.pdf) |
+| 日期 | 2021 年 5 月（YAML 写作 2021-05-01；日未知） |
+| 页数 | 17（`pdfinfo`；与期刊页 135–151 一致） |
+| 分类 | 首页印 JEL J31、L20、O15。关键词：Product variety; Skilled-unskilled wage inequality; General equilibrium model |
+| 篇名核对 | PDF 标题为 *Product Variety and Wage Inequality*，作者为 Jiancai Pi 与 Xiangyu Huang，与指定篇名一致。不是 Pi and Xu（2023）的思想交流，也不是 Pi and Li（2022）的经理授权 |
+
+本文是静态两部门一般均衡的比较静态，没有估计、没有校准。唯一的外生冲击是差别化产品的种类数 $n$。命题 1–3 分别对应三种成本结构，对象都是熟练工资 $w_S$、非熟练工资 $w_U$ 以及二者的比例变动之差。三条命题的共同结论是 $(\hat w_S-\hat w_U)/\hat n>0$；工资水平本身的符号则依成本结构而不同。比较静态写在附录 A1–A3，用 Jones（1965, 1971）的比例变动记号。第 4 节把种类增加类比于荷兰病（Dutch Disease）对可贸易部门的挤压，并列出三项未做的推广。
+
+## 问题与模型
+
+### 要填的缺口
+
+第 1 节把既有的熟练—非熟练工资不平等（skilled-unskilled wage inequality）文献分成四支：贸易与国际要素流动、技术变迁（尤其技能偏向的技术变迁）、政府行为与制度安排、厂商与市场行为。作者把本文放在第四支，并指出另一组文献虽然在产品多样性（product variety）的背景下讨论工资差距（Gupta and Dutta, 2012, 2013；Dutta, Kar and Marjit, 2013；Dutta, 2014；Zhang, 2013），但没有把种类数本身对差距的效应当作要识别的对象。产品多样性沿用 Lancaster（1990, p. 189）的用法：某一产品组内部的变体数目，大致对应营销文献里的品牌数或耐用品的型号数。
+
+多样性文献再被分成三线。市场结构一线把种类当作厂商可以像价格、数量那样选择的“快”变量（Lancaster, 1975；Dixit and Stiglitz, 1977；White, 1977；Caminal, 2016, 2019）。演化一线把种类当作随竞争环境缓慢变化的“慢”变量，分析价格和数量时可以把种类当作外生（Swann, 1990；Uzumeri and Sanderson, 1995；Kaniovski, 2005；Dercole et al., 2008）。影响一线讨论种类对集聚或增长的作用（Fischer and Harrington, 1996；Funke and Ruhwedel, 2001）。本文靠近后两线：种类外生，要问的是它对工资差距的影响。作者声称，据其所知这是第一篇做这件事的文章。
+
+开篇给出的收入份额机制不依赖后面哪一种技术。要素所有者的收入来自成本：垄断竞争部门的固定成本与可变成本，加上完全竞争部门的生产成本。种类增加时，固定成本占总收入的比例上升。消费者是持有迪克西特—斯蒂格利茨偏好（Dixit-Stiglitz preference）的要素所有者，把收入的固定比例花在差别化产品上，因而可变成本占总收入的比例不变。完全竞争部门的成本占总收入的比例于是下降。若熟练劳动是可变投入、非熟练劳动用在完全竞争部门，熟练劳动的工资总额和工资率会比非熟练工资上升得更陡，或下降得更缓，差距扩大。后两种技术的机制被说成与此类似。这个口头论证对应的是差距的符号，不是每一个工资率都上升。
+
+### 基本模型：资本作固定投入
+
+第 2 节设一个经济，资本在部门之间自由流动，两种劳动的禀赋固定且充分就业。非熟练部门完全竞争、可贸易（tradable）、规模报酬不变，产品的世界价格标准化为 1。成本最小化写成
+
+$$
+a_{AU} w_U + a_{AK} r = 1, \tag{1}
+$$
+
+$w_U$ 是非熟练工资，$r$ 是资本报酬，$a_{AU}$ 与 $a_{AK}$ 是生产一单位非熟练品所用的非熟练劳动和资本。
+
+熟练部门垄断竞争、不可贸易（non-tradable）。外生的 $n$ 是提供差别化产品的厂商数，也就是产品多样性的度量。代表厂商以资本为固定投入（fixed input），以熟练劳动和资本为可变投入（variable input）。成本函数沿用 Anwar（2006, 2008）、Combes、Mayer and Thisse（2008）、Zhang（2012, 2013）、Pi、Zhou and Yin（2013）以及 Pi and Zhou（2015）：
+
+$$
+C = fr + ux w_S^{\beta} r^{1-\beta}, \tag{2}
+$$
+
+$f$ 与 $u$ 分别是固定投入和可变投入的技术系数，$x$ 是该厂商产量，$\beta\in(0,1)$，$w_S$ 是熟练工资。正文有一处把 $w_S$ 印成 $w_s$，下文统一用 $w_S$。
+
+充分就业为
+
+$$
+\beta n u x w_S^{\beta-1} r^{1-\beta} = \bar L_S, \tag{3}
+$$
+
+$$
+a_{AU} A = \bar L_U, \tag{4}
+$$
+
+$$
+nf + (1-\beta) n u x w_S^{\beta} r^{-\beta} + a_{AU} A = \bar K. \tag{5}
+$$
+
+$A$ 是非熟练部门产量，$\bar L_S$、$\bar L_U$、$\bar K$ 是三种禀赋。式 (3) 是式 (2) 对 $w_S$ 的导数乘以 $n$。可变成本对 $r$ 的导数给出式 (5) 的第二项，固定资本给出 $nf$。
+
+**勘注（式 (5) 的资本系数）。** 印本在资本出清的最后一项写 $a_{AU} A$。$a_{AU}$ 在式 (1)(4) 中是非熟练劳动系数；非熟练部门的资本系数是 $a_{AK}$。式 (12)(16) 的对应项印作 $a_{AK} A$，附录 A1 的资本行也使用非熟练部门的资本配置份额 $\lambda_{AK}$。下文把式 (5) 的最后一项理解为 $a_{AK} A$。比较静态以附录为准，不按印出的 $a_{AU}$ 理解资本市场。
+
+消费者是要素所有者。社会效用与差别化产品的复合品为
+
+$$
+U = M^{1-\theta} A_C^{\theta}, \tag{6}
+$$
+
+$$
+M = \left(\int_0^n x_i^{(\sigma-1)/\sigma}\, di\right)^{\sigma/(\sigma-1)}, \tag{7}
+$$
+
+$A_C$ 是非熟练品消费。非熟练品可贸易，所以 $A_C$ 不必等于国内产量 $A$。$x_i$ 是第 $i$ 种差别化产品的产量，$\sigma$ 是种类之间的替代弹性，$\theta\in(0,1)$。作者指出，这一替代弹性等于每种差别化产品的需求价格弹性，因而利润最大化是
+
+$$
+p\left(1-\frac{1}{\sigma}\right) = u w_S^{\beta} r^{1-\beta}, \tag{8}
+$$
+
+$p$ 是差别化产品的价格。左边是边际收益，右边是式 (2) 的边际成本。市场出清写成
+
+$$
+\frac{1-\theta}{p}\bigl(w_S\bar L_S + w_U\bar L_U + r\bar K\bigr) = nx. \tag{9}
+$$
+
+对称时，复合品支出等于 $p\cdot nx$，所以式 (9) 是支出份额 $1-\theta$ 花在差别化产品上。左边被称作需求，右边被称作供给。
+
+基本模型是式 (1)、(3)–(5)、(8)、(9) 共六个方程，内生变量是 $w_S$、$w_U$、$r$、$p$、$x$、$A$，唯一的外生变量是 $n$，其余都是参数。把 $n$ 当作外生，作者对齐的是 Dutta et al.（2013）、Gupta and Dutta（2013），以及 Zhang（2013）的短期处理。脚注 3 说明 Zhang（2013）只在短期把 $n$ 外生，长期则内生。这里没有零利润或自由进入条件，因此 $n$ 不是迪克西特—斯蒂格利茨自由进入下的均衡种类。式 (9) 的收入只加总要素报酬，正文没有说明垄断利润归谁、是否进入这笔收入。开篇那个“可变成本占总收入的比例不变”，用的就是这笔要素收入：加成 $1/(1-1/\sigma)$ 和支出份额 $1-\theta$ 都是参数，所以可变成本占式 (9) 中收入的比例不随 $n$ 变。
+
+### 三种效应
+
+命题 1 的证明在附录 A1，直觉在第 2 节后半用两个假想经济分解，不是另两条命题。种类增加意味着更多资本被用作固定投入，在位的熟练部门厂商和非熟练部门所用的资本减少。分解时不管被抽走的资本最终用在何处。
+
+假想经济 $B_1$：熟练品与非熟练品的价格都外生，种类不变，但有资本外流。$r$ 上升后，两部门用劳动替代资本以维持原来的边际成本，两种劳动的边际生产力下降；价格外生，所以两种工资都下降。这被称作替代效应（substitution effect）。差距往哪边走，取决于熟练部门可变投入与非熟练部门谁更资本密集，这一点作者指向 Pi and Zhou（2015）。若熟练部门的可变投入更资本密集，则熟练部门产量掉得更厉害，文中写成 $\hat n+\hat x=\hat x=\hat M<\hat A<0$（此处种类不变，所以 $\hat n=0$），熟练工资也比非熟练工资掉得更厉害；反之则相反。
+
+假想经济 $B_2$：差别化产品的价格内生，其余同 $B_1$。$B_1$ 的均衡不是 $B_2$ 的均衡。若 $\hat x<\hat A<0$，差别化产品的支出（也就是其销售收入）比总收入掉得更厉害，出现超额需求，$\hat p>0$，资本被从非熟练部门吸走，$A$ 进一步下降。若 $\hat A<\hat x<0$，则出现超额供给，$p$ 下降，资本从熟练部门流向非熟练部门，熟练部门收缩、$A$ 上升。调整一直进行到 $\hat p+\hat x=\hat A$，因为这一点上没有超额需求或超额供给。作者把这种由生产与消费错位引起的调整叫作错配效应（mismatch effect），并称替代效应与错配效应之和仍使 $\hat A<0$，且使差别化产品的销售收入下降。
+
+回到基本模型。偏好多样性的消费者可以在不增加差别化产品支出的情况下，靠重新安排消费提高福利，差别化产品的边际效用上升，出现超额需求。相对 $B_2$，$p$ 进一步上升，资本继续离开非熟练部门，差别化产品的销售收入更高，非熟练部门缩得更小，非熟练品的进口更多或出口更少。于是 $\hat p+\hat x+\hat n>\hat A$。作者称之为多样性效应（diversity effect）：种类增加时，熟练部门产值比非熟练部门产值下降得更缓。
+
+非熟练劳动只受雇于非熟练部门。作者称，在非熟练劳动边际报酬递减下可以验证 $\hat w_U\le\hat A$。熟练劳动的配置份额由外生的 $\sigma$ 和 $\beta$ 决定，因而 $\hat w_S=\hat p+\hat x+\hat n$。后一等式可以由式 (3)(8) 直接读出：边际成本是价格的 $(1-1/\sigma)$ 倍，熟练劳动的报酬是可变成本的 $\beta$ 倍，禀赋与 $\beta$、$\sigma$ 不变，所以 $w_S$ 与 $pnx$ 同比例变动。合在一起就是 $\hat w_S=\hat p+\hat x+\hat n>\hat A\ge\hat w_U$，差距随种类扩大。
+
+熟练工资本身的符号被归结为三效应的强弱。替代效应加错配效应压低差别化产品的销售收入（$\hat p+\hat x=\hat A$），多样性效应把它推高。若非熟练部门相对资本密集，给定的资本外流使 $A$ 只温和下降，多样性效应盖过前两效应之和，熟练部门销售收入上升，$w_S$ 上升；否则 $w_S$ 下降。
+
+**勘注（第 141 页与命题 1 的方向）。** 上一段印出的叙述是：非熟练部门相对资本密集时 $w_S$ 上升，否则下降。命题 1 写的是：非熟练部门资本密集度相对低则 $w_S$ 上升，相对高则下降。附录 A1 与命题 1 一致，与第 141 页这段相反：$\theta_{AK}/\theta_{AU}<\Pi_K/\Pi_U$ 时 $\hat w_S/\hat n>0$。下文命题部分以命题 1 和附录为准。第 141 页把“资本密集”说成“给定资本外流时产量只温和下降”，也和“更资本密集的部门更怕失去资本”的通常比较静态相反；这句只作为作者的口头分解保留，不当作命题的条件。
+
+### 扩展一：固定投入也使用熟练劳动
+
+第 3 节换熟练部门的技术，非熟练部门、偏好和市场出清的写法不变。第 3.1 节的标题印作 “Firms Use Unskilled Labor and Capital as the Fixed Input and the Variable Input”。正文第一句却说考虑熟练劳动也进入固定投入，式 (10) 是
+
+$$
+C = f w_S^{\alpha} r^{1-\alpha} + ux w_S^{\beta} r^{1-\beta}, \tag{10}
+$$
+
+$\alpha\in(0,1)$。引言里的第二种情形同样是：熟练劳动与资本同时进入固定投入和可变投入。
+
+**勘注（第 3.1 节标题）。** 标题中的 Unskilled Labor 与式 (10)、与引言的第二种情形都不符。模型按式 (10) 理解：固定投入与可变投入都是熟练劳动和资本，没有非熟练劳动。第 3.2 节才把非熟练劳动放进可变投入。
+
+式 (3)(5) 换成
+
+$$
+\alpha n f w_S^{\alpha-1} r^{1-\alpha} + \beta n u x w_S^{\beta-1} r^{1-\beta} = \bar L_S, \tag{11}
+$$
+
+$$
+(1-\alpha) n f w_S^{\alpha} r^{-\alpha} + (1-\beta) n u x w_S^{\beta} r^{-\beta} + a_{AK} A = \bar K. \tag{12}
+$$
+
+系统是式 (1)、(4)、(8)、(9)、(11)、(12)，内生变量仍是 $w_S$、$w_U$、$r$、$p$、$x$、$A$，外生变量仍只是 $n$。
+
+作者用 $\alpha=0$ 和 $\alpha=1$ 两个极端解释命题 2。$\alpha=0$ 退回命题 1。$\alpha=1$ 时，替代效应使资本从熟练部门流向非熟练部门，$w_S$、$w_U$ 和 $A$ 上升，$r$ 与 $nx$ 下降。错配效应下差别化产品有超额需求，$p$ 上升，资本再从非熟练部门流回熟练部门，直到 $\hat p+\hat x=\hat A$。这段调整里熟练部门的资本密集度上升，$w_S$ 比 $r$ 升得更陡。为判断 $\hat A$ 的符号，作者检查 $\hat A=0$ 是否能成为均衡：非熟练劳动全部用在非熟练部门，所以 $A$ 不变意味着该部门的资本也不变；非熟练品价格外生，于是 $w_U$ 与 $r$ 也不变。但 $w_S$ 上升会使总收入上升。若同时有 $\hat p+\hat x=\hat A=0$，差别化产品就会有超额需求，$p$ 上升，资本离开非熟练部门。因此均衡是 $\hat p+\hat x=\hat A<0$。替代效应与错配效应之和使 $w_U$ 下降、$r$ 与 $w_S$ 上升，差距扩大。固定投入里的熟练劳动越多，$w_S$ 升得越厉害。多样性效应再把 $w_S$ 往上推、把 $w_U$ 往下压。$\alpha=1$ 时的结论被写成 $\hat w_S>\hat r>0>\hat w_U$。
+
+$\alpha$ 落在 $0$ 与 $1$ 之间时，作者把它看成两个极端的加权。两个极端都有扩大的差距和下降的 $w_U$，所以中间情形也被说成一样。$w_S$ 的方向则更复杂：$\alpha$ 较大、固定投入相对劳动密集时，方向靠近 $\alpha=1$，即 $\hat w_S>0$；固定投入相对资本密集时，$w_S$ 的方向不确定，改由非熟练部门的劳动密集度决定，也就是命题 1 的结论。命题 2 的严格分界在附录，不在这段直觉里。
+
+### 扩展二：可变投入改用非熟练劳动
+
+第 3.2 节让熟练部门以熟练劳动和资本为固定投入，以非熟练劳动和资本为可变投入。代表厂商的成本是
+
+$$
+C = f w_S^{\alpha} r^{1-\alpha} + ux w_U^{\beta} r^{1-\beta}. \tag{13}
+$$
+
+式 (3)–(5) 与式 (8) 改为
+
+$$
+\alpha n f w_S^{\alpha-1} r^{1-\alpha} = \bar L_S, \tag{14}
+$$
+
+$$
+a_{AU} A + \beta n u x w_U^{-1+\beta} r^{1-\beta} = \bar L_U, \tag{15}
+$$
+
+$$
+(1-\alpha) n f w_S^{\alpha} r^{-\alpha} + (1-\beta) n u x w_U^{\beta} r^{-\beta} + a_{AK} A = \bar K, \tag{16}
+$$
+
+$$
+p\left(1-\frac{1}{\sigma}\right) = u w_U^{\beta} r^{1-\beta}. \tag{17}
+$$
+
+式 (15) 里 $w_U$ 的指数 $-1+\beta$ 就是 $\beta-1$，与可变成本对 $w_U$ 求导一致。系统由式 (1)、(9)、(14)–(17) 闭合，内生变量同上，$n$ 仍是唯一的外生变量。非熟练劳动现在跨两个部门就业，这是和前两个模型的实质差别。
+
+直觉不再用 $B_1$、$B_2$ 三个效应，而分成两步。种类增加后，代表厂商把 $\bar L_S/n$ 单位熟练劳动用作投入，固定投入所需要的资本也增加，$r$ 上升，以便把资本从可变投入和非熟练部门吸过来。差别化厂商在固定投入上用资本替代熟练劳动，所以熟练工资升得比资本报酬更猛：$\hat w_S>\hat r>0$。$r$ 与 $w_S$ 上升提高总收入，差别化产品出现超额需求。不论差别化产品的名义价格如何，熟练部门的资本密集度下降，因而 $\hat w_U<\hat r$。与 $\hat w_S>\hat r$ 合在一起是 $\hat w_S>\hat r>\hat w_U$。可贸易的非熟练部门产量下降，非熟练工资也有一股下降的力量，差距扩大。另一股力量是：受雇于熟练部门的非熟练劳动，其工资因总收入上升而上升；非熟练部门的工资和资本报酬也上升。若非熟练劳动大部分配置在熟练部门——作者说这不是常见情形——前一股力量占优，$w_U$ 上升；更常见的是非熟练劳动大部分在非熟练部门，此时 $w_U$ 下降。
+
+### 结尾类比
+
+第 4 节把理论结果联系到荷兰病，并点名 Richards（1994）。能源出口繁荣提高国民财富，不可贸易品需求上升，资源在部门间重新配置，可贸易部门被挤压。Richards 认为这种分析可以推广到任何面对有限需求的部门。本文里，种类增加提高对差别化产品的需求，改变经济的部门构成，使可贸易部门相对收缩。作者写的是类比，没有把 Richards 的巴拉圭数字引进模型。
+
+## 识别或主要命题
+
+三个命题的共同假设是：要素禀赋固定且充分就业；非熟练品世界价格为 1；差别化产品不可贸易；偏好是式 (6)(7)；$n$ 外生，其余技术和偏好参数不变。比较静态是对 $n$ 的比例弹性，不是水平值。记号沿用 Jones（1965, 1971）：$\hat z=dz/z$。$\sigma_A$ 是非熟练部门的要素替代弹性（factor substitution elasticity）。$\theta_{AU}$、$\theta_{AK}$ 是非熟练部门使用的非熟练劳动与资本的分配份额（distributive share），$\theta_{AU}+\theta_{AK}=1$。$\lambda_{MFK}$、$\lambda_{MVK}$、$\lambda_{AK}$ 分别是资本用作熟练部门固定投入、熟练部门可变投入、非熟练部门投入的配置份额（allocative share）。$\Pi_S$、$\Pi_U$、$\Pi_K$ 是熟练劳动、非熟练劳动和资本的国民收入份额（national income share）。这些份额都是正的，且各类配置份额、收入份额各自加总为 1。附录把全微分写成线性系统后直接给出解，没有逐步展开行列式。
+
+### 命题 1
+
+**假设。** 基本模型，即式 (1)、(3)–(5)、(8)、(9)；固定投入只有资本，可变投入是熟练劳动与资本。全微分是附录式 (A.1)，变量顺序为 $\hat w_S$、$\hat w_U$、$\hat r$、$\hat p$、$\hat x$、$\hat A$。六行依次对应式 (8)、式 (1)、资本出清、非熟练劳动出清、熟练劳动出清和式 (9)。种类只通过固定资本、可变投入里的 $n$ 以及市场需求进入右端，右端向量是 $(0,\,0,\,\lambda_{MFK}+\lambda_{MVK},\,0,\,1,\,1)^{\mathsf T}$ 乘以 $-\hat n$。
+
+**对象。** $\hat w_S/\hat n$、$\hat w_U/\hat n$ 以及 $(\hat w_S-\hat w_U)/\hat n$。
+
+**结论。** 附录给出
+
+$$
+\frac{\hat w_S}{\hat n}
+= \frac{\lambda_{MFK}(\theta_{AU}\Pi_K-\theta_{AK}\Pi_U)}{\lambda_{AK}(1-\Pi_S)\sigma_A+\lambda_{MVK}\Pi_U},
+$$
+
+$$
+\frac{\hat w_U}{\hat n}
+= -\frac{\lambda_{MFK}\theta_{AK}(1-\Pi_S)}{\lambda_{AK}\sigma_A(1-\Pi_S)+\lambda_{MVK}\Pi_U}.
+$$
+
+分母相同且为正，所以 $\hat w_U/\hat n<0$：种类增加，非熟练工资下降。$\hat w_S/\hat n$ 的符号就是 $\theta_{AU}\Pi_K-\theta_{AK}\Pi_U$ 的符号。若 $\theta_{AK}/\theta_{AU}<\Pi_K/\Pi_U$，则 $\hat w_S/\hat n>0$；若 $\theta_{AK}/\theta_{AU}>\Pi_K/\Pi_U$，则 $\hat w_S/\hat n<0$。这就是命题 1 的(i)：非熟练部门的资本密集度相对低（高）时，熟练工资上升（下降）。命题正文没有把临界比写成 $\Pi_K/\Pi_U$，这个比在附录里。两式相减，分配份额加总为 1，得到
+
+$$
+\frac{\hat w_S-\hat w_U}{\hat n}
+= \frac{\lambda_{MFK}\Pi_K}{\lambda_{AK}\sigma_A(1-\Pi_S)+\lambda_{MVK}\Pi_U}>0.
+$$
+
+因此无论熟练工资升还是降，熟练—非熟练工资差距都扩大。这是命题 1 的(ii)(iii)。正文的效应分解给出 $\hat w_S>\hat A\ge\hat w_U$，与差距为正一致，但不代替上述弹性。
+
+### 命题 2
+
+**假设。** 第 3.1 节的模型：式 (1)、(4)、(8)、(9)、(11)、(12)，成本为式 (10)。$\alpha\in(0,1)$ 是固定投入里熟练劳动的成本份额。全微分是式 (A.2)。新增记号：$\lambda_{MFS}$、$\lambda_{MVS}$ 是熟练劳动用作固定投入和可变投入的配置份额。
+
+**对象。** 仍是两种工资对 $n$ 的弹性及其差。
+
+**结论。** 附录解出
+
+$$
+\frac{\hat w_S}{\hat n}
+= \frac{-\psi_1\theta_{AU}+\Pi_U(\lambda_{MFK}\lambda_{MVS}-\lambda_{MVK}\lambda_{MFS})-\lambda_{AK}\lambda_{MFS}\sigma_A}{\Delta},
+$$
+
+其中
+
+$$
+\Delta = \lambda_{AK}(-1+\alpha\lambda_{MFS}+\Pi_S\lambda_{MVS})\sigma_A
+-\theta_{AK}\Pi_U\bigl[\alpha\lambda_{MFK}\lambda_{MVS}+(1-\alpha\lambda_{MFS})\lambda_{MVK}\bigr]<0,
+$$
+
+$$
+\psi_1 = \lambda_{MFK}-\Pi_S(\lambda_{MFK}\lambda_{MVS}-\lambda_{MVK}\lambda_{MFS})>0.
+$$
+
+$\Delta<0$ 与 $\psi_1>0$ 是附录的断言，没有单独证明。式 (A.3) 把配置份额之差写成
+
+$$
+\lambda_{MFK}\lambda_{MVS}-\lambda_{MVK}\lambda_{MFS}
+= \lambda_{MVK}\lambda_{MFS}\left(\frac{1-\alpha}{\alpha}\cdot\frac{\beta}{\beta-1}-1\right).
+$$
+
+**勘注（式 (A.3)）。** 由柯布—道格拉斯的成本份额，$r$ 乘以固定（可变）资本等于 $(1-\alpha)/\alpha$（$(1-\beta)/\beta$）乘以相应的熟练劳动报酬，因而
+
+$$
+\lambda_{MFK}\lambda_{MVS}-\lambda_{MVK}\lambda_{MFS}
+= \lambda_{MVK}\lambda_{MFS}\cdot\frac{\beta-\alpha}{\alpha(1-\beta)}.
+$$
+
+右端等于 $\lambda_{MVK}\lambda_{MFS}\bigl[((1-\alpha)/\alpha)\cdot(\beta/(1-\beta))-1\bigr]$。印本把 $\beta/(1-\beta)$ 印成 $\beta/(\beta-1)$，括号内整体变号。下面的临界值 $\alpha^{\ast}$ 却与正确的份额恒等式一致，所以比较静态的分界不按印出的 (A.3) 改写，而按附录给出的 $\alpha^{\ast}$ 与 $\theta_{AU}^{\ast}$。
+
+附录的分界是
+
+$$
+\alpha^{\ast}
+= \frac{\beta\lambda_{MVK}\lambda_{MFS}\Pi_U}{(1-\beta)\lambda_{AK}\lambda_{MFS}\sigma_A+\lambda_{MVK}\lambda_{MFS}\Pi_U},
+$$
+
+$$
+\theta_{AU}^{\ast}
+= \frac{1}{\psi_1}\bigl[\Pi_U(\lambda_{MFK}\lambda_{MVS}-\lambda_{MVK}\lambda_{MFS})-\lambda_{AK}\lambda_{MFS}\sigma_A\bigr].
+$$
+
+因为 $\Delta<0$，$\hat w_S/\hat n>0$ 当且仅当分子为负，也就是 $\theta_{AU}>\theta_{AU}^{\ast}$。$\alpha>\alpha^{\ast}$ 时，方括号非正，$\theta_{AU}^{\ast}\le 0$，而 $\theta_{AU}\in(0,1)$，所以熟练工资上升。$\alpha<\alpha^{\ast}$ 且 $\theta_{AU}>\theta_{AU}^{\ast}$ 时熟练工资仍上升；$\alpha<\alpha^{\ast}$ 且 $\theta_{AU}<\theta_{AU}^{\ast}$ 时下降。
+
+非熟练工资为
+
+$$
+\frac{\hat w_U}{\hat n}
+= \frac{\theta_{AK}\bigl[\lambda_{MVK}\lambda_{MFS}\Pi_S+\lambda_{MFK}(1-\lambda_{MVS}\Pi_S)\bigr]}{\Delta}<0.
+$$
+
+分子方括号在 $\lambda_{MVS}\le 1$、$\Pi_S<1$ 时为正，除以 $\Delta<0$ 后弹性为负：非熟练工资下降。差距为
+
+$$
+\frac{\hat w_S-\hat w_U}{\hat n}
+= \frac{-\lambda_{AK}\lambda_{MFS}\sigma_A-\lambda_{MFK}+(\lambda_{MFK}\lambda_{MVS}-\lambda_{MFS}\lambda_{MVK})(\Pi_S+\Pi_U)}{\Delta}>0.
+$$
+
+附录断言这个比值为正。命题 2 的(ii)(iii) 由此得到：非熟练工资下降，工资差距扩大。(i) 在命题正文里写成：固定投入变得相对更劳动密集（$\alpha>\alpha^{\ast}$）“和/或”非熟练部门变得相对更劳动密集（$\theta_{AU}>\theta_{AU}^{\ast}$）时 $w_S$ 上升；反方向的“和/或”则 $w_S$ 下降。
+
+**勘注（命题 2 的“和/或”）。** 附录的分界比命题正文紧。上升只需要 $\theta_{AU}>\theta_{AU}^{\ast}$；$\alpha>\alpha^{\ast}$ 是使这一不等式自动成立的充分条件，不是另一条独立通道。下降需要 $\alpha<\alpha^{\ast}$ 与 $\theta_{AU}<\theta_{AU}^{\ast}$ 同时成立。只满足 $\alpha<\alpha^{\ast}$、但 $\theta_{AU}$ 仍高于 $\theta_{AU}^{\ast}$ 时，附录给出的是 $w_S$ 上升，不是下降。命题正文的后一个“和/或”把必要条件说成了可单独成立的条件。
+
+$\alpha=0$ 时固定投入不再使用熟练劳动，作者说命题 2 退回命题 1。$\alpha=1$ 的口头结论 $\hat w_S>\hat r>0>\hat w_U$ 是极端情形的直觉，附录没有单列 $\hat r/\hat n$ 的通式。
+
+### 命题 3
+
+**假设。** 第 3.2 节的模型：式 (1)、(9)、(14)–(17)，成本为式 (13)。熟练劳动只出现在固定投入中，非熟练劳动进入可变投入，因而跨部门就业。全微分是式 (A.4)。$\lambda_{MU}$、$\lambda_{AU}$ 分别是非熟练劳动受雇于熟练部门与非熟练部门的配置份额。
+
+**对象。** 同样是 $\hat w_S/\hat n$、$\hat w_U/\hat n$ 和二者之差。
+
+**结论。** 附录给出
+
+$$
+\frac{\hat w_S}{\hat n}
+= \frac{\lambda_{AK}\lambda_{AU}\sigma_A+\lambda_{AU}\psi_2+\lambda_{AK}\lambda_{MU}(\Pi_K+\theta_{AK}\Pi_S)}{(1-\alpha)\bigl[\lambda_{AK}\lambda_{AU}\sigma_A+\lambda_{AK}\lambda_{MU}(\Pi_K+\Pi_S)+\lambda_{AU}\lambda_{MVK}\Pi_U\bigr]}>0,
+$$
+
+其中 $\psi_2=\theta_{AU}\lambda_{MFK}+\theta_{AU}\lambda_{MVK}\Pi_S+\lambda_{MVK}\Pi_U>0$。分子、分母的各项在 $\alpha\in(0,1)$ 且份额为正时都为正，所以熟练工资上升。这是命题 3 的(i)，与直觉中的 $\hat w_S>\hat r>0$ 同向；附录没有再给 $\hat r/\hat n$。
+
+非熟练工资为
+
+$$
+\frac{\hat w_U}{\hat n}
+= \frac{\theta_{AK}\bigl[\lambda_{AK}\lambda_{MU}\Pi_S-\lambda_{AU}(\lambda_{MFK}+\lambda_{MVK}\Pi_S)\bigr]}{(1-\alpha)\bigl[\lambda_{AK}\lambda_{AU}\sigma_A+\lambda_{AK}\lambda_{MU}(\Pi_K+\Pi_S)+\lambda_{AU}\lambda_{MVK}\Pi_U\bigr]}.
+$$
+
+分母与 $\hat w_S/\hat n$ 的分母相同，因而为正。$\hat w_U/\hat n$ 的符号就是方括号的符号：
+
+$$
+\frac{\lambda_{MU}}{\lambda_{AU}}
+\gtrless
+\frac{\lambda_{MFK}+\lambda_{MVK}\Pi_S}{\lambda_{AK}\Pi_S}.
+$$
+
+左端相对大（小）时，非熟练工资上升（下降）。这是命题 3 的(ii)：熟练部门雇用的非熟练劳动规模相对大（小）时 $w_U$ 上升（下降）。命题正文把这个规模写成 $\lambda_{MU}/\lambda_{AU}$，没有写出临界值。
+
+**勘注（附录里的 $\lambda^{\ast}$）。** 式 (A.4) 的解下面印着：若 $\lambda_{MU}/\lambda_{AU}>\lambda^{\ast}$ 则 $\hat w_S/\hat n>0$，若 $\lambda_{MU}/\lambda_{AU}<\lambda^{\ast}$ 则 $\hat w_U/\hat n<0$，并且 $\lambda^{\ast}$ 被印成未编译的 `frac` 加 $\lambda_{MFK}+\lambda_{MVK}\Pi_S$ 与 $\lambda_{MVK}\Pi_S$，还断言该值大于 1。这里有三处对不上。第一，$\hat w_S/\hat n$ 在上一行已经无条件为正，不应再由 $\lambda_{MU}/\lambda_{AU}$ 决定。第二，下降情形写的是 $\hat w_U$，上升情形却写成 $\hat w_S$，前后不是同一个变量。第三，印出的分母是 $\lambda_{MVK}\Pi_S$，而 $\hat w_U$ 分子里与 $\lambda_{MU}$ 相乘的是 $\lambda_{AK}\Pi_S$。与已印出的 $\hat w_U$ 分子一致的临界比是 $(\lambda_{MFK}+\lambda_{MVK}\Pi_S)/(\lambda_{AK}\Pi_S)$，不是以 $\lambda_{MVK}$ 作分母的那个式子。命题 3 的文字只说“相对大、相对小”，与分子的符号一致；下文采用这个分子，不采用印坏的 $\lambda^{\ast}$。
+
+差距为
+
+$$
+\frac{\hat w_S-\hat w_U}{\hat n}
+= \frac{\lambda_{AK}(\lambda_{AU}\sigma_A+\lambda_{MU}\Pi_K)+\lambda_{AU}\bigl[\lambda_{MFK}+\lambda_{MVK}(\Pi_S+\Pi_U)\bigr]}{(1-\alpha)\bigl[\lambda_{AK}\lambda_{AU}\sigma_A+\lambda_{AK}\lambda_{MU}(\Pi_K+\Pi_S)+\lambda_{AU}\lambda_{MVK}\Pi_U\bigr]}>0.
+$$
+
+分子分母皆正。因此即使非熟练工资在 $\lambda_{MU}/\lambda_{AU}$ 足够大时上升，它仍升得比熟练工资少，差距扩大。这是命题 3 的(iii)。
+
+三条命题放在一起：种类增加在这三种技术下都扩大工资差距；前两种技术里非熟练工资一定下降，第三种里可以上升；熟练工资在基本模型中可升可降，在固定投入同时使用两种要素时由 $\alpha$ 与 $\theta_{AU}$ 共同决定，在可变投入改用非熟练劳动时一定上升。
+
+## 估计与经验
+
+本文没有估计表，没有样本，也没有数值算例。$n$ 的比较静态全部是符号命题，弹性的大小没有校准。第 4 节的荷兰病只是部门构成上的类比：种类增加被说成提高差别化产品需求、使可贸易的非熟练部门相对收缩。Richards（1994）讨论的是 1973–1986 年巴拉圭的繁荣部门，正文没有引用其中的任何数量，也没有把该时期写成自己的样本。
+
+第 4 节列出的后续方向都没有在本文里做：像 Pi and Zhou（2015）那样让垄断竞争部门的生产成本内生；像 Markusen and Venables（2000）那样把贸易写进分析框架；像 Caminal（2016, 2019）那样嵌入博弈、让厂商策略互动。这些是作者自己标明的未做扩展，不是经验结果。
+
+## 文献谱系
+
+文献在第 1 节按工资差距的四支、多样性的三线来排，多数只用来标明本文不走哪一条机制。模型真正调用的是成本函数、偏好、Jones 代数，以及把 $n$ 外生化的几篇前作。
+
+工资差距的第一支被用来说明贸易和要素流动已经有大量工作，本文不从贸易自由化或移民出发。点名的包括 Wood（1995），Marjit、Beladi and Chakrabarti（2004），Zhu and Trefler（2005），Verhoogen（2008），Oladi、Gilbert and Beladi（2011），Beladi、Chaudhuri and Yabuuchi（2008），Beladi、Marjit and Broll（2011），Beladi、Kar and Marjit（2013），Pi、Zhou and Yin（2013），以及 Barua and Pant（2014）。其中 Pi、Zhou and Yin（2013）后来又被第 2 节当作成本函数的前身之一，角色是双重的：引言里它属于要素流动支，模型里它提供垄断竞争加工资差距的技术写法。
+
+第二支是技能偏向的技术变迁。Autor、Katz and Krueger（1998），Acemoglu（2002），Card and DiNardo（2002），Haskel and Slaughter（2002），Oladi and Beladi（2008），以及 Pi and Zhang（2018a）都只出现在这份名单里。参考文献把 Berman、Bound and Machin（1998）的第一作者印成 Bekman；正文第 1 节写的是 Berman et al.（1998）。这组文献的角色是对照：本文的差距来自种类，不来自技能偏向的技术变化。
+
+第三支是政府与制度：Chaudhuri and Yabuuchi（2007），Mandal and Marjit（2010），Pi and Zhou（2013），Pi and Chen（2016），Pi and Zhang（2016, 2017, 2018b），Chaudhuri、Ghosh and Banerjee（2018），Pi and Fan（2019a, 2019b）。本文没有政策工具，这些文献只说明制度支不是本文的机制。
+
+第四支是厂商和市场行为，作者说本文与它最近：Wälde and Weiß（2007），Anwar（2009, 2013），Zhang（2012），Pi and Zhang（2018c）。Anwar（2006, 2008）没有放在这支的列举里，但第 2 节用它们，连同 Combes、Mayer and Thisse（2008）、Zhang（2012, 2013）、Pi et al.（2013）和 Pi and Zhou（2015），来支持式 (2) 那种“固定投入加柯布—道格拉斯可变成本”的写法。Pi and Zhou（2015）还有第二个角色：替代效应下，工资差距的方向如何依赖两部门资本密集度，作者直接指向该文，没有在 $B_1$ 里重推。
+
+与本文问题最近、但被说成没有回答“种类如何影响差距”的是 Gupta and Dutta（2012, 2013），Dutta、Kar and Marjit（2013），Dutta（2014），以及 Zhang（2013）。它们的角色是研究缺口。Dutta et al.（2013）、Gupta and Dutta（2013）和 Zhang（2013）还有一个技术角色：为把 $n$ 外生提供先例。脚注 3 把 Zhang（2013）的外生 $n$ 限制在短期。Dutta（2014）的标题还包含失业，本文的模型是充分就业，所以那篇文章不是本文的失业扩展。
+
+多样性定义来自 Lancaster（1990）；综述还提到 Ranaivoson（2005）和 Chang（2012），只起导读作用。快变量一线里，Dixit and Stiglitz（1977）同时是式 (6)(7) 的偏好来源，Fujita、Krugman and Venables（1999）被并列为同一偏好的参考；Lancaster（1975）、White（1977）、Caminal（2016, 2019）则代表“种类由厂商选择”的传统，本文故意不采用。Caminal 的两篇在第 4 节再次出现，角色变成尚未嵌入的策略互动。慢变量一线（Swann, 1990；Uzumeri and Sanderson, 1995；Kaniovski, 2005；Dercole et al., 2008）为“分析价格和数量时把种类当作外生”提供理由，模型本身不是演化动态。Fischer and Harrington（1996）与 Funke and Ruhwedel（2001）代表种类的影响研究，前者是集聚，后者是增长；本文把影响的对象换成工资差距。
+
+Jones（1965, 1971）是附录比例变动和份额记号的来源，不提供工资差距的假说。Richards（1994）只在第 4 节把可贸易部门的收缩解释成荷兰病式的结构变化。Markusen and Venables（2000）只作为把贸易写得更完整的未来方向出现；本文的贸易内容仅限于非熟练品价格外生、消费可以不等于产量。
+
+## 明确不覆盖
+
+模型不内生种类。没有零利润、没有自由进入，垄断利润是否回到式 (9) 的收入里也没有写。因此本文不是迪克西特—斯蒂格利茨意义上“最优产品多样性”的规范分析，也没有福利命题。多样性效应那一段提到消费者可以不增加支出而提高福利，但这不是一条关于 $U$ 对 $n$ 的导数的命题。
+
+劳动市场出清，没有失业、最低工资或城乡分割。资本自由流动，基本模型和第 3.1 节里熟练劳动只用于熟练部门、非熟练劳动只用于非熟练部门；只有第 3.2 节让非熟练劳动跨部门。没有人力资本积累，没有技能偏向的技术变迁，也没有政府政策。
+
+非熟练品是小国可贸易品，差别化产品不可贸易。贸易平衡没有单独的方程，净出口只在多样性效应的直觉里被说成进口更多或出口更少。中间品贸易、质量升级和跨国公司不在模型里。
+
+三种成本结构是局部列举，不是成本函数的一般形式。$B_1$、$B_2$ 是口头分解用的假想经济，没有各自的方程系统。第 141 页关于资本密集度与 $w_S$ 升降的那一段不能当作命题 1 的条件。附录 (A.3) 的指数和第 3.2 节解下面的 $\lambda^{\ast}$ 不能按印出的式子使用。
+
+没有数据、没有校准，弹性的数值未知。第 4 节点名的内生成本、更完整的贸易结构以及策略互动都没有做。种类的演化过程虽然在引言里被评述，模型里的 $n$ 是一次性的比较静态冲击，不是慢变量的动态路径。
+
+## 阅读路径
+
+先读第 1 节末的收入份额段落，确认作者要的是差距的符号，而不是两种工资同时上升。再读第 2 节式 (1)–(9)，注意式 (5) 的资本系数应按 $a_{AK}$ 理解，并且系统里没有零利润。命题 1 以附录 A1 的两则弹性和相减后的正差距为准；第 140–141 页的替代、错配、多样性三种效应用来理解 $\hat w_S=\hat p+\hat x+\hat n>\hat A\ge\hat w_U$，其中第 141 页把资本密集度说反的那一段以附录的 $\theta_{AK}/\theta_{AU}\lessgtr\Pi_K/\Pi_U$ 为准。
+
+第 3.1 节按式 (10)–(12) 读，不要按该小节的英文标题把非熟练劳动放进熟练部门。命题 2 的工资差距和非熟练工资以附录 A2 的符号为准；$w_S$ 的升降用 $\theta_{AU}\gtrless\theta_{AU}^{\ast}$，并把 $\alpha>\alpha^{\ast}$ 看成使临界值非正的充分条件。式 (A.3) 只作勘误，临界值 $\alpha^{\ast}$ 仍用附录印出的分式。
+
+第 3.2 节读式 (13)–(17) 和附录 A3。熟练工资的弹性无条件为正；非熟练工资的符号看 $\hat w_U$ 分子里的 $\lambda_{AK}\lambda_{MU}\Pi_S-\lambda_{AU}(\lambda_{MFK}+\lambda_{MVK}\Pi_S)$，不要用印坏的 $\lambda^{\ast}$。第 4 节只保留荷兰病类比和三条未做扩展，参考文献里的四支工资文献不必按条目重读。
+
+## 术语对照
+
+| 中文 | English |
+|---|---|
+| 产品多样性 | product variety |
+| 熟练—非熟练工资不平等 | skilled-unskilled wage inequality |
+| 一般均衡 | general equilibrium |
+| 垄断竞争 | monopolistic competition |
+| 完全竞争 | perfect competition |
+| 可贸易 / 不可贸易 | tradable / non-tradable |
+| 固定投入 / 可变投入 | fixed input / variable input |
+| 迪克西特—斯蒂格利茨偏好 | Dixit-Stiglitz preference |
+| 替代弹性 | elasticity of substitution |
+| 替代效应 | substitution effect |
+| 错配效应 | mismatch effect |
+| 多样性效应 | diversity effect |
+| 分配份额 | distributive share |
+| 配置份额 | allocative share |
+| 国民收入份额 | national income share |
+| 要素替代弹性 | factor substitution elasticity |
+| 比例变动 | proportional change |
+| 资本密集度 | capital intensity |
+| 荷兰病 | Dutch Disease |
+| 充分就业 | full employment |
+
+## 来源定位
+
+笔记依据 `papers/pi-2021-product-variety-and-wage-inequality.pdf`。刊头、作者与单位在 PDF 第 1 页（期刊页 135）。基本模型的式 (1)–(7) 在期刊页 138，式 (8)(9) 与命题 1 在页 139，三种效应在页 140–141。式 (10)–(12) 与命题 2 在页 141–143，式 (13)–(17) 与命题 3 在页 143–145。第 4 节在页 145–146。附录 A1 的式 (A.1) 及命题 1 的弹性在页 146，附录 A2 的式 (A.2)(A.3)、$\alpha^{\ast}$、$\theta_{AU}^{\ast}$ 在页 147，附录 A3 的式 (A.4) 与印坏的 $\lambda^{\ast}$ 在页 148。全文无表、无图。

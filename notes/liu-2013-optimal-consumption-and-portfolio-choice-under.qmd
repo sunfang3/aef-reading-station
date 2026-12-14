@@ -1,0 +1,712 @@
+---
+title: "均值回复风险溢价下的最优消费与组合"
+subtitle: "Liu, Annals of Economics and Finance (2013)"
+description: "Hening Liu 在完全市场中用 Chen–Epstein 递归多重先验效用，给出均值回复风险溢价下消费与组合的闭式解。模糊性直接压低感知风险溢价，从而降低消费—财富比以及短视需求和对冲需求的水平，但提高对冲需求占最优风险资产权重的比重。"
+date: 2013-05-01
+categories: [AEF2013, 消费与组合选择, 模糊厌恶]
+paper-id: liu-2013-optimal-consumption-and-portfolio-choice-under
+lang: zh-CN
+---
+
+## 导览
+
+| 项目 | 内容 |
+|---|---|
+| 作者 | Hening Liu（Accounting and Finance, Manchester Business School, University of Manchester, UK；电邮 `Hening.Liu@mbs.ac.uk`）。首页只印这一位作者。星号脚注写明本文来自作者在 Northern Illinois University 完成的博士论文的一部分，并感谢 Evan Anderson。首页没有中文姓名，没有通讯作者标记，也没有资助脚注。不是 Xiangbo Liu、Zijun Liu、Hong Liu、Shengyu Liu、Dingming Liu 或 Miao Liu。文献表中的 Liu（2010、2011）署名 Liu, H.，与本文作者同姓同首字母；那两篇是本文引言放在同一组合选择系列里的相邻文献，笔记不把它们并入其他 Liu |
+| 出处 | *Annals of Economics and Finance*，第 14 卷第 1 期，期刊页 21–52。首页刊头印 `ANNALS OF ECONOMICS AND FINANCE 14-1, 21–52 (2013)`。刊头的 `14-1` 与官方第 14 卷第 1 期一致，没有卷期冲突。运行页眉是 *OPTIMAL CONSUMPTION AND PORTFOLIO CHOICE* 与 *HENING LIU* |
+| 书目题名 | 印出的英文标题是 *Optimal Consumption and Portfolio Choice under Ambiguity for a Mean-reverting Risk Premium in Complete Markets*。连字符印在 Mean-reverting 中间。目录字符串与这句一致。文件名在 under 处截断；笔记不改文件名，paper-id 仍是 `liu-2013-optimal-consumption-and-portfolio-choice-under` |
+| DOI | 官方记录未见 DOI。页 21 下方的 `1529-7373/2013` 是刊号片段，不是 DOI。原文 URL：<http://aeconf.com/Articles/May2013/aef140102.pdf> |
+| 日期 | 2013 年 5 月（YAML 记该月 1 日；日未知。URL 路径为 `May2013`。PDF 元数据的 CreationDate 是 2013-03-21，是排版日期，不是发行日） |
+| 页数 | 32（`pdfinfo`；与期刊页 21–52 的页数一致） |
+| 分类号 | 关键词：Ambiguity; Mean-reverting; Portfolio choice; Recursive multiple priors。JEL：G11, D81, C61 |
+
+本文在 Merton 型两资产、完全市场里，让风险溢价服从与股价完美负相关的均值回复过程，投资者的偏好是 Chen and Epstein（2002）的递归多重先验效用，效用同时依赖中间消费和终端财富。作者用 Cox and Huang（1989）的鞅方法把动态问题写成静态预算，再把最优财富猜成状态变量的指数二次型，得到消费—财富比和最优组合的闭式。全文有命题 1–2 和推论 1–2，没有引理、没有定理。数值部分用 Barberis（2000）经 Wachter（2002）附录 D 映到连续时间的参数，期限以月计；表 1–3 和图 1–6 都是这个校准下的模型解，不是新的市场估计。下面几处会改变印出的式子能不能按字面读完，后文在相应节展开，这里只作索引。
+
+1. 无套利方程 (9) 的右端，以及同页对扩散项的文字说明，对状态变量 \(X\) 是否乘在整个扩散项上不一致。附录用来推出常微分方程的算子 \(G\) 与「状态价格平减指数乘财富再加累积消费为鞅」相一致。闭式来自 (13)–(15) 和 \(G\)，不是来自 (9) 右端的字面排法。
+2. 静态问题 (4) 的最大化下标印成 \(c,X_T\)，目标函数的自变量仍是终端财富 \(W_T\)。\(X\) 在全文是风险溢价。
+3. 终端财富的效用超梯度把时点 \(T\) 和 \(W_T^*\) 印成 \(t\) 和 \(c_t^*\)。拉格朗日乘子 \(y\) 的显式表达式没有 \(\alpha^{1/\gamma}\) 和 \((1-\alpha)^{1/\gamma}\)。倒向方程的流量项印成 \(-u(c_t)\)，定义 (1) 的流量效用带权重 \(\alpha\)。价值函数在 \(T\) 的边界带 \(e^{-\rho T}\)，定义 (1) 和倒向方程的终端条件是 \((1-\alpha)u(W_T)\)。
+4. 正文把附录写成 5.1 和 5.2；附录标题写有 Lemma，正文没有编号引理。\(A_3\) 的积分式与 (15) 及 \(A_3(T)=0\) 的符号不能同时按字面成立。
+5. 表 2 的 Panel B、\(\gamma=1\)、\(\kappa=0,0.02,0.04\) 三格，与表 1 参数下 \((\bar X+\sigma_X-\kappa)/\sigma\) 对不上；同表其余短视需求可以对上。表 3 的样本出处印成 `[?]`。正文的 Ju and Miao（2011）、Jahan-Pavar and Liu（2011）与文献表的 2012 年不一致。
+
+## 问题与模型
+
+### 第 1 节：单先验下的跨期对冲，以及多重先验要改什么
+
+第 1 节的对象是投资机会随时间变化时的动态消费与组合。Merton（1971）的结论是：最优组合一般会偏离只依赖当期风险—收益权衡的均值—方差组合；长投资期限的投资者要用跨期对冲需求（intertemporal hedging demand）去对冲未来投资机会的随机变化。沿这条线，Campbell and Viceira（1999）、Kim and Omberg（1996）和 Wachter（2002）假定风险资产的风险溢价（risk premium）均值回复，并得到两条数量结论：当相对风险厌恶高于对数效用时，风险溢价的均值回复会显著提高股票需求；对冲需求随投资期限变长而上升。后一条被说成与「年轻人应比老年人持有更多股票」的从业建议一致。这些论文把投资者的信念写成单一概率测度，投资者完全相信资产收益的运动定律。
+
+本文改的是信念，不是资产种类。投资者持有一组先验，而不是一个主观先验。先验的多重性产生模糊性（ambiguity）和模糊厌恶（ambiguity aversion）。偏好用 Chen and Epstein（2002）的递归多重先验效用（recursive multiple priors utility，后文在公式里仍写 RMPU）。它是 Gilboa and Schmeidler（1989）多重先验模型的连续时间形式。脚注 1 说明，Epstein and Schneider（2003）给出离散时间的公理基础，Epstein and Miao（2003）把同一偏好用于一般均衡资产价格；后文的组合问题并不求解那个均衡。在 RMPU 里，效用是这组先验上期望效用的最小值，最小值表示投资者在意模型不确定性。因此多重先验把模糊性与风险分开：模糊性是投资者不确定哪一个概率分布在支配投资机会；风险是分布本身可以被精确知道。这个区分被写成与 Ellsberg 型行为一致。
+
+资产市场是 Merton 型两资产，效用是常相对风险厌恶（constant relative risk aversion, CRRA），同时依赖中间消费和终端财富。完全市场下用 Cox and Huang（1989）的鞅方法（martingale method）解连续时间问题，消费—财富比和最优组合都有闭式。为了闭式，本文进一步假定风险溢价与股票收益完美负相关，从而市场完全。脚注 2 把这个假定系于 Barberis（2000）：不同样本上估计的相关系数接近 \(-1\)。
+
+第 1 节先口头给出后文要证明和计算的比较静态，对象都是 \(\gamma>1\) 的投资者。在 RMPU 中，模糊性同时降低短视需求（myopic demand）和对冲需求。短视需求下降，是因为模糊性恶化投资者感知的当期风险—收益权衡。对冲需求下降，是经过预防性储蓄（precautionary savings）：预防性储蓄使消费—财富比对投资机会的变化不那么敏感，于是为不利投资机会下的低消费状态做对冲的动机变弱。对冲需求的水平下降，但它在最优组合里的比重上升。模糊厌恶的投资者因此在两个意义上更保守：股票仓位更低，组合构成更偏向跨期对冲需求。模糊性还提高无风险储蓄（riskless savings）。这些句子在第 1 节还没有符号；对应的公式是第 3.2 节的 (22)，数量是表 2 和图 1–6。
+
+同一节用一段话把多重先验与 Klibanoff、Marinacci and Mukerji（2005）的平滑模糊（smooth ambiguity）分开。多重先验里，模糊性和模糊厌恶绑在一起：先验集合的大小既是模糊性的幅度，也是模糊厌恶的程度，比较静态因此难解释。平滑模糊里，模糊性是多个概率分布，模糊厌恶是对条件期望效用的保均展形的厌恶，两个概念被拆开。Klibanoff 等（2009）把 2005 年的静态模型写成递归形式。Hayashi and Miao（2011）再把风险厌恶和跨期替代分开，并给出公理。Ju and Miao 把推广后的递归平滑模糊用于禀赋经济的资产价格；Jahan-Pavar and Liu 再推广到生产经济。勘注：正文年份写 Ju and Miao（2011）、Jahan-Pavar and Liu（2011）；文献表分别是 2012 和 2012，且两处都印成 Jahan-Pavar，不是 Jahan-Parvar。这两条只说明本文不用平滑模糊，不进入后文的解。
+
+与组合选择直接相邻的文献在第 1 节按差异排开。Maenhout（2004）在投资机会为常数、投资者厌恶模糊性时给出组合规则的显式解。Uppal and Wang（2003）允许对不同资产有不同程度的模糊性态度。Maenhout（2006）研究均值回复风险溢价下的模糊性。Liu（2010）把 Maenhout（2006）推广到递归偏好。Miao（2009）和 Liu（2011）在不完全信息下用 RMPU 研究动态组合。Chen、Ju and Miao（2011）用递归平滑模糊研究投资者对可预测性做学习时的动态组合。
+
+相对 Maenhout（2006），第 1 节列出三处差别，后文的解都依赖这三处。第一，Maenhout 的效用只定义在终端财富上。本文把消费—储蓄放进同一问题，从而可以把对冲需求写到消费—财富比上；只对终端财富的分析做不到这一点。第二，Maenhout 用 Anderson、Hansen and Sargent（2003）的稳健控制（robust control）。为了闭式，他还把模糊性水平用终身效用和相对风险厌恶的某个函数去缩放，再解 Hamilton–Jacobi–Bellman 方程。本文不缩放 \(\kappa\)，用鞅方法。第三，Maenhout 得到观测等价（observational equivalence）：就最优组合而言，模糊厌恶上升一单位，等于有效风险厌恶上升同样幅度。本文说，这意味着模糊性在 Maenhout 模型里对最优组合只有二阶效应；在本文的多重先验模型里，效应是一阶的。机制留到命题 1 之后：模糊性改的是投资者感知的风险溢价，不是有效风险厌恶。
+
+组织句是：第 2 节写出优化问题并用鞅方法求解；第 3 节给出价值函数、消费—财富比和最优组合，并讨论模糊性；第 4 节作结。附录是证明和 \(A_2\) 的导数性质。
+
+### 第 2.1 节：\(\kappa\)-无知下的递归多重先验
+
+效用定义在终端财富 \(W_T\) 和消费过程 \(c\) 上。\(W_T\) 是非负、\(\mathcal F_T\)-可测的随机变量，\(\mathcal F_T\) 是 \(T\) 时的信息滤波。消费过程非负，对 \(\{\mathcal F_t\}\) 循序可测，平方可积，\(E\bigl[\int_0^T c_t^2\,dt\bigr]<\infty\)，并且 \(E(|W_T|^2)<\infty\)。
+
+RMPU 定义在先验集合 \(\mathcal P\) 上。\(\mathcal P\) 由 \(\{\mathcal F_t\}\)-适应的密度生成元（density generator）\(\theta=(\theta_t)\in\Theta\) 生成，约束是
+
+\[
+\sup_t|\theta_t|\le\kappa,\qquad\kappa\ge 0.
+\]
+
+Chen and Epstein（2002）把这个设定称为 \(\kappa\)-无知（\(\kappa\)-ignorance）。正文说，在 \(\kappa\)-无知下，Novikov 条件、矩形性（rectangularity）等正则条件成立，依据是 Chen and Epstein（2002）第 2.4 节，本文不再证明。\(\kappa\) 同时被解释成模糊厌恶参数。每个 \(\theta\) 给出一个 \((P,\{\mathcal F_t\})\)-鞅 \((z_t^\theta)\)，
+
+\[
+z_t^\theta=\exp\Biggl(-\frac12\int_0^t|\theta_s|^2\,ds-\int_0^t\theta_s\,dB_s\Biggr),\qquad 0\le t\le T,
+\]
+
+其中 \((B_t)\) 是参考概率测度（reference probability measure）\(P\) 下的布朗运动。先验集合是
+
+\[
+\mathcal P=\Biggl\{Q^\theta:\theta\in\Theta,\ \frac{dQ^\theta}{dP}=z_T^\theta\Biggr\}.
+\]
+
+因为 \(z^\theta\) 是鞅，
+
+\[
+\frac{dQ^\theta}{dP}\Big|_{\mathcal F_t}=z_t^\theta.
+\]
+
+投资者不确定的是：\((B_t)\) 相对于自己的信息滤波是否仍是布朗运动。Girsanov 定理给出，对任意备择测度 \(Q\)，
+
+\[
+B_t^Q\equiv B_t+\int_0^t\theta_s\,ds
+\]
+
+是 \(Q\) 下的布朗运动。先验集合的多重性就是投资者对支配投资机会的真实模型的怀疑。
+
+在每个 \(Q\) 下，效用过程是
+
+\[
+V_t^Q=E^Q\Biggl[\int_t^T\alpha e^{-\rho(s-t)}u(c_s)\,ds+(1-\alpha)e^{-\rho(T-t)}u(W_T)\Biggr],\qquad 0\le t\le T.
+\]
+
+\(\alpha\) 是中间消费相对于终端财富的权重，\(u\) 是即时效用，\(\rho>0\) 是主观贴现率。RMPU 过程是这组先验上的最小值，
+
+\begin{equation}
+V_t(c,W_T)=\min_{Q\in\mathcal P}E^Q\Biggl[\int_t^T\alpha e^{-\rho(s-t)}u(c_s)\,ds+(1-\alpha)e^{-\rho(T-t)}u(W_T)\Bigm|\mathcal F_t\Biggr].
+\tag{1}
+\end{equation}
+
+\(V_0(c,W_T)\) 记 RMPU。\(\kappa=0\) 时先验集合退化为单点，得到标准期望效用。正文断言 \(\{V_t(c,W_T)\}\) 动态一致，并满足倒向随机微分方程（backward stochastic differential equation）
+
+\[
+dV_t=\bigl[-u(c_t)+\rho V_t+\max_{\theta\in\Theta}\theta_t\cdot\sigma_t^V\bigr]dt+\sigma_t^V\,dB_t,\qquad V_T=(1-\alpha)u(W_T).
+\]
+
+波动率 \(\sigma_t^V\) 是内生的，是该倒向方程解的一部分。脚注 3 把严格证明指向 Chen and Epstein（2002）以及 El Karoui、Peng and Quenez（2001）；文献表把后者印成 “EI Karoui, N., S. P., Quenez, M. C.”。最优密度生成元由
+
+\begin{equation}
+\max_{\theta\in\Theta}\theta_t\cdot\sigma_t^V=\theta_t^*\cdot\sigma_t^V,\qquad\theta_t^*=\kappa\cdot\operatorname{sgn}(\sigma_t^V)
+\tag{2}
+\end{equation}
+
+刻画。\(\operatorname{sgn}(x_i)=|x_i|/x_i\) 当 \(x_i\neq 0\)，否则为 0。因此 \(\sigma_t^V>0\) 时 \(\theta_t^*=\kappa\)。本文为了闭式，假定模糊性取正常数，\(\theta_t^*=\kappa\) 对所有 \(t\) 成立。正文说这个条件难以解析验证，但在后文的数值里成立；使它成立的不等式是推论 1。
+
+勘注：定义 (1) 的流量效用是 \(\alpha u(c_s)\)，印出的倒向方程在 \(dt\) 的漂移里写 \(-u(c_t)\)，没有 \(\alpha\)。终端条件 \(V_T=(1-\alpha)u(W_T)\) 与 (1) 在 \(t=T\) 的取值一致。当后文数值取 \(\alpha=1\) 时，流量项的 \(\alpha\) 等于 1，这一处排印与定义重合；\(\alpha\neq 1\) 时两者按字面不相同。
+
+CRRA 效用是
+
+\[
+u(c)=\begin{cases}
+c^{1-\gamma}/(1-\gamma),&\gamma\neq 1,\\
+\log c,&\gamma=1,
+\end{cases}
+\]
+
+\(\gamma\) 是相对风险厌恶系数。正文由此说 \(V_t\) 连续、递增且严格凹。
+
+### 第 2.2 节：股价、OU 风险溢价，以及最坏情形下的两条扭曲
+
+可投资产只有一种风险资产和一种无风险资产。风险资产价格在参考测度 \(P\) 下满足
+
+\[
+\frac{dS_t}{S_t}=\mu_t\,dt+\sigma\,dB_t.
+\]
+
+风险溢价，也被称为风险的市场价格（market price of risk），是
+
+\[
+X_t=\frac{\mu_t-r}{\sigma},
+\]
+
+\(r\) 是无风险利率。沿用 Wachter（2002），\(X\) 服从 Ornstein–Uhlenbeck 过程
+
+\[
+dX_t=-\lambda_X(X_t-\bar X)\,dt-\sigma_X\,dB_t.
+\]
+
+\(\sigma>0\)、\(\sigma_X>0\) 为常数，\(\lambda_X\ge 0\)。股价与状态变量 \(X_t\) 完美负相关：\(S\) 的扩散系数是 \(+\sigma\)，\(X\) 的扩散系数是 \(-\sigma_X\)，驱动布朗运动是同一个 \(B\)。正文据此说市场是完全的。原句印成 “implying that that the market is complete”。
+
+投资者的先验落在参考测度 \(P\) 的邻域里。在某个扭曲测度 \(Q\) 下，
+
+\begin{align*}
+\frac{dS_t}{S_t}&=\mu_t\,dt+\sigma\bigl(dB_t^Q-\theta\,dt\bigr),\\
+dX_t&=-\lambda_X(X_t-\bar X)\,dt-\sigma_X\bigl(dB_t^Q-\theta\,dt\bigr),
+\end{align*}
+
+\(B^Q\) 是 \(Q\) 下的布朗运动。同一个 \(\theta\) 同时扭曲价格过程和风险溢价的均值回复过程，因为完全市场里只有一个布朗运动。把股价方程改写到 \(B^Q\) 上，漂移变成 \(\mu_t-\sigma\theta\)，所以 \(Q\) 下的风险溢价是 \(X-\theta\)。风险溢价过程的漂移则变成 \(-\lambda_X(X-\bar X)+\sigma_X\theta\)。
+
+多重先验下的优化问题是
+
+\begin{equation}
+\max_{c_t,\psi_t}V_0(c,W_T)
+\tag{3}
+\end{equation}
+
+约束为财富方程
+
+\[
+dW_t=\bigl[(\psi_t(\mu_t-r)+r)W_t-c_t\bigr]dt+\psi_t\sigma W_t\,dB_t.
+\]
+
+\(\psi_t\) 是财富中投资于风险资产的比例。\(V_0\) 是 (1)。\(\kappa=0\) 且 \(\alpha=1\) 时，问题退回 Wachter（2002）：没有模糊性，投资者只对中间消费最大化效用。
+
+### 第 2.3 节：参考测度下的静态预算
+
+因为市场完全且无套利，状态价格平减指数（state price deflator）存在且唯一。若 Novikov 条件
+
+\[
+E\Biggl[\exp\Biggl(\frac12\int_0^T X_t^2\,dt\Biggr)\Biggr]<\infty
+\]
+
+成立，平减指数 \(\xi\) 满足
+
+\[
+\frac{d\xi_t}{\xi_t}=-r\,dt-X_t\,dB_t.
+\]
+
+这个 \(\xi\) 写在参考测度 \(P\) 上，扩散系数是 \(-X\)，不是 \(-(X-\theta)\)。模糊性不进入 \(\xi\) 的定义，而进入效用和一阶条件里的 \(z^{\theta^*}\)。
+
+问题 (3) 等价于静态问题
+
+\begin{equation}
+\max_{c,W_T}V_0(c,W_T)
+\tag{4}
+\end{equation}
+
+预算约束是
+
+\begin{equation}
+E\Biggl[\int_0^T\xi_t c_t\,dt+\xi_T W_T\Biggr]\le W_0.
+\tag{5}
+\end{equation}
+
+期望 \(E\) 没有上标，与上文的参考测度一致。勘注：(4) 的最大化算子下方印的是 \(c,X_T\)，目标函数写成 \(V_0(c,W_T)\)。后文最优终端财富用 \(W_T^*\)。这里的 \(X_T\) 不能读成风险溢价在 \(T\) 的取值。
+
+最优消费和终端财富的一阶条件用效用的超梯度（supergradient）写出，定义指向 Chen and Epstein（2002）脚注 4。印出的一阶条件是
+
+\begin{align*}
+\alpha e^{-\rho t}u'(c_t^*)z_t^{\theta^*}&=y\xi_t,\\
+(1-\alpha)e^{-\rho T}u'(W_T^*)z_T^{\theta^*}&=y\xi_T.
+\end{align*}
+
+\(y\) 是 (4) 的拉格朗日乘子。勘注：紧接着的超梯度定义把第二式印成 \(p_T(c)=(1-\alpha)e^{-\rho t}u'(c_t^*)z_t^{\theta^*}\)，时间和自变量都写成了消费的一阶条件。上面两行带 \(W_T^*\) 和 \(\rho T\) 的那一式才是终端财富的一阶条件。
+
+对 CRRA，\(u'(c)=c^{-\gamma}\)（\(\gamma\neq 1\)）。反解得
+
+\begin{align}
+c_t^*&=\bigl(y\xi_t/z_t^{\theta^*}\bigr)^{-1/\gamma}e^{-\rho t/\gamma}\alpha^{1/\gamma},
+\tag{6}\\
+W_T^*&=\bigl(y\xi_T/z_T^{\theta^*}\bigr)^{-1/\gamma}e^{-\rho T/\gamma}(1-\alpha)^{1/\gamma}.
+\tag{7}
+\end{align}
+
+\(z^{\theta^*}\) 扭曲状态密度 \(\xi\)。把 (6)、(7) 代回互补松弛 (5)，正文把 \(y\) 写成
+
+\[
+y=\Biggl(\frac{1}{W_0}E\Biggl[\int_0^T(\xi_t)^{(\gamma-1)/\gamma}\bigl(e^{-\rho t}z_t^{\theta^*}\bigr)^{1/\gamma}dt+(\xi_T)^{(\gamma-1)/\gamma}\bigl(e^{-\rho T}z_T^{\theta^*}\bigr)^{1/\gamma}\Biggr]\Biggr)^\gamma.
+\]
+
+勘注：由 (6) 直接乘 \(\xi_t\)，预算里的被积函数还含 \(\alpha^{1/\gamma}\)，终端项还含 \((1-\alpha)^{1/\gamma}\)。印出的 \(y\) 没有这两项。\(\alpha=1\) 时消费项的权重为 1、终端项应为 0，与第 3.2 节表 2 的 \(\alpha=1\) 一致；\(\alpha\in(0,1)\) 时按字面缺权重。后文闭式不直接调用这个 \(y\)，而调用 \(K_t\)。
+
+定义 \(K_t=(y\xi_t)^{-1}z_t^{\theta^*}\)。伊藤引理给出
+
+\[
+\frac{dK_t}{K_t}=\bigl(r+X_t(X_t-\theta^*)\bigr)dt+(X_t-\theta^*)\,dB_t.
+\]
+
+漂移里的 \(X(X-\theta^*)\) 来自 \(1/\xi\) 的二次变差 \(X^2\) 与 \(z\) 和 \(1/\xi\) 的交叉变差 \(-X\theta^*\)：\(z\) 在 \(\theta^*\) 为常数时是鞅，\(dz/z=-\theta^*dB\)。这一步与印出的 \(K\) 动力学一致。
+
+\(t\) 时财富是剩余消费和终端财富用状态价格密度折现的条件期望，
+
+\[
+W_t=\xi_t^{-1}E_t\Biggl[\int_t^T\xi_s c_s^*\,ds+\xi_T W_T^*\Biggr].
+\]
+
+作者沿 Cox and Huang（1989），把 \(W_t\) 猜成 \(X_t\) 和 \(K_t\) 的函数 \(F(K_t,X_t,t)\equiv W_t\)，即 (8)，再用无套利写出 \(F\) 的偏微分方程，最后用待定系数求出消费—财富比和组合。
+
+无套利被写成：\(F\) 满足
+
+\begin{equation}
+\mathcal L F+\frac{\partial F}{\partial t}+\alpha^{1/\gamma}K_t^{1/\gamma}e^{-\rho t/\gamma}
+=\frac{\partial F}{\partial K}K_t(X_t-\theta^*)-\frac{\partial F}{\partial X}\sigma_X X_t+rF.
+\tag{9}
+\end{equation}
+
+算子是
+
+\begin{align*}
+\mathcal L F
+&=\frac12\frac{\partial^2 F}{\partial X^2}\sigma_X^2
++\frac12\frac{\partial^2 F}{\partial K^2}K^2(X-\theta)^2
+-\frac{\partial^2 F}{\partial K\partial X}K(X-\theta)\sigma_X\\
+&\quad+\frac{\partial F}{\partial X}\bigl(-\lambda_X(X-\bar X)\bigr)
++\frac{\partial F}{\partial K}K\bigl(r+X(X-\theta)\bigr).
+\end{align*}
+
+边界条件是
+
+\[
+F(K_T,X_T,T)=K_T^{1/\gamma}e^{-\rho T/\gamma}(1-\alpha)^{1/\gamma}.
+\]
+
+它就是 (7) 在 \(K_T=(y\xi_T)^{-1}z_T^{\theta^*}\) 下的终端财富。左端消费项 \(\alpha^{1/\gamma}K^{1/\gamma}e^{-\rho t/\gamma}\) 就是 (6)，因为 \(y\xi/z=1/K\)。
+
+勘注：(9) 右端印成 \(\partial F/\partial K\cdot K(X-\theta^*)-\partial F/\partial X\cdot\sigma_X X+rF\)，\(X\) 只乘在第二项上。同页正文又说，右端中的 \((\partial F/\partial K)K_t(X_t-\theta^*)-(\partial F/\partial X)\sigma_X\) 是财富的扩散项，并把它说成瞬时期望收益；这句话里的扩散项没有末尾的 \(X\)。两处不能同时按字面读。\(\mathcal L\) 已经包含 \((K,X)\) 的全部物理漂移，包括 \(F_K\cdot K(r+X(X-\theta))\)。若要求 \(\xi_t F+\int\xi c\) 为鞅，与之相容的等式是
+
+\[
+\mathcal L F+F_t+c^*=rF+X\Bigl(F_K K(X-\theta^*)-F_X\sigma_X\Bigr),
+\]
+
+也就是 \(X\) 乘整个扩散系数。附录的算子 \(G\) 与这个鞅条件一致，见命题 1 的证明复述。后文的常微分方程来自该附录，不来自 (9) 右端少乘的那个 \(X\)。正文还把左端前两项说成 “the instantaneous drift of wealth \(X_t\)”，\(X_t\) 在这里是排印残留，不是另一个状态变量。
+
+一旦 (9) 有显式解，最优组合由财富过程与组合价值的瞬时方差匹配得到。这一步留到第 3.2 节。
+
+## 识别或主要命题
+
+本文没有估计意义上的识别。主要命题是：常数模糊性下，财富函数可以写成 \(K^{1/\gamma}\) 乘一个只依赖 \(X\) 和 \(t\) 的函数，而该函数由三个常微分方程的闭式决定；在一条未解析证明、只做数值核查的不等式下，最优密度生成元就是常数 \(\kappa\)；价值函数和消费—财富比都随 \(\kappa\) 严格下降；最优风险资产权重分成模糊性调整后的短视项和对冲项。
+
+### 命题 1：常数 \(\theta^*\) 下的财富函数
+
+命题 1 的假设是 \(\theta^*\) 为常数。对象是偏微分方程 (9) 的解 \(F(K_t,X_t,t)\)。结论是
+
+\begin{align}
+F(K_t,X_t,t)&=K_t^{1/\gamma}e^{-\rho t/\gamma}H(X_t,t),
+\tag{10}\\
+H(X_t,t)&=\alpha^{1/\gamma}\int_t^T\hat H(X_t,\tau)\,d\tau+(1-\alpha)^{1/\gamma}\hat H(X_t,t),
+\tag{11}\\
+\hat H(X_t,\tau)&=\exp\Biggl\{\frac1\gamma\Biggl(A_1(\tau)\frac{X_t^2}{2}+A_2(\tau)X_t+A_3(\tau)\Biggr)\Biggr\},
+\tag{12}
+\end{align}
+
+边界 \(A_1(T)=A_2(T)=A_3(T)=0\)，三个函数满足
+
+\begin{align}
+\frac{dA_1}{dt}&=-b_1 A_1(t)^2-b_2 A_1(t)-b_3,
+\tag{13}\\
+\frac{dA_2}{dt}&=-b_1 A_2(t)A_1(t)-\frac12 b_2 A_2(t)-b_4 A_1(t)+b_3\theta^*,
+\tag{14}\\
+\frac{dA_3}{dt}&=-\frac12 b_1 A_2(t)^2-b_4 A_2(t)-\frac12\sigma_X^2 A_1(t)
+-(1-\gamma)\frac{(\theta^*)^2}{2\gamma}+r+\rho.
+\tag{15}
+\end{align}
+
+系数是
+
+\begin{align}
+b_1&=\frac{\sigma_X^2}{\gamma},
+\tag{16}\\
+b_2&=2\Biggl(\frac{\gamma-1}{\gamma}\sigma_X-\lambda_X\Biggr),
+\tag{17}\\
+b_3&=\frac{1-\gamma}{\gamma},
+\tag{18}\\
+b_4&=\frac{\sigma_X\theta^*}{\gamma}+\lambda_X\bar X.
+\tag{19}
+\end{align}
+
+\(\gamma>1\) 时 \(b_2^2-4b_1 b_3>0\)。脚注 5 说这也是 Kim and Omberg（1996）“正规解”存在的条件。\(A_1,A_2,A_3\) 的显式解在附录 A.1，不在命题正文里。
+
+证明的非机械步骤如下。先解一个不含消费流的辅助函数
+
+\[
+\hat F(K_t,X_t,t)=K_t^{1/\gamma}e^{-\rho t/\gamma}\hat H(X_t,t),
+\]
+
+令它满足附录的 (A.1)：\(\mathcal L\hat F+\partial\hat F/\partial t-r\hat F\) 等于与 (9) 同形的右端，边界 \(\hat H(X_T,T)=1\)。把指数二次型 (12) 代入，按 \(1\)、\(X\)、\(X^2\) 配平，得到 (13)–(15)。\(\gamma>1\) 时判别式为正，记
+
+\[
+\bar b=\sqrt{b_2^2-4b_1 b_3}.
+\]
+
+\(A_1\) 的解是 Kim and Omberg（1996）的标准 Riccati 解。按 \(A_1(T)=0\) 和 \(dA_1/dt=-(b_1 A_1^2+b_2 A_1+b_3)\)，印出的公式是
+
+\[
+A_1(t)=\frac{2b_3\bigl(1-e^{-\bar b(T-t)}\bigr)}{2\bar b-(b_2+\bar b)\bigl(1-e^{-\bar b(T-t)}\bigr)}.
+\]
+
+分母的括号在排版里断行；上式按 Kim–Omberg 的标准形读，也与后文 \(A_2\) 分母里的同一因式一致。\(A_2\) 先猜成
+
+\[
+A_2(t)=\frac{1-\gamma}{\gamma}\frac{a_0+a_1 e^{-\bar b(T-t)/2}+a_2 e^{-\bar b(T-t)}}{\bar b\bigl[2\bar b-(b_2+\bar b)\bigl(1-e^{-\bar b(T-t)}\bigr)\bigr]},
+\]
+
+代入 (14) 配平得 \(a_0=4b_4+2\theta^*(b_2-\bar b)\)，\(a_1=-4(2b_4+\theta^* b_2)\)，\(a_2=4b_4+2\theta^*(b_2+\bar b)\)。整理后的 (A.2) 是
+
+\begin{align*}
+A_2(t)=\frac{1-\gamma}{\gamma}
+&\frac{4\bigl(\lambda_X\bar X+\theta^*(\sigma_X-\lambda_X)\bigr)\bigl(1-e^{-\bar b(T-t)/2}\bigr)^2
+-2\theta^*\bar b\bigl(1-e^{-\bar b(T-t)}\bigr)}
+{\bar b\bigl[2\bar b-(b_2+\bar b)\bigl(1-e^{-\bar b(T-t)}\bigr)\bigr]}.
+\end{align*}
+
+\(A_3\) 由积分得到。脚注说 \(A_3\) 的显式表达式很复杂，正文不印，可向作者索取。印出的积分是
+
+\[
+A_3(t)=\int_t^T\Biggl[-\frac12 b_1 A_2(\tau)^2-b_4 A_2(\tau)-\frac12\sigma_X^2 A_1(\tau)
+-(1-\gamma)\frac{(\theta^*)^2}{2\gamma}+r+\rho\Biggr]d\tau.
+\]
+
+勘注：被积函数就是 (15) 的右端。若 \(dA_3/dt\) 等于该右端且 \(A_3(T)=0\)，则 \(A_3(t)=-\int_t^T(dA_3/d\tau)\,d\tau\)，积分号下应再加一个负号。按字面同时相信 (15)、边界和这条积分，会得到 \(A_3(t)=-A_3(t)\)。后文数值不单独报告 \(A_3\)。
+
+附录接着说明，同一组常微分方程也刻画原来的 (9)。由齐次性，(9) 等价于
+
+\[
+\frac{\partial H}{\partial t}+\mathcal G H+\alpha^{1/\gamma}=0,
+\]
+
+\(H\) 由 (11) 给出，算子是
+
+\begin{align*}
+\mathcal G H
+&=\frac12\sigma_X^2\frac{\partial^2 H}{\partial X^2}
++\Biggl[-\lambda_X(X-\bar X)-\frac1\gamma(X-\theta)\sigma_X+\sigma_X X\Biggr]\frac{\partial H}{\partial X}\\
+&\quad+\Biggl[\frac{1}{2\gamma}\Biggl(\frac1\gamma-1\Biggr)(X-\theta)^2+\frac{1-\gamma}{\gamma}r\Biggr]H.
+\end{align*}
+
+\(\hat H\) 满足 \(\partial\hat H/\partial t+\mathcal G\hat H=0\)。把 (11) 代入，积分项的 \(\mathcal G\) 换成 \(-\partial\hat H/\partial t\)，从 \(t\) 积到 \(T\) 后与 \(-\alpha^{1/\gamma}\hat H(X_t,t)\) 抵消，剩下 \(-\alpha^{1/\gamma}\)，边界是 \(H(X_T,T)=(1-\alpha)^{1/\gamma}\)。这一步用的是 \(\hat H(X_T,T)=1\)，所以终端权重只留在 (11) 的 \((1-\alpha)^{1/\gamma}\) 上。算子 \(\mathcal G\) 里 \(H_X\) 的系数 \(-\lambda_X(X-\bar X)-(1/\gamma)(X-\theta)\sigma_X+\sigma_X X\)，就是鞅条件里扩散项乘 \(X\) 之后、再与 \(X\) 的物理漂移合并的结果。因此闭式所依赖的是 \(\mathcal G\)，不是 (9) 右端那一行的排法。
+
+命题 1 之后的比较不是另一定理，而是对解的结构的说明。\(\kappa=0\) 时，解与 Kim and Omberg（1996）、Wachter（2002）同形。Maenhout（2006）为了保持齐次性，把模糊性程度用价值函数和风险厌恶缩放，于是模糊厌恶上升等于有效风险厌恶上升同样幅度。本文的 \(b_4\) 和 (15) 里的 \((\theta^*)^2\) 直接进入 \(A_2\)、\(A_3\)，感知的风险溢价是 \(X-\theta^*\)，有效风险厌恶 \(\gamma\) 不被改写成 \(\gamma+\kappa\)。观测等价因此不成立。这就是第 1 节所说的一阶效应：组合公式 (22) 里有单独的 \(-\kappa/(\gamma\sigma)\)，它不是把 \(\gamma\) 换成另一个数就能吸收掉的。
+
+### 推论 1：常数模糊性何时是最优密度生成元
+
+推论 1 的对象是最优密度生成元的水平。假设是
+
+\[
+X_t-\kappa-\frac{\gamma\sigma_X}{1-\gamma}\frac{\partial\ln H_t}{\partial X_t}>0.
+\]
+
+结论是最优处 \(\theta^*=\kappa\)。证明见附录 A.1，并在证明里同时给出效用过程的扩散项。
+
+证明先假定 \(\theta^*=\kappa\)，再求这个等式成立的条件。间接效用取命题 2 之前写出的形式
+
+\[
+J^\kappa(W,X,t)=e^{-\rho t}\frac{W^{1-\gamma}}{1-\gamma}\bigl(H(X,t)\bigr)^\gamma.
+\]
+
+由 (6) 和 (10)，\(J_t^\kappa=c_t^{1-\gamma}G_t/(1-\gamma)\)，其中 \(G_t=e^{-\rho t}H(X_t,t)\)。最优消费的扩散系数是
+
+\[
+\sigma_t^c=\frac1\gamma(X_t-\theta^*),
+\]
+
+漂移是
+
+\[
+\mu_t^c=\frac1\gamma(r-\rho)+\frac12(1+\gamma)(\sigma_t^c)^2+\sigma_t^c\theta^*.
+\]
+
+\(G\) 的扩散系数是 \(\sigma_t^G=-(1/G)(\partial G/\partial X)\sigma_X=-\sigma_X\partial\ln H/\partial X\)。伊藤展开后，效用过程的扩散满足：\(\gamma>1\) 时 \(J^\kappa(1-\gamma)>0\)（因为 \(J^\kappa<0\) 而 \(1-\gamma<0\)），所以 \(\sigma_t^J>0\) 当且仅当 \(\sigma_t^c+\sigma_t^G/(1-\gamma)>0\)。把 \(\sigma^c\) 和 \(\sigma^G\) 代入并乘以 \(\gamma>0\)，就得到推论 1 的不等式。\(\kappa\)-无知下，\(\sigma_t^J>0\) 推出 \(\theta^*=\kappa\)，与 (2) 一致。
+
+正文没有给出这条不等式的解析证明。数值核查写在推论 1 之后、表 1 的参数上：在 \([0,T]\) 上模拟大量样本路径，\(T=60\) 个月，初始风险溢价给定，每个格点都满足推论 1。路径条数、格点步长和初始 \(X\) 的数值都没有印出。为了让核查通过，\(\lambda_X\) 被放到高于 Wachter（2002）所用的经验估计；表 1 的注写明 \(\lambda_X\) 是该经验估计乘以 2。\(\lambda_X\) 高表示均值回复强、风险溢价的波动低。因此推论 1 在本文的地位是：闭式所要求的 \(\theta^*=\kappa\) 不是对一切参数都证明了的，而是在表 1 这组被放大了均值回复速度的参数上，沿模拟路径没有被违反。
+
+### 第 3.1 节：价值函数、命题 2 和推论 2
+
+RMPU 的价值函数定义为
+
+\[
+J^\kappa(W_t,X_t,t)=\max_{c,W_T}\min_{Q\in\mathcal P}
+E^Q\Biggl[\int_t^T\alpha e^{-\rho(s-t)}u(c_s)\,ds+(1-\alpha)e^{-\rho(T-t)}u(W_T)\Bigm|\mathcal F_t\Biggr].
+\]
+
+上标 \(\kappa\) 表示它对应最坏情形先验（worst-case prior）\(Q^\kappa\)。Cox and Huang（1989）与 Wachter（2002）的关系是
+
+\begin{equation}
+\frac{\partial J^\kappa}{\partial W}=\frac1K=\frac{1}{F^{-1}(W,X,t)},
+\tag{20}
+\end{equation}
+
+逆函数由 \(F^{-1}(F(K,X,t),X,t)=K\) 定义。由 (10)，\(K=\bigl(W e^{\rho t/\gamma}/H\bigr)^\gamma\)，所以 \(1/K=e^{-\rho t}H^\gamma W^{-\gamma}\)。对 \(W\) 积分得到
+
+\[
+J^\kappa(W_t,X_t,t)=e^{-\rho t}\frac{W_t^{1-\gamma}}{1-\gamma}\bigl(H(X_t,t)\bigr)^\gamma,
+\]
+
+印出的终端边界是
+
+\[
+J^\kappa(W_T,X_T,T)=(1-\alpha)e^{-\rho T}\frac{W_T^{1-\gamma}}{1-\gamma}.
+\]
+
+\(H(X_T,T)=(1-\alpha)^{1/\gamma}\) 时，\((H)^\gamma=1-\alpha\)，这个边界与上式一致。勘注：它与定义 (1) 不一致。定义 (1) 在 \(t=T\) 等于 \((1-\alpha)u(W_T)\)，倒向方程的终端条件也是 \((1-\alpha)u(W_T)\)，都没有 \(e^{-\rho T}\)。(20) 强制价值函数带 \(e^{-\rho t}\)，因为 \(K\) 的定义里已经把从 0 时刻起算的贴现放进了 \(\xi\)。一阶条件 (6)、(7) 用的也是从 0 时刻起算的 \(e^{-\rho t}\)。正文把两种计时放在同一套符号里，没有声明价值函数是从 0 时刻贴现的目标，而 (1) 是从 \(t\) 时刻重新贴现的过程。
+
+期望效用的价值函数 \(\bar J\) 把期望改到参考测度 \(P\in\mathcal P\) 上，形式相同，只是把 \(H\) 换成 \(\kappa=0\) 时的 \(\bar H\)。非单点先验下，RMPU 的价值函数严格低于期望效用。这是命题 2。
+
+命题 2 的对象是上述价值函数。(i) 的假设是 \(\kappa>0\)，结论是
+
+\[
+J^\kappa(W_t,X_t,t)<\bar J(W_t,X_t,t).
+\]
+
+(ii) 的假设是 \(\kappa_2>\kappa_1\)，对应先验集合 \(\mathcal P_1,\mathcal P_2\)，结论是
+
+\[
+J^{\kappa_2}(W_t,X_t,t)<J^{\kappa_1}(W_t,X_t,t).
+\]
+
+证明先固定 \(\theta\in\Theta\)，定义该测度上的辅助价值函数 \(J^\theta\)。\(Q^\theta=P\) 时它就是 \(\bar J\)。RMPU 的价值函数是 \(\theta^*=\kappa\) 上的最小最大。正文引用 Minimax theorem，把 \(\min\) 和 \(\max\) 对调，得到
+
+\[
+J^{\theta^*}(W_t,X_t,t)=\min_{Q^\theta\in\mathcal P}J^\theta(W_t,X_t,t).
+\]
+
+证明没有写出鞍点所需要的紧致性或连续性条件。因为 \(\theta^*=\kappa\neq 0\)，最小值严格小于参考测度上的 \(\bar J\)，这是 (i)。(ii) 用 \(\kappa_2>\kappa_1\) 推出 \(\mathcal P_1\subset\mathcal P_2\)，更大集合上的最小值更小；再由推论 1，两个集合的argmin 分别是边界先验 \(Q^{\kappa_1}\) 和 \(Q^{\kappa_2}\)，所以不等式严格。
+
+命题 2 的经济含义写在证明之后。给定一条消费过程，RMPU 本来就是先验集合上最小的效用。命题 2 说明，即便反馈控制本身已经按模糊性优化，RMPU 的价值函数仍然低于期望效用，并且它就是 \(\mathcal P\) 中各先验所对应价值函数的最小值。模糊性或模糊厌恶因此带来福利损失；\(\kappa\) 越大，损失越大。直觉是：高 \(\kappa\) 表示投资者感知的投资机会更差，状态变差时不可能达到更高福利。脚注 7 对比乘子表述的稳健控制：相对熵（relative entropy）作为惩罚项出现在价值函数里，惩罚备择模型相对于参考模型的扭曲，这个附加项不一定给出命题 2 的对应结论，例子指向 Maenhout（2006）。
+
+设 \(\alpha>0\)。由 (6)、(8)、(10)，最坏情形先验 \(Q^\kappa\) 下的最优财富—消费比是
+
+\[
+\frac{W_t}{c_t}\Big|_{Q^\kappa}
+=\alpha^{-1/\gamma}H(X_t,t)
+=\int_t^T\hat H(X_t,\tau)\,d\tau+\Biggl(\frac{1-\alpha}{\alpha}\Biggr)^{1/\gamma}\hat H(X_t,t).
+\]
+
+第二步用了 (11)：\(\alpha^{-1/\gamma}\) 乘进积分项后消掉，终端项变成 \(((1-\alpha)/\alpha)^{1/\gamma}\)。期望效用下
+
+\[
+\frac{W_t}{c_t}\Big|_P=\alpha^{-1/\gamma}\bar H(X_t,t).
+\]
+
+推论 2 由此比较消费—财富比。(i) 的假设是 \(\kappa>0\)，结论是多重先验下的最优消费—财富比严格小于期望效用：
+
+\[
+\frac{c_t}{W_t}\Big|_P>\frac{c_t}{W_t}\Big|_{Q^\kappa}.
+\]
+
+(ii) 的假设是 \(\kappa_2>\kappa_1\)，结论是
+
+\[
+\frac{c_t}{W_t}\Big|_{Q^{\kappa_1}}>\frac{c_t}{W_t}\Big|_{Q^{\kappa_2}}.
+\]
+
+证明写明：命题 2 和 \(\gamma>1\) 推出 \(H>\bar H\)，因为 \(\gamma>1\) 时 \(W^{1-\gamma}/(1-\gamma)<0\)，价值函数更低意味着 \((H)^\gamma\) 更大。再由财富—消费比等于 \(\alpha^{-1/\gamma}H\)，在 \(0<\alpha\le 1\) 时消费—财富比更低。(ii) 同样。推论的正文没有重写 \(\gamma>1\)，证明里用了它。\(\gamma<1\) 时 \(H\) 与价值函数的排序会换向，本文不给对应结论。
+
+消费—储蓄的解释用 Wachter（2002）的读法：\(\hat H(X_t,\tau)\) 是 \(\tau\) 期之后的消费价值，用当期消费缩放。模糊性提高这条未来消费流的缩放价值，所以当期消费—财富比低于期望效用，并且随 \(\kappa\) 下降。机制是悲观：\(\kappa\) 上升时，投资者把投资机会看得更差。收入效应（income effect）减少当期消费、增加未来消费；替代效应（substitution effect）因为投资变得没那么有吸引力而增加当期消费。\(\gamma>1\) 时收入效应压过替代效应，消费—财富比随模糊性下降。这与风险厌恶的比较静态不同。Campbell and Viceira（1999）和 Wachter（2002）发现消费—财富比对风险厌恶非单调，原因是 CRRA 把相对风险厌恶和跨期替代弹性（elasticity of intertemporal substitution）锁成倒数。图 1 和图 2 用表 1 的参数把这两句画出来：期望效用下消费—财富比对 \(\gamma\) 非单调；对 \(\kappa\) 则单调下降。图的读数放在下一节，因为它们是数值而不是命题。
+
+### 第 3.2 节：最优组合与对冲需求
+
+最优 \(\psi_t\) 使组合价值的瞬时方差等于最优财富的瞬时方差：
+
+\[
+\psi_t F\sigma=\frac{\partial F}{\partial K}K_t(X_t-\theta^*)-\frac{\partial F}{\partial X}\sigma_X.
+\]
+
+若推论 1 的条件成立，则 \(\theta^*=\kappa\)，于是
+
+\begin{equation}
+\psi_t=\frac{\partial F}{\partial K}\frac{K}{F}\frac{X_t-\kappa}{\sigma}
+-\frac{\partial F}{\partial X}\frac{1}{F}\frac{\sigma_X}{\sigma}.
+\tag{21}
+\end{equation}
+
+把 (10) 代入，\(F_K K/F=1/\gamma\)，\(F_X/F=H_X/H\)，而 \(\partial\ln\hat H/\partial X=(1/\gamma)(A_1 X+A_2)\)。整理成
+
+\begin{equation}
+\begin{aligned}
+\psi_t&=\frac{\mu_t-r}{\gamma\sigma^2}-\frac{\kappa}{\gamma\sigma}-\frac{\sigma_X}{\gamma\sigma}\\
+&\quad\times
+\frac{\alpha^{1/\gamma}\int_t^T\hat H(X_t,\tau)\bigl(A_1(\tau)X_t+A_2(\tau)\bigr)\,d\tau
++(1-\alpha)^{1/\gamma}\hat H(X_t,t)\bigl(A_1(t)X_t+A_2(t)\bigr)}
+{\alpha^{1/\gamma}\int_t^T\hat H(X_t,\tau)\,d\tau+(1-\alpha)^{1/\gamma}\hat H(X_t,t)}.
+\end{aligned}
+\tag{22}
+\end{equation}
+
+因为 \(X=(\mu-r)/\sigma\)，前两项也可以写成 \((X_t-\kappa)/(\gamma\sigma)\) 减去对冲项。正文把 (22) 的第一项称为短视需求：它是瞬时均值—方差有效的仓位，在投资者忽略未来投资机会变化、也忽略模糊性时就是最优仓位。第二项是对当期风险溢价的模糊性，它通过降低感知的风险溢价来削减短视需求。前两项合称模糊性调整后的短视需求。若 \(\sigma_X=0\)，投资机会集为常数，最优组合只含前两项。第三项是为对冲风险溢价不确定性而配置的财富比例，它也受模糊性影响；但 \(\kappa\) 进入 \(\hat H\)、\(A_1\) 和 \(A_2\)，正文说无法把一个只属于模糊性的对冲分量从第三项里单独拆干净。对数效用 \(\gamma=1\) 时，跨期对冲项消失，投资者仍然通过对当期风险溢价的模糊性做调整，也就是仍然减去 \(\kappa/(\gamma\sigma)\)。
+
+只最大化终端财富时 \(\alpha=0\)，(22) 收成
+
+\begin{equation}
+\psi_t=\frac{\mu_t-r}{\gamma\sigma^2}-\frac{\kappa}{\gamma\sigma}-\frac{\sigma_X}{\gamma\sigma}\bigl[A_1(t)X_t+A_2(t)\bigr].
+\tag{23}
+\end{equation}
+
+没有模糊性且 \(\gamma>1\) 时，\(A_1\) 和 \(A_2\) 都为负。脚注 8 把符号证明指向 Wachter（2002）附录 B。于是对冲需求为正，风险资产需求高于短视需求。直觉与 Kim and Omberg（1996）、Campbell and Viceira（1999）相同：风险溢价与收益完美负相关，风险溢价的不利冲击总是伴随着风险资产的更好收益，从而增加财富。投资者要在风险溢价低、边际效用高的状态下持有更多财富，风险资产正好提供这种对冲。
+
+模糊性对这项跨期对冲的影响，正文说只经过 \(A_2(t)\)。依据是附录 A.2，不是正文里另起的命题。原句写成 “Appendices 5.1” 和 “Eq. A.2”。在 \(A_2\) 的表达式里，\(\theta^*\) 既改写分子的第一项，又产生第二项。若 \(\sigma_X<\lambda_X\)，并且 \(A_2\) 不变号，则 \(A_2\) 的绝对值随模糊性水平下降。表 1 的参数满足 \(\sigma_X=0.0189<\lambda_X=0.0452\)，所以这句的前提在数值例子里成立；它本身仍是关于 (23) 的分析陈述，不是表 2 的回归。正文把 \(\alpha=0\) 的组合拆成四项
+
+\[
+\psi=\frac{\mu_t-r}{\gamma\sigma^2}-\frac{\kappa}{\gamma\sigma}+\mathrm{hedge}_{\mathrm{EU}}+\mathrm{hedge}_{\mathrm{ambiguity}}.
+\]
+
+\(-\kappa/(\gamma\sigma)\) 是对当期风险溢价的模糊性调整。\(\mathrm{hedge}_{\mathrm{ambiguity}}\) 为负：密度生成元也扭曲风险溢价过程，而风险溢价与收益负相关，所以模糊性带来的额外对冲项减少而不是增加股票仓位。
+
+\(0<\alpha\le 1\) 时，(22) 的对冲项是 (23) 在不同期限上的加权平均，权重依赖 \(\hat H\)。\(\alpha=1\) 时可以写成
+
+\[
+\psi_t=\frac{\mu_t-r}{\gamma\sigma^2}-\frac{\kappa}{\gamma\sigma}-\frac{\sigma_X}{\gamma\sigma}\int_t^T\omega(X_t,\tau)\bigl(A_1(\tau)X_t+A_2(\tau)\bigr)\,d\tau,
+\]
+
+\[
+\omega(X_t,\tau)=\frac{\hat H(X_t,\tau)}{\int_t^T\hat H(X_t,s)\,ds}.
+\]
+
+Wachter（2002）的读法在这里仍然适用：对消费的效用可以看成投资者对每一笔未来消费做一次终端财富分析，总仓位是这些期限上对冲项的加权平均。与 \(\alpha=0\) 不同，权重和被平均的函数都依赖 \(\kappa\)，而且依赖强度可以随期限变化，所以只看解析式看不出模糊性如何改变对冲需求。数值留给表 2 和图 3–6。
+
+附录 A.2 给出 \(A_2\) 对 \(\theta^*=\kappa\) 的导数，不另编号为命题。假设 \(\sigma_X<\lambda_X\) 且 \(\gamma>1\)，结论是 \(\partial A_2/\partial\theta^*>0\)。因为无模糊性时 \(A_2<0\)，这个正导数表示模糊性把 \(A_2\) 推向零，绝对值下降，与上文对 (23) 的句子一致。再对时间求导：在同样假设下 \(b_2<0\)、\(\bar b+b_2>0\)，于是
+
+\[
+\frac{d}{dt}\Biggl(\frac{\partial A_2}{\partial\theta^*}\Biggr)<0.
+\]
+
+模糊性对 \(A_2\) 的影响是日历时间 \(t\) 的减函数，也就是剩余期限的增函数。把剩余期限写成 \(s=T-t\)，附录把 \(dA_2(s)/ds\) 拆成 (A.3) 的两项。第一项在 \(2\bar b-(b_2+\bar b)(1-e^{-\bar bs/2})>0\) 时为正；第二项因为 \(B(s)<0\)（用了 \(\sigma_X-\lambda_X<0\)）而为负。因此模糊性压低 \(A_2\) 对期限长度的导数的幅度。正文用这个符号结果说明：只看终端财富时，模糊性通过 \(A_2\) 削弱期限效应。消费效用下的期限效应没有同样的解析结论，因为 (22) 的权重也依赖 \(\kappa\)；图 6 的右图用来补这一句。
+
+## 估计与经验
+
+本文没有新的计量估计，没有市场持仓样本，也没有标准误。第 3 节的数字全部是表 1 参数下的模型解。时间单位是月：期限写成 60 个月，参数按 Wachter（2002）附录 D 把 Barberis（2000）的离散时间估计映到连续时间。不要把表 1 的 \(0.0052\) 读成年化贴现率。
+
+表 1 印出的参数是：主观贴现 \(\rho=0.0052\)，无风险利率 \(r=0.0014\)，收益波动 \(\sigma=0.0436\)，风险溢价波动 \(\sigma_X=0.0189\)，均值回复 \(\lambda_X=0.0452\)，风险溢价无条件均值 \(\bar X=0.0788\)。注记写明 \(\lambda_X\) 是经验估计的 2 倍，目的是让推论 1 能在模拟路径上被核验为真。横轴上反复出现的三个点 \(\bar X=0.0788\)、\(\bar X+\sigma_X=0.0977\)、\(\bar X+2\sigma_X=0.1166\) 与这组参数一致。
+
+### 图 1 与图 2：消费—财富比
+
+图 1 画期望效用下的最优消费—财富比，\(\gamma=1,1.5,2,5\)，风险溢价从 \(\bar X\) 画到 \(\bar X+2\sigma_X\)，期限 60 个月。纵轴刻度从 \(0.0182\) 到 \(0.0196\)。正文的命题性句子只有一句：期望效用下该比率对 \(\gamma\) 非单调。图 2 固定 \(\gamma=5\)，\(\kappa=0,0.02,0.04,0.06\)，同一横轴，纵轴刻度从 \(0.0179\) 到 \(0.0185\)。正文的命题性句子是：消费—财富比对 \(\kappa\) 单调下降，并且模糊厌恶者的比率对 \(X\) 的反应更平。举例的比较是 \(\gamma=5,\kappa=0.06\) 比 \(\gamma=5,\kappa=0\) 更平滑。两张图都没有印 \(\alpha\)。比率的量级大约每月 \(0.018\)，与 60 个月有限期限上把财富吃完的数量级同阶，不能读成无限期 Merton 规则 \(c/W=\rho\)。曲线上没有另印数据表，笔记不从像素读取中间点。
+
+图 2 被用来解释对冲需求为什么下降。\(X\) 上升表示投资机会改善。模糊厌恶的投资者更不愿意随之提高消费，而愿意多储蓄，以便对冲模糊性在未来对投资机会的不利影响。消费对投资机会更稳定之后，为低消费、高边际效用状态做对冲的动机减弱，所以对冲需求的水平下降。这是预防性储蓄渠道，对象是中间消费，不是 (23) 那种纯终端财富。
+
+### 表 2 与图 3–6：组合权重
+
+表 2 的对象是 \(\alpha=1\)、期限 60 个月的模型解。短视需求定义为 \(\psi_{\mathrm{myopic}}=(\mu-r)/(\gamma\sigma^2)-\kappa/(\gamma\sigma)\)，对冲需求定义为 \(\psi_{\mathrm{hedging}}=-(\sigma_X/(\gamma\sigma))\partial\ln H/\partial X\)，最优需求是二者之和。表中第三列是对冲需求占最优需求的比，不是对冲需求的水平。Panel A 取 \(X=\bar X\)，Panel B 取 \(X=\bar X+\sigma_X\)。
+
+| \(\gamma\) | \(\kappa=0\) 短视 | 最优 | 比值 | \(\kappa=0.02\) 短视 | 最优 | 比值 | \(\kappa=0.04\) 短视 | 最优 | 比值 | \(\kappa=0.06\) 短视 | 最优 | 比值 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Panel A，\(X=\bar X\) | | | | | | | | | | | | |
+| 1 | 1.8073 | 1.8073 | 0.0000 | 1.3486 | 1.3486 | 0.0000 | 0.8899 | 0.8899 | 0.0000 | 0.4312 | 0.4312 | 0.0000 |
+| 2 | 0.9037 | 1.0496 | 0.1390 | 0.6743 | 0.7895 | 0.1459 | 0.4450 | 0.5293 | 0.1593 | 0.2156 | 0.2689 | 0.1982 |
+| 5 | 0.3615 | 0.4705 | 0.2319 | 0.2697 | 0.3560 | 0.2424 | 0.1780 | 0.2414 | 0.2626 | 0.0862 | 0.1266 | 0.3191 |
+| 10 | 0.1807 | 0.2460 | 0.2650 | 0.1349 | 0.1865 | 0.2767 | 0.0890 | 0.1269 | 0.2987 | 0.0431 | 0.0674 | 0.3591 |
+| Panel B，\(X=\bar X+\sigma_X\) | | | | | | | | | | | | |
+| 1 | 2.0241 | 2.0241 | 0.0000 | 1.5654 | 1.5654 | 0.0000 | 1.1067 | 1.1067 | 0.0000 | 0.8647 | 0.8647 | 0.0000 |
+| 2 | 1.1204 | 1.3006 | 0.1385 | 0.8911 | 1.0408 | 0.1439 | 0.6617 | 0.7809 | 0.1526 | 0.4323 | 0.5207 | 0.1696 |
+| 5 | 0.4482 | 0.5829 | 0.2313 | 0.3564 | 0.4686 | 0.2394 | 0.2647 | 0.3541 | 0.2525 | 0.1729 | 0.2395 | 0.2781 |
+| 10 | 0.2241 | 0.3048 | 0.2648 | 0.1782 | 0.2454 | 0.2734 | 0.1323 | 0.1859 | 0.2878 | 0.0865 | 0.1264 | 0.3157 |
+
+用表 1 回代短视公式 \((X-\kappa)/(\gamma\sigma)\)。Panel A 的四列与 \(X=\bar X=0.0788\)、\(\sigma=0.0436\) 一致：\(\gamma=1,\kappa=0\) 时 \(0.0788/0.0436=1.8073\)；\(\kappa\) 每增加 \(0.02\)，短视需求减少 \(0.02/(\gamma\sigma)\)。Panel B 在 \(\gamma=2,5,10\) 上与 \(X=\bar X+\sigma_X=0.0977\) 一致，例如 \(\gamma=2,\kappa=0\) 时 \(0.0977/(2\times 0.0436)=1.1204\)。勘注：Panel B 的 \(\gamma=1\) 在 \(\kappa=0,0.02,0.04\) 上印出的 \(2.0241\)、\(1.5654\)、\(1.1067\) 等于 \((\bar X+\sigma_X/2-\kappa)/\sigma\)，不是 \((\bar X+\sigma_X-\kappa)/\sigma\)；同一行 \(\kappa=0.06\) 的 \(0.8647\) 却等于 \((\bar X+\sigma_X-0.06)/\sigma\)。笔记保留印出的数字，不把前三格改写成 \(2.2408\)、\(1.7821\)、\(1.3234\)。\(\gamma=1\) 的比值四格都是 \(0.0000\)，与对数效用下跨期对冲消失一致，这一列不受该勘注影响。
+
+表 2 支持的比较静态是：\(\kappa\) 降低短视需求和最优风险资产需求，但提高对冲需求占最优需求的比重。正文的解释是，模糊性对对冲需求的影响在比例上小于对短视需求的影响。对冲水平不是表中的一列，但表注定义 \(\psi_{\mathrm{optimal}}=\psi_{\mathrm{myopic}}+\psi_{\mathrm{hedging}}\)，所以水平等于两列之差。Panel A、\(\gamma=5\) 时，\(\kappa=0\) 的对冲水平是 \(0.4705-0.3615=0.1090\)，比重 \(0.2319\)；\(\kappa=0.06\) 的对冲水平是 \(0.1266-0.0862=0.0404\)，比重 \(0.3191\)。水平下降、比重上升同时成立。Panel A、\(\gamma=2\) 的比重从 \(0.1390\) 升到 \(0.1982\)，\(\gamma=10\) 从 \(0.2650\) 升到 \(0.3591\)。Panel B、\(\gamma=5\) 的比重从 \(0.2313\) 升到 \(0.2781\)，最优权重从 \(0.5829\) 降到 \(0.2395\)。
+
+正文用 Panel A 说明，很小的模糊性可以像风险厌恶大幅上升那样压低最优仓位。期望效用下 \(\gamma=5\) 的最优权重是 \(0.4705\)，正文四舍五入写成 \(0.47\)；\(\gamma=10\) 是 \(0.2460\)，正文写成 \(0.24\)。\(\kappa=0.04\) 且 \(\gamma=5\) 时最优权重是 \(0.2414\)，正文写成 \(0.24\)。这是表内的横向比较，不是把 \(\kappa=0.04\) 估计成某个 \(\gamma\) 的增量。对数效用、\(X=\bar X\)、\(\kappa=0\) 时最优权重 \(1.8073>1\)，表示借入无风险资产；同一格点 \(\kappa=0.06\) 时降到 \(0.4312\)。这些都是模型权重，不是观察到的持仓。
+
+图 3 画 \(\gamma=5\) 时对冲需求对 \(X\) 的曲线，\(\kappa=0,0.02,0.04,0.06\)，\(X\) 从 \(\bar X\) 到 \(\bar X+2\sigma_X\)，期限 60 个月。纵轴刻度从 \(0.04\) 到 \(0.14\)。四条曲线都随 \(X\) 上升，\(\kappa\) 越高曲线越低。图 4 画同一组参数下的最优风险资产需求，纵轴刻度从 \(0.1\) 到 \(0.8\)。图 5 画对冲比重，纵轴刻度从 \(0.20\) 到 \(0.32\)。正文据此说：模糊性在所有状态下都降低风险资产的最优配置；因为消费—财富比也下降，投入无风险资产的财富大幅增加，也就是当期消费和风险资产投资被无风险储蓄替代。另一句是否定性的：最优仓位和对冲需求对风险溢价的敏感度几乎不随 \(\kappa\) 改变，图 3 和图 4 的斜率看起来差不多。笔记不从像素读取斜率。
+
+期限效应分两种效用。终端财富（\(\alpha=0\)）时，期限效应主要看 \(A_1\)、\(A_2\) 对剩余期限的导数；(23) 表明导数的绝对值越大，期限效应越强。附录 A.2 已说明模糊性减小 \(A_2\) 对期限的导数的幅度。图 6 左图是 \(\gamma=5\)、\(\alpha=0\)，\(\kappa=0\) 与 \(\kappa=0.06\)，横轴从 1 个月到 60 个月，纵轴刻度从 \(0.2\) 到 \(0.65\)。右图是同一 \(\gamma\) 和同一对 \(\kappa\)，但 \(\alpha=1\)。正文的结论是：即便效用定义在中间消费上、解析式因为权重依赖 \(\kappa\) 而不透明，右图仍然显示模糊性削弱期限效应。由此推出的含义是：若年轻投资者是模糊厌恶的，他们应降低投资的进取程度，既降低股票总需求，也降低仓位对期限的依赖。图 6 没有另附数据表，端点数值不从刻度之间内插。
+
+### 第 3.3 节：用检测误差概率约束 \(\kappa\)
+
+第 3.3 节处理常数模糊厌恶参数怎么对照样本来取。工具是 Anderson、Hansen and Sargent（2003）的检测误差概率（detection-error probability）。Maenhout（2004）用它校准独立同分布收益下的稳健性偏好。脚注 10 说明 Maenhout（2006）还为均值回复风险溢价构造了稳健控制框架下的算法，那里的最坏情形模型依赖状态变量和稳健性偏好；Maenhout（2006）发现均值回复收益比独立同分布收益更容易被检测为模型误设，从而模型不确定性的余地更小。本文的 \(\theta^*\) 是常数，检测误差概率有正态闭式，不沿用那套状态依赖算法。
+
+原则是：有限样本上，合理的模糊性水平应当使候选模型在统计上难以互相区分。设扭曲测度 \(Q\) 对 \(P\) 的 Radon–Nikodym 导数的对数是
+
+\[
+\eta_{1,t}\equiv\log\Biggl(\frac{dQ}{dP}\Big|_{\mathcal F_t^S}\Biggr)
+=-\int_0^t\theta_s^*\,d\hat B_s-\frac12\int_0^t(\theta_s^*)^2\,ds,
+\]
+
+反向的对数导数是 \(\eta_{2,t}=-\eta_{1,t}\) 的相应符号翻转，正文写成 \(\int\theta^*d\hat B+(1/2)\int(\theta^*)^2\)。若 \(P\) 为真，样本容量 \(N\) 上 \(\eta_{1,N}>0\) 表示错误地拒绝 \(P\)、接受 \(Q\)；若 \(Q\) 为真，\(\eta_{2,N}>0\) 表示错误地拒绝 \(Q\)。等先验下
+
+\[
+\varepsilon_N(\theta)=\frac12\Pr(\eta_{1,N}>0\mid P)+\frac12\Pr(\eta_{2,N}>0\mid Q).
+\]
+
+\(\kappa\) 越大，\(P\) 与 \(Q\) 越容易被区分，\(\varepsilon_N\) 越小。常数模糊性下
+
+\[
+\varepsilon_N(\kappa)=\Pr\Biggl(Z<-\frac{\kappa}{2}\sqrt{N}\Biggr),
+\]
+
+\(Z\) 是标准正态。表 3 对 \(\kappa=0.01,0.02,\ldots,0.06\) 列出：\(0.4543\)、\(0.4090\)、\(0.3652\)、\(0.3228\)、\(0.2828\)、\(0.2451\)。样本期印为 Jan 1952–Dec 1995 的月收益。勘注：出处印成 `[?]`，括号里的说明是 monthly returns from 1952 to 1995。正文没有给出 \(N\) 的数字。表 3 只说明在这组 \(\kappa\) 上检测误差概率从约 \(0.45\) 降到约 \(0.25\)，没有宣布哪一个 \(\kappa\) 是校准点。第 3.2 节使用的 \(0.02\)、\(0.04\)、\(0.06\) 落在这张表的范围内，\(0.06\) 对应印出的 \(0.2451\)。
+
+### 第 4 节：已经得到的句子，以及作者自己列出的延伸
+
+第 4 节把结果收成三句。完全市场、RMPU、均值回复风险溢价下，最优组合和消费—财富比有闭式。模糊性产生较强的预防性储蓄动机，并降低消费—财富比。对组合而言，模糊性降低风险资产的最优需求和对冲需求的水平，同时放大对冲需求在最优组合中的相对重要性。
+
+作者列出的延伸不是本文的定理。一是不完全信息和学习：信念动态会改变学习与模糊性对组合的含义。Xia（2001）在期望效用下研究对不确定的收益可预测性的学习；Chen、Ju and Miao（2011）允许模型不确定性和对可预测性的学习。正文说这条路有前途，但显式解通常难得到。二是在带学习的模型里如何校准模糊性并量化其影响，正文称为有趣但困难，没有给出算法。
+
+## 文献谱系
+
+文献按在本文中的角色分簇，不按年份罗列。
+
+均值回复溢价下的期望效用组合，是本文 \(\kappa=0\) 的基准。Merton（1971）给出投资机会时变时跨期对冲偏离短视组合的一般结构。Kim and Omberg（1996）提供 \(A_1\) 的 Riccati 闭式和 \(\gamma>1\) 时正规解的判别式，本文命题 1 直接调用。Campbell and Viceira（1999）与 Wachter（2002）给出「\(\gamma\) 高于对数效用时均值回复提高股票需求、对冲需求随期限上升」以及消费—财富比对 \(\gamma\) 非单调；Wachter（2002）还提供完全市场下的精确解。\(\kappa=0\)、\(\alpha=1\) 时本文退回 Wachter（2002）。Wachter（2002）附录 B 被用来确定无模糊性时 \(A_1,A_2<0\)，附录 D 被用来把 Barberis（2000）的月度估计映到表 1。Barberis（2000）的另一角色是为完美负相关提供经验借口：估计的相关系数接近 \(-1\)。
+
+偏好基础只负责定义目标，不负责解组合。Gilboa and Schmeidler（1989）是最大最小期望效用。Chen and Epstein（2002）给出连续时间 RMPU、\(\kappa\)-无知、矩形性和超梯度；本文的 (1)、(2) 和静态一阶条件都指向它，Novikov 与矩形性也只引用其第 2.4 节。Epstein and Schneider（2003）是离散时间公理，不进入连续时间解。El Karoui、Peng and Quenez（2001）为倒向方程和递归效用的最大值原理提供引用；文献表的署名印法见导览勘注。
+
+平滑模糊一簇被明确排除在解之外。Klibanoff、Marinacci and Mukerji（2005、2009）用来对照：多重先验把模糊性和模糊厌恶绑在集合的大小上，平滑模糊把二者拆开。Hayashi and Miao（2011）进一步拆开风险厌恶和跨期替代。Ju and Miao、Jahan-Pavar and Liu 是禀赋经济和生产经济里的资产定价应用。年份在正文与文献表之间不一致，见导览。它们不提供本文的一阶条件。
+
+稳健控制与模糊性下的组合，是距离最近的一簇。Anderson、Hansen and Sargent（2003）提供乘子稳健控制和检测误差概率；本文第 3.3 节只用其中的检测误差概率，不用其惩罚熵的目标函数。Maenhout（2004）是投资机会为常数时的稳健组合规则，也被用来说明检测误差概率可以校准稳健性偏好。Uppal and Wang（2003）允许资产之间的模糊性态度不同；本文只有一个布朗运动和单一的 \(\kappa\)，用不到这层差异。Maenhout（2006）是直接对照：同样的均值回复风险溢价，但是终端财富、稳健控制、以及用价值函数缩放模糊性之后的观测等价。本文用消费、RMPU 和不缩放的 \(\kappa\) 替换这三处，并声称效应因而是一阶的。脚注 7 和脚注 10 也只使用 Maenhout（2006）作为反例：相对熵项不一定压低价值函数，均值回复收益的模型误设更容易被检测。Liu（2010）把 Maenhout（2006）推广到递归偏好；Miao（2009）和 Liu（2011）在不完全信息下使用 RMPU。这三篇说明作者把本文放在「不用稳健控制的缩放、而用多重先验」的位置，本文的解不依赖它们的公式。
+
+方法论文献只有 Cox and Huang（1989）：完全市场下把动态预算改成静态预算，并用无套利偏微分方程求财富函数。本文的 \(F\)、\(K\) 和 (20) 都沿用这一路线，再把 \(z^{\theta^*}\) 放进 \(K\)。
+
+学习文献是第 4 节的未做延伸。Xia（2001）在期望效用下研究参数不确定下的学习与动态配置。Chen、Ju and Miao（2011）在平滑模糊下加入对可预测性的学习。正文用它们说明显式解会失去，不用它们的结果。
+
+## 明确不覆盖
+
+本文不处理不完全市场。完美负相关是闭式的前提；一旦股价与 \(X\) 的相关不等于 \(-1\)，状态价格密度不再由单独的 \(X\) 决定，命题 1 的待定系数不适用。相关接近 \(-1\) 只被写成 Barberis（2000）的经验借口，本文没有重估相关系数。
+
+本文不处理学习、不完全信息、机制转换或多资产上不同的 \(\kappa\)。Miao（2009）、Liu（2011）、Xia（2001）和 Chen、Ju and Miao（2011）只出现在引言和结尾。密度生成元被限制为常数 \(\kappa\)；状态依赖的最坏情形模型，即 Maenhout（2006）那一类，不在解内。推论 1 的不等式没有解析证明，只在 \(\lambda_X\) 被放大到经验估计两倍的表 1 上做了路径核查，路径条数没有报告。
+
+本文不分离模糊性和模糊厌恶，也不分离风险厌恶和跨期替代。这是多重先验加 CRRA 的限制，第 1 节已经把平滑模糊和 Hayashi and Miao（2011）标成另一类偏好。\(\gamma<1\) 时命题 2 到推论 2 的方向证明没有给出。\(\gamma=1\) 只在组合公式和表 2 里出现，用来说明跨期对冲项消失、\(-\kappa/(\gamma\sigma)\) 仍在。
+
+本文没有一般均衡价格、没有内生的 \(r\) 或 \(\sigma\)、没有交易成本、借贷约束或劳动收入。无风险利率和波动都是常数。福利比较是部分均衡里间接效用的排序，不是均衡风险溢价对 \(\kappa\) 的反应。
+
+本文没有新的数据估计。表 1 是转写的月度连续时间参数，表 2 和图 1–6 是该参数下的模型解，表 3 是检测误差概率的正态公式在 1952–1995 年月样本上的取值。\(N\) 没有印出，文献键印成 `[?]`。\(A_3\) 的封闭表达式没有印出。检测误差概率没有被反解成一个点估计的 \(\kappa\)。
+
+## 阅读路径
+
+先读第 1 节对 Maenhout（2006）的三点差别，否则后面的「一阶效应」没有对照物。再读第 2.1 节的 (1)、(2) 和第 2.2 节的两条扭曲：\(Q\) 下的风险溢价是 \(X-\theta\)，而且同一个 \(\theta\) 进入 \(X\) 的漂移。第 2.3 节的 \(\xi\) 仍在参考测度上，模糊性只通过 \(z^{\theta^*}\) 进入 (6)、(7) 和 \(K\)。
+
+命题 1 读 (10)–(19) 即可知道闭式的形状；证明需要附录的算子 \(\mathcal G\)，不要只按 (9) 右端的字面去配系数。推论 1 是 \(\theta^*=\kappa\) 的使用执照，它依赖表 1 的数值核查。命题 2 和推论 2 给出福利和消费—财富比的方向，证明里的 \(\gamma>1\) 不能省。组合读 (22)；只想看对冲符号时读 (23) 和附录 A.2 的 \(\partial A_2/\partial\theta^*>0\)。
+
+数值按表 1、图 1–2、表 2、图 3–6、表 3 的顺序。表 2 的第三列是比重不是水平。Panel B 的 \(\gamma=1\) 前三格先看勘注再引用。第 4 节没有新结果。
+
+## 术语对照
+
+| 中文 | English | 备注 |
+|---|---|---|
+| 模糊性 | ambiguity | 本文指投资者不确定哪一个概率分布在支配投资机会 |
+| 模糊厌恶 | ambiguity aversion | 在多重先验里与先验集合的大小绑在一起 |
+| 递归多重先验效用 | recursive multiple priors utility | 正文缩写 RMPU；Chen and Epstein（2002） |
+| \(\kappa\)-无知 | \(\kappa\)-ignorance | \(\sup|\theta_t|\le\kappa\) |
+| 密度生成元 | density generator | 生成 \(dQ^\theta/dP=z_T^\theta\) 的 \(\theta\) |
+| 参考概率测度 | reference probability measure | 正文的 \(P\) |
+| 最坏情形先验 | worst-case prior | \(Q^\kappa\)，\(\theta^*=\kappa\) |
+| 风险溢价 | risk premium | 同时称为风险的市场价格，\(X=(\mu-r)/\sigma\) |
+| 短视需求 | myopic demand | (22) 的第一项；经 \(-\kappa/(\gamma\sigma)\) 调整后称模糊性调整后的短视需求 |
+| 跨期对冲需求 | intertemporal hedging demand | (22) 的第三项 |
+| 预防性储蓄 | precautionary savings | 模糊性压低消费—财富比对 \(X\) 的敏感度的渠道 |
+| 消费—财富比 | consumption-to-wealth ratio | \(c_t/W_t\) |
+| 无风险储蓄 | riskless savings | 模糊性下替代当期消费和风险资产投资的部分 |
+| 鞅方法 | martingale method | Cox and Huang（1989） |
+| 状态价格平减指数 | state price deflator | \(\xi\)，写在参考测度上 |
+| 倒向随机微分方程 | backward stochastic differential equation | 效用过程的动态 |
+| 超梯度 | supergradient | 一阶条件里的 \(p_t(c)\) |
+| 稳健控制 | robust control | Maenhout 所用，本文不用 |
+| 观测等价 | observational equivalence | 模糊厌恶上升等于有效风险厌恶上升同样幅度；本文声称不成立 |
+| 检测误差概率 | detection-error probability | 第 3.3 节，表 3 |
+| 平滑模糊 | smooth ambiguity | 只作对照，不进入解 |
+| 收入效应 | income effect | \(\gamma>1\) 时相对替代效应占优 |
+| 替代效应 | substitution effect | 投资机会变差时增加当期消费的力量 |
+| 跨期替代弹性 | elasticity of intertemporal substitution | CRRA 下等于 \(1/\gamma\) |
+| 矩形性 | rectangularity | \(\kappa\)-无知下被引用，未在本文证明 |
+
+## 来源定位
+
+本地 PDF：`papers/liu-2013-optimal-consumption-and-portfolio-choice-under.pdf`。刊头、标题、作者单位和关键词在期刊页 21。RMPU 定义 (1)、密度生成元 (2) 在页 25–26。资产与问题 (3) 在页 26–27。静态预算 (4)–(7) 与 \(K\) 的动力学在页 27–28。偏微分方程 (9) 在页 29。命题 1 的 (10)–(19) 在页 30，推论 1 与表 1 在页 31–32。价值函数 (20)、命题 2、推论 2 在页 32–35。图 1 与图 2 在页 36。组合 (21)–(23) 在页 36–38，\(\alpha=1\) 的加权形式在页 39。表 2 在页 39，图 3–5 在页 40–41，图 6 在页 43。检测误差概率与表 3 在页 43–44。结论在页 45。附录 A.1 的 \(A_1\)、(A.2) 和算子 \(\mathcal G\) 在页 45–47，推论 1 与命题 2 的证明在页 47–50，推论 2 的证明和附录 A.2 在页 50–51。文献表在页 51–52。

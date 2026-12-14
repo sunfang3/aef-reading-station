@@ -1,0 +1,9 @@
+*.pdf
+papers/
+_site/
+scratch/
+.pdf-backfill.lock
+.quarto/
+
+/.quarto/
+**/*.quarto_ipynb
